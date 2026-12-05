@@ -1,0 +1,48 @@
+{
+  "as_of": "2026-12-05",
+  "release_tag": "project-data-2026-12-05",
+  "playable": {
+    "works": 3,
+    "characters": 18,
+    "cards": 24
+  },
+  "works_by_medium": {
+    "动画": 5201,
+    "游戏": 5020,
+    "漫画": 3071,
+    "轻小说": 532
+  },
+  "works_by_admission": {
+    "评分入围": 4031,
+    "同系列补入": 9793
+  },
+  "characters_by_admission": {
+    "至少一作主角": 13116,
+    "已核关键配角": 6,
+    "现版已上线": 4
+  },
+  "form_review": {
+    "已核实多形态": 273,
+    "已查资料未见额外形态": 8409,
+    "有变形能力记录，具体形态待核": 43,
+    "有具体线索待核": 499,
+    "只有间接线索": 2936,
+    "人物资料不足": 966
+  },
+  "card_plan": {
+    "reused_slots": 18,
+    "net_new_forms": 331,
+    "planned_cards": 13457,
+    "distinct_form_work_associations": 410
+  },
+  "tables": {
+    "works.csv": 13824,
+    "work-leads.csv": 1910,
+    "characters.csv": 13126,
+    "appearances.csv": 50874,
+    "forms.csv": 349,
+    "form-evidence.csv": 450,
+    "support-candidates.csv": 40684,
+    "source-differences.csv": 21
+  }
+}
