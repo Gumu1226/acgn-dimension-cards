@@ -13,14 +13,14 @@
 
 ## 从明细追到证据
 
-表格为 UTF-8 CSV，第一行为中文字段名。克隆仓库后可按编号直接读取。大型表格也可在发布页下载对应 Excel 或证据包。[数据摘要与行数](data/snapshot.json) · [现行作品 Excel](https://github.com/Gumu1226/neptunia-dimension-cards/releases/download/project-data-2026-12-05/works.xlsx) · [现行形态 Excel](https://github.com/Gumu1226/neptunia-dimension-cards/releases/download/project-data-2026-12-05/character-forms.xlsx)
+表格为 UTF-8 CSV，第一行为中文字段名。克隆仓库后可按编号直接读取。大型表格也可在发布页下载对应 Excel 或证据包。[数据摘要与行数](data/snapshot.json) · [现行作品 Excel](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/works.xlsx) · [现行形态 Excel](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx)
 
 | 要回答的问题 | 现行表 | 怎样查 |
 |---|---|---|
 | 这部作品为什么收录？ | [作品主表](data/works.csv) · [作品待核线索](data/work-leads.csv) | 用 Bangumi 作品编号查入选方式、评分日期、带入作品、系列路径和成人标记。分卷对照保存在作品 Excel。 |
 | 这个人入选了吗？在具体作品中是什么身份？ | [已选人物](data/characters.csv) · [出演关系](data/appearances.csv) · [配角候选](data/support-candidates.csv) | 先查人物编号与入选理由，再按人物和作品编号查本作的主角、配角、客串或项目核实标记。候选资格与已入选资格分别记录。 |
 | 这个形态占几个卡位？在哪一作出现？ | [已核形态](data/forms.csv) · [逐作证据](data/form-evidence.csv) | 用人物编号和形态名连接两表。先看“额外卡位数”和“原编号承接”，再按作品编号取版本、定位和来源。同一部作品可以有多条证据。 |
-| 两处资料的说法为什么不同？ | [分歧与适用范围](data/source-differences.csv) · [完整证据包](https://github.com/Gumu1226/neptunia-dimension-cards/releases/download/project-data-2026-12-05/evidence-csv.zip) | 区分人物、媒介和版本。两站对同一事实有明确冲突时以 Bangumi 为准。逐人来源、检索记录和待核线索在证据包的 14 份 CSV 中。 |
+| 两处资料的说法为什么不同？ | [分歧与适用范围](data/source-differences.csv) · [完整证据包](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/evidence-csv.zip) | 区分人物、媒介和版本。两站对同一事实有明确冲突时以 Bangumi 为准。逐人来源、检索记录和待核线索在证据包的 14 份 CSV 中。 |
 
 作品编号和人物编号均按**文本**读取。三个沿用游戏旧档案的人物使用 `older-neptune`、`croire`、`falcom`。作品出演只能证明这个人出现在本作。要把某个形态挂到本作，请查形态证据中的集、卷、章、路线或模式。
 
@@ -35,4 +35,4 @@
 
 ## 本期存档
 
-完整资料包含原始表格、历次核算、参考站作品表、逐人证据、离线游戏、静态发布包和对应的海王星源码快照 `8ba0a25`。GitHub 的通用 “Source code” 压缩包对应仓库文件，完整资料请下载名为 `acgn-project-materials-2026-12-05.zip` 的附件。[下载完整资料包](https://github.com/Gumu1226/neptunia-dimension-cards/releases/download/project-data-2026-12-05/acgn-project-materials-2026-12-05.zip) · [附件 SHA-256](archives/2026-12-05-SHA256SUMS.txt) · [参考站作品 Excel](https://github.com/Gumu1226/neptunia-dimension-cards/releases/download/project-data-2026-12-05/bangumi-reference-works.xlsx)
+完整资料包含原始表格、历次核算、参考站作品表、逐人证据、离线游戏、静态发布包和对应的海王星源码快照 `8ba0a25`。原件保存在本期 Git 标签的 `archives/2026-12-05/` 目录中。可从发布页逐项下载，或下载下方的完整资料包。[下载完整资料包](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/acgn-project-materials-2026-12-05.zip) · [下载文件的 SHA-256](archives/2026-12-05-SHA256SUMS.txt) · [参考站作品 Excel](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/bangumi-reference-works.xlsx)
