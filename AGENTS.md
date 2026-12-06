@@ -2,8 +2,8 @@
 
 从[项目交接入口](docs/project/README.md)查看当前进度、现行表格和待办。[制卡与评分入口](docs/project/design/README.md)提供稀有度、六维、用图、试算表和复核命令。作品门槛、系列补录、关键配角及形态判定见[完整规则](docs/project/overview.md)。[数据摘要](docs/project/data/snapshot.json)给出每张表的行数及卡位核算口径。
 
-- **资料更新。** 以 Bangumi 为主，萌娘百科作补充。新形态保留人物、准确作品版本、定位和证据链接。同一形态跨作共用一个卡位。出演和形态登场用两张表分别记录。
+- **资料更新。** 人物、作品、出演与形态归属以 Bangumi 为主，萌娘百科作补充。新形态保留人物、准确作品版本、定位和证据链接。同一形态跨作共用一个卡位。出演和形态登场用两张表分别记录。
 - **数量更新。** 先改有依据的明细，再更新数据摘要、交接页及引用该数字的总览或首页。从仓库根目录运行 `python3 scripts/check-project-data.py`。历期资料在带日期的 GitHub Release 中可回查。
-- **评分更新。** 关注分来自[归并人物表](docs/project/data/popularity.csv)。收藏档位按同一作品的 B＋C 加一次 A，试评和已发布档位分别登记。卡背另按证据量表记录分数、区间或待考。修改比较判例或量表后，在仓库根目录运行 `python3 docs/project/design/五维评分复算.py --pool docs/project/data`。
+- **评分更新。** 关注分来自[归并人物表](docs/project/data/popularity.csv)。收藏档位按同一作品的 B＋C 加一次 A，试评和已发布档位分别登记。卡背五项按证据记分数、区间或待考。原作和官方资料不足时，Bangumi 或萌娘百科的具体记载也可用于评分，两站对同一事实有冲突时以 Bangumi 为准。修改比较判例或量表后，在仓库根目录运行 `python3 docs/project/design/五维评分复算.py --pool docs/project/data`。[五项评分的资料来源](docs/project/design/跨作品评分与五档卡面标准.md#五项评分的资料来源)
 - **用图更新。** 私人角色图按 Bangumi → 萌娘百科 → 官方来源查找，先核版本、服装与形态。公开交接提交来源、署名、适用范围、裁切和版式模板。私人图包单独保存。
 - **游戏更新。** 可玩卡池以 [src/data/neptunia.js](src/data/neptunia.js) 为准。扩池沿用已发布的卡号、`characterId`、`formId` 和旧存档的对应关系。改动抽卡、图鉴或存档后运行 `npm test`。
