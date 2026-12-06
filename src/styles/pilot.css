@@ -17,6 +17,9 @@
 .pc-offer small { grid-column:span 2; }
 .pc-offer:disabled { opacity:.66; cursor:default; }
 .pc-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(96px,1fr)); gap:.65em; }
+.pc-gallery-search { box-sizing:border-box; width:100%; padding:.6rem .8rem; border:1px solid #b8c3bf; border-radius:6px; color:#263636; background:#fffefa; font:inherit; }
+.pc-gallery-pager { margin:.7rem 0; font-size:.88rem; }
+.pc-gallery-pager span { min-width:8em; text-align:center; }
 .pc-gallery button { background:#faf7ed; border:1px solid #d2c5a9; color:#263636; border-radius:4px; padding:.4rem; min-width:0; }
 .pc-gallery button>span { display:block; aspect-ratio:5/7; overflow:hidden; background:#e2dbc9; }
 .pc-gallery img,.nep-thumb img[src*="card-prints"] { display:block; height:100%; width:100%; object-fit:contain; }

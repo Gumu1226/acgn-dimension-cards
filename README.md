@@ -4,11 +4,11 @@
 
 ## 跨作品首测与角色卡资产
 
-前 12 张双面卡已可开包、入图鉴和保存。图鉴支持按六维数值升降序排列。自抽卡可生成礼物码和分享图，玩家达到 3 级后每天可领取 3 张好友赠卡。12 张卡背均已印上首批评分表的完整六维图。荻野千寻 UR 和镜音铃 SSR 沿用原版正面。每个卡号都有一对可直接查看的 1000 × 1400 成卡 PNG。五档工艺沿用 v1.4，未裁原图保存在本机。[进入跨作品首测](https://unbound-sketch-yeg9.here.now/) · [查看全部成卡与标准](docs/project/design/角色卡资产/README.md) · [卡包与功能验收](docs/project/design/跨作品首测与功能验收.md)
+首批 500 名角色现已全部制成双面卡，可开包、入图鉴和保存。图鉴支持按六维数值升降序排列。自抽卡可生成礼物码和分享图，玩家达到 3 级后每天可领取 3 张好友赠卡。500 张卡背均已印上首批评分表的完整六维图。荻野千寻 UR 和镜音铃 SSR 沿用原版正面。每个卡号都有一对可直接查看的 1000 × 1400 成卡 PNG。五档工艺沿用 v1.4，未裁原图保存在本机。[进入跨作品首测](https://unbound-sketch-yeg9.here.now/) · [查看全部成卡与标准](docs/project/design/角色卡资产/README.md) · [卡包与功能验收](docs/project/design/跨作品首测与功能验收.md)
 
 ## 本期角色池
 
-截至 2026-12-06，已整理 **13,824 部作品**。冻结名册包含 13,126 个基础卡位和 331 个净增形态，共 **13,457 张规划卡**。其中 **13,426 张已定档，31 张暂缓**。首批 **500 人的六维五档初评已回填总表**，前 12 张已接入试玩，覆盖五档和 8 部作品。[500 人评分总表](docs/project/design/首批500人/) · [逐卡档位](docs/project/design/全池稀有度/已评.csv) · [暂缓清单](docs/project/design/全池稀有度/待评.csv) · [数据摘要](docs/project/data/snapshot.json)
+截至 2026-12-06，已整理 **13,824 部作品**。冻结名册包含 13,126 个基础卡位和 331 个净增形态，共 **13,457 张规划卡**。其中 **13,426 张已定档，31 张暂缓**。首批 **500 人的六维五档初评已回填总表**，首批卡池覆盖五档、280 个评分作品版本，含跨作归属的图鉴共 282 项。[500 人评分总表](docs/project/design/首批500人/) · [逐卡档位](docs/project/design/全池稀有度/已评.csv) · [暂缓清单](docs/project/design/全池稀有度/待评.csv) · [数据摘要](docs/project/data/snapshot.json)
 
 | N | R | SR | SSR | UR |
 |---:|---:|---:|---:|---:|
@@ -39,6 +39,8 @@
 
 在仓库根目录运行 `python3 scripts/check-project-data.py --rarity-pool --rarity-workers` 可复算卡位与各档数量。试玩需要 Node.js 22 或更高版本。运行 `npm run dev` 后打开 <http://127.0.0.1:5173/>，用 `npm test` 检查抽取、图鉴和存档。
 
-跨作品首测在原 here.now 网址独立发布。用 `node scripts/build-pilot-site.mjs` 生成带版本目录的完整静态站点，将整份文件清单更新到 `unbound-sketch-yeg9`。该站只装入首测卡表、卡包和成卡，浏览器打开新版时清理原海王星存档，使用 ACGN1 导入导出。
+跨作品首测在原 here.now 网址独立发布。用 `node scripts/build-pilot-site.mjs --webp` 生成带版本目录、缩略图和双面图的静态站点，将整份文件清单更新到 `unbound-sketch-yeg9`。该站只装入首测卡表、卡包和成卡，浏览器打开新版时清理原海王星存档，使用 ACGN1 导入导出。
+
+离线首测版运行 `node scripts/offline.mjs --pilot --webp`，在 `私人样卡/首批500人/跨作品首测.html` 打开。两条命令的 `--webp` 选项使用 Python 3 和 Pillow，可通过 `PILOT_IMAGE_PYTHON` 选择解释器。
 
 GitHub Pages 从 `main` 分支根目录发布海王星试玩。其他静态托管可使用 `npm run build` 生成的 `dist/`，单文件试玩可用 `npm run build:offline` 生成 `dist/neptunia-offline.html`。

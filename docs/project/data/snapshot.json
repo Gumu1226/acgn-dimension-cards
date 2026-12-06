@@ -90,21 +90,24 @@
     },
     "cross_series_pilot": {
       "as_of": "2026-12-06",
-      "characters": 12,
-      "cards": 12,
-      "works": 8,
+      "characters": 500,
+      "cards": 500,
+      "works": 282,
       "by_rarity": {
-        "N": 1,
-        "R": 1,
-        "SR": 2,
-        "SSR": 4,
-        "UR": 4
+        "N": 85,
+        "R": 130,
+        "SR": 160,
+        "SSR": 95,
+        "UR": 30
       },
-      "published_faces": 24,
+      "published_faces": 1000,
       "reused_complete_pairs": 2,
       "reused_art_windows": 2,
-      "new_characters_without_prints": 8,
-      "registry": "docs/project/design/角色卡资产/资产清单.json"
+      "first_time_character_prints": 496,
+      "registry": "docs/project/design/角色卡资产/资产清单.json",
+      "scoring_works": 280,
+      "previously_verified_cards": 12,
+      "added_print_pairs": 488
     }
   }
 }

@@ -64,7 +64,7 @@ export function composeCard(card, work, cropUrl) {
   const url = cropUrl;
   const picture = url ? `<img class="window-art" draggable="false" src="${escape(url)}" alt="${escape(art.alt)}">` : `<span class="awaiting-art">${escape(art.title)}</span>`;
   const frame = scene ? 'scene-window' : 'art-field';
-  const observation = sample?.observation ?? work.short+' · '+work.year+' · 通常形象';
+  const observation = sample?.observation ?? [work.short,work.year,'通常形象'].filter(Boolean).join(' · ');
   return `<span class="face front pc-front" aria-label="正面"><span class="face-frame ${scene?'scene-frame':''}">
     <span class="${frame}${url?'':' pending-art'}">${picture}</span>${scene?'':'<span class="front-top"><span class="grade">'+badge+'</span></span>'}${caption}</span></span>
     <span class="face back pc-back" hidden aria-label="背面"><span class="face-frame dossier">

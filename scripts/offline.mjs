@@ -1,10 +1,12 @@
-import { readFileSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs';
+import { closeSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, posix } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { projectRoot } from './project.mjs';
 import { cards } from '../src/data/neptunia.js';
 import { pilotCards } from '../src/data/pilot.js';
 
 const pilot = process.argv.includes('--pilot');
+const webp = pilot && process.argv.includes('--webp');
 
 // A local import map preserves the upstream ES modules when the page is opened as a file.
 const imports = {};
@@ -20,14 +22,9 @@ for (const file of readdirSync(join(projectRoot, 'src'), { recursive: true }).fi
     const images = Object.fromEntries(cards.map(card => [card.id, asset('assets/neptunia/' + card.id + '.webp', 'image/webp')]));
     code = 'const images = ' + JSON.stringify(images) + '; export function portraitUrl(id) { return images[id]; }';
   } else if (path === 'src/data/pilot-art.js' && pilot) {
-    const images = {};
-    for (const { id } of pilotCards) {
-      for (const side of ['front', 'back']) {
-        images[id + '/' + side] = asset('assets/card-prints/' + id + '/' + side + '.png', 'image/png');
-      }
-    }
-    code = 'const images = ' + JSON.stringify(images) +
-      "; export function pilotPrint(id, side = 'front') { return images[id + '/' + side]; }";
+    code = "export function pilotPrint(id,side='front'){return document.getElementById('print-'+id+'-'+side).textContent;}\n" +
+      (webp ? "export function pilotThumbnailPath(id){return pilotPrint(id,'thumb');}" :
+        "export function pilotThumbnailPath(id){return pilotPrint(id);}");
   } else {
     // Both static and lazy imports in this project use relative .js specifiers.
     code = code.replace(/(\bfrom\s*|\bimport\s*(?:\(\s*)?)(['"])(\.{1,2}\/[^'"\n]+?\.js)\2/g,
@@ -49,7 +46,33 @@ if (pilot) page = page.replace('<html ', '<html data-pilot-edition ');
 else page = page.replace('class="pc-launch" href="?pool=pilot"', 'class="pc-launch" href="https://gumu1226.github.io/acgn-dimension-cards/?pool=pilot"');
 const attribution = pilot ? '跨作品成卡版。各卡的图源、署名、版本及裁切记录可从资料与出处查阅。' : '角色图由《海王星》系列官方角色页提供。各卡图来源见同版素材表。';
 page = page.replace('</body>', () => '<!-- ' + attribution + '\n' + credits.replace(/-->/g,'') + ' -->\n</body>');
-const output = pilot ? join(projectRoot, '私人样卡', '首测12张', '跨作品首测.html') : join(projectRoot, 'dist', 'neptunia-offline.html');
+const output = pilot ? join(projectRoot, '私人样卡', '首批500人', '跨作品首测.html') : join(projectRoot, 'dist', 'neptunia-offline.html');
 mkdirSync(dirname(output), { recursive: true });
-writeFileSync(output, page);
+if (pilot) {
+  const scratch=mkdtempSync(join(dirname(output),'.offline-'));
+  try {
+    const printDir=webp?join(scratch,'prints'):join(projectRoot,'assets/card-prints');
+    if(webp) {
+      execFileSync(process.env.PILOT_IMAGE_PYTHON || 'python3',
+        [join(projectRoot,'scripts/prepare-pilot-display.py'),printDir],
+        {input:pilotCards.map(card=>card.id).join('\n'),stdio:['pipe','inherit','inherit']});
+    }
+    const temp=join(scratch,basename(output));
+    const file=openSync(temp,'w');
+    try {
+      const split=page.indexOf('<script type="importmap">');
+      if(split<0)throw Error('离线版缺少模块入口');
+      writeFileSync(file,page.slice(0,split));
+      for(const {id} of pilotCards) {
+        for(const side of webp?['front','back','thumb']:['front','back']) {
+          const ext=webp?'webp':'png';
+          const uri=dataUrl(readFileSync(join(printDir,id,side+'.'+ext)),'image/'+ext);
+          writeFileSync(file,'<script type="application/octet-stream" id="print-'+id+'-'+side+'">'+uri+'</script>\n');
+        }
+      }
+      writeFileSync(file,page.slice(split));
+    } finally { closeSync(file); }
+    renameSync(temp,output);
+  } finally { rmSync(scratch,{recursive:true,force:true}); }
+} else writeFileSync(output,page);
 console.log('Built ' + basename(output));

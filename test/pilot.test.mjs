@@ -50,9 +50,14 @@ test('a second tap supersedes a flip waiting for a cold image', async () => {
   assert.equal(node.attributes['aria-pressed'],'true');
 });
 
-test('all twelve permanent card IDs point to their registered 1000 × 1400 PNG pair', () => {
-  assert.equal(new Set(pilotCards.map(c=>c.characterId+'/'+c.formId)).size,12);
-  assert.equal(assets.跨作品成卡.length,12);
+test('all 500 permanent card IDs point to their registered 1000 × 1400 PNG pair', () => {
+  assert.equal(new Set(pilotCards.map(c=>c.characterId+'/'+c.formId)).size,500);
+  assert.equal(new Set(assets.跨作品成卡.map(c=>c.卡号)).size,500);
+  assert.equal(assets.跨作品成卡.length,500);
+  assert.deepEqual(rarities.map(tier=>pilotCards.filter(c=>c.rarity===tier).length),[85,130,160,95,30]);
+  for(const medium of ['动画','漫画','游戏','轻小说']){
+    assert.equal(pilotCards.filter(c=>pilotWorks.find(w=>w.id===c.works[0]).medium===medium).length,125);
+  }
   assert.equal(assets.原有工艺样张.length,20);
   assert.equal(assets.海王星发行卡.length,24);
   for (const row of assets.跨作品成卡) {
@@ -124,19 +129,19 @@ test('both Symphonia reprints keep their card paths and load the new illustrated
   assert.equal(pilotPrint('bgm-13299'),'./assets/card-prints/bgm-13299/front.png');
 });
 
-test('fourteen reference recipes draw only eligible prints, seven scope selectors include one empty series', () => {
+test('all pack choices draw eligible prints after expanding the seven scopes', () => {
   const recipes=pilotPackKinds();
   assert.equal(pilotScopes.length,7);
   assert.equal(Object.keys(recipes).length,16);
-  assert.deepEqual(rules.eligibleWeights('acgn:1'),[10,7,8,8,4]);
+  assert.deepEqual(rules.eligibleWeights('acgn:1'),[850,910,640,190,30]);
   assert.deepEqual(rules.eligibleWeights('acgnTales:3'),[10,7,4,2,1]);
   assert.deepEqual(rules.packTiers('acgnSSR:1'),['SSR']);
   assert.deepEqual(rules.packTiers('acgnPremium:1'),['SSR','UR']);
-  assert.deepEqual(rules.packTiers('acgnNovelRare:3'),['UR']);
+  assert.deepEqual(rules.packTiers('acgnNovelRare:3'),['R','SR','SSR','UR']);
+  assert.deepEqual(rules.packTiers('acgnClass:3'),['N','R','SR','SSR']);
   assert.equal(recipes.acgnTen.size,10);
   for (const [id,recipe] of Object.entries(recipes)) {
     const weights=rules.eligibleWeights(id);
-    if (id==='acgnClass') { assert.throws(()=>rules.drawCharacter(id,weights),/暂无/); continue; }
     for(let i=0;i<100;i++) {
       const c=rules.drawCharacter(id,weights,()=>(i+.5)/100);
       assert(weights[rarities.indexOf(c.rarity)]>0);
@@ -150,7 +155,7 @@ test('same-name cards stay distinct, one card lights up each associated work onc
   const catalog=createCatalog(pilotCards,pilotWorks,{});
   const ids=pilotCards.map(c=>c.id);
   const match=catalog.searchCards(ids,new Set(),{query:'白',tier:null,sort:'name'});
-  assert.deepEqual(match.map(c=>c.bgmId).sort(),['23425','8258']);
+  assert.deepEqual(match.filter(c=>c.name==='白').map(c=>c.bgmId).sort(),['23425','26567','8258']);
   assert.deepEqual(catalog.searchCards(ids,new Set(),{query:'309303',tier:null}).map(c=>c.id),['bgm-10452']);
   for(const work of ['1667','309303']) assert.equal(catalog.cardsByWork.get(work).filter(c=>c.bgmId==='10452').length,1);
 });
@@ -228,7 +233,7 @@ test('pilot saves preserve a pending sequence, legacy IDs and favorites', async 
 test('standalone pilot contains only pilot packs and cards', () => {
   const only=createPackRules(rarities.map(key=>({key})),undefined,{cards:pilotCards,works:pilotWorks,only:true});
   assert.deepEqual(Object.keys(only.PACK_KINDS).sort(),Object.keys(pilotPackKinds()).sort());
-  assert.deepEqual(only.eligibleWeights('acgn:1'),[10,7,8,8,4]);
+  assert.deepEqual(only.eligibleWeights('acgn:1'),[850,910,640,190,30]);
   assert.equal(only.packKind('base:1'),only.PACK_KINDS.acgn);
   assert.equal(only.packKind('base:1').id,'acgn');
   for (const id of Object.keys(only.PACK_KINDS)) {

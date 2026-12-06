@@ -3717,7 +3717,7 @@ async function setLang(code,save=true){
   const heading=byId('gameTitle');
   domI18n.text(heading.firstElementChild,pilotMode?'跨作品':'海王星');
   heading.lastChild.nodeValue=pilotMode?' · 角色收藏卡':' · 次元图鉴';
-  domI18n.text(byId('gameTagline'),pilotMode?'首批十二张 · 动画、漫画、游戏与轻小说':'拆开卡包，收集游戏业界的角色与女神形态。');
+  domI18n.text(byId('gameTagline'),pilotMode?`首批 ${pilotCards.length} 张 · 动画、漫画、游戏与轻小说`:'拆开卡包，收集游戏业界的角色与女神形态。');
   document.title=pilotMode?'跨作品 · 角色收藏卡首测':'海王星 · 次元图鉴';
   if(save)try{localStorage.setItem(LANG_KEY,code);}catch{}
   domI18n.translate(document.body);
