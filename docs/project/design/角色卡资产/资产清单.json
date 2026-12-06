@@ -1,0 +1,720 @@
+{
+  "模板版本": "1.4",
+  "本批": "跨作品首测前12张",
+  "跨作品成卡": [
+    {
+      "卡号": "bgm-72574",
+      "人物主编号": "72574",
+      "形态": "base",
+      "姓名": "莉菲尔·赛吉",
+      "稀有度": "N",
+      "作品": [
+        "1557"
+      ],
+      "图版": "通常形象",
+      "制作来源": "首测新制",
+      "图稿发表": "2023-02-16",
+      "发表依据": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
+      "图源": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
+      "署名": "Bandai Namco Entertainment · 任天堂发布",
+      "未裁原图SHA256": "465276523cdbc1fb96fc263d06a13588b33e6aaab58b32fafc3755baffe853a1",
+      "图窗裁切": [
+        239,
+        117,
+        311,
+        320
+      ],
+      "front": {
+        "文件": "assets/card-prints/bgm-72574/front.png",
+        "sha256": "50bfbddb78f2ff1eb46eb8fd872b702b4a296bf7160a51511fe4cdae5ffb5dbc"
+      },
+      "back": {
+        "文件": "assets/card-prints/bgm-72574/back.png",
+        "sha256": "780d0ef13baf246ffc345ca3fa428d71f60608687728e090af1a926c1c060593"
+      }
+    },
+    {
+      "卡号": "bgm-72575",
+      "人物主编号": "72575",
+      "形态": "base",
+      "姓名": "藤林椎名",
+      "稀有度": "R",
+      "作品": [
+        "1557"
+      ],
+      "图版": "通常形象",
+      "制作来源": "首测新制",
+      "图稿发表": "2023-02-16",
+      "发表依据": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
+      "图源": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
+      "署名": "Bandai Namco Entertainment · 任天堂发布",
+      "未裁原图SHA256": "ee27f1fcd291586ef2b7e348ddcbf193b3f24edf2d4b1ec414a23e8148c99636",
+      "图窗裁切": [
+        179,
+        26,
+        470,
+        512
+      ],
+      "front": {
+        "文件": "assets/card-prints/bgm-72575/front.png",
+        "sha256": "5b4f2c0b87a43b9f7cf1cf9fb1bd4e196dbf15288fc3c2c8024f20f20c5c9653"
+      },
+      "back": {
+        "文件": "assets/card-prints/bgm-72575/back.png",
+        "sha256": "8f7a8bc63e86fb430fb8c2f71442e18d968fa4226a49b892b6d00ed699234f80"
+      }
+    },
+    {
+      "卡号": "bgm-72576",
+      "人物主编号": "72576",
+      "形态": "base",
+      "姓名": "普蕾瑟亚·康巴迪尔",
+      "稀有度": "SR",
+      "作品": [
+        "1557"
+      ],
+      "图版": "通常形象",
+      "制作来源": "首测新制",
+      "图稿发表": "2023-02-16",
+      "发表依据": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
+      "图源": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
+      "署名": "Bandai Namco Entertainment · 任天堂发布",
+      "未裁原图SHA256": "ce1799aaf219ae9099859f39a555623bb25eeee7072b3479d8bb0cb8b54ac932",
+      "图窗裁切": [
+        67,
+        179,
+        631,
+        751
+      ],
+      "front": {
+        "文件": "assets/card-prints/bgm-72576/front.png",
+        "sha256": "e5b46c426a19c34d2c5acf216e0a64edce3b480b0d5f74db4f4dcbb209e346c7"
+      },
+      "back": {
+        "文件": "assets/card-prints/bgm-72576/back.png",
+        "sha256": "92f2ac9e58ed929def26cbd9641c5e22bbbf9c908979f5519cc7c3d42a8d92da"
+      }
+    },
+    {
+      "卡号": "bgm-17581",
+      "人物主编号": "17581",
+      "形态": "base",
+      "姓名": "罗伊德·埃尔文",
+      "稀有度": "SSR",
+      "作品": [
+        "1557"
+      ],
+      "图版": "通常形象",
+      "制作来源": "首测新制",
+      "图稿发表": "2023-02-16",
+      "发表依据": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
+      "图源": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
+      "署名": "Bandai Namco Entertainment · 任天堂发布",
+      "未裁原图SHA256": "f5c7fa3de461183382926ee0e58c3a43a07deab1665374ecb5d24e71bae1603b",
+      "图窗裁切": [
+        351,
+        0,
+        587,
+        720
+      ],
+      "front": {
+        "文件": "assets/card-prints/bgm-17581/front.png",
+        "sha256": "8252ede094ae7eb0dbc623a91b2d6d7221efc10c06de1317673721b91f247405"
+      },
+      "back": {
+        "文件": "assets/card-prints/bgm-17581/back.png",
+        "sha256": "d68fa6a79f075b72ab16a4a7f7f5a5f9005441696064b0e4b3c5d99093e58a10"
+      }
+    },
+    {
+      "卡号": "bgm-11337",
+      "人物主编号": "11337",
+      "形态": "base",
+      "姓名": "柯蕾特·布鲁尼",
+      "稀有度": "UR",
+      "作品": [
+        "1557",
+        "3014"
+      ],
+      "图版": "通常形象",
+      "制作来源": "首测新制",
+      "图稿发表": "2023-02-16",
+      "发表依据": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
+      "图源": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
+      "署名": "Bandai Namco Entertainment · 任天堂发布",
+      "未裁原图SHA256": "79063cd3229726b64cac549d14f4d2a89670957697c34621f57816d843f0cb5e",
+      "图窗裁切": [
+        355,
+        0,
+        587,
+        720
+      ],
+      "front": {
+        "文件": "assets/card-prints/bgm-11337/front.png",
+        "sha256": "9bfc018350c0244eb2928e7a22df6873ad8d601149d3eeabf8402d103dc69ab8"
+      },
+      "back": {
+        "文件": "assets/card-prints/bgm-11337/back.png",
+        "sha256": "9380c333eaf5dd464cc16e519b540471ce6c81952dc2a4a0acee81a378f4c6aa"
+      }
+    },
+    {
+      "卡号": "bgm-13299",
+      "人物主编号": "13299",
+      "形态": "base",
+      "姓名": "荻野千寻",
+      "稀有度": "UR",
+      "作品": [
+        "311"
+      ],
+      "图版": "通常形象",
+      "制作来源": "双面成卡",
+      "图稿发表": "2020-09-18",
+      "发表依据": "https://www.ghibli.jp/info/013344/",
+      "图源": "https://www.ghibli.jp/works/chihiro/",
+      "署名": "吉卜力工作室",
+      "未裁原图SHA256": "990bc2f306dacce9030fa9b5f5de2f1e3c1d04ef79f2f925aaad6827036704cf",
+      "图窗裁切": [
+        541,
+        5,
+        838,
+        1028
+      ],
+      "front": {
+        "文件": "assets/card-prints/bgm-13299/front.png",
+        "sha256": "24ab7c0f0744db35ce6c5f9fea5f3d96e6e460c4af4489336c8a6b82d8004e60"
+      },
+      "back": {
+        "文件": "assets/card-prints/bgm-13299/back.png",
+        "sha256": "d9edf7290d7b534524e28041a9755804658c86bce4fbf09003a7659e282887ad"
+      }
+    },
+    {
+      "卡号": "bgm-10600",
+      "人物主编号": "10600",
+      "形态": "base",
+      "姓名": "镜音铃",
+      "稀有度": "SSR",
+      "作品": [
+        "78407"
+      ],
+      "图版": "超能力主题异画",
+      "制作来源": "双面成卡",
+      "图稿发表": "2024-12-27",
+      "发表依据": "https://x.com/PokeMikuVOLTAGE/status/1872575659517804902",
+      "图源": "https://www.project-voltage.jp/gallery.html#gallery30",
+      "署名": "NEGI · 宝可梦 × 初音未来 Project VOLTAGE",
+      "未裁原图SHA256": "204121dad739dbd499e6d38148ba20ef127ae18c7b8299d3035f6e747010c539",
+      "图窗裁切": [
+        509,
+        9,
+        650,
+        797
+      ],
+      "front": {
+        "文件": "assets/card-prints/bgm-10600/front.png",
+        "sha256": "f496cc69ee28f81e2de5bff4ff822840f0c8e272f971948bcd244b76605e32d8"
+      },
+      "back": {
+        "文件": "assets/card-prints/bgm-10600/back.png",
+        "sha256": "23b6046e338db750be8f452f1add36656ecab1b7f773dce7f56f536514c029cd"
+      }
+    },
+    {
+      "卡号": "bgm-11807",
+      "人物主编号": "11807",
+      "形态": "base",
+      "姓名": "巡音流歌",
+      "稀有度": "SSR",
+      "作品": [
+        "78407"
+      ],
+      "图版": "周年异画",
+      "制作来源": "已存工艺样张",
+      "图稿发表": "2024-01-30",
+      "发表依据": "https://x.com/PokeMikuVOLTAGE/status/1752262895990362208",
+      "图源": "https://www.project-voltage.jp/gallery.html#gallery15",
+      "署名": "モゲラッタ · 宝可梦 × 初音未来 Project VOLTAGE",
+      "未裁原图SHA256": "6ba767247fd057e2dbe5b777fe09fd72491d7a2e9800b279a06fbcc17f120389",
+      "图窗裁切": [
+        217,
+        54,
+        823,
+        1008
+      ],
+      "front": {
+        "文件": "assets/card-prints/bgm-11807/front.png",
+        "sha256": "97f6081bc0aeeeb5293c54cc00ed2b614b2503aa82d564cdb09e6f773f4a401a"
+      },
+      "back": {
+        "文件": "assets/card-prints/bgm-11807/back.png",
+        "sha256": "7e4f880171e47f5e7b4f866fab2a2c3b63dc110821be9646b440f76c6d4ce554"
+      }
+    },
+    {
+      "卡号": "bgm-10452",
+      "人物主编号": "10452",
+      "形态": "base",
+      "姓名": "初音未来",
+      "稀有度": "UR",
+      "作品": [
+        "1667",
+        "309303"
+      ],
+      "图版": "演出服异画",
+      "制作来源": "已存工艺样张",
+      "图稿发表": "2026-03-19",
+      "发表依据": "https://x.com/PokeMikuVOLTAGE/status/2034464890702680264",
+      "图源": "https://www.project-voltage.jp/gallery.html#gallery57",
+      "署名": "KEI · 宝可梦 × 初音未来 Project VOLTAGE",
+      "未裁原图SHA256": "66a3d04638f3dd06dfd776cbda2e34917c642c220cb164c04774a08c8ca5f594",
+      "图窗裁切": [
+        62,
+        144,
+        782,
+        960
+      ],
+      "front": {
+        "文件": "assets/card-prints/bgm-10452/front.png",
+        "sha256": "2290560551b4befaf18c138c6129916670fb826f7c0d0b881bc36e3820442316"
+      },
+      "back": {
+        "文件": "assets/card-prints/bgm-10452/back.png",
+        "sha256": "4f460981ffc0128c24bcd58fa216e034ac09af8d4e0ffec71de3f7af72c89d87"
+      }
+    },
+    {
+      "卡号": "bgm-8258",
+      "人物主编号": "8258",
+      "形态": "base",
+      "姓名": "白",
+      "稀有度": "SSR",
+      "作品": [
+        "311"
+      ],
+      "图版": "通常形象",
+      "制作来源": "首测新制",
+      "图稿发表": "2020-09-18",
+      "发表依据": "https://www.ghibli.jp/info/013344/",
+      "图源": "https://www.ghibli.jp/works/chihiro/",
+      "署名": "吉卜力工作室 · 电影剧照 #021",
+      "未裁原图SHA256": "7e94d8d75708cb585cb8f7ebaba628e10d24ee77c44f034be80b8753a78c20c3",
+      "图窗裁切": [
+        577,
+        0,
+        847,
+        1038
+      ],
+      "front": {
+        "文件": "assets/card-prints/bgm-8258/front.png",
+        "sha256": "19330336f7b535be667543aa3b8ec839355298ae27704a47756cc4f75c784094"
+      },
+      "back": {
+        "文件": "assets/card-prints/bgm-8258/back.png",
+        "sha256": "72016d928650a7175f12f5c90e386c894d7d04b837fcc12d02c2972dd77e8001"
+      }
+    },
+    {
+      "卡号": "bgm-23425",
+      "人物主编号": "23425",
+      "形态": "base",
+      "姓名": "白",
+      "稀有度": "UR",
+      "作品": [
+        "50538"
+      ],
+      "图版": "周年异画",
+      "制作来源": "首测新制",
+      "图稿发表": "2022-04-22",
+      "发表依据": "https://www.kadokawa.co.jp/topics/7627/",
+      "图源": "https://www.kadokawa.co.jp/topics/7627/",
+      "署名": "榎宫祐 绘 · KADOKAWA",
+      "未裁原图SHA256": "80b25b8f245c0dc952142e21eb74f21c4cdfd27d3177353630535c06a973ffa1",
+      "图窗裁切": [
+        28,
+        100,
+        261,
+        320
+      ],
+      "front": {
+        "文件": "assets/card-prints/bgm-23425/front.png",
+        "sha256": "98885ad207061ff94b7636f6a2c6a6f018e2daa00cfaf0807fbf745f588dba70"
+      },
+      "back": {
+        "文件": "assets/card-prints/bgm-23425/back.png",
+        "sha256": "d86b781ee9cf047bd5fd309fb13785ee1aa386fb56cc20631b44dd78dbf006f5"
+      }
+    },
+    {
+      "卡号": "bgm-104093",
+      "人物主编号": "104093",
+      "形态": "base",
+      "姓名": "苏翠路奇拉泽加鲁涅尔鲁蕾娅阿格兰泽尔加·艾尔加",
+      "稀有度": "SR",
+      "作品": [
+        "262170"
+      ],
+      "图版": "通常形象",
+      "制作来源": "首测新制",
+      "图稿发表": "2021-06-23",
+      "发表依据": "https://www.kadokawa.co.jp/product/322101000120/",
+      "图源": "https://www.kadokawa.co.jp/product/322101000120/",
+      "署名": "殆ど死んでいる 绘 · KADOKAWA",
+      "未裁原图SHA256": "a4a931f40a74762682474f27f346bf7ac1d1144a53f2dbfb089f7fc10f9ce869",
+      "图窗裁切": [
+        355,
+        185,
+        345,
+        411
+      ],
+      "front": {
+        "文件": "assets/card-prints/bgm-104093/front.png",
+        "sha256": "9b08727a1a6d38ce262b1ea513a9670e7637c3bf5caaca61bb370c8034c0db6c"
+      },
+      "back": {
+        "文件": "assets/card-prints/bgm-104093/back.png",
+        "sha256": "8b40f9ad407baa512fee88f4ee8abae02ef43eeb3a3d8f128d53c135260b93c5"
+      }
+    }
+  ],
+  "原有工艺样张": [
+    {
+      "人物主编号": "10452",
+      "工艺": "N",
+      "原取景编号": "miku-psp",
+      "核对图": "docs/project/design/角色卡资产/五档工艺/10452.png"
+    },
+    {
+      "人物主编号": "10452",
+      "工艺": "R",
+      "原取景编号": "miku-psp",
+      "核对图": "docs/project/design/角色卡资产/五档工艺/10452.png"
+    },
+    {
+      "人物主编号": "10452",
+      "工艺": "SR",
+      "原取景编号": "miku-psp",
+      "核对图": "docs/project/design/角色卡资产/五档工艺/10452.png"
+    },
+    {
+      "人物主编号": "10452",
+      "工艺": "SSR",
+      "原取景编号": "pv42",
+      "核对图": "docs/project/design/角色卡资产/五档工艺/10452.png"
+    },
+    {
+      "人物主编号": "10452",
+      "工艺": "UR",
+      "原取景编号": "pv57",
+      "核对图": "docs/project/design/角色卡资产/五档工艺/10452.png"
+    },
+    {
+      "人物主编号": "10600",
+      "工艺": "N",
+      "原取景编号": "rin-f2",
+      "核对图": "docs/project/design/角色卡资产/五档工艺/10600.png"
+    },
+    {
+      "人物主编号": "10600",
+      "工艺": "R",
+      "原取景编号": "rin-f2",
+      "核对图": "docs/project/design/角色卡资产/五档工艺/10600.png"
+    },
+    {
+      "人物主编号": "10600",
+      "工艺": "SR",
+      "原取景编号": "rin-f2",
+      "核对图": "docs/project/design/角色卡资产/五档工艺/10600.png"
+    },
+    {
+      "人物主编号": "10600",
+      "工艺": "SSR",
+      "原取景编号": "pv30",
+      "核对图": "docs/project/design/角色卡资产/五档工艺/10600.png"
+    },
+    {
+      "人物主编号": "10600",
+      "工艺": "UR",
+      "原取景编号": "pv47",
+      "核对图": "docs/project/design/角色卡资产/五档工艺/10600.png"
+    },
+    {
+      "人物主编号": "11807",
+      "工艺": "N",
+      "原取景编号": "luka-f2",
+      "核对图": "docs/project/design/角色卡资产/五档工艺/11807.png"
+    },
+    {
+      "人物主编号": "11807",
+      "工艺": "R",
+      "原取景编号": "luka-f2",
+      "核对图": "docs/project/design/角色卡资产/五档工艺/11807.png"
+    },
+    {
+      "人物主编号": "11807",
+      "工艺": "SR",
+      "原取景编号": "luka-f2",
+      "核对图": "docs/project/design/角色卡资产/五档工艺/11807.png"
+    },
+    {
+      "人物主编号": "11807",
+      "工艺": "SSR",
+      "原取景编号": "pv15",
+      "核对图": "docs/project/design/角色卡资产/五档工艺/11807.png"
+    },
+    {
+      "人物主编号": "11807",
+      "工艺": "UR",
+      "原取景编号": "pv50",
+      "核对图": "docs/project/design/角色卡资产/五档工艺/11807.png"
+    },
+    {
+      "人物主编号": "13299",
+      "工艺": "N",
+      "原取景编号": "chihiro-2001",
+      "核对图": "docs/project/design/角色卡资产/五档工艺/13299.png"
+    },
+    {
+      "人物主编号": "13299",
+      "工艺": "R",
+      "原取景编号": "chihiro-2001",
+      "核对图": "docs/project/design/角色卡资产/五档工艺/13299.png"
+    },
+    {
+      "人物主编号": "13299",
+      "工艺": "SR",
+      "原取景编号": "chihiro-2001",
+      "核对图": "docs/project/design/角色卡资产/五档工艺/13299.png"
+    },
+    {
+      "人物主编号": "13299",
+      "工艺": "SSR",
+      "原取景编号": "gh034",
+      "核对图": "docs/project/design/角色卡资产/五档工艺/13299.png"
+    },
+    {
+      "人物主编号": "13299",
+      "工艺": "UR",
+      "原取景编号": "gh042",
+      "核对图": "docs/project/design/角色卡资产/五档工艺/13299.png"
+    }
+  ],
+  "海王星发行卡": [
+    {
+      "卡号": "neptune",
+      "人物标识": "neptune",
+      "形态": "base",
+      "姓名": "涅普缇努",
+      "游戏发行档": "SSR",
+      "已发行游戏立绘": "assets/neptunia/neptune.webp",
+      "sha256": "869499a349921543d41bc760d0f699ffe54318f59a1455dd86979d94b6af15f0"
+    },
+    {
+      "卡号": "noire",
+      "人物标识": "noire",
+      "形态": "base",
+      "姓名": "诺瓦露",
+      "游戏发行档": "SR",
+      "已发行游戏立绘": "assets/neptunia/noire.webp",
+      "sha256": "8c907131320b85fa7c0caf4a9208e8cd451dedfdbe8e37c3a7035e82c3d48a4f"
+    },
+    {
+      "卡号": "blanc",
+      "人物标识": "blanc",
+      "形态": "base",
+      "姓名": "布兰",
+      "游戏发行档": "R",
+      "已发行游戏立绘": "assets/neptunia/blanc.webp",
+      "sha256": "2f7e6910d504e2fd68a6d55f7373bc69a37a6963ae1e9c712e73ec98bab79352"
+    },
+    {
+      "卡号": "vert",
+      "人物标识": "vert",
+      "形态": "base",
+      "姓名": "贝露",
+      "游戏发行档": "R",
+      "已发行游戏立绘": "assets/neptunia/vert.webp",
+      "sha256": "1cef11779fba22f78d2125d05b6e0e9724886ead5360f4f511d6be16d6e71f7a"
+    },
+    {
+      "卡号": "nepgear",
+      "人物标识": "nepgear",
+      "形态": "base",
+      "姓名": "涅普姬雅",
+      "游戏发行档": "SR",
+      "已发行游戏立绘": "assets/neptunia/nepgear.webp",
+      "sha256": "b11f2d4b4489c46c4b7495f10a572f17a96a105c87d4e7bd79e641f069f9135b"
+    },
+    {
+      "卡号": "uni",
+      "人物标识": "uni",
+      "形态": "base",
+      "姓名": "优妮",
+      "游戏发行档": "R",
+      "已发行游戏立绘": "assets/neptunia/uni.webp",
+      "sha256": "375cd3bd36f49505ae7ed62d912cdc209d3c1f3cea5b25417f044924ef34f8d9"
+    },
+    {
+      "卡号": "rom",
+      "人物标识": "rom",
+      "形态": "base",
+      "姓名": "萝姆",
+      "游戏发行档": "N",
+      "已发行游戏立绘": "assets/neptunia/rom.webp",
+      "sha256": "a51b5da87a29df6051e8f9f4f105230217fc05be8326983682b27dc1f51f43ea"
+    },
+    {
+      "卡号": "ram",
+      "人物标识": "ram",
+      "形态": "base",
+      "姓名": "拉姆",
+      "游戏发行档": "N",
+      "已发行游戏立绘": "assets/neptunia/ram.webp",
+      "sha256": "57fc36b4f0a54ace31cffed691818c01cd2b060879c180af954c8a187ef041d6"
+    },
+    {
+      "卡号": "if",
+      "人物标识": "if",
+      "形态": "base",
+      "姓名": "伊芙",
+      "游戏发行档": "R",
+      "已发行游戏立绘": "assets/neptunia/if.webp",
+      "sha256": "09f52bdc6e5bf516936163598af79f2b0bea1b0b26fb397cddf9b96c5641855d"
+    },
+    {
+      "卡号": "compa",
+      "人物标识": "compa",
+      "形态": "base",
+      "姓名": "康帕",
+      "游戏发行档": "N",
+      "已发行游戏立绘": "assets/neptunia/compa.webp",
+      "sha256": "8e61e234b2e985047b3b4af48c79174c103da67bd81f9f2ba06cf4565ccbd202"
+    },
+    {
+      "卡号": "histoire",
+      "人物标识": "histoire",
+      "形态": "base",
+      "姓名": "希丝媞",
+      "游戏发行档": "R",
+      "已发行游戏立绘": "assets/neptunia/histoire.webp",
+      "sha256": "7064b077067c4c82c5ac68d62f24465277973cb7d7bf88db5d6757e6a211197e"
+    },
+    {
+      "卡号": "5pb",
+      "人物标识": "5pb",
+      "形态": "base",
+      "姓名": "5pb.",
+      "游戏发行档": "N",
+      "已发行游戏立绘": "assets/neptunia/5pb.webp",
+      "sha256": "517fbf93e923d83c85bf57352caa12fedc2b2dcde6c3906d05e55fabfa39ea22"
+    },
+    {
+      "卡号": "falcom",
+      "人物标识": "falcom",
+      "形态": "base",
+      "姓名": "法尔康",
+      "游戏发行档": "N",
+      "已发行游戏立绘": "assets/neptunia/falcom.webp",
+      "sha256": "b5cc6f6dccc2a66eccc9b7ebe2b2c60ae7514faee0cfa739874213cde30e608e"
+    },
+    {
+      "卡号": "plutia",
+      "人物标识": "plutia",
+      "形态": "base",
+      "姓名": "普露露特",
+      "游戏发行档": "SR",
+      "已发行游戏立绘": "assets/neptunia/plutia.webp",
+      "sha256": "45605e67c174b8fcefe0e6a275c140d880574b2687e2d66a0eba5f37ae166f5e"
+    },
+    {
+      "卡号": "peashy",
+      "人物标识": "peashy",
+      "形态": "base",
+      "姓名": "碧雪",
+      "游戏发行档": "N",
+      "已发行游戏立绘": "assets/neptunia/peashy.webp",
+      "sha256": "f03ec4abc9521db59ec6a9cb4d72ca3fc529b17e5e08bca769dff10a92d97342"
+    },
+    {
+      "卡号": "uzume",
+      "人物标识": "uzume",
+      "形态": "base",
+      "姓名": "天王星涡芽",
+      "游戏发行档": "SSR",
+      "已发行游戏立绘": "assets/neptunia/uzume.webp",
+      "sha256": "35c857ff797eb42e9e0b9097ba6f39e7fa87b2487ab3052ea53b40d836001ce4"
+    },
+    {
+      "卡号": "older-neptune",
+      "人物标识": "older-neptune",
+      "形态": "base",
+      "姓名": "大人涅普缇努",
+      "游戏发行档": "R",
+      "已发行游戏立绘": "assets/neptunia/older-neptune.webp",
+      "sha256": "b4dab6ab523cd2182d034901315e5259b8e54ff59e61108b08c69c2a4e74a133"
+    },
+    {
+      "卡号": "croire",
+      "人物标识": "croire",
+      "形态": "base",
+      "姓名": "克萝娲儿",
+      "游戏发行档": "N",
+      "已发行游戏立绘": "assets/neptunia/croire.webp",
+      "sha256": "0d116cfe93dd3815e892c903027edb01bb29f42de0c83c009839a0713491b754"
+    },
+    {
+      "卡号": "purple-heart",
+      "人物标识": "neptune",
+      "形态": "purple-heart",
+      "姓名": "绀紫之心",
+      "游戏发行档": "UR",
+      "已发行游戏立绘": "assets/neptunia/purple-heart.webp",
+      "sha256": "9aa81f0eb140e9054175b452a6a7531ccd78ef0bf910d5521a2bee8f37bcbb78"
+    },
+    {
+      "卡号": "black-heart",
+      "人物标识": "noire",
+      "形态": "black-heart",
+      "姓名": "圣黑之心",
+      "游戏发行档": "SSR",
+      "已发行游戏立绘": "assets/neptunia/black-heart.webp",
+      "sha256": "29ac3429c5f3ee261a9662d1b71be9b98655c297e39b31182191bc4a45ddd810"
+    },
+    {
+      "卡号": "white-heart",
+      "人物标识": "blanc",
+      "形态": "white-heart",
+      "姓名": "群白之心",
+      "游戏发行档": "SR",
+      "已发行游戏立绘": "assets/neptunia/white-heart.webp",
+      "sha256": "2882bc9848e2f462b5ea1832a0f3fce69e0350c4791b745eb44225c652567ddf"
+    },
+    {
+      "卡号": "green-heart",
+      "人物标识": "vert",
+      "形态": "green-heart",
+      "姓名": "翡绿之心",
+      "游戏发行档": "SR",
+      "已发行游戏立绘": "assets/neptunia/green-heart.webp",
+      "sha256": "37e22723cf642a3a83f925b774b5c4aa61c879b0fa921e823491b6f5e16997c2"
+    },
+    {
+      "卡号": "purple-sister",
+      "人物标识": "nepgear",
+      "形态": "purple-sister",
+      "姓名": "紫色妹妹",
+      "游戏发行档": "SSR",
+      "已发行游戏立绘": "assets/neptunia/purple-sister.webp",
+      "sha256": "6017a1daecafb381fbd1999d3d488f812aeb7c885631304927d29a6337de1efa"
+    },
+    {
+      "卡号": "orange-heart",
+      "人物标识": "uzume",
+      "形态": "orange-heart",
+      "姓名": "绯橙之心",
+      "游戏发行档": "UR",
+      "已发行游戏立绘": "assets/neptunia/orange-heart.webp",
+      "sha256": "30d024ea00ee9bb85f35b98bc7be5c7aafdaa41c1c1077cacdc2a90ed7d6cbb1"
+    }
+  ]
+}

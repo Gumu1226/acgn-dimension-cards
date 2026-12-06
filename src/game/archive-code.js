@@ -1,5 +1,5 @@
 export const ARCHIVE_FORMAT='neptunia-community-save',ARCHIVE_VERSION=1;
-const PREFIX='NEP1';
+export const PILOT_ARCHIVE_FORMAT='acgn-first-test';
 
 function checksum(bytes){
   let crc=0xffffffff;
@@ -23,7 +23,9 @@ async function gzip(bytes,Stream){
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
-export async function encodeArchive(save){
+export async function encodeArchive(save, format=ARCHIVE_FORMAT){
+  if(format!==ARCHIVE_FORMAT && format!==PILOT_ARCHIVE_FORMAT)throw Error('Unknown save format');
+  const prefix=format===PILOT_ARCHIVE_FORMAT?'ACGN1':'NEP1';
   let bytes=new TextEncoder().encode(JSON.stringify(save)),mode='u';
   // Browsers without compression streams can still export an encoded save.
   if(typeof CompressionStream==='function'&&typeof DecompressionStream==='function'){
@@ -32,21 +34,21 @@ export async function encodeArchive(save){
       if(compressed.length<bytes.length){bytes=compressed;mode='g';}
     }catch{}
   }
-  return `${PREFIX}.${mode}.${toBase64(bytes)}.${checksum(bytes)}`;
+  return `${prefix}.${mode}.${toBase64(bytes)}.${checksum(bytes)}`;
 }
 
 export async function decodeArchive(text){
   text=text.trim();
   // Keep files and pasted JSON exported by this edition readable.
   if(text.startsWith('{'))return JSON.parse(text);
-  const match=text.replace(/\s/g,'').match(/^NEP1\.([gu])\.([A-Za-z0-9_-]+)\.([a-fA-F0-9]{8})$/);
+  const match=text.replace(/\s/g,'').match(/^(NEP1|ACGN1)\.([gu])\.([A-Za-z0-9_-]+)\.([a-fA-F0-9]{8})$/);
   if(!match)throw Error('Unknown save code');
-  let bytes=fromBase64(match[2]);
-  if(checksum(bytes)!==match[3].toLowerCase())throw Error('Damaged save code');
-  if(match[1]==='g'){
+  let bytes=fromBase64(match[3]);
+  if(checksum(bytes)!==match[4].toLowerCase())throw Error('Damaged save code');
+  if(match[2]==='g'){
     if(typeof DecompressionStream!=='function')throw Error('This browser cannot decompress save codes');
     bytes=await gzip(bytes,DecompressionStream);
   }
   const save=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
-  return {format:ARCHIVE_FORMAT,version:ARCHIVE_VERSION,save};
+  return {format:match[1]==='NEP1'?ARCHIVE_FORMAT:PILOT_ARCHIVE_FORMAT,version:ARCHIVE_VERSION,save};
 }

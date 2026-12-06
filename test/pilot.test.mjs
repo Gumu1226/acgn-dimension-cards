@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { pilotCards, pilotWorks } from '../src/data/pilot.js';
+import { pilotScopes, pilotPackKinds } from '../src/game/pilot-packs.js';
+import { createPackRules } from '../src/game/pack-rules.js';
+import { createCatalog } from '../src/game/neptunia-catalog.js';
+import { PILOT_ARCHIVE_FORMAT, encodeArchive, decodeArchive } from '../src/game/archive-code.js';
+
+const rarities = ['N','R','SR','SSR','UR'];
+const rules = createPackRules(rarities.map(key=>({key})), undefined, {cards:pilotCards,works:pilotWorks});
+const fetchLocal = path => readFileSync(new URL('../'+path, import.meta.url));
+const assets = JSON.parse(fetchLocal('docs/project/design/角色卡资产/资产清单.json'));
+
+test('all twelve permanent card IDs point to their registered 1000 × 1400 PNG pair', () => {
+  assert.equal(new Set(pilotCards.map(c=>c.characterId+'/'+c.formId)).size,12);
+  assert.equal(assets.跨作品成卡.length,12);
+  assert.equal(assets.原有工艺样张.length,20);
+  assert.equal(assets.海王星发行卡.length,24);
+  for (const row of assets.跨作品成卡) {
+    const card=pilotCards.find(c=>c.id===row.卡号);
+    assert.equal(card.bgmId,row.人物主编号);
+    assert.equal(row.稀有度,card.rarity);
+    for (const side of ['front','back']) {
+      assert.equal(row[side].文件,'assets/card-prints/'+card.id+'/'+side+'.png');
+      const bytes=fetchLocal(row[side].文件);
+      assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[1000,1400]);
+      assert.equal(createHash('sha256').update(bytes).digest('hex'),row[side].sha256);
+    }
+  }
+  const old = assets.跨作品成卡.filter(r=>r.制作来源==='双面成卡');
+  assert.deepEqual(old.map(r=>[r.front.sha256,r.back.sha256]),[
+    ['24ab7c0f0744db35ce6c5f9fea5f3d96e6e460c4af4489336c8a6b82d8004e60','d9edf7290d7b534524e28041a9755804658c86bce4fbf09003a7659e282887ad'],
+    ['f496cc69ee28f81e2de5bff4ff822840f0c8e272f971948bcd244b76605e32d8','23b6046e338db750be8f452f1add36656ecab1b7f773dce7f56f536514c029cd'],
+  ]);
+});
+
+test('fourteen reference recipes draw only eligible prints, seven scope selectors include one empty series', () => {
+  const recipes=pilotPackKinds();
+  assert.equal(pilotScopes.length,7);
+  assert.equal(Object.keys(recipes).length,16);
+  assert.deepEqual(rules.eligibleWeights('acgn:1'),[10,7,8,8,4]);
+  assert.deepEqual(rules.eligibleWeights('acgnTales:3'),[10,7,4,2,1]);
+  assert.deepEqual(rules.packTiers('acgnSSR:1'),['SSR']);
+  assert.deepEqual(rules.packTiers('acgnPremium:1'),['SSR','UR']);
+  assert.deepEqual(rules.packTiers('acgnNovelRare:3'),['UR']);
+  assert.equal(recipes.acgnTen.size,10);
+  for (const [id,recipe] of Object.entries(recipes)) {
+    const weights=rules.eligibleWeights(id);
+    if (id==='acgnClass') { assert.throws(()=>rules.drawCharacter(id,weights),/暂无/); continue; }
+    for(let i=0;i<100;i++) {
+      const c=rules.drawCharacter(id,weights,()=>(i+.5)/100);
+      assert(weights[rarities.indexOf(c.rarity)]>0);
+      if(recipe.work)assert(c.works.includes(recipe.work));
+      if(recipe.medium)assert(c.works.some(w=>pilotWorks.find(s=>s.id===w).medium===recipe.medium));
+    }
+  }
+});
+
+test('same-name cards stay distinct, one card lights up each associated work once', () => {
+  const catalog=createCatalog(pilotCards,pilotWorks,{});
+  const ids=pilotCards.map(c=>c.id);
+  const match=catalog.searchCards(ids,new Set(),{query:'白',tier:null,sort:'name'});
+  assert.deepEqual(match.map(c=>c.bgmId).sort(),['23425','8258']);
+  assert.deepEqual(catalog.searchCards(ids,new Set(),{query:'309303',tier:null}).map(c=>c.id),['bgm-10452']);
+  for(const work of ['1667','309303']) assert.equal(catalog.cardsByWork.get(work).filter(c=>c.bgmId==='10452').length,1);
+});
+
+test('pilot saves preserve a pending sequence, legacy IDs and favorites', async () => {
+  const save={keys:['purple-sister','bgm-13299'],favorites:['bgm-13299'],shards:50,pending:{pack:'acgnTales:3',cards:['bgm-11337'],rest:[{key:'bgm-72574'},{key:'bgm-11337'}]}};
+  const code=await encodeArchive(save,PILOT_ARCHIVE_FORMAT);
+  assert.match(code,/^ACGN1\./);
+  const restored=await decodeArchive(code);
+  assert.equal(restored.format,PILOT_ARCHIVE_FORMAT);
+  assert.deepEqual(restored.save,save);
+  await assert.rejects(decodeArchive(code.slice(0,-1)+(code.endsWith('f')?'0':'f')),/Damaged/);
+});

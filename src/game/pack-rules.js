@@ -1,4 +1,5 @@
 import { cards, works } from '../data/neptunia.js';
+import { pilotPackKinds } from './pilot-packs.js';
 
 export function weighted(items, rng){
   let value = rng() * items.reduce((sum, item) => sum + item[0], 0);
@@ -8,7 +9,7 @@ export function weighted(items, rng){
   return items[items.length - 1][1];
 }
 
-export function createPackRules(rarities, chooseWeighted = weighted) {
+export function createPackRules(rarities, chooseWeighted = weighted, pilot = null) {
   const BASE_CARD_WEIGHTS = [10, 10, 5, 2, 1];
   const PACK_KINDS = {
     base: { name: '游戏业界包', weights: BASE_CARD_WEIGHTS },
@@ -21,22 +22,27 @@ export function createPackRules(rarities, chooseWeighted = weighted) {
   for (const work of works) {
     PACK_KINDS[work.id] = { name: work.short + ' 包', shelf: 'normal', work: work.id, weights: BASE_CARD_WEIGHTS };
   }
+  if (pilot) Object.assign(PACK_KINDS, pilotPackKinds());
 
   const packKind = key => PACK_KINDS[String(key).split(':')[0]] ?? PACK_KINDS.base;
   const packCards = key => Number(String(key).split(':')[1]) || 1;
   const pools = new Map();
   for (const kind of Object.values(PACK_KINDS)) {
-    const eligible = cards.filter(card => (!kind.work || card.works.includes(kind.work)) &&
-      (!kind.formsOnly || card.formId !== 'base'));
+    const roster = kind.pilot ? pilot.cards : cards;
+    const eligible = roster.filter(card => (!kind.work || card.works.includes(kind.work)) &&
+      (!kind.formsOnly || card.formId !== 'base') &&
+      (!kind.medium || card.works.some(id => pilot.works.some(w => w.id === id && w.medium === kind.medium))));
     const byTier = rarities.map(rarity => eligible.filter(card => card.rarity === rarity.key));
-    if (!byTier.some((pool, i) => pool.length && kind.weights[i] > 0)) {
+    if (!kind.pilot && !byTier.some((pool, i) => pool.length && kind.weights[i] > 0)) {
       throw Error('卡包缺少符合条件的角色：' + kind.name);
     }
     pools.set(kind, byTier);
   }
 
-  function eligibleWeights(key, weights = packKind(key).weights) {
+  function eligibleWeights(key, weights) {
     const kind = packKind(key);
+    const tiers = pools.get(kind);
+    weights ??= kind.weights.map((n, i) => kind.pilot ? n * tiers[i].length : n);
     return weights.map((weight, i) => kind.weights[i] && pools.get(kind)[i].length ? weight : 0);
   }
   function packTiers(key) {
@@ -46,6 +52,7 @@ export function createPackRules(rarities, chooseWeighted = weighted) {
     return chooseWeighted(weights.map((weight, tier) => [weight, tier]).filter(([weight]) => weight > 0), rng);
   }
   function drawCharacter(key, weights, rng = Math.random) {
+    if (!weights.some(weight => weight > 0)) throw Error('本包暂无符合条件的卡');
     const tier = rollCardTier(weights, rng);
     const pool = pools.get(packKind(key))[tier];
     return pool[Math.floor(rng() * pool.length)];

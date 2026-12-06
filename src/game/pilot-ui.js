@@ -1,0 +1,111 @@
+import { pilotCards, pilotWorks } from '../data/pilot.js';
+import { pilotPrint } from '../data/pilot-art.js';
+import { cardFaces, escape } from './card-faces.js';
+import { pilotScopes } from './pilot-packs.js';
+
+const works = new Map(pilotWorks.map(work => [work.id, work]));
+const colors = ['N','R','SR','SSR','UR'];
+const decimal = value => Number(value).toFixed(2);
+const urlLink = (url, label) => `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>`;
+
+export function pilotThumbnail(entry) {
+  return `<img src="${escape(pilotPrint(entry.id))}" alt="${escape(entry.name+' · '+entry.rarity+' 正面')}" decoding="async" loading="lazy">`;
+}
+
+export function pilotFaces(card) {
+  return cardFaces(card);
+}
+
+export function flipPilotCard(node) {
+  const back=node.dataset.side!=='back';
+  node.dataset.side=back?'back':'front';
+  node.querySelector('.pc-front').hidden=back;
+  node.querySelector('.pc-back').hidden=!back;
+  node.setAttribute('aria-pressed',String(back));
+  node.setAttribute('aria-label',`${node.dataset.name}，${back?'背面，查看正面':'正面，查看背面'}`);
+}
+export function decoratePilotCard(node, card) {
+  node.classList.add('pilot-card');
+  node.dataset.tier=card.rarity; node.dataset.name=card.name; node.dataset.side='front';
+  node.tabIndex=0;node.setAttribute('role','button');node.setAttribute('aria-pressed','false');node.setAttribute('aria-label',card.name+'，正面，查看背面');
+}
+
+// A tap or a deliberate sideways swipe flips the card. Vertical gestures scroll the page.
+export function bindPilotFlips(container) {
+  let down=null, swipeClick=false;
+  container.addEventListener('pointerdown',event=>{
+    const node=event.target.closest('.pilot-card');
+    down=node && event.isPrimary ? {node,x:event.clientX,y:event.clientY} : null;
+    swipeClick=false;
+  });
+  container.addEventListener('pointerup',event=>{
+    if(!down)return;
+    const {node,x,y}=down;down=null;
+    const dx=Math.abs(event.clientX-x),dy=Math.abs(event.clientY-y);
+    if(dx>40 && dx>dy*1.2){flipPilotCard(node);swipeClick=true;}
+  });
+  container.addEventListener('pointercancel',()=>{down=null;});
+  container.addEventListener('click',event=>{
+    const node=event.target.closest('.pilot-card');
+    if(node && !swipeClick)flipPilotCard(node);
+    swipeClick=false;
+  });
+  container.addEventListener('keydown',event=>{
+    if(event.target.matches('.pilot-card') && ['Enter',' ','ArrowLeft','ArrowRight'].includes(event.key)){
+      event.preventDefault();flipPilotCard(event.target);
+    }
+  });
+}
+
+export function pilotSources(card) {
+  const art=card.art;
+  const work=works.get(card.works[0]);
+  return `<div class="pc-sources"><p><b>${escape(card.name)} · 通常形象</b><br>${escape(card.location)}</p>
+    <p>${urlLink(card.source,'取分依据')} · ${urlLink('https://bgm.tv/character/'+card.bgmId,'人物档案')} · ${urlLink(work.source,work.name)}
+    ${card.otherSource?' · '+urlLink(card.otherSource,'另挂作品依据'):''}</p>
+    <p>收藏评分 ${decimal(card.score)}，人物关注 ${decimal(card.attention)} ＋ 本作叙事 ${card.narrative} ＋ 形象意义 ${card.significance}。人气 ${decimal(card.popularity)}。</p>
+    <p>${card.printedSample ? '沿用原版双面样卡。卡背的估算、基准与未知保留试评标记，同一人物与形态按一个卡位收藏。' : '其余五轴按本作证据标注，空项保留待考。'}</p>
+    ${Object.entries(card.axisEvidence??{}).map(([axis,obs])=>`<p><b>${axis} · ${obs.range.join('–')}</b><br>${escape(obs.detail)} ${urlLink(obs.source,'观察出处')}</p>`).join('')}
+    <p><b>${escape(art.title)}</b><br>${escape(art.credit)} · ${escape(art.edition)}<br>${escape(art.published)} · ${escape(art.dateNote)}<br>
+    ${urlLink(art.dateSource,'发表记录')} · ${urlLink(art.page,'取图出处')} · ${urlLink(art.original,'完整原图')}</p><p>成卡版式 v1.4。原图 ${art.size.join(' × ')}，取景［${art.crop.join('，')}］。</p></div>`;
+}
+
+export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights, selectPack, inResult }) {
+  const sheet=document.getElementById('dialogBody');
+  let scope=pilotScopes[0], preview=0;
+  function drawMenu() {
+    const nav=pilotScopes.map(s=>`<button type="button" data-pilot-scope="${s.id}" aria-pressed="${s===scope}">${s.name}</button>`).join('');
+    const options=scope.variants.map(id=>{
+      const kind=packKind(id), weights=eligibleWeights(id), total=weights.reduce((a,b)=>a+b,0);
+      const chances=weights.map((n,i)=>n?colors[i]+' '+(n/total*100).toFixed(1)+'%':'').filter(Boolean).join(' · ');
+      return `<button class="pc-offer" type="button" data-pilot-pack="${id}:${kind.size}" ${total?'':'disabled'}><strong>${kind.name}</strong><span>${kind.size} 张</span><small>${total?chances:'待制卡 · 暂无可抽卡'}</small></button>`;
+    }).join('');
+    openDialog('首测选包',`<nav class="pc-scope" aria-label="七个常用选包入口">${nav}</nav><p class="pc-note">领取一包并选中。下列为无加成基础几率，主页概率窗显示本次实际几率。</p><div class="pc-offers">${options}</div>`);
+  }
+  function gallery() {
+    openDialog('十二张首测样卡',`<div class="pc-gallery">${pilotCards.map((c,i)=>`<button type="button" data-pilot-preview="${i}"><span>${pilotThumbnail(c)}</span><b>${escape(c.name)}</b><small>${c.rarity} · ${escape(works.get(c.works[0]).short)}</small></button>`).join('')}</div>`);
+  }
+  function showPreview(i) {
+    preview=i;const c=pilotCards[i];
+    openDialog('样卡预览',`<div id="pilotPreviewCard" class="pc-preview">${pilotFaces(c)}</div>
+      <div class="pc-actions"><button data-pilot-prev>上一张</button><button data-pilot-flip>翻面</button><button data-pilot-next>下一张</button><button data-pilot-source>资料与出处</button><button data-pilot-gallery>全部样卡</button></div>`,gallery);
+    decoratePilotCard(document.getElementById('pilotPreviewCard'),c);
+  }
+  document.getElementById('pilotPacks').addEventListener('click',drawMenu);
+  document.getElementById('pilotGallery').addEventListener('click',gallery);
+  document.getElementById('pilotFlip').addEventListener('click',()=>flipPilotCard(document.getElementById('personCard')));
+  document.getElementById('pilotSource').addEventListener('click',()=>{const c=inResult();if(c)openDialog('资料与出处',pilotSources(c));});
+  sheet.addEventListener('click',e=>{
+    const button=e.target.closest('button');if(!button)return;
+    if(button.hasAttribute('data-pilot-scope')){scope=pilotScopes.find(s=>s.id===button.dataset.pilotScope);drawMenu();sheet.querySelector('[aria-pressed="true"]')?.focus();}
+    else if(button.hasAttribute('data-pilot-pack')){if(selectPack(button.dataset.pilotPack))closeDialog();}
+    else if(button.hasAttribute('data-pilot-preview'))showPreview(Number(button.dataset.pilotPreview));
+    else if(button.hasAttribute('data-pilot-prev'))showPreview((preview+pilotCards.length-1)%pilotCards.length);
+    else if(button.hasAttribute('data-pilot-next'))showPreview((preview+1)%pilotCards.length);
+    else if(button.hasAttribute('data-pilot-flip'))flipPilotCard(document.getElementById('pilotPreviewCard'));
+    else if(button.hasAttribute('data-pilot-source'))openDialog('资料与出处',pilotSources(pilotCards[preview]),()=>showPreview(preview));
+    else if(button.hasAttribute('data-pilot-gallery'))gallery();
+  });
+  bindPilotFlips(document.getElementById('personCard'));
+  bindPilotFlips(sheet);
+}

@@ -1,0 +1,34 @@
+// The scope identifies a player's entry. A recipe sets the eligible tiers and pack size.
+export const pilotScopes = [
+  { id: 'acgn', name: '综合', variants: ['acgn','acgnRare','acgnTen','acgnStar','acgnSSR','acgnPremium'] },
+  ...[['Anime','动画'], ['Game','游戏'], ['Manga','漫画'], ['Novel','轻小说']].map(([key, name]) => ({
+    id: 'acgn' + key, name, medium: name, variants: ['acgn' + key, 'acgn' + key + 'Rare'],
+  })),
+  { id: 'acgnTales', name: '仙乐传说', work: '1557', variants: ['acgnTales'] },
+  { id: 'acgnClass', name: '暗杀教室', work: '48620', variants: ['acgnClass'] },
+];
+
+const perCard = [10, 7, 4, 2, 1];
+const full = [
+  ['acgn','综合普通包',0,1,'base'],
+  ['acgnRare','综合稀有包',1,3,'blue'],
+  ['acgnTen','群星十张包',1,10,'purple'],
+  ['acgnStar','星辉包',2,1,'purple'],
+  ['acgnSSR','至臻 SSR 包',3,1,'gold'],
+  ['acgnPremium','典藏包',3,1,'gold'],
+];
+
+export function pilotPackKinds() {
+  const kinds = {};
+  function add(id, name, firstTier, size, shelf, scope) {
+    const weights = perCard.map((value, tier) =>
+      tier >= firstTier && (id !== 'acgnSSR' || tier === 3) ? value : 0);
+    kinds[id] = { name, weights, size, shelf, pilot: true, medium: scope.medium, work: scope.work };
+  }
+  for (const [id, name, first, size, shelf] of full) add(id, name, first, size, shelf, pilotScopes[0]);
+  for (const scope of pilotScopes.slice(1)) {
+    add(scope.id, scope.name + '包', 0, 3, 'normal', scope);
+    if (scope.medium) add(scope.variants[1], '稀有' + scope.name + '包', 1, 3, 'blue', scope);
+  }
+  return kinds;
+}

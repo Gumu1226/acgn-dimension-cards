@@ -1,0 +1,56 @@
+import { createRequire } from 'node:module';
+import { existsSync } from 'node:fs';
+import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { pilotCards, pilotWorks } from '../src/data/pilot.js';
+import { projectRoot } from './project.mjs';
+import { createStaticServer } from './serve.mjs';
+
+// Playwright is an authoring tool. Players use the exported PNGs.
+const { chromium } = createRequire(import.meta.url)('playwright');
+const root = join(projectRoot, 'assets/card-prints');
+await mkdir(root, { recursive: true });
+const server = createStaticServer();
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+let browser;
+try {
+  browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
+  const page = await browser.newPage({ viewport: { width: 440, height: 600 }, deviceScaleFactor: 2.5, reducedMotion: 'reduce' });
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  await page.route(origin + '/print-proof', route => route.fulfill({ contentType: 'text/html', body:
+    '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><link rel="stylesheet" href="/src/styles/card-faces.css"><style>body{margin:0;background:transparent}#print{width:400px;margin:12px}</style><div id="print" class="pilot-card"></div></html>' }));
+  await page.goto(origin + '/print-proof');
+  for (const card of pilotCards) {
+    const folder = join(root,card.id);
+    if (existsSync(join(folder,'front.png')) && existsSync(join(folder,'back.png'))) continue;
+    if (existsSync(folder) || card.printedSample) throw Error('请从原版资产恢复已有成卡：' + card.id);
+    const bytes = await readFile(join(projectRoot,'私人样卡/首测12张/卡图',card.id+'.webp'));
+    const work = pilotWorks.find(w=>w.id === card.works[0]);
+    const temp = await mkdtemp(join(root,'.print-'));
+    try {
+      await page.evaluate(async ({card,work,url}) => {
+        const { composeCard } = await import('/src/game/card-faces.js');
+        const node = document.querySelector('#print');
+        node.dataset.tier = card.rarity;
+        node.innerHTML = composeCard(card,work,url);
+        await Promise.all(Array.from(node.querySelectorAll('img'), img => img.decode()));
+        await document.fonts.ready;
+      }, { card, work, url:'data:image/webp;base64,'+bytes.toString('base64') });
+      for (const side of ['front','back']) {
+        await page.evaluate(side => {
+          for (const face of document.querySelectorAll('#print .face')) face.hidden = !face.classList.contains('pc-'+side);
+        }, side);
+        const png = await page.locator('#print').screenshot({ omitBackground: true, animations:'disabled' });
+        if (png.readUInt32BE(16)!==1000 || png.readUInt32BE(20)!==1400) throw Error('成卡尺寸不符');
+        await writeFile(join(temp,side+'.png'),png);
+      }
+      await rename(temp,folder);
+      console.log(card.name+' · '+card.rarity);
+    } finally {
+      await rm(temp, {recursive:true,force:true});
+    }
+  }
+} finally {
+  await browser?.close();
+  await new Promise(resolve=>server.close(resolve));
+}

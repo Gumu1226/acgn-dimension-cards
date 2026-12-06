@@ -2,9 +2,13 @@
 
 这个项目为动画、漫画、游戏和轻小说中的角色制作双面收藏卡。同一角色在多部作品中以相同形态登场时共用一张卡，形态有实质变化时可另设卡位。每张卡的收藏稀有度都能追到人物、形态、取分作品和评审依据。[项目资料索引](docs/project/README.md) · [收录与形态规则](docs/project/overview.md) · [制卡与评分](docs/project/design/README.md)
 
+## 跨作品首测与角色卡资产
+
+前 12 张双面卡已可开包、入图鉴和保存。荻野千寻 UR、镜音铃 SSR 使用原版正反面。每个卡号都有一对可直接查看的 1000 × 1400 成卡 PNG。五档工艺沿用 v1.4，未裁原图保存在本机。[进入跨作品首测](https://gumu1226.github.io/acgn-dimension-cards/?pool=pilot) · [查看全部成卡与标准](docs/project/design/角色卡资产/README.md) · [卡包与功能验收](docs/project/design/跨作品首测与功能验收.md)
+
 ## 本期角色池
 
-截至 2026-12-06，已整理 **13,824 部作品**。冻结名册包含 13,126 个基础卡位和 331 个净增形态，共 **13,457 张规划卡**。其中 **13,426 张已定档，31 张暂缓**。跨作品版首批可抽名单仍待确定。[逐卡档位](docs/project/design/全池稀有度/已评.csv) · [暂缓清单](docs/project/design/全池稀有度/待评.csv) · [数据摘要](docs/project/data/snapshot.json)
+截至 2026-12-06，已整理 **13,824 部作品**。冻结名册包含 13,126 个基础卡位和 331 个净增形态，共 **13,457 张规划卡**。其中 **13,426 张已定档，31 张暂缓**。跨作品百人首测已接入前 12 张，覆盖五档和 8 部作品。[逐卡档位](docs/project/design/全池稀有度/已评.csv) · [暂缓清单](docs/project/design/全池稀有度/待评.csv) · [数据摘要](docs/project/data/snapshot.json)
 
 | N | R | SR | SSR | UR |
 |---:|---:|---:|---:|---:|

@@ -1,0 +1,31 @@
+/* Cross-series card windows follow the v1.4 private print template. */
+.pc-entry { margin: .45rem auto .25rem; position:relative; z-index:3; }
+.pc-entry a,.pc-entry button,.pc-actions button,.pc-scope button,.pc-offer,.pc-gallery button,.nep-checklist [data-owned-card] { font:inherit; cursor:pointer; }
+.pc-entry a,.pc-entry button,.pc-actions button,.pc-scope button,.nep-checklist [data-owned-card] { border:1px solid #bdc2bd; background:#faf9f3; color:#33454a; padding:.35em .9em; border-radius:5px; text-decoration:none; font-size:.84rem; }
+.pc-pilot-controls { display:none; }
+.pilot-edition .pc-launch,.pilot-edition[data-pilot-edition] .pc-legacy { display:none; }
+.pilot-edition .pc-pilot-controls { display:flex; flex-wrap:wrap; justify-content:center; gap:.45em; }
+.pilot-edition { --arc-gold:#23666b; --arc-gold-soft:#b7d7ce; }
+.pc-scope,.pc-actions { display:flex; gap:.42rem; flex-wrap:wrap; justify-content:center; align-items:center; }
+.pc-actions { margin:.55rem auto; }
+.pc-actions[hidden] { display:none; }
+.pc-scope button[aria-pressed="true"],#pilotPacks { background:#21565a; color:white; border-color:#21565a; }
+.pc-note,.pc-sources p { line-height:1.6; overflow-wrap:anywhere; }
+.pc-note { font-size:.85rem; }
+.pc-offers { display:grid; gap:.45em; }
+.pc-offer { display:grid; grid-template-columns:1fr auto; gap:.3em; padding:.7em .85em; text-align:left; color:#203e42; background:#f6faf5; border:1px solid #adcac0; border-radius:6px; }
+.pc-offer small { grid-column:span 2; }
+.pc-offer:disabled { opacity:.66; cursor:default; }
+.pc-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(96px,1fr)); gap:.65em; }
+.pc-gallery button { background:#faf7ed; border:1px solid #d2c5a9; color:#263636; border-radius:4px; padding:.4rem; min-width:0; }
+.pc-gallery button>span { display:block; aspect-ratio:5/7; overflow:hidden; background:#e2dbc9; }
+.pc-gallery img,.nep-thumb img[src*="card-prints"] { display:block; height:100%; width:100%; object-fit:contain; }
+.pc-gallery b,.pc-gallery small { display:block; overflow-wrap:anywhere; margin-top:.25em; line-height:1.25; }
+.pc-gallery b { font-size:.86rem; }.pc-gallery small { font-size:.72rem; }
+.pc-sources a { color:#195a68; text-decoration:underline; }
+.pc-preview { width:min(100%,340px); margin:.3rem auto; }
+
+.pc-initial-archive { display:none; }
+body.fresh .pc-initial-archive { display:inline-block; }
+.pc-actions #pilotDuplicate { font-size:.8rem; color:#59446d; }
+@media(max-width:400px){.pc-entry a,.pc-entry button { font-size:.78rem; }.pc-gallery {grid-template-columns:repeat(2,minmax(0,1fr));}}

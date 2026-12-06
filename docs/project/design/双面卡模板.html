@@ -109,9 +109,9 @@
 .awaiting-art { position:relative; z-index:2; padding:.5em; background:#f5f4e9e8; color:#4b5750; font:500 max(10px,4.2cqw)/1.55 var(--sans); text-align:center }
 @container (max-width:145px){.scene-frame .grade{font-size:max(8px,4.4cqw)}.scene-frame .card-form{font-size:max(6.5px,3.3cqw)}}
 </style><style>.detail-art{display:grid;place-items:center}.avatar{display:inline-grid;place-items:center}.scene-window .awaiting-art{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:86%}.art-field.pending-art .awaiting-art{max-width:86%}</style></head><body>
-<header class="site-head"><a class="brand" href="#cards"><span class="brand-mark" aria-hidden="true">✧</span>次元图鉴</a><nav aria-label="主导航"><a id="nav-cards" href="#cards">赏卡</a><a id="nav-finishes" href="#finishes">五档工艺</a><a id="nav-gallery" href="#gallery">角色图鉴</a></nav></header>
+<header class="site-head"><a class="brand" href="#standard"><span class="brand-mark" aria-hidden="true">✧</span>次元图鉴</a><nav aria-label="主导航"><a id="nav-standard" href="#standard">成卡标准</a><a id="nav-cards" href="#cards">早期试排</a><a id="nav-finishes" href="#finishes">五档工艺</a><a id="nav-gallery" href="#gallery">角色图鉴</a></nav></header>
 <main class="shell" id="main"></main>
-<footer class="site-foot"><span>双面卡版式模板 · 图窗显示素材名称</span><span><a id="foot-credit" href="#gallery">画师、图源与许可</a></span></footer>
+<footer class="site-foot"><span>双面卡版式标准 · v1.4</span><span><a id="foot-credit" href="#gallery">画师、图源与许可</a></span></footer>
 <div class="sr" role="status" id="announcer" aria-live="polite"></div>
 <script>
 'use strict';
@@ -293,17 +293,36 @@ function wireModes(c,inDetail){main.querySelectorAll('[data-mode]').forEach(el=>
  else{flipped=true;showCard(c)}
  main.querySelector('[data-mode="'+requested+'"]')?.focus({preventScroll:true})
 })}
+function showPrintStandard(){
+ const source='../../../assets/card-prints/bgm-';
+ const links=[['72574','莉菲尔','N'],['72575','藤林椎名','R'],['72576','普蕾瑟亚','SR'],['17581','罗伊德','SSR'],['11337','柯蕾特','UR']];
+ main.innerHTML='<section><div class="page-intro"><div><h1 tabindex="-1">五档正式制卡标准</h1><p>五档沿用 v1.4 图窗与姓名栏。点击成卡可翻面。</p></div></div>'+
+  '<div class="finishes-grid">'+links.map(([id,name,tier])=>'<figure><button type="button" data-print="'+id+'" aria-label="'+name+'，查看背面" aria-pressed="false" style="display:block;width:100%;border:0;padding:0"><img width="1000" height="1400" style="width:100%;height:auto" src="'+source+id+'/front.png" alt="'+name+' '+tier+' 正面"></button><figcaption class="tile-meta"><b>'+tier+' · '+finishes[tier].name+'</b><small>'+name+'</small></figcaption></figure>').join('')+'</div>'+
+  '<div class="page-intro"><div><h2>双面原稿</h2><p>千寻 UR 和镜音铃 SSR 是正式参照。样卡的六维试评分随原稿保存。</p></div></div>'+
+  '<img src="角色卡资产/千寻与镜音铃双面原稿.png" style="width:min(100%,800px);height:auto" alt="千寻和镜音铃的正反面原稿">'+
+  '<p class="backlink"><a href="https://github.com/Gumu1226/acgn-dimension-cards/tree/main/docs/project/design/角色卡资产">全部成卡、取景与署名</a></p></section>';
+ for(const button of main.querySelectorAll('[data-print]')){
+  button.onclick=()=>{
+   const back=button.getAttribute('aria-pressed')==='false';
+   const [id,name,tier]=links.find(row=>row[0]===button.dataset.print);
+   button.setAttribute('aria-pressed',String(back));
+   button.setAttribute('aria-label',name+'，查看'+(back?'正面':'背面'));
+   button.firstElementChild.src=source+id+'/'+(back?'back':'front')+'.png';
+   button.firstElementChild.alt=name+' '+tier+(back?' 背面':' 正面');
+  };
+ }
+}
 function route(initial=false){
- const [page,id,sub]=(location.hash.slice(1)||'cards/10452').split('/');
+ const [page,id,sub]=(location.hash.slice(1)||'standard').split('/');
  const c=byId(id)||byId(current)||cards[0];
  if(c.id!==current){current=c.id;mode=c.ref?'reference':'project'}
  trialTier=page==='finish'&&Object.hasOwn(finishes,sub)?sub:null;
- const view=page==='gallery'?'gallery':page==='character'?'character':page==='finishes'?'finishes':'cards';
+ const view=page==='standard'?'standard':page==='gallery'?'gallery':page==='character'?'character':page==='finishes'?'finishes':'cards';
  const oldPick=previousRoute==='cards'&&view==='cards'&&page!=='finish';
- if(view==='cards'){flipped=false;showCard(c)}else if(view==='gallery'){gallery()}else if(view==='finishes'){flipped=false;finishGrid(c)}else details(c);
+ if(view==='standard')showPrintStandard();else if(view==='cards'){flipped=false;showCard(c)}else if(view==='gallery'){gallery()}else if(view==='finishes'){flipped=false;finishGrid(c)}else details(c);
  document.querySelector('#foot-credit').href='#character/'+current+'/credits';
- for(const [selector,active] of [['#nav-cards',view==='cards'&&!trialTier],['#nav-finishes',view==='finishes'||!!trialTier],['#nav-gallery',view==='gallery'||view==='character']]){const el=document.querySelector(selector);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
- document.title=(view==='finishes'?'五档工艺对照':view==='gallery'?'角色图鉴':c.name+(view==='character'?' · 角色档案':' · 双面角色卡'))+' | 次元图鉴';
+ for(const [selector,active] of [['#nav-standard',view==='standard'],['#nav-cards',view==='cards'&&!trialTier],['#nav-finishes',view==='finishes'||!!trialTier],['#nav-gallery',view==='gallery'||view==='character']]){const el=document.querySelector(selector);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
+ document.title=(view==='standard'?'成卡标准':view==='finishes'?'五档工艺对照':view==='gallery'?'角色图鉴':c.name+(view==='character'?' · 角色档案':' · 双面角色卡'))+' | 次元图鉴';
  if(sub==='credits'&&view==='character'){document.querySelector('#credits').scrollIntoView();document.querySelector('#credits h2').setAttribute('tabindex','-1');document.querySelector('#credits h2').focus({preventScroll:true})}
  else if(!initial&&!oldPick){window.scrollTo(0,0);main.querySelector('h1')?.focus({preventScroll:true})}
  else if(!initial&&oldPick){main.querySelector('.pick[aria-pressed="true"]')?.focus({preventScroll:true})}

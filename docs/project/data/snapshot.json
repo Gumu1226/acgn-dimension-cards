@@ -87,6 +87,24 @@
       "source": "https://canaangame1.ok.kimi.link/",
       "source_sha256": "3fc15230ffeb5630c8ff6acdc9e2046c5d08491a7a4e2248b12c8244c6f3027f",
       "jsonl_sha256": "4e75520e2a211c80b4709e63613c06ded606b4d89fd7de7138ec79e3500caca5"
+    },
+    "cross_series_pilot": {
+      "as_of": "2026-12-06",
+      "characters": 12,
+      "cards": 12,
+      "works": 8,
+      "by_rarity": {
+        "N": 1,
+        "R": 1,
+        "SR": 2,
+        "SSR": 4,
+        "UR": 4
+      },
+      "published_faces": 24,
+      "reused_complete_pairs": 2,
+      "reused_art_windows": 2,
+      "new_characters_without_prints": 8,
+      "registry": "docs/project/design/角色卡资产/资产清单.json"
     }
   }
 }

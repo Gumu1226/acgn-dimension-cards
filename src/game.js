@@ -1,8 +1,10 @@
 import { portraitUrl } from './data/neptunia-art.js';
 import { createPackRules, weighted } from './game/pack-rules.js';
 import { createDomTranslator } from './i18n/dom.js';
-import { cards as characterCards, works as gameWorks, groupNames } from './data/neptunia.js';
-import { cardsById, worksById, cardsByWork, cardPerson, relatedWorks, searchCards, duplicateShards } from './game/neptunia-catalog.js';
+import { cards as legacyCards, works as legacyWorks, groupNames as legacyGroups } from './data/neptunia.js';
+import { pilotCards, pilotWorks } from './data/pilot.js';
+import { mountPilot, pilotFaces, decoratePilotCard, pilotThumbnail } from './game/pilot-ui.js';
+import { createCatalog, cardPerson, duplicateShards } from './game/neptunia-catalog.js';
 import { createGameAudio } from './game/audio.js';
 import { LEVEL_CELLS, LEVEL_CHARGE, LEVEL_REFERENCE } from './game/level-rules.js';
 import { CHIANG_ID, BUFFETT_ID } from './game/constants.js';
@@ -11,9 +13,15 @@ import { NL_TOK, NL_HAN, NL_LOCAL, NL_EARLY, S2T, S2T_PHRASES, S2T_NAME } from '
 import { BIRTH_ANCHORS, FAMOUS_MERIT_BY_NAME, ATTRIBUTE_QUANTILES, LONGEVITY_IDS, REGIONAL_RESERVES } from './data/generation.js';
 import { createLanguageLoader } from './i18n/loader.js';
 import { createSaveStorage } from './game/save-storage.js';
-import { encodeArchive, decodeArchive, ARCHIVE_FORMAT, ARCHIVE_VERSION } from './game/archive-code.js';
+import { encodeArchive, decodeArchive, ARCHIVE_FORMAT, ARCHIVE_VERSION, PILOT_ARCHIVE_FORMAT } from './game/archive-code.js';
 
 (async()=>{
+const pilotMode = new URLSearchParams(location.search).get('pool') === 'pilot' || document.documentElement.hasAttribute('data-pilot-edition');
+const characterCards = pilotMode ? [...legacyCards, ...pilotCards] : legacyCards;
+const gameWorks = pilotMode ? [...legacyWorks, ...pilotWorks] : legacyWorks;
+const groupNames = pilotMode ? {...legacyGroups, 动画:'动画', 游戏:'游戏', 漫画:'漫画', 轻小说:'轻小说'} : legacyGroups;
+const { cardsById, worksById, cardsByWork, relatedWorks, searchCards } = createCatalog(characterCards, gameWorks, groupNames);
+document.documentElement.classList.toggle('pilot-edition', pilotMode);
 const olderEngine=typeof Array.prototype.findLast!=='function'||typeof Object.hasOwn!=='function';
 const owns=(object,key)=>Object.prototype.hasOwnProperty.call(object,key);
 const last=items=>items[items.length-1];
@@ -2663,10 +2671,10 @@ function paintLabel(canvas, back, flatGlobe, packKey = pack3d.packKey) {
     }
   }
   ctx.fillStyle = ink; ctx.textAlign = 'center';
-  ctx.font = '650 5px system-ui,sans-serif'; ctx.fillText('G A M I N D U S T R I', 52, 28);
+  ctx.font = '650 5px system-ui,sans-serif'; ctx.fillText(kind.pilot?'A C G N':'G A M I N D U S T R I', 52, 28);
   paintEmblem(ctx, 52, back ? 64 : 61, back ? 14 : 23, ink);
   ctx.fillStyle = ink; ctx.font = '750 9px system-ui,sans-serif';
-  ctx.fillText(back ? '海王星 · 次元图鉴' : kind.name, 52, 102, 85);
+  ctx.fillText(back ? (kind.pilot?'跨作品 · 角色收藏卡':'海王星 · 次元图鉴') : kind.name, 52, 102, 85);
   ctx.font = '600 6px system-ui,sans-serif';
   ctx.fillText(packCards(packKey) + ' 张', 52, 114);
   if (!back) paintTierRow(ctx, 52, 124, packTiers(packKey), .88);
@@ -3379,7 +3387,7 @@ function rollBirthGroup(rng=Math.random){
   return weighted(BIRTH_GROUP_WEIGHTS,rng);
 }
 
-const {PACK_KINDS,packKind,packCards,packTiers,eligibleWeights,drawCharacter}=createPackRules(RARITIES);
+const {PACK_KINDS,packKind,packCards,packTiers,eligibleWeights,drawCharacter}=createPackRules(RARITIES, weighted, pilotMode ? {cards:pilotCards, works:pilotWorks} : null);
 const ORDINARY_POPULATION=TOTAL-HISTORICAL_FAME_ORDER.length;
 const HISTORICAL_LIFETIMES=HISTORICAL_ROWS.flatMap(row=>row[7]===null?[]:[Math.max(1,row[7]-row[4])]);
 
@@ -3428,7 +3436,7 @@ function lifespanPlacement(months){
 
 
 // At least one card of drama 6+ every 3-6 packs, and one of 9+ every 9-12 packs.
-const STORE='neptunia-community-v1';
+const STORE=pilotMode?'acgn-first-test-v1':'neptunia-community-v1';
 let storageIssue=false;
 const validKey = key => cardsById.has(key);
 function validPackKey(key){
@@ -3437,7 +3445,7 @@ function validPackKey(key){
   if(!owns(PACK_KINDS,kind))return false;
   return extra === undefined && ['1','3','5','10'].includes(cards);
 }
-const BASIC_PACK='base:1',BASE_START=10;
+const BASIC_PACK=pilotMode?'acgn:1':'base:1',BASE_START=10;
 // a pity that was never saved belongs to a player who started before it existed: off
 const readPity=(p,cap,keys)=>p&&typeof p==='object'&&!p.off?{off:false,boost:Math.max(0,Math.min(cap,Number(p.boost)||0))}:{off:p?true:keys.length>0,boost:0};
 function readUrPity(value,keys,gifted){
@@ -3445,7 +3453,7 @@ function readUrPity(value,keys,gifted){
   const gifts=new Set(gifted);
   return keys.some(key=>!gifts.has(key)&&loadPerson(key).tier===4)?-1:0;
 }
-const freshSave=()=>({shards:0,dupes:0,keys:[],favorites:[],pending:null,draws:0,sound:true,guideSeen:false,wishHistory:[],cardWishes:{},drama:{queue:[]},packs:{'base:1':BASE_START},baseLimited:true,chests:0,pity:{off:false,boost:0},pitySR:{off:false,boost:0},urPity:0,currentPack:'base:1',market:null,gifted:[],pastLives:{},nameOverrides:{},freeUsed:[],giftDay:null,trophy:null,level:{lv:1,charge:0},parked:{}});
+const freshSave=()=>({shards:0,dupes:0,keys:[],favorites:[],pending:null,draws:0,sound:true,guideSeen:false,wishHistory:[],cardWishes:{},drama:{queue:[]},packs:{[BASIC_PACK]:BASE_START},baseLimited:true,chests:0,pity:{off:false,boost:0},pitySR:{off:false,boost:0},urPity:0,currentPack:BASIC_PACK,market:null,gifted:[],pastLives:{},nameOverrides:{},freeUsed:[],giftDay:null,trophy:null,level:{lv:1,charge:0},parked:{}});
 function normalizeSave(raw){
   const keys=Array.isArray(raw.keys)?[...new Set(raw.keys.filter(validKey))]:[];
   const present=new Set(keys);
@@ -3457,7 +3465,7 @@ function normalizeSave(raw){
   const drama={queue:[]};
   const packs=Object.fromEntries(Object.entries(raw.packs??{}).filter(([key,count])=>validPackKey(key)&&Number.isInteger(count)&&count>0));
   if(raw.baseLimited!==true)packs['base:1']=BASE_START; // the basic pack used to be endless: every player starts the limited version with ten
-  const currentPack=validPackKey(raw.currentPack)&&packs[raw.currentPack]?raw.currentPack:(Object.keys(packs)[0]??'base:1');
+  const currentPack=validPackKey(raw.currentPack)&&packs[raw.currentPack]?raw.currentPack:(Object.keys(packs)[0]??BASIC_PACK);
   const rm=raw.market,str=v=>typeof v==='string'?v.slice(0,24):'';
   const market=rm&&Array.isArray(rm.offers)&&rm.offers.length===6&&rm.offers.every(validPackKey)?{slot:str(rm.slot),offers:rm.offers.slice(),claimed:Array.isArray(rm.claimed)?rm.claimed.filter(i=>Number.isInteger(i)&&i>=0&&i<6):[],goldClaimLevel:readGoldClaimLevel(rm),baseAt:Number.isFinite(rm.baseAt)?rm.baseAt:0}:null;
   const rt=raw.trophy,cnt=v=>Number.isSafeInteger(v)&&v>=0?v:0,cmap=(o,max)=>Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).filter(([k,v])=>k.length<12&&Number.isSafeInteger(v)&&v>=0&&v<max).slice(0,80));
@@ -3658,10 +3666,10 @@ async function setLang(code,save=true){
   domI18n.restore(document.body);
   LANG=code;document.documentElement.lang=code;
   const heading=byId('gameTitle');
-  domI18n.text(heading.firstElementChild,'海王星');
-  heading.lastChild.nodeValue=' · 次元图鉴';
-  domI18n.text(byId('gameTagline'),'拆开卡包，收集游戏业界的角色与女神形态。');
-  document.title='海王星 · 次元图鉴';
+  domI18n.text(heading.firstElementChild,pilotMode?'跨作品':'海王星');
+  heading.lastChild.nodeValue=pilotMode?' · 角色收藏卡':' · 次元图鉴';
+  domI18n.text(byId('gameTagline'),pilotMode?'首批十二张 · 动画、漫画、游戏与轻小说':'拆开卡包，收集游戏业界的角色与女神形态。');
+  document.title=pilotMode?'跨作品 · 角色收藏卡首测':'海王星 · 次元图鉴';
   if(save)try{localStorage.setItem(LANG_KEY,code);}catch{}
   domI18n.translate(document.body);
   document.dispatchEvent(new Event('langchange'));
@@ -4197,6 +4205,7 @@ function nameOf(p){
   return !LANG.startsWith('zh')&&p.historical?historicalById.get(p.id)?.[16]??p.name:p.name;
 }
 function characterImage(entry) {
+  if(entry.bgmId)return pilotThumbnail(entry);
   return `<img src="${portraitUrl(entry.id)}" alt="${safe(entry.name)}" decoding="async">`;
 }
 function renderPerson(p,source,animate=false,cue=null){
@@ -4204,13 +4213,20 @@ function renderPerson(p,source,animate=false,cue=null){
   {const owner=save.pastLives?.[personKey(p)],line=byId('pastLine');line.hidden=!owner;domI18n.text(line,owner?owner+'的前世是：':'');}
   endCeremony();
   const batch=source==='batch',quick=batch&&p.tier<3;
-  const reveal=animate&&!quick&&!motion.matches;
+  const reveal=animate&&!quick&&!motion.matches&&!p.gainedShards;
   const entry = p.card, character = cardsById.get(entry.characterId);
   const grade=RARITIES[p.tier].key;
   cardStage.className='card-stage '+grade+(reveal?'':' lit')+(quick?' batch-rarity':'');
   card.className=`card rarity-frame ${grade}${reveal?' hold':''}${quick?' batch-flip':''}`;
   renderCardStack(source==='home'&&revealTotal>1?revealTotal:0,reveal);
-  domI18n.html(card,`<div class="card-body">${[1,2,3].map(z=>`<i class="edge" style="--z:-${z}px"></i>`).join('')}${reveal&&p.tier?'<div class="card-back" aria-hidden="true"></div>':''}<div class="card-inner">${reveal&&p.tier===4?'<div class="foil-skin" aria-hidden="true"><i></i></div>':''}${p.tier===3?`<div class="twinkles" aria-hidden="true">${'<i></i>'.repeat(11)}</div>`:''}${p.tier===4?`<div class="ur-motes" aria-hidden="true">${UR_MOTES}</div>`:''}<div class="portrait nep-hero" data-group="${entry.group}">${characterImage(entry)}</div>
+  byId('pilotResultTools').hidden=!entry.bgmId || batchOpening;
+  if(entry.bgmId){
+    card.innerHTML=pilotFaces(entry);
+    decoratePilotCard(card,entry);
+    byId('pilotDuplicate').textContent=p.gainedShards?'重复卡 · +'+p.gainedShards+' 星屑':'';
+  }else{
+    for(const attr of ['role','tabindex','aria-label','aria-pressed','data-side','data-name','data-tier'])card.removeAttribute(attr);
+    domI18n.html(card,`<div class="card-body">${[1,2,3].map(z=>`<i class="edge" style="--z:-${z}px"></i>`).join('')}${reveal&&p.tier?'<div class="card-back" aria-hidden="true"></div>':''}<div class="card-inner">${reveal&&p.tier===4?'<div class="foil-skin" aria-hidden="true"><i></i></div>':''}${p.tier===3?`<div class="twinkles" aria-hidden="true">${'<i></i>'.repeat(11)}</div>`:''}${p.tier===4?`<div class="ur-motes" aria-hidden="true">${UR_MOTES}</div>`:''}<div class="portrait nep-hero" data-group="${entry.group}">${characterImage(entry)}</div>
     <div class="record"><div class="record-content">
       <div class="name-row"><span class="rarity name-grade ${grade}">${grade}</span><h2 id="personName" tabindex="-1">${safe(p.name)}</h2></div>
       <p class="nep-english" lang="en">${safe(entry.english)}</p>
@@ -4219,6 +4235,7 @@ function renderPerson(p,source,animate=false,cue=null){
       <div class="nep-tags">${relatedWorks(entry).map(work => `<span>${safe(work.short)}</span>`).join('')}</div>
       ${p.gainedShards ? `<p class="nep-duplicate">重复卡 · +${p.gainedShards} 星屑</p>` : ''}
     </div></div></div></div>`);
+  }
   if(reveal&&p.tier)prepareCardBackArt();
   domI18n.text(byId('resultBackLabel'),source==='binder'?'返回图鉴':source==='gift'?'返回':'返回开包');
   updateAgain(source);
@@ -4229,7 +4246,7 @@ function renderPerson(p,source,animate=false,cue=null){
   byId('shareRow').hidden=true;
   favoriteState();counters();show('result');
   fitCardText();
-  if(!batchOpening)byId('personName').focus({preventScroll:true});
+  if(!batchOpening)(entry.bgmId?card:byId('personName')).focus({preventScroll:true});
   setupTwinkles();
   ctaRow.classList.toggle('waiting',reveal);
   if(reveal)ceremony(p,cue);
@@ -4589,7 +4606,7 @@ function collectPendingPack(batch=false){
   if(rest)for(const card of rest){const who=applyWish(loadPerson(card.key),card.wishId);collect(who,card.queue);revealQueue.push(who);}
   else for(let n=1;n<total;n++){const next=drawFromPack(packKey,save.drama,pityProgress.lv);const who=availableWish(next.person,new Set(save.wishHistory));collect(who,next.queue);revealQueue.push(who);}
   revealTotal=total;
-  if(save.packs[packKey]){save.packs[packKey]--;if(!save.packs[packKey]){delete save.packs[packKey];save.currentPack=ownedPacks()[0]??'base:1';}}
+  if(save.packs[packKey]){save.packs[packKey]--;if(!save.packs[packKey]){delete save.packs[packKey];save.currentPack=ownedPacks()[0]??BASIC_PACK;}}
   save.pending=null;
   const people=[person,...revealQueue],tiers=people.map(p=>p.tier);
   trophyOnPack(packKey,people);pityAfterPack(people);
@@ -4797,9 +4814,10 @@ function openWork(id) {
   if (!work) return;
   const owned = new Set(save.keys), members = cardsByWork.get(id);
   openDialog(work.name, `<p>已获得 ${members.filter(card => owned.has(card.id)).length} / ${members.length} 张</p>
-    <ul class="nep-checklist">${members.map(card => `<li><span>${safe(card.name)} · ${card.rarity}</span><small>${owned.has(card.id) ? '已获得' : '未获得'}</small></li>`).join('')}</ul>
+    <ul class="nep-checklist">${members.map(card => `<li>${pilotMode&&owned.has(card.id)?`<button type="button" data-owned-card="${card.id}">${safe(card.name)} · ${card.rarity}</button>`:`<span>${safe(card.name)} · ${card.rarity}</span>`}<small>${owned.has(card.id) ? '已获得' : '未获得'}</small></li>`).join('')}</ul>
     <button type="button" class="archive-action" id="nepWorkClose">关闭</button>`);
   byId('nepWorkClose').addEventListener('click', () => dialog.close());
+  for(const button of byId('dialogBody').querySelectorAll('[data-owned-card]'))button.onclick=()=>{dialog.close();renderPerson(loadCollectedPerson(button.dataset.ownedCard),'binder');};
 }
 function showBinder(){
   renderBinder();show('binder');
@@ -4927,7 +4945,7 @@ byId('againButton').addEventListener('click',()=>advanceResult());
   const view=views.result;
   let gesture=null,blockClickUntil=0;
   view.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary||e.button!==0||!canAdvanceResult())return;
+    if(e.target.closest('.pilot-card')||!e.isPrimary||e.button!==0||!canAdvanceResult())return;
     blockClickUntil=0;
     resetCardSwipe();
     gesture={id:e.pointerId,x:e.clientX,y:e.clientY,horizontal:false};
@@ -5088,7 +5106,7 @@ const SHELF_INTERVAL=15*60*1000;
 const shelfSlot=now=>Math.floor(now/SHELF_INTERVAL);
 const slotKey=now=>'15m#'+shelfSlot(now);
 const SHELF_WEIGHTS=[[30,'normal'],[12,'blue'],[6,'purple'],[2,'gold']];
-const shelfKinds=shelf=>Object.keys(PACK_KINDS).filter(k=>PACK_KINDS[k].shelf===shelf);
+const shelfKinds=shelf=>Object.keys(PACK_KINDS).filter(k=>PACK_KINDS[k].shelf===shelf && (!pilotMode || (PACK_KINDS[k].pilot && eligibleWeights(k).some(Boolean))));
 const SHELF_TIER={normal:0,blue:1,purple:2,gold:3};
 const shelfOf=key=>packKind(key).shelf??'normal';
 function rollShelf(){
@@ -5099,7 +5117,7 @@ function rollShelf(){
     // Reuse a kind once this tier has run out of distinct packs.
     const kind=pick(unused.length?unused:pool,Math.random);
     used.add(kind);
-    offers.push(kind+':'+(cat==='normal'?(Math.random()<.5?3:5):cat==='blue'?3:kind==='mega'?10:1));
+    offers.push(kind+':'+(cat==='normal'?(Math.random()<.5?3:5):cat==='blue'?3:(PACK_KINDS[kind].size??(kind==='mega'?10:1))));
   }
   return offers;
 }
@@ -5143,7 +5161,7 @@ function tickMarket(){
   if(box&&box.classList.contains('taken')!==(left>0))renderBaseOffer();
   else if(left)domI18n.html(byId('baseTimer'),`重置 <b>${pad(Math.ceil(left/1000))}</b>`);
 }
-const MARKET_FREE='gold:1';
+const MARKET_FREE=pilotMode?'acgnPremium:1':'gold:1';
 const FREE_CLAIM_LABEL='免费领取<i class="entry-badge" aria-hidden="true">1</i>';
 function renderBaseOffer(){
   const left=baseLeft(marketState());let box=byId('baseOffer');
@@ -5154,7 +5172,7 @@ function renderBaseOffer(){
   domI18n.html(box,`<div class="offer-pack"><canvas data-mini="${BASE_GIFT}" aria-hidden="true"></canvas></div><div class="free-side"><div class="offer-name">${packKind(BASE_GIFT).name}<span> ×${BASE_GIFT_N}</span></div><p class="market-timer free-timer" id="baseTimer">${left?'':'&nbsp;'}</p><button type="button" class="claim" data-base ${left?'disabled':''}>${left?'已领取':FREE_CLAIM_LABEL}</button></div>`);
   mountMiniPack(box.querySelector('canvas'),BASE_GIFT,1.1,.05);
 }
-const shardOffers = new Map([['rare:3', 30], ['ascension:1', 120]]);
+const shardOffers = new Map(pilotMode ? [['acgnRare:3',30],['acgnPremium:1',120]] : [['rare:3',30],['ascension:1',120]]);
 function renderExchange() {
   domI18n.html(byId('nepExchange'), `<h3>星屑兑换</h3><p>持有 ${number(save.shards)} 星屑</p>` +
     [...shardOffers].map(([key, cost]) =>
@@ -5280,7 +5298,7 @@ window.addEventListener('blur',()=>finishTrayDrag());
 var chestIncoming={}; // packs out of a chest that are still in the air
 const shownCount=key=>Math.max(0,(save.packs[key]??0)-(chestIncoming[key]??0));
 const packCountLabel=key=>'×'+shownCount(key);
-function ownedPacks(){const keys=Object.keys(save.packs).filter(key=>save.packs[key]>0);return keys.includes('base:1')?['base:1',...keys.filter(k=>k!=='base:1')]:keys;}
+function ownedPacks(){const keys=Object.keys(save.packs).filter(key=>save.packs[key]>0);return keys.includes(BASIC_PACK)?[BASIC_PACK,...keys.filter(k=>k!==BASIC_PACK)]:keys;}
 const hasPack=()=>save.packs[save.currentPack]>0;
 function renderTray(){
   const others=ownedPacks().filter(key=>key!==save.currentPack),wanted=new Set(others);
@@ -5319,7 +5337,7 @@ function renderPile(){
   updateBatchButton();
 }
 function syncCurrentPack(){
-  if(!save.packs[save.currentPack]){const next=ownedPacks()[0]??'base:1';if(next!==save.currentPack){save.currentPack=next;storeSave();}} // the next pack in the tray takes the empty spot
+  if(!save.packs[save.currentPack]){const next=ownedPacks()[0]??BASIC_PACK;if(next!==save.currentPack){save.currentPack=next;storeSave();}} // the next pack in the tray takes the empty spot
   if(pack3d.packKey!==save.currentPack){pack3d.packKey=save.currentPack;paintPackTextures();wakePack();}
   renderTray();
 }
@@ -5349,6 +5367,18 @@ tray.addEventListener('click',event=>{
   }catch(e){console.warn('Pack selection interrupted',e);swap3d.finish?.();swapping=false;stage.classList.remove('swapping');trayCanvas.style.visibility='';try{syncCurrentPack();}catch{}}
 });
 syncCurrentPack();updateMarketDot();
+if(pilotMode){
+  mountPilot({
+    openDialog, closeDialog:()=>dialog.close(), packKind, eligibleWeights,
+    inResult:()=>viewed?.card,
+    selectPack(key){
+      if(opening || grip || swapping || chestBusy || !validPackKey(key) || !eligibleWeights(key).some(Boolean))return false;
+      if(pending && save.currentPack!==key)parkPending();
+      save.packs[key]=(save.packs[key]??0)+1;
+      save.currentPack=key;storeSave();syncCurrentPack();renderPile();counters();sfx('claim');return true;
+    }
+  });
+}
 
 /* ---------- sharing: a card becomes a sealed code, and a picture that carries the same code ---------- */
 const giftSeal=(()=>{
@@ -5890,14 +5920,14 @@ const CHEST_ODDS=[['base',60],['normal',20],['blue',10],['purple',5],['gold',5]]
 function chestPack(){
   let x=Math.random()*100,cat='base';
   for(const [c,w] of CHEST_ODDS){if((x-=w)<0){cat=c;break;}}
-  if(cat==='base')return 'base:1';
+  if(cat==='base')return BASIC_PACK;
   const pool=shelfKinds(cat),kind=pool[Math.floor(Math.random()*pool.length)];
-  return kind+':'+(cat==='normal'?(Math.random()<.5?3:5):cat==='blue'?3:kind==='mega'?10:1); // the same sizes the market shelves use
+  return kind+':'+(cat==='normal'?(Math.random()<.5?3:5):cat==='blue'?3:(PACK_KINDS[kind].size??(kind==='mega'?10:1))); // the same sizes the market shelves use
 }
 // the pack rises out of the chest, spins, and flies down to where it will wait; several can be in the air at once
 const chestFx={layer:null,flights:[],raf:0,queue:[],timer:0,nextAt:0};
 const CHEST_T=1700,CHEST_GAP=500;
-const chestTier=key=>key==='base:1'?0:SHELF_TIER[shelfOf(key)]??0;
+const chestTier=key=>key===BASIC_PACK?0:SHELF_TIER[shelfOf(key)]??0;
 function chestLayer(){
   if(chestFx.layer===null){try{chestFx.layer=swapLayer(true)||false;}catch(e){chestFx.layer=false;}}
   return chestFx.layer||null;
@@ -6223,7 +6253,7 @@ async function showArchiveExport(){
   const field=byId('archiveText'),link=byId('archiveDownload');
   archiveMessage('正在生成存档码…');
   let text;
-  try{text=await encodeArchive(save);}
+  try{text=await encodeArchive(save,pilotMode?PILOT_ARCHIVE_FORMAT:ARCHIVE_FORMAT);}
   catch{
     if(field.isConnected&&dialog.open)archiveMessage('无法导出存档。');
     return;
@@ -6234,7 +6264,7 @@ async function showArchiveExport(){
   archiveMessage('');
   try{
     const blob=new Blob([text],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob);
-    const name='neptunia-save-'+new Date().toISOString().slice(0,10)+'.txt';
+    const name=(pilotMode?'acgn-save-':'neptunia-save-')+new Date().toISOString().slice(0,10)+'.txt';
     link.href=url;
     link.download=name;
     link.hidden=false;
@@ -6297,7 +6327,7 @@ function readArchiveFile(file){
 }
 async function readArchive(text){
   const backup=await decodeArchive(text);
-  if(backup?.format!==ARCHIVE_FORMAT||backup.version!==ARCHIVE_VERSION)throw Error('Unknown save format');
+  if(!(backup?.format===ARCHIVE_FORMAT || (pilotMode && backup?.format===PILOT_ARCHIVE_FORMAT))||backup.version!==ARCHIVE_VERSION)throw Error('Unknown save format');
   const {save:raw}=backup;
   const {keys,packs,draws,level}=raw;
   if(!Array.isArray(keys)||!keys.every(validKey)||!packs||typeof packs!=='object'||Array.isArray(packs)||
@@ -6342,6 +6372,7 @@ archiveFile.addEventListener('change',async()=>{
   }
   if(dialog.open&&button.isConnected)confirmArchiveImport(imported);
 });
+byId('pilotArchive').addEventListener('click',()=>showArchiveMenu());
 byId('archiveButton').addEventListener('click',()=>{
   if((save.draws<1&&!saveStorage.blocked)||navigationLocked())return;
   sfx('nav');
