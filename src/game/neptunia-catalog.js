@@ -2,18 +2,19 @@ import { cards, works, groupNames } from '../data/edition.js';
 
 const tiers = ['N', 'R', 'SR', 'SSR', 'UR'];
 export const duplicateShards = [1, 3, 8, 20, 50];
+export const defaultSortDirection = sort => sort === 'name' ? 'asc' : 'desc';
 
 export function cardPerson(card) {
   return { id: card.id, name: card.name, tier: tiers.indexOf(card.rarity), card, wishId: 0 };
 }
 
-export function createCatalog(cards, works, groupNames) {
+export function createCatalog(cards, works, groupNames, scores = {}) {
   const cardsById = new Map(cards.map(card => [card.id, card]));
   const worksById = new Map(works.map(work => [work.id, work]));
   const cardsByWork = new Map(works.map(work => [work.id, cards.filter(card => card.works.includes(work.id))]));
   const relatedWorks = card => card.works.map(id => worksById.get(id));
 
-  function searchCards(keys, favorites, { query, work, group, tier, sort, favoritesOnly }) {
+  function searchCards(keys, favorites, { query, work, group, tier, sort, direction = defaultSortDirection(sort), favoritesOnly }) {
     const terms = query.normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean);
     const matching = keys.slice().reverse().map(id => cardsById.get(id)).filter(card => {
       if (favoritesOnly && !favorites.has(card.id)) return false;
@@ -25,8 +26,16 @@ export function createCatalog(cards, works, groupNames) {
         ...relatedWorks(card).flatMap(entry => [entry.name, entry.english, entry.id])].join(' ').normalize('NFKC').toLowerCase();
       return terms.every(term => names.includes(term));
     });
-    if (sort === 'tier') matching.sort((a, b) => tiers.indexOf(b.rarity) - tiers.indexOf(a.rarity));
-    if (sort === 'name') matching.sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'));
+    const sign = direction === 'asc' ? 1 : -1;
+    if (!sort || sort === 'recent') return sign === 1 ? matching.reverse() : matching;
+    if (sort === 'tier') return matching.sort((a, b) => sign * (tiers.indexOf(a.rarity) - tiers.indexOf(b.rarity)));
+    if (sort === 'name') return matching.sort((a, b) => sign * a.name.localeCompare(b.name, 'zh-CN'));
+    matching.sort((a, b) => {
+      const left = scores[a.id]?.[sort], right = scores[b.id]?.[sort];
+      if (!Number.isFinite(left)) return Number.isFinite(right) ? 1 : 0;
+      if (!Number.isFinite(right)) return -1;
+      return sign * (left - right);
+    });
     return matching;
   }
   return { cardsById, worksById, cardsByWork, relatedWorks, searchCards };

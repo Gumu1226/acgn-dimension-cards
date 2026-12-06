@@ -19,9 +19,9 @@ export function retireNeptuniaStorage(browser) {
 }
 
 // Keep storage separate from game rules so loading never silently replaces a broken save.
-export function createSaveStorage(key, normalize, fresh) {
+export function createSaveStorage(key, normalize, fresh, guardConcurrent = false) {
   const backupKey=key+'-backup', damagedKey=key+'-damaged';
-  let lastGood=null, blocked=false, recovered=false;
+  let lastGood=null, lastRead=null, blocked=false, recovered=false;
   const decode=text=>{
     const raw=JSON.parse(text);
     if(!raw||typeof raw!=='object'||Array.isArray(raw)||!Array.isArray(raw.keys))throw Error('Invalid save');
@@ -32,6 +32,7 @@ export function createSaveStorage(key, normalize, fresh) {
       let primary;
       try{
         primary=localStorage.getItem(key);
+        lastRead=primary;
         if(primary!==null){
           try{const restored=decode(primary);lastGood=primary;return restored;}catch{}
         }
@@ -52,8 +53,12 @@ export function createSaveStorage(key, normalize, fresh) {
     write(save, replace=false){
       if(blocked&&!replace)throw Error('Original save could not be recovered');
       const text=JSON.stringify(save);
+      if(guardConcurrent && !replace && localStorage.getItem(key)!==lastRead) {
+        throw new DOMException('The save changed in another tab','InvalidStateError');
+      }
       if(lastGood!==null)localStorage.setItem(backupKey,lastGood);
       localStorage.setItem(key,text);
+      lastRead=text;
       lastGood=text;
       blocked=false;
     },

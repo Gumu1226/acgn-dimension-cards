@@ -34,7 +34,7 @@
 .nep-duplicate { font-weight: 700; color: #634086; }
 #binderList .nep-thumb { display: block; overflow: hidden; }
 .binder-tabs button { white-space: nowrap; }
-.binder-sort[hidden], .binder-selects[hidden], #tierFilter[hidden], #langButton, #giftButton, #shareRow { display: none !important; }
+.binder-order[hidden], .binder-selects[hidden], #tierFilter[hidden], #langButton, #giftButton[hidden], #shareButton[hidden] { display: none !important; }
 .binder-list:has(.nep-work) { display: flex; flex-direction: column; }
 .nep-work { display: grid; grid-template-columns: 1fr auto; gap: .6em; width: 100%; text-align: left; }
 .nep-work, .nep-exchange button { border: 1px solid var(--arc-line); border-radius: 10px; background: var(--arc-card); padding: 12px; color: var(--arc-ink); }
@@ -50,4 +50,27 @@
 @media (max-width: 420px) {
   .binder-controls { flex-wrap: wrap; }
   .binder-tabs { flex-shrink: 0; }
+}
+
+
+.binder-order { display: inline-flex; align-items: center; gap: 4px; margin-inline-start: auto; }
+.binder-direction {
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  min-height: 36px; padding: 0 9px; border: 1px solid var(--arc-line);
+  border-radius: 18px; background: var(--arc-card); color: var(--arc-ink);
+  font-family: inherit; font-size: 12px; font-weight: 650; cursor: pointer;
+}
+.binder-direction span { font-size: 16px; }
+.binder-direction:focus-visible { outline: 2px solid var(--arc-gold); outline-offset: 2px; }
+.binder-meta { padding-inline-end:12px; }
+.binder-meta .binder-facts { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; }
+.binder-facts > span { white-space:nowrap; }
+.binder-axis { color: #245a56; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media(max-width: 440px) {
+  .binder-controls { gap: 6px; }
+  .binder-controls .binder-tabs button { padding-inline: 8px; }
+  .binder-order { gap: 3px; }
+  .binder-order select { padding-inline: 9px 21px; }
+  .binder-order .binder-sort > svg:first-child { display: none; }
+  .binder-direction { padding-inline: 6px; }
 }

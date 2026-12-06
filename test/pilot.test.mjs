@@ -6,12 +6,13 @@ import { pilotCards, pilotWorks } from '../src/data/pilot.js';
 import { pilotPrint } from '../src/data/pilot-art.js';
 import { pilotScores } from '../src/data/pilot-scores.js';
 import { cardFaces, composeCard } from '../src/game/card-faces.js';
+import { giftCodeFor, createGiftCatalog, giftBits, giftFromBits, giftRefusal } from '../src/game/card-gifts.js';
 import { flipPilotCard, pilotSources } from '../src/game/pilot-ui.js';
 import { pilotScopes, pilotPackKinds } from '../src/game/pilot-packs.js';
 import { createPackRules } from '../src/game/pack-rules.js';
 import { createCatalog } from '../src/game/neptunia-catalog.js';
 import { PILOT_ARCHIVE_FORMAT, encodeArchive, decodeArchive } from '../src/game/archive-code.js';
-import { retireNeptuniaStorage } from '../src/game/save-storage.js';
+import { createSaveStorage, retireNeptuniaStorage } from '../src/game/save-storage.js';
 
 const rarities = ['N','R','SR','SSR','UR'];
 const rules = createPackRules(rarities.map(key=>({key})), undefined, {cards:pilotCards,works:pilotWorks});
@@ -152,6 +153,66 @@ test('same-name cards stay distinct, one card lights up each associated work onc
   assert.deepEqual(match.map(c=>c.bgmId).sort(),['23425','8258']);
   assert.deepEqual(catalog.searchCards(ids,new Set(),{query:'309303',tier:null}).map(c=>c.id),['bgm-10452']);
   for(const work of ['1667','309303']) assert.equal(catalog.cardsByWork.get(work).filter(c=>c.bgmId==='10452').length,1);
+});
+
+test('binder sorts on printed values in either direction before pagination and puts unscored cards last', () => {
+  const missing = {...pilotCards[0], id:'without-scores'};
+  const catalog = createCatalog([...pilotCards,missing],pilotWorks,{},pilotScores);
+  const keys = [...pilotCards.map(c=>c.id),missing.id];
+  const filter = {query:'',tier:null};
+  for(const axis of ['战力','智略','共情','魅力','幸运','人气']){
+    for(const direction of ['asc','desc']){
+      const rows = catalog.searchCards(keys,new Set(),{...filter,sort:axis,direction});
+      assert.equal(rows.at(-1).id,missing.id);
+      const values = rows.slice(0,-1).map(c=>pilotScores[c.id][axis]);
+      assert.deepEqual(values,values.slice().sort((a,b)=>direction==='asc'?a-b:b-a));
+    }
+  }
+  const options={query:'白',tier:null,sort:'智略',favoritesOnly:true};
+  const fav=new Set(['bgm-8258','bgm-23425']);
+  assert.deepEqual(catalog.searchCards(keys,fav,options).map(c=>c.id),['bgm-23425','bgm-8258']);
+  assert.deepEqual(catalog.searchCards(keys,fav,{...options,direction:'asc'}).map(c=>c.id),[...fav]);
+  assert.deepEqual(catalog.searchCards(keys,fav,{...filter,sort:'recent',direction:'asc'}).map(c=>c.id),keys);
+});
+
+test('gift codes and image marks identify the same permanent print across reorders, reprints and forms', () => {
+  const card=pilotCards.find(c=>c.id==='bgm-13299');
+  const form={...card,id:card.id+'-other',formId:'other'};
+  const read=createGiftCatalog([form,...pilotCards].reverse());
+  const code=giftCodeFor(card);
+  assert.equal(code,'ACG1-JHS9W-UJQK7-GNX4G-FQHV4-WLMM8');
+  assert.equal(giftCodeFor({...card,name:'千',printRevision:99}),code);
+  for(const c of [form,...pilotCards]){
+    const given=giftCodeFor(c);
+    assert.equal(read(giftFromBits(giftBits(given))),c);
+    assert.equal(read(given.toLowerCase().replaceAll('-',' ')),c);
+  }
+  assert.equal(read('NEP1.'+code),undefined);
+  assert.equal(read(code.slice(0,-1)+'9'),undefined);
+  const day='2026-12-06',next='2026-12-07';
+  const save={keys:[],level:{lv:3},giftDay:{day,count:3}};
+  assert.equal(giftRefusal(save,card,day),'今日礼物已领完');
+  assert.equal(giftRefusal(save,card,next),'');
+  assert.equal(giftRefusal({...save,keys:[card.id]},card,next),'已拥有这张卡');
+  assert.match(giftRefusal({...save,level:{lv:2}},card,next),/3 级/);
+});
+
+test('a second tab cannot overwrite a received card or its daily allowance with an older save', t => {
+  const entries=new Map();
+  const original=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
+    getItem:key=>entries.get(key)??null,setItem:(key,value)=>entries.set(key,value)
+  }});
+  t.after(()=>{if(original)Object.defineProperty(globalThis,'localStorage',original);else delete globalThis.localStorage;});
+  const tab=()=>createSaveStorage('pilot',raw=>raw,()=>({keys:[]}),true);
+  const a=tab(),b=tab();
+  const before=a.load();b.load();
+  const claimed={keys:['bgm-8258'],giftDay:{day:'2026-12-06',count:1}};
+  a.write(claimed);
+  assert.throws(()=>b.write(before),{name:'InvalidStateError'});
+  assert.deepEqual(b.load(),claimed);
+  b.write({...claimed,favorites:claimed.keys});
+  assert.deepEqual(a.load().favorites,claimed.keys);
 });
 
 test('pilot saves preserve a pending sequence, legacy IDs and favorites', async () => {

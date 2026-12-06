@@ -4,16 +4,16 @@ import { pilotScores } from '../data/pilot-scores.js';
 export const escape = value => String(value ?? '').replace(/[&<>"']/g, ch =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 
-const axes = ['战力', '智略', '共情', '人气', '幸运', '魅力'];
+export const scoreAxes = ['战力', '智略', '共情', '人气', '幸运', '魅力'];
 const labels = [[150,14], [256,62], [256,151], [150,221], [44,151], [44,62]];
 
-function formatValue(axis, value) {
+export function formatAxisValue(axis, value) {
   return axis === '人气' ? value.toFixed(2) : String(value);
 }
 
 export function scoreSummary(card) {
   const scores = pilotScores[card.id];
-  return axes.map(axis => axis + ' ' + formatValue(axis, scores[axis])).join('，');
+  return scoreAxes.map(axis => axis + ' ' + formatAxisValue(axis, scores[axis])).join('，');
 }
 
 function plotPoint(index, fraction) {
@@ -24,20 +24,20 @@ function plotPoint(index, fraction) {
 function radar(card) {
   const scores = pilotScores[card.id];
   const rings = [.25,.5,.75,1].map(fraction => {
-    const points = axes.map((_, i) => plotPoint(i, fraction).join(',')).join(' ');
+    const points = scoreAxes.map((_, i) => plotPoint(i, fraction).join(',')).join(' ');
     return `<polygon points="${points}" fill="none" stroke="${fraction === 1 ? '#a4b4a2' : '#ccd3c1'}"/>`;
   });
-  const spokes = axes.map((_, i) => {
+  const spokes = scoreAxes.map((_, i) => {
     const [x,y] = plotPoint(i, 1);
     return `<line x1="150" y1="122" x2="${x}" y2="${y}" stroke="#bdc8b9" stroke-width=".9"/>`;
   });
-  const points = axes.map((axis, i) => plotPoint(i, scores[axis] / 100));
+  const points = scoreAxes.map((axis, i) => plotPoint(i, scores[axis] / 100));
   const shape = `<polygon class="score-shape" points="${points.map(p => p.join(',')).join(' ')}" fill="#468d76" fill-opacity=".18" stroke="#286a56" stroke-width="1.8" stroke-linejoin="round"/>`;
-  const values = axes.map((axis, i) => {
+  const values = scoreAxes.map((axis, i) => {
     const [x,y] = points[i], [lx,ly] = labels[i];
     return `<circle cx="${x}" cy="${y}" r="3.2" fill="#23614f" stroke="#f8f6eb" stroke-width="1"/>
       <text x="${lx}" y="${ly}" text-anchor="middle" class="axis-name">${axis}</text>
-      <text x="${lx}" y="${ly+20}" text-anchor="middle" class="axis-value">${formatValue(axis, scores[axis])}</text>`;
+      <text x="${lx}" y="${ly+20}" text-anchor="middle" class="axis-value">${formatAxisValue(axis, scores[axis])}</text>`;
   });
   return `<svg viewBox="0 0 300 250" role="img" aria-label="${escape(scoreSummary(card))}">${rings.join('')}${spokes.join('')}${shape}${values.join('')}</svg>`;
 }

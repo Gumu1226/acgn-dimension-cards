@@ -87,6 +87,7 @@
       <button type="button" class="base-batch batch-stop" id="batchStopButton" hidden></button>
       <span class="result-progress" id="resultProgress" hidden></span>
       <div class="result-card-actions">
+        <button type="button" id="shareButton" class="icon-button" aria-label="分享这张卡" title="分享这张卡" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg></button>
         <button type="button" id="pilotSource" class="icon-button" data-icon="book" aria-label="查看角色资料与出处" title="资料与出处" aria-haspopup="dialog" hidden></button>
         <button class="icon-button favorite" id="favoriteButton" data-icon="heart" aria-label="收藏档案" aria-pressed="false"></button>
       </div>
@@ -97,7 +98,6 @@
       <p class="pc-flip-hint"><span>左右滑动或轻点卡片翻面</span><span class="pc-source-hint">左右滑动回到正面 · 点右上角书册查看出处</span></p>
       <span id="pilotDuplicate" role="status"></span>
     </div>
-    <div class="share-row" id="shareRow" hidden><button type="button" class="share-button" id="shareButton"></button></div>
     <div class="cta-row"><button class="primary" id="againButton"><span class="lead" data-icon="star"></span><span id="againLabel">下一包</span><span class="again-dots" id="againDots" aria-hidden="true"></span><span class="arrow" data-icon="arrow"></span></button></div>
   </section>
   <section class="market" id="marketView" hidden aria-labelledby="marketTitle">
@@ -115,10 +115,13 @@
     <h2 id="binderTitle">图鉴</h2><p id="binderCount"></p>
     <div class="binder-controls">
       <div class="binder-tabs"><button id="allTab" aria-pressed="true">全部</button><button id="favoritesTab" aria-pressed="false">已收藏</button><button id="worksTab" aria-pressed="false">作品收藏集</button></div>
-      <div class="binder-sort">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h9M2 12h6"/></svg>
-        <select id="binderSort" aria-label="图鉴排序" title="从高到低排序"></select>
-        <svg class="binder-sort-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg>
+      <div class="binder-order" id="binderOrder">
+        <div class="binder-sort">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h9M2 12h6"/></svg>
+          <select id="binderSort" aria-label="图鉴排序" title="图鉴排序"></select>
+          <svg class="binder-sort-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg>
+        </div>
+        <button type="button" id="binderDirection" class="binder-direction" aria-label="当前降序，切换为升序"><span aria-hidden="true">↓</span> 降序</button>
       </div>
     </div>
     <div class="binder-search" data-i18n="manual">
@@ -141,7 +144,7 @@
       <button type="button" class="entry" id="trophyButton"><span class="entry-icon" data-entry="trophy"></span><span>奖杯</span></button>
       <button type="button" class="entry" id="marketButton"><span class="entry-icon" data-entry="market"></span><span>市场</span></button>
     </nav>
-    <div class="home-foot"><div class="foot-left"><button type="button" class="lang-button" hidden id="langButton" aria-label="语言"></button></div><p class="counter" id="homeCount"></p><div class="foot-right"><button type="button" class="archive-dock-button" id="archiveButton" aria-label="存档管理" aria-haspopup="dialog" aria-controls="dialog" hidden><span data-icon="archive" aria-hidden="true"></span><span>存档</span></button><button type="button" class="lang-button gift-button" hidden id="giftButton" aria-label="礼物"><span class="gift-color-icon" data-entry="gift"></span><span>礼物</span></button></div></div>
+    <div class="home-foot"><div class="foot-left"><button type="button" class="lang-button gift-button" hidden id="giftButton" aria-label="礼物" aria-haspopup="dialog"><span class="gift-color-icon" data-entry="gift"></span><span>礼物</span></button><button type="button" class="lang-button" hidden id="langButton" aria-label="语言"></button></div><p class="counter" id="homeCount"></p><div class="foot-right"><button type="button" class="archive-dock-button" id="archiveButton" aria-label="存档管理" aria-haspopup="dialog" aria-controls="dialog" hidden><span data-icon="archive" aria-hidden="true"></span><span>存档</span></button></div></div>
   </footer>
 </div>
 <div class="flash" id="flash" aria-hidden="true"></div>

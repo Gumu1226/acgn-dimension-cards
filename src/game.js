@@ -2,10 +2,14 @@ import { portraitUrl, pilotOnly, cards as legacyCards, works as legacyWorks, gro
 import { createPackRules, weighted } from './game/pack-rules.js';
 import { createDomTranslator } from './i18n/dom.js';
 import { pilotCards, pilotWorks } from './data/pilot.js';
+import { pilotScores } from './data/pilot-scores.js';
+import { scoreAxes, formatAxisValue } from './game/card-faces.js';
+import { createGiftCatalog, giftCodeFor, giftDailyLimit, giftUnlockLevel, giftRefusal, receivedToday } from './game/card-gifts.js';
+import { giftPicture, readGiftPicture } from './game/gift-picture.js';
 import { mountPilot, pilotFaces, decoratePilotCard, pilotThumbnail, turnUpStackPrint } from './game/pilot-ui.js';
 import { pilotPrint } from './data/pilot-art.js';
 import { paintPilotCover } from './game/pilot-cover.js';
-import { createCatalog, cardPerson, duplicateShards } from './game/neptunia-catalog.js';
+import { createCatalog, cardPerson, duplicateShards, defaultSortDirection } from './game/neptunia-catalog.js';
 import { createGameAudio } from './game/audio.js';
 import { LEVEL_CELLS, LEVEL_CHARGE, LEVEL_REFERENCE } from './game/level-rules.js';
 import { CHIANG_ID, BUFFETT_ID } from './game/constants.js';
@@ -22,7 +26,7 @@ if (pilotOnly) retireNeptuniaStorage(window);
 const characterCards = pilotMode ? [...legacyCards, ...pilotCards] : legacyCards;
 const gameWorks = pilotMode ? [...legacyWorks, ...pilotWorks] : legacyWorks;
 const groupNames = pilotMode ? {...legacyGroups, 动画:'动画', 游戏:'游戏', 漫画:'漫画', 轻小说:'轻小说'} : legacyGroups;
-const { cardsById, worksById, cardsByWork, relatedWorks, searchCards } = createCatalog(characterCards, gameWorks, groupNames);
+const { cardsById, worksById, cardsByWork, relatedWorks, searchCards } = createCatalog(characterCards, gameWorks, groupNames, pilotScores);
 document.documentElement.classList.toggle('pilot-edition', pilotMode);
 const olderEngine=typeof Array.prototype.findLast!=='function'||typeof Object.hasOwn!=='function';
 const owns=(object,key)=>Object.prototype.hasOwnProperty.call(object,key);
@@ -3532,14 +3536,17 @@ function normalizeSave(raw){
     .map(([key, value]) => [key, readPending(value)]).filter(([key, value]) => value && key === value.pack));
   return {keys,favorites,wishHistory,cardWishes,pending,shards:cnt(raw.shards),dupes:cnt(raw.dupes),draws:Number.isSafeInteger(raw.draws)&&raw.draws>=0?raw.draws:0,sound:raw.sound!==false,guideSeen:raw.guideSeen===true,drama,packs,currentPack,market,gifted,pastLives,nameOverrides,freeUsed,giftDay,trophy,level,parked,baseLimited:true,chests:Number.isSafeInteger(raw.chests)&&raw.chests>=0?raw.chests:0,pity:readPity(raw.pity,.8,keys),pitySR:readPity(raw.pitySR,.5,keys),urPity};
 }
-const saveStorage=createSaveStorage(STORE,normalizeSave,freshSave);
+const saveStorage=createSaveStorage(STORE,normalizeSave,freshSave,pilotMode);
 let save=saveStorage.load();
 storageIssue=saveStorage.blocked?'read':false;
 const isNamesakeCard=key=>owns(save.nameOverrides,key);
 const loadCollectedPerson=loadPerson;
 function storeSave(){
   try{saveStorage.write(save);storageIssue=false;}
-  catch{storageIssue=saveStorage.blocked?'read':'write';}
+  catch(error){
+    storageIssue=saveStorage.blocked?'read':'write';
+    if(error.name==='InvalidStateError')location.reload();
+  }
 }
 save.level??={lv:1,charge:0};
 
@@ -4073,6 +4080,16 @@ function paintBatchStop(){
 }
 
 const tierFilter=byId('tierFilter'),binderSortSelect=byId('binderSort');
+const binderDirectionButton=byId('binderDirection');
+const binderOptions = new Map([['recent','获得时间'],['tier','稀有度'],['name','角色名']]);
+if (pilotMode) for (const axis of scoreAxes) binderOptions.set(axis,axis);
+const sortPrefKey=STORE+'-binder-order';
+let binderOrder={sort:'recent',direction:null};
+try {
+  const pref=JSON.parse(localStorage.getItem(sortPrefKey));
+  if (pref && binderOptions.has(pref.sort) && [null,'asc','desc'].includes(pref.direction)) binderOrder=pref;
+} catch {}
+const binderDirection=()=>binderOrder.direction ?? defaultSortDirection(binderOrder.sort);
 const binderSearch=byId('binderSearch'),binderRegion=byId('binderRegion'),binderEra=byId('binderEra');
 let showWorks = false;
 function paintBinderFilters() {
@@ -4084,12 +4101,15 @@ function paintBinderFilters() {
   binderEra.replaceChildren(new Option('全部角色组',''), ...Object.entries(groupNames).map(([id,name]) => new Option(name,id)));
 }
 function paintBinderSort() {
-  binderSortSelect.setAttribute('aria-label', '图鉴排序');
-  binderSortSelect.title = '图鉴排序';
-  const previous = binderSortSelect.value;
-  binderSortSelect.replaceChildren(new Option('最近获得','recent'), new Option('稀有度','tier'), new Option('角色名','name'));
-  binderSortSelect.value = previous || 'recent';
+  binderSortSelect.replaceChildren(...Array.from(binderOptions, ([key,label])=>new Option(label,key)));
+  binderSortSelect.value=binderOrder.sort;
+  binderSortSelect.toggleAttribute('data-sorted',binderOrder.sort!=='recent');
+  const asc=binderDirection()==='asc';
+  binderDirectionButton.innerHTML=asc?'<span aria-hidden="true">↑</span> 升序':'<span aria-hidden="true">↓</span> 降序';
+  binderDirectionButton.title=asc?'当前升序，切换为降序':'当前降序，切换为升序';
+  binderDirectionButton.setAttribute('aria-label',binderDirectionButton.title);
 }
+paintBinderSort();
 document.addEventListener('langchange', paintBinderFilters);
 document.addEventListener('langchange', paintBinderSort);
 domI18n.html(tierFilter,RARITIES.map((rarity,tier)=>`<button type="button" class="rarity ${rarity.key}" data-tier="${tier}" aria-pressed="false">${rarity.key}</button>`).join(''));
@@ -4318,7 +4338,7 @@ function renderPerson(p,source,animate=false,cue=null){
   paintBatchStop();
   card.inert=batchOpening;
   byId('favoriteButton').disabled=batchOpening;
-  byId('shareRow').hidden=true;
+  byId('shareButton').hidden=!(pilotMode && entry.bgmId && !batch && save.keys.includes(entry.id) && !isGifted(entry.id));
   favoriteState();counters();show('result');
   fitCardText();
   if(entry.bgmId&&!reveal)presentResultCard();
@@ -4455,6 +4475,7 @@ function collectCard(person, queue, preview = false) {
     person.gainedShards = duplicateShards[person.tier];
     save.shards += person.gainedShards;
     save.dupes += 1;
+    if (isGifted(key)) save.gifted=save.gifted.filter(gift => gift!==key);
   }
 }
 // Every card of a multi-card pack is decided before tearing, so the tear can glow with the pack's best card.
@@ -4830,7 +4851,7 @@ function renderBinder(){
   const list=byId('binderList');
   const favored=new Set(save.favorites);
   byId('worksTab').setAttribute('aria-pressed', String(showWorks));
-  binderSortSelect.closest('.binder-sort').hidden = showWorks;
+  byId('binderOrder').hidden = showWorks;
   binderRegion.parentElement.hidden = showWorks;
   tierFilter.hidden = showWorks;
   binderSearch.placeholder = showWorks ? '搜索作品名称' : '搜索角色、形态或作品';
@@ -4845,7 +4866,7 @@ function renderBinder(){
   }
   const ordered = searchCards(save.keys, favored, {
     query: binderSearch.value, work: binderRegion.value, group: binderEra.value, tier: binderTier,
-    sort: binderSortSelect.value, favoritesOnly: binderFilter,
+    sort: binderOrder.sort, direction: binderDirection(), favoritesOnly: binderFilter,
   });
   const filtered=!!(binderSearch.value.trim()||binderRegion.value||binderEra.value!==''||binderTier!==null);
   const matches=byId('binderMatches');matches.hidden=!filtered;
@@ -4865,10 +4886,12 @@ function renderBinder(){
   const start = binderPage * BINDER_PAGE;
   domI18n.html(list, ordered.slice(start, start+BINDER_PAGE).map(entry => {
     const active = favored.has(entry.id), label = active ? '取消收藏' : '收藏角色';
+    const axis=binderOrder.sort, score=pilotScores[entry.id]?.[axis];
+    const rating=Number.isFinite(score)?`<span class="binder-axis">${axis} ${formatAxisValue(axis,score)}</span>`:'';
     return `<article class="binder-card rarity-frame ${entry.rarity}">
       <button type="button" class="binder-open" data-person="${entry.id}">
         <span class="thumb nep-thumb" data-group="${entry.group}">${characterImage(entry)}</span>
-        <span class="binder-meta"><strong>${safe(entry.name)}</strong><small>${safe(groupNames[entry.group])} · ${entry.rarity}</small></span>
+        <span class="binder-meta"><strong>${safe(entry.name)}</strong><small class="binder-facts"><span>${safe(groupNames[entry.group])} · ${entry.rarity}</span>${rating}${isGifted(entry.id)?'<span>受赠</span>':''}</small></span>
       </button>
       <button type="button" class="binder-favorite favorite" data-favorite="${entry.id}" aria-pressed="${active}" aria-label="${label}">${icon('heart')}</button>
     </article>`;
@@ -5078,11 +5101,14 @@ tierFilter.addEventListener('click',event=>{
   const tier=Number(button.dataset.tier);
   sfx('tick');binderTier=binderTier===tier?null:tier;binderPage=0;renderBinder();
 });
-binderSortSelect.addEventListener('change',()=>{
+function changeBinderOrder(){
   sfx('tick');binderPage=0;
-  binderSortSelect.toggleAttribute('data-sorted',binderSortSelect.value!=='recent');
+  try { localStorage.setItem(sortPrefKey,JSON.stringify(binderOrder)); } catch {}
+  paintBinderSort();
   renderBinder();mainViewport.scrollTop=0;tabScroll.binder=0;
-});
+}
+binderSortSelect.addEventListener('change',()=>{binderOrder.sort=binderSortSelect.value;changeBinderOrder();});
+binderDirectionButton.addEventListener('click',()=>{binderOrder.direction=binderDirection()==='asc'?'desc':'asc';changeBinderOrder();});
 byId('binderPager').addEventListener('click',event=>{const b=event.target.closest('[data-page]');if(!b||b.disabled)return;sfx('tick');binderPage+=Number(b.dataset.page);renderBinder();mainViewport.scrollTop=0;tabScroll.binder=0;});
 byId('binderList').addEventListener('click',event=>{
   const work = event.target.closest('[data-work]');
@@ -5499,123 +5525,31 @@ if(pilotMode){
 }
 
 /* ---------- sharing: a card becomes a sealed code, and a picture that carries the same code ---------- */
-const giftSeal=(()=>{
-  const M=0xffffffff,mul=Math.imul,rot=(x,r)=>(x<<r|x>>>32-r)>>>0;
-  // key material is rebuilt at runtime from scattered pieces
-  const seed=[0x3c6ef372^PX_W*0x01000193,0xa54ff53a+PX_H,(TOTAL%4294967291)>>>0,0x510e527f^ATTRIBUTES.length<<19,0x9b05688c-RARITIES.length*40503,0x1f83d9ab];
-  const mix=(x,k)=>{x=(x^k)>>>0;x=mul(x^x>>>16,0x85ebca6b)>>>0;x=mul(x^x>>>13,0xc2b2ae35)>>>0;return (x^x>>>16)>>>0;};
-  const keys=[];{let a=seed[0],b=seed[1];for(let i=0;i<40;i++){a=mix(a+seed[i%6]>>>0,b^i*0x9e3779b9);b=rot(mix(b^seed[(i+3)%6],a),7);keys.push((a^b)>>>0);}}
-  const round=(x,i)=>mix(mix(x,keys[i])+rot(x,i%13+3)>>>0,keys[i+16]);
-  const crypt=(hi,lo,back)=>{for(let n=0;n<16;n++){const i=back?15-n:n;if(back){const t=hi;hi=(lo^round(hi,i))>>>0;lo=t;}else{const t=lo;lo=(hi^round(lo,i))>>>0;hi=t;}}return [hi,lo];};
-  const tag=(hi,lo)=>{let a=keys[32],b=keys[33],c=keys[34];for(let i=0;i<5;i++){a=mix(a+hi>>>0,keys[35+i]);b=mix(b^lo,a);c=mix(c+rot(a,11)>>>0,b);hi=rot(hi,9)^c;lo=(lo+b)>>>0;}return [a^c,b];};
-  const mask=(t0,t1)=>[mix(t0,keys[20]^t1),mix(t1,keys[21]+t0>>>0)];
-  const ALPHA='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
-  // 125 bits: 64 of sealed card, 61 of proof
-  function encode(id,age,wish){
-    const v=BigInt(id-1)|BigInt(age)<<37n|BigInt(wish)<<48n|5n<<61n;
-    let [hi,lo]=crypt(Number(v>>32n),Number(v&0xffffffffn),false);
-    let [t0,t1]=tag(hi,lo);t0=(t0&0x1fffffff)>>>0;
-    const [m0,m1]=mask(t0,t1);hi=(hi^m0)>>>0;lo=(lo^m1)>>>0;
-    let all=BigInt(hi)<<93n|BigInt(lo)<<61n|BigInt(t0)<<32n|BigInt(t1),out='';
-    for(let i=0;i<25;i++){out=ALPHA[Number(all&31n)]+out;all>>=5n;}
-    return out.replace(/(.{5})(?=.)/g,'$1-');
-  }
-  function decode(text){
-    const clean=String(text).toUpperCase().replace(/O/g,'0').replace(/[^0-9A-Z]/g,'').replace(/0/g,'Q').replace(/1/g,'J').replace(/I/g,'J');
-    if(clean.length!==25)return null;
-    let all=0n;for(const ch of clean){const k=ALPHA.indexOf(ch);if(k<0)return null;all=all<<5n|BigInt(k);}
-    const t1=Number(all&0xffffffffn),t0=Number(all>>32n&0x1fffffffn);let lo=Number(all>>61n&0xffffffffn),hi=Number(all>>93n&0xffffffffn);
-    const [m0,m1]=mask(t0,t1);hi=(hi^m0)>>>0;lo=(lo^m1)>>>0;
-    const [c0,c1]=tag(hi,lo);if((c0&0x1fffffff)>>>0!==t0||c1>>>0!==t1)return null;
-    const [ph,pl]=crypt(hi,lo,true),v=BigInt(ph)<<32n|BigInt(pl);
-    if(v>>61n!==5n)return null;
-    const id=Number(v&(1n<<37n)-1n)+1,age=Number(v>>37n&2047n),wish=Number(v>>48n&8191n);
-    if(!supportedPersonId(id)||wish>=WISH_BY_ID.length)return null;
-    return {id,age,wish};
-  }
-  const bits=code=>{let all=0n;for(const ch of code.replace(/-/g,''))all=all<<5n|BigInt(ALPHA.indexOf(ch));const out=[];for(let i=124;i>=0;i--)out.push(Number(all>>BigInt(i)&1n));return out;};
-  const fromBits=list=>{let all=0n;for(const b of list)all=all<<1n|BigInt(b);let out='';for(let i=0;i<25;i++){out=ALPHA[Number(all&31n)]+out;all>>=5n;}return out;};
-  return {encode,decode,bits,fromBits};
-})();
-const isGifted=key=>(save.gifted??[]).includes(key);
-// ---- the picture: card art, name, the code, and a 12x12 mark that holds the code's bits ----
-const GIFT_W=600,GIFT_H=800,MARK={x:186,y:470,cell:19,n:12};
-function giftPicture(person,code,displayName=tr(nameOf(person))){
-  const c=document.createElement('canvas');c.width=GIFT_W;c.height=GIFT_H;const g=c.getContext('2d');
-  const tier=person.tier,F='system-ui,-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif';
-  const TINT=[['#eef1f6','#c7cfdc','#5d6678'],['#8cc4ff','#2f6fe0','#163f99'],['#d2b0ff','#7a3fe0','#3f1a8f'],['#ffe08a','#f39a1c','#9a4e05'],null][tier];
-  let bg;
-  if(TINT){bg=g.createLinearGradient(0,0,GIFT_W*.4,GIFT_H);bg.addColorStop(0,TINT[0]);bg.addColorStop(1,TINT[1]);}
-  else{bg=g.createLinearGradient(0,0,GIFT_W,GIFT_H);['#ff4f8b','#ffa02e','#ffe03a','#3ddc97','#38a8ff','#a35cff','#ff4f8b'].forEach((c,i,a)=>bg.addColorStop(i/(a.length-1),c));}
-  g.fillStyle=bg;g.fillRect(0,0,GIFT_W,GIFT_H);
-  if(tier>0){ // diagonal sheen bands so the rarity reads at a glance
-    g.save();g.globalAlpha=tier===4?.28:.18;g.fillStyle='#ffffff';
-    for(let i=-3;i<8;i++){g.beginPath();const x=i*120;g.moveTo(x,0);g.lineTo(x+46,0);g.lineTo(x+46-260,GIFT_H);g.lineTo(x-260,GIFT_H);g.closePath();g.fill();}
-    g.restore();
-  }
-  const dark=TINT?TINT[2]:'#2a1450',light=tier>0;
-  g.fillStyle=dark;g.fillRect(0,0,GIFT_W,14);g.fillRect(0,GIFT_H-14,GIFT_W,14);
-  const art=document.createElement('canvas');pxPaint(art,pxBuild(person),0);
-  g.fillStyle='#ffffff';g.fillRect(40,36,520,280);
-  g.imageSmoothingEnabled=false;g.drawImage(art,48,44,504,264);
-  g.strokeStyle=dark;g.lineWidth=4;g.strokeRect(46,42,508,268);
-  g.textAlign='center';g.textBaseline='middle';
-  g.shadowColor=light?'#00000055':'transparent';g.shadowBlur=light?6:0;g.shadowOffsetY=light?2:0;
-  g.fillStyle=light?'#ffffff':'#231c3a';g.font=`800 40px ${F}`;g.fillText(displayName,GIFT_W/2,358,500);
-  g.font=`900 30px ${F}`;g.fillText(`${RARITIES[tier].key} · ${person.score}`,GIFT_W/2,408);
-  g.shadowColor='transparent';g.shadowBlur=0;g.shadowOffsetY=0;
-  // the mark: a dark frame, then bits (dark = 1)
-  const {x,y,cell,n}=MARK,size=cell*n;
-  g.fillStyle='#ffffff';g.fillRect(x-cell*2,y-cell*2,size+cell*4,size+cell*4);
-  g.fillStyle='#000000';g.fillRect(x-cell,y-cell,size+cell*2,size+cell*2);
-  g.fillStyle='#ffffff';g.fillRect(x,y,size,size);
-  const data=giftSeal.bits(code);g.fillStyle='#000000';
-  for(let i=0;i<n*n;i++){const bit=i<125?data[i]:(i%2);if(bit)g.fillRect(x+i%n*cell,y+Math.floor(i/n)*cell,cell,cell);}
-  g.fillStyle=light?'#ffffff':'#231c3a';g.font='700 21px ui-monospace,Menlo,Consolas,monospace';g.fillText(code,GIFT_W/2,748);
-  return c;
-}
-// Finds the mark anywhere in a picture (the saved image, a screenshot, a cropped or recompressed copy) and reads its bits.
-function readGiftPicture(image){
-  const w0=image.naturalWidth||image.width,h0=image.naturalHeight||image.height;if(!w0||!h0)return null;
-  for(const limit of [1400,2400,800]){
-    const k=Math.min(1,limit/Math.max(w0,h0)),w=Math.round(w0*k),h=Math.round(h0*k);
-    const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});
-    g.drawImage(image,0,0,w,h);
-    const px=g.getImageData(0,0,w,h).data,lum=new Uint8Array(w*h),seen=new Uint8Array(w*h);
-    for(let i=0;i<w*h;i++)lum[i]=px[i*4]*.3+px[i*4+1]*.59+px[i*4+2]*.11;
-    const stack=new Int32Array(w*h);
-    for(let start=0;start<w*h;start++){
-      if(seen[start]||lum[start]>=70)continue;
-      let top=0,x0=w,x1=0,y0=h,y1=0,count=0;stack[top++]=start;seen[start]=1;
-      while(top){const p=stack[--top],x=p%w,y=(p-x)/w;count++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
-        if(x>0&&!seen[p-1]&&lum[p-1]<70){seen[p-1]=1;stack[top++]=p-1;}if(x<w-1&&!seen[p+1]&&lum[p+1]<70){seen[p+1]=1;stack[top++]=p+1;}
-        if(y>0&&!seen[p-w]&&lum[p-w]<70){seen[p-w]=1;stack[top++]=p-w;}if(y<h-1&&!seen[p+w]&&lum[p+w]<70){seen[p+w]=1;stack[top++]=p+w;}}
-      const bw=x1-x0+1,bh=y1-y0+1;
-      if(bw<56||Math.abs(bw-bh)>bw*.06||count<bw*bh*.2)continue;
-      // a dark frame one cell thick around 12x12 cells
-      const cw=bw/14,ch=bh/14,at=(cx,cy)=>{let s=0,n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=Math.round(cx+dx*cw*.18),Y=Math.round(cy+dy*ch*.18);if(X>=0&&Y>=0&&X<w&&Y<h){s+=lum[Y*w+X];n++;}}return n?s/n:255;};
-      let ring=0;for(let i=0;i<14;i++){ring+=at(x0+(i+.5)*cw,y0+ch/2)<110;ring+=at(x0+(i+.5)*cw,y1+1-ch/2)<110;ring+=at(x0+cw/2,y0+(i+.5)*ch)<110;ring+=at(x1+1-cw/2,y0+(i+.5)*ch)<110;}
-      if(ring<52)continue;
-      const list=[];for(let i=0;i<125;i++)list.push(at(x0+(1.5+i%12)*cw,y0+(1.5+Math.floor(i/12))*ch)<128?1:0);
-      const code=giftSeal.fromBits(list);
-      if(giftSeal.decode(code))return code;
-    }
-  }
-  return null;
-}
-// ---- share ----
+const findGift = createGiftCatalog(pilotCards);
+function isGifted(key) { return save.gifted.includes(key); }
 const shareButton=byId('shareButton');
-domI18n.html(shareButton,`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3.5" width="11" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 7.5v11a2 2 0 0 0 2 2h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>分享</span>`);
 let sharePicture=null;
-shareButton.addEventListener('click',()=>{
-  if(!viewed)return;
-  const key=personKey(viewed);
-  if(isNamesakeCard(key))return;
-  if(isGifted(key)){openDialog('分享','<p>只能分享自己打开卡包获得的卡片</p>');return;}
-  const code=giftSeal.encode(viewed.id,viewed.age,save.cardWishes[key]??0);
-  sharePicture=giftPicture(viewed,code,byId('personName').textContent);
-  openDialog('分享',`<p class="share-sub">让其他人也拥有这张卡！</p><img class="share-picture" alt="" src="${sharePicture.toDataURL('image/png')}"><p class="share-code">${code}</p><div class="share-actions"><button type="button" class="claim" data-share="save">保存图片</button><button type="button" class="claim" data-share="copy" data-code="${code}">复制代码</button></div><p class="share-note">分享不会使你失去这张卡，其他人可以通过首页的礼物入口领取</p>`);
+shareButton.addEventListener('click',async()=>{
+  const entry=viewed?.card;
+  if(!entry?.bgmId || !save.keys.includes(entry.id) || isGifted(entry.id) || shareButton.disabled)return;
+  const code=giftCodeFor(entry);
+  sharePicture=null;
+  openDialog('分享角色卡',`<div class="gift-art-box" id="giftArtBox" aria-busy="true"><span role="status">正在生成分享图…</span></div>
+    <p class="share-code">${code}</p><div class="share-actions"><button type="button" class="claim" data-share="save" disabled>保存图片</button><button type="button" class="claim" data-share="copy" data-code="${code}">复制礼物码</button></div>
+    <p class="share-note">把图片或礼物码发给朋友，对方可以在「礼物」中领取，你仍保留这张卡。</p>`);
   trophyBump('shares');
+  const box=byId('giftArtBox'),download=dialog.querySelector('[data-share="save"]');
+  try {
+    const picture=await giftPicture(entry,worksById.get(entry.works[0]).short,code);
+    const image=new Image();
+    image.className='share-picture';image.alt=entry.name+'的分享图';
+    image.src=picture.toDataURL('image/png');
+    await image.decode();
+    if(!box.isConnected||!dialog.open)return;
+    box.replaceChildren(image);sharePicture=picture;download.disabled=false;
+  } catch {
+    if(box.isConnected)box.textContent='分享图未能载入，可以复制下方礼物码。';
+  } finally {box.setAttribute('aria-busy','false');}
 });
 async function copyText(text){
   try{await navigator.clipboard.writeText(text);return true;}catch{}
@@ -5628,17 +5562,19 @@ try{window.claude?.use?.('downloads').then(d=>{hostDownloads=d;},()=>{});}catch{
 function savePicture(canvas,button){
   const failed=()=>{domI18n.text(button,'长按图片保存');};
   canvas.toBlob(async blob=>{
+    if(!blob){failed();return;}
     if(hostDownloads){
       for(const data of [blob,canvas.toDataURL('image/png')]){try{await hostDownloads.save({filename:'card.png',data});return;}catch(e){if(/declin|cancel|abort/i.test(String(e?.code??e?.name??e?.message)))return;}}
     }
-    const file=new File([blob],'card.png',{type:'image/png'});
-    try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return;}}catch(e){if(e?.name==='AbortError')return;}
+    try{
+      const file=new File([blob],'角色赠礼.png',{type:'image/png'});
+      if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return;}
+    }catch(e){if(e?.name==='AbortError')return;}
     if(hostDownloads||window.self!==window.top){failed();return;} // a sandboxed frame silently drops plain downloads
     try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='card.png';dialog.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}catch{failed();}
   },'image/png');
 }
 // ---- gift ----
-const GIFT_DAILY_LIMIT=3;
 for(const [locale,[quota,limit]] of Object.entries({
   en:['Gifts claimed today: $1 / $2','Daily gift limit reached'],
   ja:['今日受け取ったギフト：$1 / $2','今日のギフト受け取り上限に達しました'],
@@ -5659,58 +5595,72 @@ for(const [locale,[quota,limit]] of Object.entries({
   I18N[locale].pats.giftQuota=quota;
   I18N[locale].words['今日礼物已领完']=limit;
 }
-const giftToday=()=>{const day=dayKey();if(save.giftDay?.day!==day)save.giftDay={day,count:0};return save.giftDay;};
-const giftQuota=today=>`今日已领取 ${Math.min(today.count,GIFT_DAILY_LIMIT)} / ${GIFT_DAILY_LIMIT} 份礼物`;
+const giftQuota=()=>`今日已领取 ${receivedToday(save,dayKey())} / ${giftDailyLimit} 份礼物`;
 let giftPending=null;
 function openGift(){
+  if(!pilotMode || save.level.lv<giftUnlockLevel)return;
   giftPending=null;
-  openDialog('礼物',`<p class="gift-lead">领取其他人分享给你的卡！</p><textarea class="gift-input" id="giftInput" rows="2" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="粘贴代码"></textarea><div class="share-actions"><button type="button" class="claim" data-gift="photo">从相册导入</button><button type="button" class="claim" data-gift="claim">领取</button></div><p class="gift-quota" id="giftQuota">${giftQuota(giftToday())}</p><p class="gift-message" id="giftMessage" role="status"></p><input type="file" id="giftFile" accept="image/*" hidden>`);
+  openDialog('礼物',`<label class="gift-lead" for="giftInput">粘贴朋友分享的礼物码，或从相册导入分享图。</label>
+    <textarea class="gift-input" id="giftInput" rows="2" maxlength="150" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ACG1-…"></textarea>
+    <div class="share-actions"><button type="button" class="archive-action" data-gift="photo">从相册导入</button><button type="button" class="claim" data-gift="claim">查看礼物</button></div>
+    <p class="gift-quota" id="giftQuota">${giftQuota()}</p><p class="gift-message" id="giftMessage" role="status"></p>
+    <button type="button" class="gift-to-binder" data-gift="binder">去图鉴选卡赠送 →</button><input type="file" id="giftFile" accept="image/*" hidden>`);
 }
 function redeemGift(text){
-  const say=t=>{domI18n.text(byId('giftMessage'),t);};
-  const today=giftToday();
-  domI18n.text(byId('giftQuota'),giftQuota(today));
-  if(today.count>=GIFT_DAILY_LIMIT){say('今日礼物已领完');return;}
-  const card=giftSeal.decode(text);
-  let identity=null;try{identity=card&&identityOf(card.id);}catch{}
-  if(!identity||card.age>identity.maxAge){say('无法识别');return;}
-  const key=card.id+':'+card.age;
-  if(save.keys.includes(key)){say('已拥有这张卡');return;}
-  const person=applyWish(loadPerson(key),card.wish);
-  giftPending={key,wish:card.wish,code:giftSeal.encode(card.id,card.age,card.wish)};
+  const entry=findGift(text),issue=giftRefusal(save,entry,dayKey());
+  byId('giftQuota').textContent=giftQuota();
+  if(issue){byId('giftMessage').textContent=issue;return;}
+  giftPending=entry;
   sfx('flip');
-  openDialog('礼物',`<img class="share-picture" alt="" src="${giftPicture(person,giftPending.code).toDataURL('image/png')}"><div class="share-actions"><button type="button" class="claim" data-gift="confirm">确认领取</button></div><p class="gift-quota">${giftQuota(today)}</p><p class="gift-message" id="giftMessage" role="status"></p>`);
+  openDialog('确认礼物',`<img class="gift-preview" alt="${safe(entry.name)}的卡片正面" src="${safe(pilotPrint(entry.id,'front',entry.printRevision))}"><p class="gift-card-name"><b>${safe(entry.name)}</b><br>${safe(worksById.get(entry.works[0]).short)} · ${entry.rarity}</p>
+    <button type="button" class="claim gift-confirm" data-gift="confirm">确认领取</button><p class="gift-quota">${giftQuota()}</p><p class="gift-message" id="giftMessage" role="status"></p>`,openGift);
 }
-function confirmGift(button){
-  const pending=giftPending;if(!pending||button.disabled)return;
-  const today=giftToday();
+async function confirmGift(button){
+  const entry=giftPending;
+  if(!entry || button.disabled)return;
   button.disabled=true;
-  if(today.count>=GIFT_DAILY_LIMIT){domI18n.text(byId('giftMessage'),'今日礼物已领完');return;}
-  giftPending=null;
-  const {key,wish}=pending;
-  if(save.keys.includes(key)){domI18n.text(byId('giftMessage'),'已拥有这张卡');return;}
-  const base=loadPerson(key),person=applyWish(base,wish);
-  save.keys.push(key);
-  if(wish&&wish!==base.wishId)save.cardWishes[key]=wish;
-  (save.gifted??=[]).push(key);
-  today.count++;save.trophy.n.gifts=(save.trophy.n.gifts??0)+1;addCharge([person.tier]);
-  storeSave();counters();
-  dialog.close();
-  // the card arrives with the same rarity ceremony as a pack, minus the tearing; its exp flies in once the player is home
-  revealQueue=[];renderPerson(loadCollectedPerson(key),'gift',true);
+  const commit=()=>{
+    if(!dialog.open || !button.isConnected || giftPending!==entry)return;
+    const day=dayKey(),issue=giftRefusal(save,entry,day);
+    if(issue){byId('giftMessage').textContent=issue;return;}
+    const tier=cardPerson(entry).tier;
+    const next={...save,keys:[...save.keys,entry.id],gifted:[...save.gifted,entry.id],
+      giftDay:{day,count:receivedToday(save,day)+1},
+      level:{...save.level,tints:[...save.level.tints]},
+      trophy:{...save.trophy,n:{...save.trophy.n,gifts:(save.trophy.n.gifts??0)+1}}};
+    gainExp(tier,next);
+    saveStorage.write(next);
+    save=next;storageIssue=false;giftPending=null;
+    chargeQueue.push(chargeItem(tier,'pack'));
+    counters();dialog.close();revealQueue=[];renderPerson(loadCollectedPerson(entry.id),'gift',true);
+    if(motion.matches)checkTrophies();
+  };
+  try {
+    if(navigator.locks)await navigator.locks.request(STORE+'-gift',commit);
+    else commit();
+  } catch(error) {
+    if(!button.isConnected)return;
+    if(error.name==='InvalidStateError'){
+      byId('giftMessage').innerHTML='存档已在其他页面更新。<button type="button" data-gift="reload">刷新存档</button>';
+    }else{
+      byId('giftMessage').textContent='礼物未保存，请重试。';
+      button.disabled=false;
+    }
+  }
 }
-byId('giftButton').addEventListener('click',()=>{sfx('nav');openGift();});
+byId('giftButton').addEventListener('click',()=>{if(!navigationLocked()){sfx('nav');openGift();}});
 dialog.addEventListener('click',event=>{
   const share=event.target.closest('[data-share]'),gift=event.target.closest('[data-gift]');
   if(share?.dataset.share==='copy')copyText(share.dataset.code).then(ok=>{domI18n.text(share,ok?'已复制':'复制失败');});
   if(share?.dataset.share==='save'&&sharePicture)savePicture(sharePicture,share);
   if(gift?.dataset.gift==='claim')redeemGift(byId('giftInput').value);
   if(gift?.dataset.gift==='photo'){
-    const today=giftToday();
-    domI18n.text(byId('giftQuota'),giftQuota(today));
-    if(today.count>=GIFT_DAILY_LIMIT){domI18n.text(byId('giftMessage'),'今日礼物已领完');return;}
+    byId('giftQuota').textContent=giftQuota();
+    if(receivedToday(save,dayKey())>=giftDailyLimit){byId('giftMessage').textContent='今日礼物已领完';return;}
     byId('giftFile').click();
   }
+  if(gift?.dataset.gift==='binder'){dialog.close();showWorks=false;binderFilter=false;binderPage=0;showBinder();}
+  if(gift?.dataset.gift==='reload')location.reload();
   if(gift?.dataset.gift==='confirm')confirmGift(gift);
 });
 dialog.addEventListener('change',event=>{
@@ -5722,7 +5672,8 @@ dialog.addEventListener('change',event=>{
   image.onload=()=>{
     URL.revokeObjectURL(url);
     if(!active())return;
-    const code=readGiftPicture(image);
+    let code;
+    try { code=readGiftPicture(image,findGift); } catch {}
     if(code)redeemGift(code);else domI18n.text(byId('giftMessage'),'无法识别');
   };
   image.onerror=()=>{URL.revokeObjectURL(url);if(active())domI18n.text(byId('giftMessage'),'无法识别');};
@@ -5747,6 +5698,7 @@ const paintCell=(cell,tier)=>{cell.classList.toggle('ur',tier===4);cell.style.ba
 // the market opens at level 2 and gifts at level 3
 function renderDock(){
   let changed=!renderDock.ready;
+  byId('giftButton').hidden=!(pilotMode && levelShown.lv>=giftUnlockLevel);
   const marketButton=byId('marketButton'), marketAvailable=levelShown.lv>=2;
   if (marketButton.hidden===marketAvailable) {
     changed=true;
@@ -5763,9 +5715,9 @@ function renderLevel(){
   [...levelBar.children].forEach((cell,i)=>{const on=i<levelShown.charge;cell.classList.toggle('on',on);if(!cellTimers.has(cell)){cell.classList.remove('tint');if(on)paintCell(cell,levelShown.tints[i]??0);else{cell.style.background='';cell.classList.remove('ur');}}});
 }
 // the save moves at once; the bar on screen catches up when the player is home
-function gainExp(tier){
-  const L=save.level;L.tints??=[];
-  const up=()=>{L.charge=0;L.lv++;L.tints=[];save.chests=(save.chests??0)+1;}; // every level drops a chest
+function gainExp(tier,state=save){
+  const L=state.level;L.tints??=[];
+  const up=()=>{L.charge=0;L.lv++;L.tints=[];state.chests=(state.chests??0)+1;}; // every level drops a chest
   for(let n=LEVEL_CHARGE[tier]??0;n>0;n--){if(L.charge>=LEVEL_CELLS)up();L.charge++;L.tints.push(tier);}
   if(L.charge>=LEVEL_CELLS)up();
 }
@@ -5901,7 +5853,7 @@ function playCharge(){
   if(batchOpening||screen==='result'&&resultSource==='batch')return;
   flushTrophyExp();
   if(chargeBusy||opening)return; // a pack being torn: the exp waits until the player is back home
-  if(!chargeQueue.length){if(levelFrom!==null&&levelDialog.hidden)levelUpDialog();return;} // a level-up skipped while opening fast is settled once the player is home
+  if(!chargeQueue.length){if((levelFrom!==null||deferredLevelFrom!==null)&&levelDialog.hidden)levelUpDialog();return;}
   levelFrom??=levelShown.lv;
   const settle=()=>{shownFromSave();renderLevel();checkTrophies();};
   if(motion.matches||screen!=='home'){chargeQueue=[];settle();levelUpDialog();return;}
@@ -5994,10 +5946,15 @@ function oddsPct(weights,i){
   return p>0&&rounded==='0.0000'?'&lt;0.0001%':rounded+'%';
 }
 // the level-up window: where the player was, where they are, and what each rarity's odds became
-let levelFrom=null,levelSoon=null,levelDialogFrom=null,levelDialogTo=null;
+let levelFrom=null,levelSoon=null,levelDialogFrom=null,levelDialogTo=null,deferredLevelFrom=null;
 const levelDialog=byId('levelDialog');
 function levelUpDialog(){
+  if(dialog.open){
+    if(levelFrom!==null)deferredLevelFrom=Math.min(deferredLevelFrom??levelFrom,levelFrom);
+    return;
+  }
   if(screen!=='home'||opening||grip){blockForLevel(false);return;} // shown the next time the player is home
+  if(deferredLevelFrom!==null){levelFrom=Math.min(levelFrom??deferredLevelFrom,deferredLevelFrom);deferredLevelFrom=null;}
   const open=!levelDialog.hidden&&levelDialogFrom!==null,from=open?levelDialogFrom:levelFrom,to=levelShown.lv;levelFrom=null;
   if(from===null||to<=from){if(!open)blockForLevel(false);return;}
   if(open&&to===levelDialogTo)return; // already showing this
@@ -6010,6 +5967,7 @@ function levelUpDialog(){
   if(!open){levelDialog.hidden=false;void levelDialog.offsetWidth;levelDialog.classList.add('in');sfx('levelParty');}
   byId('levelDialogOk').focus({preventScroll:true});
 }
+dialog.addEventListener('close',()=>{if(deferredLevelFrom!==null)levelUpDialog();});
 levelDialog.addEventListener('click',event=>{
   if(!event.target.closest('#levelDialogOk')&&event.target.closest('#levelDialogBody'))return;
   sfx('nav');levelDialogFrom=levelDialogTo=null;levelDialog.classList.remove('in');levelDialog.hidden=true;blockForLevel(false);

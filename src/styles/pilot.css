@@ -44,6 +44,18 @@ html.pilot-edition { background-color:var(--arc-paper); }
   height:46px; margin:0 2% 6px; gap:6px; z-index:2;
 }
 .result-card-actions { display:flex; align-items:center; gap:4px; margin-inline-start:auto; }
+.result-card-actions #shareButton svg { width:19px; height:19px; }
+.dialog-body .gift-lead { display:block; margin:0 0 10px; line-height:1.6; color:var(--arc-ink); }
+.dialog-body .share-actions > button { flex:1; margin:0; min-height:42px; }
+.dialog-body .gift-art-box { display:grid; place-items:center; width:min(100%,230px); aspect-ratio:720/990; margin:auto; border-radius:10px; color:var(--arc-ink-2); background:#f7f4ed; font-size:13px; }
+.dialog-body .gift-art-box .share-picture { width:100%; }
+.dialog-body .share-actions button:disabled { opacity:.55; }
+.dialog-body .gift-preview { display:block; width:min(56%,195px); height:auto; margin:0 auto; }
+.dialog-body .gift-card-name { text-align:center; line-height:1.6; margin:9px 0 15px; }
+.dialog-body .gift-card-name b { font-size:17px; }
+.dialog-body .gift-confirm { display:block; width:100%; min-height:42px; }
+.dialog-body .gift-to-binder { display:block; margin:12px auto 0; padding:7px 12px; border:0; background:transparent; color:#255e59; font:inherit; cursor:pointer; }
+.dialog-body .gift-message:empty { display:none; }
 .pilot-edition .result-bar .icon-button {
   width:44px; height:44px; border-radius:50%; box-shadow:none;
   background:transparent; color:var(--arc-ink-2); border-color:transparent;
