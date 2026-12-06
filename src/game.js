@@ -3,6 +3,7 @@ import { createPackRules, weighted } from './game/pack-rules.js';
 import { createDomTranslator } from './i18n/dom.js';
 import { pilotCards, pilotWorks } from './data/pilot.js';
 import { mountPilot, pilotFaces, decoratePilotCard, pilotThumbnail } from './game/pilot-ui.js';
+import { paintPilotCover } from './game/pilot-cover.js';
 import { createCatalog, cardPerson, duplicateShards } from './game/neptunia-catalog.js';
 import { createGameAudio } from './game/audio.js';
 import { LEVEL_CELLS, LEVEL_CHARGE, LEVEL_REFERENCE } from './game/level-rules.js';
@@ -2656,9 +2657,14 @@ function paintEmblem(ctx, x, y, size, color) {
 function paintLabel(canvas, back, flatGlobe, packKey = pack3d.packKey) {
   const ctx = canvas.getContext('2d'), scale = canvas.width / 104;
   const {kind, name, foil} = packLook(packKey);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  if (kind.pilot) {
+    paintPilotCover(ctx, kind.id, kind.name, packCards(packKey), back);
+    if (!back) paintTierRow(ctx, 52, 125, packTiers(packKey), .88);
+    return;
+  }
   const colors = {vii: ['#32243f', '#944f87'], reverse: ['#273264', '#7763c0'], svs: ['#3e2858', '#9275be']};
   const [dark, light] = colors[name] ?? ['#2e1d50', '#7660ad'];
-  ctx.setTransform(scale, 0, 0, scale, 0, 0);
   if (foil) paintFoil(ctx, 104, 150, foil, back ? 11 : 7);
   else paintGround(ctx, 104, 150, light, dark);
   const ink = foil ? FOILS[foil][1] : '#f7f0ff';
@@ -2671,10 +2677,10 @@ function paintLabel(canvas, back, flatGlobe, packKey = pack3d.packKey) {
     }
   }
   ctx.fillStyle = ink; ctx.textAlign = 'center';
-  ctx.font = '650 5px system-ui,sans-serif'; ctx.fillText(kind.pilot?'A C G N':'G A M I N D U S T R I', 52, 28);
+  ctx.font = '650 5px system-ui,sans-serif'; ctx.fillText('G A M I N D U S T R I', 52, 28);
   paintEmblem(ctx, 52, back ? 64 : 61, back ? 14 : 23, ink);
   ctx.fillStyle = ink; ctx.font = '750 9px system-ui,sans-serif';
-  ctx.fillText(back ? (kind.pilot?'跨作品 · 角色收藏卡':'海王星 · 次元图鉴') : kind.name, 52, 102, 85);
+  ctx.fillText(back ? '海王星 · 次元图鉴' : kind.name, 52, 102, 85);
   ctx.font = '600 6px system-ui,sans-serif';
   ctx.fillText(packCards(packKey) + ' 张', 52, 114);
   if (!back) paintTierRow(ctx, 52, 124, packTiers(packKey), .88);
@@ -3907,7 +3913,7 @@ function ceremony(person,cue=null){
   const present=()=>{
     cardStage.classList.remove('stack-pending');
     cardStage.classList.add('lit');
-    card.classList.remove('hold');
+    presentResultCard();
     card.classList.add('reveal-'+tier);
   };
   const big=Math.max(innerWidth,innerHeight);
@@ -4209,6 +4215,20 @@ function characterImage(entry) {
   if(entry.bgmId)return pilotThumbnail(entry);
   return `<img src="${portraitUrl(entry.id)}" alt="${safe(entry.name)}" decoding="async">`;
 }
+// Keep the print and its controls together, including a first visit with a cold image cache.
+function presentResultCard(){
+  const front=card.querySelector('.pc-front img');
+  const present=()=>{
+    if(screen!=='result'||(front&&!card.contains(front)))return;
+    card.classList.remove('hold');
+    views.result.removeAttribute('data-awaiting-card');
+    if(front&&!batchOpening&&!dialog.open)card.focus({preventScroll:true});
+  };
+  if(front&&!front.complete){
+    front.addEventListener('load',present,{once:true});
+    front.addEventListener('error',present,{once:true});
+  }else present();
+}
 function renderPerson(p,source,animate=false,cue=null){
   viewed=p;resultSource=source;
   {const owner=save.pastLives?.[personKey(p)],line=byId('pastLine');line.hidden=!owner;domI18n.text(line,owner?owner+'的前世是：':'');}
@@ -4218,9 +4238,13 @@ function renderPerson(p,source,animate=false,cue=null){
   const entry = p.card, character = cardsById.get(entry.characterId);
   const grade=RARITIES[p.tier].key;
   cardStage.className='card-stage '+grade+(reveal?'':' lit')+(quick?' batch-rarity':'');
-  card.className=`card rarity-frame ${grade}${reveal?' hold':''}${quick?' batch-flip':''}`;
+  card.className=`card rarity-frame ${grade}${reveal||entry.bgmId?' hold':''}${quick?' batch-flip':''}`;
   renderCardStack(source==='home'&&revealTotal>1?revealTotal:0,reveal);
-  byId('pilotResultTools').hidden=!entry.bgmId || batchOpening;
+  views.result.toggleAttribute('data-awaiting-card',Boolean(entry.bgmId));
+  if(entry.bgmId&&source==='binder')cardStage.dataset.binderTier=grade;
+  else delete cardStage.dataset.binderTier;
+  byId('pilotSource').hidden=!(entry.bgmId&&source==='binder');
+  byId('pilotCardNote').hidden=!entry.bgmId || batchOpening;
   if(entry.bgmId){
     card.innerHTML=pilotFaces(entry);
     decoratePilotCard(card,entry);
@@ -4247,7 +4271,8 @@ function renderPerson(p,source,animate=false,cue=null){
   byId('shareRow').hidden=true;
   favoriteState();counters();show('result');
   fitCardText();
-  if(!batchOpening)(entry.bgmId?card:byId('personName')).focus({preventScroll:true});
+  if(entry.bgmId&&!reveal)presentResultCard();
+  if(!entry.bgmId&&!batchOpening)byId('personName').focus({preventScroll:true});
   setupTwinkles();
   ctaRow.classList.toggle('waiting',reveal);
   if(reveal)ceremony(p,cue);
@@ -4910,7 +4935,7 @@ function renderCardStack(total,faceDown=false){
 
 function canAdvanceResult(){
   return screen==='result'&&resultSource!=='binder'&&!batchOpening&&!dialog.open&&
-    !ctaRow.classList.contains('waiting')&&!cardStage.classList.contains('advancing');
+    !views.result.hasAttribute('data-awaiting-card')&&!ctaRow.classList.contains('waiting')&&!cardStage.classList.contains('advancing');
 }
 function resetCardSwipe(settle=false){
   card.classList.toggle('swipe-reset',settle);
@@ -5371,7 +5396,7 @@ syncCurrentPack();updateMarketDot();
 if(pilotMode){
   mountPilot({
     openDialog, closeDialog:()=>dialog.close(), packKind, eligibleWeights,
-    inResult:()=>viewed?.card,
+    binderCard:()=>screen==='result'&&resultSource==='binder'?viewed?.card:null,
     selectPack(key){
       if(opening || grip || swapping || chestBusy || !validPackKey(key) || !eligibleWeights(key).some(Boolean))return false;
       if(pending && save.currentPack!==key)parkPending();

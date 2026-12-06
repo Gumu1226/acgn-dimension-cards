@@ -23,7 +23,7 @@ export function pilotPackKinds() {
   function add(id, name, firstTier, size, shelf, scope) {
     const weights = perCard.map((value, tier) =>
       tier >= firstTier && (id !== 'acgnSSR' || tier === 3) ? value : 0);
-    kinds[id] = { name, weights, size, shelf, pilot: true, medium: scope.medium, work: scope.work };
+    kinds[id] = { id, name, weights, size, shelf, pilot: true, medium: scope.medium, work: scope.work };
   }
   for (const [id, name, first, size, shelf] of full) add(id, name, first, size, shelf, pilotScopes[0]);
   for (const scope of pilotScopes.slice(1)) {

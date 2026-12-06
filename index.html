@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#07070d">
+<meta name="theme-color" content="#f4f1f8">
 <meta name="description" content="拆开卡包，按游戏作品收集海王星角色与女神形态。">
 <link rel="icon" href="data:,">
 <title>海王星 · 次元图鉴</title>
@@ -82,10 +82,21 @@
     <div class="tray-wrap" id="trayWrap" hidden><div class="tray-shell"><div class="tray" id="tray" role="list" aria-label="我的卡包"></div></div></div>
   </section>
   <section class="result" id="resultView" hidden aria-label="角色卡">
-    <div class="result-bar"><button class="back" id="resultBack"><span data-icon="back"></span><span id="resultBackLabel">返回开包</span></button><button type="button" class="base-batch batch-stop" id="batchStopButton" hidden></button><span class="result-progress" id="resultProgress" hidden></span><button class="icon-button favorite" id="favoriteButton" data-icon="heart" aria-label="收藏档案" aria-pressed="false"></button></div>
+    <div class="result-bar">
+      <button class="back" id="resultBack"><span data-icon="back"></span><span id="resultBackLabel">返回开包</span></button>
+      <button type="button" class="base-batch batch-stop" id="batchStopButton" hidden></button>
+      <span class="result-progress" id="resultProgress" hidden></span>
+      <div class="result-card-actions">
+        <button type="button" id="pilotSource" class="icon-button" data-icon="book" aria-label="查看角色资料与出处" title="资料与出处" aria-haspopup="dialog" hidden></button>
+        <button class="icon-button favorite" id="favoriteButton" data-icon="heart" aria-label="收藏档案" aria-pressed="false"></button>
+      </div>
+    </div>
     <p class="past-line" id="pastLine" hidden></p>
     <div class="card-stage" id="cardStage"><div class="pool" aria-hidden="true"><i></i><i></i><i></i></div><div class="aura" aria-hidden="true"></div><div class="card-stack" id="cardStack" aria-hidden="true"></div><article class="card" id="personCard"></article></div>
-    <div id="pilotResultTools" class="pc-actions" hidden><button type="button" id="pilotFlip">翻面</button><button type="button" id="pilotSource">资料与出处</button><span id="pilotDuplicate" role="status"></span></div>
+    <div id="pilotCardNote" class="pc-card-note" hidden>
+      <p class="pc-flip-hint"><span>左右滑动或轻点卡片翻面</span><span class="pc-source-hint">左右滑动回到正面 · 点右上角书册查看出处</span></p>
+      <span id="pilotDuplicate" role="status"></span>
+    </div>
     <div class="share-row" id="shareRow" hidden><button type="button" class="share-button" id="shareButton"></button></div>
     <div class="cta-row"><button class="primary" id="againButton"><span class="lead" data-icon="star"></span><span id="againLabel">下一包</span><span class="again-dots" id="againDots" aria-hidden="true"></span><span class="arrow" data-icon="arrow"></span></button></div>
   </section>

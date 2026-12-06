@@ -35,19 +35,22 @@ export function bindPilotFlips(container) {
   let down=null, swipeClick=false;
   container.addEventListener('pointerdown',event=>{
     const node=event.target.closest('.pilot-card');
-    down=node && event.isPrimary ? {node,x:event.clientX,y:event.clientY} : null;
+    if(!node||!event.isPrimary||event.button!==0)return;
+    down={node,id:event.pointerId,x:event.clientX,y:event.clientY};
+    node.setPointerCapture(event.pointerId);
     swipeClick=false;
   });
   container.addEventListener('pointerup',event=>{
-    if(!down)return;
+    if(down?.id!==event.pointerId)return;
     const {node,x,y}=down;down=null;
     const dx=Math.abs(event.clientX-x),dy=Math.abs(event.clientY-y);
-    if(dx>40 && dx>dy*1.2){flipPilotCard(node);swipeClick=true;}
+    swipeClick=Math.max(dx,dy)>12;
+    if(dx>40 && dx>dy*1.2)flipPilotCard(node);
   });
-  container.addEventListener('pointercancel',()=>{down=null;});
+  container.addEventListener('pointercancel',event=>{if(down?.id===event.pointerId)down=null;});
   container.addEventListener('click',event=>{
     const node=event.target.closest('.pilot-card');
-    if(node && !swipeClick)flipPilotCard(node);
+    if(node && (!event.detail||!swipeClick))flipPilotCard(node);
     swipeClick=false;
   });
   container.addEventListener('keydown',event=>{
@@ -70,7 +73,7 @@ export function pilotSources(card) {
     ${urlLink(art.dateSource,'发表记录')} · ${urlLink(art.page,'取图出处')} · ${urlLink(art.original,'完整原图')}</p><p>成卡版式 v1.4。原图 ${art.size.join(' × ')}，取景［${art.crop.join('，')}］。</p></div>`;
 }
 
-export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights, selectPack, inResult }) {
+export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights, selectPack, binderCard }) {
   const sheet=document.getElementById('dialogBody');
   let scope=pilotScopes[0], preview=0;
   function drawMenu() {
@@ -88,13 +91,16 @@ export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights,
   function showPreview(i) {
     preview=i;const c=pilotCards[i];
     openDialog('样卡预览',`<div id="pilotPreviewCard" class="pc-preview">${pilotFaces(c)}</div>
-      <div class="pc-actions"><button data-pilot-prev>上一张</button><button data-pilot-flip>翻面</button><button data-pilot-next>下一张</button><button data-pilot-source>资料与出处</button><button data-pilot-gallery>全部样卡</button></div>`,gallery);
+      <p class="pc-flip-hint">左右滑动或轻点卡片翻面</p>
+      <div class="pc-actions"><button data-pilot-prev>上一张</button><button data-pilot-next>下一张</button><button data-pilot-gallery>全部样卡</button></div>`,gallery);
     decoratePilotCard(document.getElementById('pilotPreviewCard'),c);
   }
   document.getElementById('pilotPacks').addEventListener('click',drawMenu);
   document.getElementById('pilotGallery').addEventListener('click',gallery);
-  document.getElementById('pilotFlip').addEventListener('click',()=>flipPilotCard(document.getElementById('personCard')));
-  document.getElementById('pilotSource').addEventListener('click',()=>{const c=inResult();if(c)openDialog('资料与出处',pilotSources(c));});
+  document.getElementById('pilotSource').addEventListener('click',()=>{
+    const entry=binderCard();
+    if(entry)openDialog('资料与出处',pilotSources(entry));
+  });
   sheet.addEventListener('click',e=>{
     const button=e.target.closest('button');if(!button)return;
     if(button.hasAttribute('data-pilot-scope')){scope=pilotScopes.find(s=>s.id===button.dataset.pilotScope);drawMenu();sheet.querySelector('[aria-pressed="true"]')?.focus();}
@@ -102,8 +108,6 @@ export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights,
     else if(button.hasAttribute('data-pilot-preview'))showPreview(Number(button.dataset.pilotPreview));
     else if(button.hasAttribute('data-pilot-prev'))showPreview((preview+pilotCards.length-1)%pilotCards.length);
     else if(button.hasAttribute('data-pilot-next'))showPreview((preview+1)%pilotCards.length);
-    else if(button.hasAttribute('data-pilot-flip'))flipPilotCard(document.getElementById('pilotPreviewCard'));
-    else if(button.hasAttribute('data-pilot-source'))openDialog('资料与出处',pilotSources(pilotCards[preview]),()=>showPreview(preview));
     else if(button.hasAttribute('data-pilot-gallery'))gallery();
   });
   bindPilotFlips(document.getElementById('personCard'));

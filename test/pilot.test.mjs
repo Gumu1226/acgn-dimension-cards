@@ -103,7 +103,9 @@ test('standalone pilot contains only pilot packs and cards', () => {
   assert.deepEqual(Object.keys(only.PACK_KINDS).sort(),Object.keys(pilotPackKinds()).sort());
   assert.deepEqual(only.eligibleWeights('acgn:1'),[10,7,8,8,4]);
   assert.equal(only.packKind('base:1'),only.PACK_KINDS.acgn);
+  assert.equal(only.packKind('base:1').id,'acgn');
   for (const id of Object.keys(only.PACK_KINDS)) {
+    assert.equal(only.packKind(id+':'+only.PACK_KINDS[id].size).id,id);
     const weights=only.eligibleWeights(id);
     if (weights.some(Boolean)) assert.ok(pilotCards.includes(only.drawCharacter(id,weights)));
   }
