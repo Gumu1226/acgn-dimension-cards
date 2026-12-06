@@ -19,7 +19,7 @@ def build():
     rules = (DESIGN / "五档初评规则.md").read_bytes()
     with (ROSTER / "首批500人六维评分名单.csv").open(encoding="utf-8-sig", newline="") as source:
         reader = csv.DictReader(source)
-        reference_fields = [key for key in reader.fieldnames if key not in AXES]
+        reference_fields = [key for key in reader.fieldnames if key not in (*AXES, "评分体系")]
         rows = list(reader)
 
     groups = {f"{n:02d}": [] for n in range(1, 11)}
