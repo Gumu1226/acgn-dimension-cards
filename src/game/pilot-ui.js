@@ -9,7 +9,7 @@ const decimal = value => Number(value).toFixed(2);
 const urlLink = (url, label) => `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>`;
 
 export function pilotThumbnail(entry) {
-  return `<img src="${escape(pilotThumbnailPath(entry.id, entry.printRevision))}" alt="${escape(entry.name+' · '+entry.rarity+' 正面')}" decoding="async" loading="lazy">`;
+  return `<img class="pc-print-thumb" src="${escape(pilotThumbnailPath(entry.id, entry.printRevision))}" alt="${escape(entry.name+' · '+entry.rarity+' 正面')}" decoding="async" loading="lazy">`;
 }
 
 export function pilotFaces(card) {

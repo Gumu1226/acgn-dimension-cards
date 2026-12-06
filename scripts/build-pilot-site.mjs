@@ -25,7 +25,7 @@ try {
   if (webp) {
     execFileSync(process.env.PILOT_IMAGE_PYTHON || 'python3',
       [join(projectRoot, 'scripts/prepare-pilot-display.py'), join(staging, 'assets/card-prints')],
-      {input:pilotCards.map(c=>c.id).join('\n'),stdio:['pipe','inherit','inherit']});
+      {input:pilotCards.map(card=>[card.id,card.rarity].join('\t')).join('\n'),stdio:['pipe','inherit','inherit']});
     const art='src/data/pilot-art.js';
     files.set(art,Buffer.from(files.get(art).toString().replace('const hostedPrints = false;', 'const hostedPrints = true;')));
   }

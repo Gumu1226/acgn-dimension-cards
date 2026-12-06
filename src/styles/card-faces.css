@@ -134,7 +134,10 @@
 }
 .pc-next-print .pc-back img { visibility:hidden; }
 @media (prefers-reduced-motion:reduce) { .pc-turner,.pc-turner .face.pc-front { transition:none; } }
-.pilot-card[data-tier] .face.ready-print { background:none; padding:0; border-radius:0; box-shadow:none; }
+.pilot-card[data-tier] .face.ready-print { background:none; padding:0; box-shadow:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .card.batch-flip:not(.hold) .pc-turner { animation:batch-flip .16s var(--ease); }
+}
 .pilot-card .ready-print .original-face { display:block; width:100%; height:100%; object-fit:contain; }
 .pilot-card .scene-window .window-art { max-width:none; max-height:none; }
 .pilot-card .art-field { overflow:hidden; }

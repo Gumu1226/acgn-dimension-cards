@@ -21,7 +21,8 @@
 .pc-gallery-pager { margin:.7rem 0; font-size:.88rem; }
 .pc-gallery-pager span { min-width:8em; text-align:center; }
 .pc-gallery button { background:#faf7ed; border:1px solid #d2c5a9; color:#263636; border-radius:4px; padding:.4rem; min-width:0; }
-.pc-gallery button>span { display:block; aspect-ratio:5/7; overflow:hidden; background:#e2dbc9; }
+.pc-gallery button>span { display:block; aspect-ratio:5/7; overflow:hidden; }
+.nep-thumb:has(.pc-print-thumb) { background:transparent; }
 .pc-gallery img,.nep-thumb img[src*="card-prints"] { display:block; height:100%; width:100%; object-fit:contain; }
 .pc-gallery b,.pc-gallery small { display:block; overflow-wrap:anywhere; margin-top:.25em; line-height:1.25; }
 .pc-gallery b { font-size:.86rem; }.pc-gallery small { font-size:.72rem; }

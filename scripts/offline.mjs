@@ -55,7 +55,7 @@ if (pilot) {
     if(webp) {
       execFileSync(process.env.PILOT_IMAGE_PYTHON || 'python3',
         [join(projectRoot,'scripts/prepare-pilot-display.py'),printDir],
-        {input:pilotCards.map(card=>card.id).join('\n'),stdio:['pipe','inherit','inherit']});
+        {input:pilotCards.map(card=>[card.id,card.rarity].join('\t')).join('\n'),stdio:['pipe','inherit','inherit']});
     }
     const temp=join(scratch,basename(output));
     const file=openSync(temp,'w');

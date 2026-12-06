@@ -3954,7 +3954,7 @@ function ceremony(person,cue=null){
   at(REVEAL_DONE[tier],()=>{ctaRow.classList.remove('waiting');if(resultSource!=='batch'&&!revealQueue.length)checkTrophies();});
   const present=()=>{
     cardStage.classList.add('lit');
-    presentResultCard();
+    presentResultCard(cue);
     card.classList.add('reveal-'+tier);
   };
   const big=Math.max(innerWidth,innerHeight);
@@ -4270,13 +4270,17 @@ function characterImage(entry) {
   return `<img src="${portraitUrl(entry.id)}" alt="${safe(entry.name)}" decoding="async">`;
 }
 // Keep the print and its controls together, including a first visit with a cold image cache.
-function presentResultCard(){
+function presentResultCard(cue=null){
   const front=card.querySelector('.pc-front img');
   const current=()=>screen==='result'&&(!front||card.contains(front));
   const showControls=()=>{
     if(!current())return;
     views.result.removeAttribute('data-awaiting-card');
     if(front&&!batchOpening&&!dialog.open)card.focus({preventScroll:true});
+    if(cue&&cue===batchCue){
+      cue.visibleSince=performance.now();
+      scheduleBatchAdvance(cue);
+    }
   };
   const present=()=>{
     if(!current())return;
@@ -4341,7 +4345,7 @@ function renderPerson(p,source,animate=false,cue=null){
   byId('shareButton').hidden=!(pilotMode && entry.bgmId && !batch && save.keys.includes(entry.id) && !isGifted(entry.id));
   favoriteState();counters();show('result');
   fitCardText();
-  if(entry.bgmId&&!reveal)presentResultCard();
+  if(!reveal&&(entry.bgmId||cue))presentResultCard(cue);
   if(!entry.bgmId&&!batchOpening)byId('personName').focus({preventScroll:true});
   setupTwinkles();
   ctaRow.classList.toggle('waiting',reveal);
@@ -4350,7 +4354,7 @@ function renderPerson(p,source,animate=false,cue=null){
     if(quick)batchRarityParticles(p.tier);
     sfx('reveal',p.tier,cue);
     waitForBatchCue(cue);
-    batchVisualFinished(cue,true);
+    batchVisualFinished(cue);
   }else if(quick)batchRarityParticles(p.tier);
   else if(source==='home'&&!revealQueue.length)checkTrophies();
 }
@@ -4707,7 +4711,10 @@ function collectPendingPack(batch=false){
   save.pending=null;
   const people=[person,...revealQueue],tiers=people.map(p=>p.tier);
   trophyOnPack(packKey,people);pityAfterPack(people);
-  if(batch){batchPacksLeft--;tiers.forEach(gainExp);}else addCharge(tiers);
+  if(batch){
+    batchPacksLeft--;
+    for(const tier of tiers)gainExp(tier);
+  }else addCharge(tiers);
   storeSave();counters();
   return person;
 }
@@ -4756,14 +4763,16 @@ function stopBatch(){
     ctaRow.classList.remove('waiting');
   }
 }
-function batchVisualFinished(cue,quick=false){
+function scheduleBatchAdvance(cue){
+  if(batchCue!==cue||!batchOpening||document.hidden||cue.waiting||!cue.visualFinished||cue.visibleSince==null)return;
+  // Even on a cold image load, give the player time to see the revealed card.
+  clearTimeout(batchTimer);
+  batchTimer=setTimeout(advanceBatch,Math.max(0,520-(performance.now()-cue.visibleSince)));
+}
+function batchVisualFinished(cue){
   if(batchCue!==cue||!batchOpening)return;
   cue.visualFinished=true;
-  cue.quick=quick;
-  if(!cue.waiting&&!document.hidden){
-    // Give a muted card time to read when there is no audio clock to follow.
-    batchTimer=setTimeout(advanceBatch,quick?520:0);
-  }
+  scheduleBatchAdvance(cue);
 }
 function waitForBatchCue(cue){
   if(batchCue!==cue||!batchOpening||!cue.finished||cue.context.state!=='running')return;
@@ -4777,14 +4786,14 @@ function waitForBatchCue(cue){
     if(document.hidden||context.state==='running')return;
     stopWatching();
     cue.waiting=false;
-    if(cue.visualFinished)batchVisualFinished(cue,cue.quick);
+    scheduleBatchAdvance(cue);
   };
   cue.unlisten=stopWatching;
   context.addEventListener('statechange',onState);
   cue.finished.then(()=>{
     if(batchCue!==cue||!cue.waiting)return;
     stopWatching();cue.waiting=false;
-    advanceBatch();
+    scheduleBatchAdvance(cue);
   });
 }
 function presentBatchCard(person){

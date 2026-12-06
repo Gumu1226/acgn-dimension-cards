@@ -35,7 +35,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 440, height: 600 }, deviceScaleFactor: 2.5, reducedMotion: 'reduce' });
   const origin = 'http://127.0.0.1:' + server.address().port;
   await page.route(origin + '/print-proof', route => route.fulfill({ contentType: 'text/html', body:
-    '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><link rel="stylesheet" href="/src/styles/card-faces.css"><style>body{margin:0;background:transparent}#print{width:400px;margin:12px}</style><div id="print" class="pilot-card"></div></html>' }));
+    '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><link rel="stylesheet" href="/src/styles/card-faces.css"><style>body{margin:0;background:transparent}#print{width:400px;margin:12px}#print .face{box-shadow:none}</style><div id="print" class="pilot-card"></div></html>' }));
   await page.goto(origin + '/print-proof');
   for (const card of selection) {
     const folder = join(root,card.id);
