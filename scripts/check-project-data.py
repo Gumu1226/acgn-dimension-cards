@@ -12,6 +12,7 @@ from pathlib import Path
 
 from rarity_review import check_rarity_review, report_review
 from rarity_workers import load_local_reviews, slot
+from support_candidates import reviewed_ids
 
 
 DATA = Path(__file__).resolve().parents[1] / "docs" / "project" / "data"
@@ -204,6 +205,9 @@ def main():
     person_ids = unique_ids(people, "编号")
     support_ids = unique_ids(tables["support-candidates.csv"], "人物编号")
     check(person_ids.isdisjoint(support_ids), "已选人物与待核配角编号重叠")
+    reviewed_support = reviewed_ids(DESIGN / "配角入池评审")
+    support_overlap = support_ids.intersection(reviewed_support)
+    check(not support_overlap, f"{len(support_overlap)} 个已审配角仍在待审表，请先同步配角候选")
     for table, column, summary_key in [
         (works, "媒介", "works_by_medium"),
         (works, "入选方式", "works_by_admission"),
