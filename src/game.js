@@ -1,5 +1,6 @@
 import { portraitUrl, pilotOnly, cards as legacyCards, works as legacyWorks, groupNames as legacyGroups } from './data/edition.js';
 import { createPackRules, weighted } from './game/pack-rules.js';
+import { createPilotMarket, exchangeDay, exchangeResetsAt, marketTierWeights } from './game/pilot-market.js';
 import { createDomTranslator } from './i18n/dom.js';
 import { pilotCards, pilotWorks } from './data/pilot.js';
 import { pilotScores } from './data/pilot-scores.js';
@@ -3492,6 +3493,8 @@ function validPackKey(key){
   return extra === undefined && ['1','3','5','10'].includes(cards);
 }
 const BASIC_PACK=pilotMode?'acgn:1':'base:1',BASE_START=10;
+const pilotMarket=pilotMode?createPilotMarket(PACK_KINDS,id=>eligibleWeights(id).some(Boolean)):null;
+const shelfSize=pilotMarket?.shelfSize??6;
 // a pity that was never saved belongs to a player who started before it existed: off
 const readPity=(p,cap,keys)=>p&&typeof p==='object'&&!p.off?{off:false,boost:Math.max(0,Math.min(cap,Number(p.boost)||0))}:{off:p?true:keys.length>0,boost:0};
 function readUrPity(value,keys,gifted){
@@ -3513,7 +3516,13 @@ function normalizeSave(raw){
   if(raw.baseLimited!==true)packs[pilotOnly?BASIC_PACK:'base:1']=BASE_START;
   const currentPack=validPackKey(raw.currentPack)&&packs[raw.currentPack]?raw.currentPack:(Object.keys(packs)[0]??BASIC_PACK);
   const rm=raw.market,str=v=>typeof v==='string'?v.slice(0,24):'';
-  const market=rm&&Array.isArray(rm.offers)&&rm.offers.length===6&&rm.offers.every(validPackKey)?{slot:str(rm.slot),offers:rm.offers.slice(),claimed:Array.isArray(rm.claimed)?rm.claimed.filter(i=>Number.isInteger(i)&&i>=0&&i<6):[],goldClaimLevel:readGoldClaimLevel(rm),baseAt:Number.isFinite(rm.baseAt)?rm.baseAt:0}:null;
+  const validShelf=Array.isArray(rm?.offers)&&rm.offers.length===shelfSize&&rm.offers.every(validPackKey);
+  const market=rm&&typeof rm==='object'?{
+    slot:validShelf?str(rm.slot):'', offers:validShelf?rm.offers.slice():[],
+    claimed:validShelf&&Array.isArray(rm.claimed)?[...new Set(rm.claimed.filter(i=>Number.isInteger(i)&&i>=0&&i<shelfSize))]:[],
+    goldClaimLevel:readGoldClaimLevel(rm),baseAt:Number.isFinite(rm.baseAt)?rm.baseAt:0,
+    ...(pilotMarket?{exchange:pilotMarket.readExchange(rm.exchange)}:{})
+  }:null;
   const rt=raw.trophy,cnt=v=>Number.isSafeInteger(v)&&v>=0?v:0,cmap=(o,max)=>Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).filter(([k,v])=>k.length<12&&Number.isSafeInteger(v)&&v>=0&&v<max).slice(0,80));
   const trophy=rt&&typeof rt==='object'?{seen:cmap(rt.seen,20),n:rt.n&&typeof rt.n==='object'?cmap(rt.n,1e9):null,legacy:rt.n?undefined:{market:cnt(rt.market),gifts:cnt(rt.gifts),ads:cnt(rt.ads),streak:cnt(rt.streak)},kinds:Array.isArray(rt.kinds)?rt.kinds.filter(k=>typeof k==='string'&&!!PACK_KINDS[k]).slice(0,200):[],day:typeof rt.day==='string'?rt.day.slice(0,12):''}:null;
   const level=raw.level&&Number.isSafeInteger(raw.level.lv)&&raw.level.lv>=1&&Number.isInteger(raw.level.charge)&&raw.level.charge>=0&&raw.level.charge<10?{lv:raw.level.lv,charge:raw.level.charge,tints:Array.isArray(raw.level.tints)?raw.level.tints.slice(0,raw.level.charge).map(t=>Math.max(0,Math.min(4,t|0))):[]}:{lv:1,charge:0,tints:[]};
@@ -3541,11 +3550,12 @@ let save=saveStorage.load();
 storageIssue=saveStorage.blocked?'read':false;
 const isNamesakeCard=key=>owns(save.nameOverrides,key);
 const loadCollectedPerson=loadPerson;
-function storeSave(){
-  try{saveStorage.write(save);storageIssue=false;}
+function storeSave(next=save){
+  try{saveStorage.write(next);save=next;storageIssue=false;return true;}
   catch(error){
     storageIssue=saveStorage.blocked?'read':'write';
     if(error.name==='InvalidStateError')location.reload();
+    return false;
   }
 }
 save.level??={lv:1,charge:0};
@@ -5221,14 +5231,13 @@ const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padSta
 const SHELF_INTERVAL=15*60*1000;
 const shelfSlot=now=>Math.floor(now/SHELF_INTERVAL);
 const slotKey=now=>'15m#'+shelfSlot(now);
-const SHELF_WEIGHTS=[[30,'normal'],[12,'blue'],[6,'purple'],[2,'gold']];
 const shelfKinds=shelf=>Object.keys(PACK_KINDS).filter(k=>PACK_KINDS[k].shelf===shelf && (!pilotMode || (PACK_KINDS[k].pilot && eligibleWeights(k).some(Boolean))));
 const SHELF_TIER={normal:0,blue:1,purple:2,gold:3};
 const shelfOf=key=>packKind(key).shelf??'normal';
 function rollShelf(){
   const offers=[],used=new Set();
   for(let i=0;i<6;i++){
-    const cat=weighted(SHELF_WEIGHTS,Math.random);
+    const cat=weighted(marketTierWeights,Math.random);
     const pool=shelfKinds(cat),unused=pool.filter(k=>!used.has(k));
     // Reuse a kind once this tier has run out of distinct packs.
     const kind=pick(unused.length?unused:pool,Math.random);
@@ -5237,13 +5246,19 @@ function rollShelf(){
   }
   return offers;
 }
-function restock(market){
-  market.offers=rollShelf();market.claimed=[];
-}
 function marketState(now=Date.now()){
   const slot=slotKey(now);
   const m=save.market??={slot:'',offers:[],claimed:[],goldClaimLevel:0,baseAt:0};
-  if(m.slot!==slot||m.offers.length!==6){m.slot=slot;restock(m);storeSave();}
+  let changed=false;
+  if(m.slot!==slot||m.offers.length!==shelfSize){
+    m.offers=pilotMarket?pilotMarket.rollShelf(m.offers):rollShelf();
+    m.slot=slot;m.claimed=[];changed=true;
+  }
+  if(pilotMarket&&m.exchange?.day!==exchangeDay(now)){
+    m.exchange={day:exchangeDay(now),offers:pilotMarket.rollExchange(m.exchange?.offers)};
+    changed=true;
+  }
+  if(changed)storeSave();
   return m;
 }
 // Legacy saves claimed one gold pack per ten levels, so recover the last milestone earned.
@@ -5269,10 +5284,11 @@ setInterval(()=>{if(screen==='home')updateMarketDot();},60000);
 let marketTimer=0;
 function tickMarket(){
   const now=Date.now(),m=marketState(now);
-  if(byId('marketGrid').dataset.slot!==m.slot){renderMarket(m);return;}
+  if(byId('marketGrid').dataset.slot!==m.slot||(pilotMarket&&byId('nepExchange').dataset.day!==String(m.exchange.day))){renderMarket(m);return;}
   const shelfEnd=(shelfSlot(now)+1)*SHELF_INTERVAL;
   const pad=s=>[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,'0')).join(':');
   domI18n.html(byId('marketTimer'),`货架重置 <b>${pad(Math.ceil((shelfEnd-now)/1000))}</b>`);
+  if(pilotMarket)byId('exchangeTimer').textContent=pad(Math.ceil((exchangeResetsAt(now)-now)/1000));
   const left=baseLeft(m),box=byId('baseOffer');
   if(box&&box.classList.contains('taken')!==(left>0))renderBaseOffer();
   else if(left)domI18n.html(byId('baseTimer'),`重置 <b>${pad(Math.ceil(left/1000))}</b>`);
@@ -5288,25 +5304,48 @@ function renderBaseOffer(){
   domI18n.html(box,`<div class="offer-pack"><canvas data-mini="${BASE_GIFT}" aria-hidden="true"></canvas></div><div class="free-side"><div class="offer-name">${packKind(BASE_GIFT).name}<span> ×${BASE_GIFT_N}</span></div><p class="market-timer free-timer" id="baseTimer">${left?'':'&nbsp;'}</p><button type="button" class="claim" data-base ${left?'disabled':''}>${left?'已领取':FREE_CLAIM_LABEL}</button></div>`);
   mountMiniPack(box.querySelector('canvas'),BASE_GIFT,1.1,.05);
 }
-const shardOffers = new Map(pilotMode ? [['acgnRare:3',30],['acgnPremium:1',120]] : [['rare:3',30],['ascension:1',120]]);
-function renderExchange() {
-  domI18n.html(byId('nepExchange'), `<h3>星屑兑换</h3><p>持有 ${number(save.shards)} 星屑</p>` +
-    [...shardOffers].map(([key, cost]) =>
-      `<button type="button" data-exchange="${key}" ${save.shards < cost ? 'disabled' : ''}>
-        ${safe(packKind(key).name)} · ${packCards(key)} 张 / ${cost} 星屑</button>`).join(''));
+const legacyShardOffers=new Map([['rare:3',30],['ascension:1',120]]);
+const exchangePrice=key=>pilotMarket?pilotMarket.price(key):legacyShardOffers.get(key);
+function renderExchange(state,message='') {
+  const root=byId('nepExchange');
+  const keys=pilotMarket?state.exchange.offers:[...legacyShardOffers.keys()];
+  root.dataset.day=pilotMarket?String(state.exchange.day):'';
+  const clock=pilotMarket?'<span class="exchange-clock" title="每天北京时间 00:00 刷新">每日换新 <b id="exchangeTimer"></b></span>':'';
+  domI18n.html(root,`<div class="exchange-heading"><h3>星屑兑换</h3>${clock}</div>
+    <p class="exchange-balance">持有 <b>${number(save.shards)}</b> 星屑</p>
+    <div class="exchange-grid">${keys.map(key=>{
+      const kind=packKind(key),cost=exchangePrice(key);
+      return `<button type="button" class="exchange-offer" data-exchange="${key}" data-shelf="${kind.shelf}" aria-label="兑换${safe(kind.name)}，${packCards(key)} 张，${cost} 星屑" ${save.shards<cost?'disabled':''}>
+        <b>${safe(kind.name)}</b><span>${packCards(key)} 张</span><strong>${cost} 星屑</strong></button>`;
+    }).join('')}</div><p class="exchange-message" id="exchangeMessage" role="status">${safe(message)}</p>`);
 }
-byId('nepExchange').addEventListener('click', event => {
+byId('nepExchange').addEventListener('click', async event => {
   const button = event.target.closest('[data-exchange]');
-  if (!button) return;
-  const key = button.dataset.exchange, cost = shardOffers.get(key);
-  if (cost === undefined || save.shards < cost) return;
-  save.shards -= cost;
-  save.packs[key] = (save.packs[key] ?? 0) + 1;
-  if (!save.packs[save.currentPack]) save.currentPack = key;
-  storeSave(); renderExchange(); counters(); syncCurrentPack(); sfx('claim');
+  if (!button || button.disabled) return;
+  const redeem=()=>{
+    if (!button.isConnected || button.disabled || screen!=='market') return;
+    const state=marketState(), key=button.dataset.exchange, cost=exchangePrice(key);
+    if (pilotMarket && String(state.exchange.day)!==byId('nepExchange').dataset.day) {
+      renderMarket(state);
+      domI18n.text(byId('exchangeMessage'),'兑换已刷新，请重新选择。');
+      return;
+    }
+    if (cost===undefined || save.shards<cost || (pilotMarket&&!state.exchange.offers.includes(key))) return;
+    const packs={...save.packs,[key]:(save.packs[key]??0)+1};
+    const currentPack=packs[save.currentPack]?save.currentPack:key;
+    if (!storeSave({...save,shards:save.shards-cost,packs,currentPack})) {
+      domI18n.text(byId('exchangeMessage'),'保存失败，请重试兑换。');counters();return;
+    }
+    renderExchange(state,'已兑换'+packKind(key).name+' ×1');
+    tickMarket();counters();syncCurrentPack();sfx('claim');
+  };
+  if (pilotMarket && navigator.locks) {
+    try { await navigator.locks.request(STORE+'-exchange',redeem); }
+    catch { if(button.isConnected)domI18n.text(byId('exchangeMessage'),'兑换未完成，请重试。'); }
+  } else redeem();
 });
 function renderMarket(state=marketState()){
-  renderExchange();
+  renderExchange(state);
   const gold=goldTaken(state),free=byId('marketFree'),grid=byId('marketGrid');
   free.querySelectorAll('canvas').forEach(unmountMiniPack);
   grid.querySelectorAll('canvas').forEach(unmountMiniPack);

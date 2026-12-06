@@ -43,9 +43,28 @@
 .nep-checklist { list-style: none; padding: 0; margin: 0; }
 .nep-checklist li { display: flex; justify-content: space-between; gap: 1em; padding: .5em 0; border-bottom: 1px solid var(--arc-line); }
 .nep-exchange { margin: 1em 0; text-align: left; }
-.nep-exchange h3, .nep-exchange p { margin: .35em 0; }
-.nep-exchange button { margin: .25em .3em .25em 0; font: inherit; }
-.nep-exchange button:disabled { opacity: .6; }
+.exchange-heading { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.25rem .8rem; }
+.exchange-heading h3 { margin:0; }
+.exchange-clock, .exchange-balance, .exchange-message { color:var(--arc-ink-2); font-size:.86rem; }
+.exchange-clock b { color:var(--arc-ink); font-variant-numeric:tabular-nums; }
+.exchange-balance, .exchange-message { margin:.35rem 0 .6rem; }
+.exchange-message:empty { display:none; }
+.exchange-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+.exchange-offer {
+  --exchange-accent:#325e87;
+  display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:.22rem .4rem;
+  min-width:0; min-height:58px; padding:.6rem .7rem; font:inherit; text-align:left; cursor:pointer;
+  color:var(--arc-ink); background:var(--arc-card); border:1px solid var(--arc-line);
+  border-inline-start:3px solid var(--exchange-accent); border-radius:10px;
+}
+.exchange-offer[data-shelf="purple"] { --exchange-accent:#775091; }
+.exchange-offer[data-shelf="gold"] { --exchange-accent:#825a20; }
+.exchange-offer b { grid-column:1/-1; line-height:1.25; overflow-wrap:anywhere; }
+.exchange-offer span, .exchange-offer strong { font-size:.85em; }
+.exchange-offer span { color:var(--arc-ink-2); }
+.exchange-offer strong { color:var(--exchange-accent); text-align:right; font-variant-numeric:tabular-nums; }
+.exchange-offer:disabled { opacity:.63; cursor:default; }
+.exchange-offer:focus-visible { outline:2px solid var(--exchange-accent); outline-offset:2px; }
 .nep-level-reward { margin: 1em 0; text-align: center; }
 @media (max-width: 420px) {
   .binder-controls { flex-wrap: wrap; }
