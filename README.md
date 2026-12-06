@@ -8,7 +8,7 @@
 
 ## 本期角色池
 
-截至 2026-12-06，已整理 **13,824 部作品**。冻结名册包含 13,126 个基础卡位和 331 个净增形态，共 **13,457 张规划卡**。其中 **13,426 张已定档，31 张暂缓**。首批 **500 人的六维五档初评已回填总表**，首批卡池覆盖五档、280 个评分作品版本，含跨作归属的图鉴共 282 项。[500 人评分总表](docs/project/design/首批500人/) · [逐卡档位](docs/project/design/全池稀有度/已评.csv) · [暂缓清单](docs/project/design/全池稀有度/待评.csv) · [数据摘要](docs/project/data/snapshot.json)
+截至 2026-12-06，已整理 **13,824 部作品**。冻结名册包含 13,126 个基础卡位和 331 个净增形态，共 **13,457 张规划卡**。其中 **13,426 张已定档并完成六维五档初评**，另有 31 张暂缓。六维评分总表还收录 145 张已审批配角卡，共 **13,571 张**。首批可玩卡池覆盖五档和 280 个评分作品版本，含跨作归属的图鉴共 282 项。[六维总表 CSV](docs/project/data/card-scores.csv) · [六维总表 Excel](docs/project/data/card-scores.xlsx) · [逐卡档位](docs/project/design/全池稀有度/已评.csv) · [暂缓清单](docs/project/design/全池稀有度/待评.csv) · [数据摘要](docs/project/data/snapshot.json)
 
 | N | R | SR | SSR | UR |
 |---:|---:|---:|---:|---:|
@@ -16,7 +16,7 @@
 
 九份外审包均已验收。最后一轮处理 717 张，其中 691 张按证据定档，26 张由项目方授权作主观定档。另有 3 张按已发行版本暂定为 R，已计入上表。[逐作依据](docs/project/design/全池稀有度/逐作依据.csv) · [本轮收尾](docs/project/design/全池稀有度/协作/项目收尾/说明.md) · [主观定档明细](docs/project/design/全池稀有度/主观定档.csv) · [暂定 R 明细](docs/project/design/全池稀有度/项目方暂定档.csv)
 
-配角扩池另设候选名册。首批已审 100 人，65 张基础卡通过并定档，40,584 名候选仍待审。本页五档数量按上面的冻结名册统计。[首批配角评审与定档](docs/project/design/配角入池评审/) · [待审配角候选](docs/project/data/support-candidates.csv)
+配角扩池另设候选名册。前两批已审 200 人，145 张基础卡通过并完成定档与六维初评，40,484 名候选仍待审。本页五档数量按上面的冻结名册统计。[配角评审与定档](docs/project/design/配角入池评审/) · [待审配角候选](docs/project/data/support-candidates.csv)
 
 ## 资料与制卡
 

@@ -44,7 +44,8 @@
     "form-evidence.csv": 455,
     "support-candidates.csv": 40484,
     "source-differences.csv": 21,
-    "popularity.csv": 13108
+    "popularity.csv": 13108,
+    "card-scores.csv": 13571
   },
   "handoff_tag": "project-handoff-v2",
   "card_design": {
@@ -59,6 +60,14 @@
       "轻小说": 505
     },
     "popularity_missing": 3,
+    "five_tier_initial_scores": {
+      "as_of": "2026-12-06",
+      "scoring_system": "五档初评",
+      "main_pool_cards": 13426,
+      "approved_support_cards": 145,
+      "returned_batch_cards": 12991,
+      "missing_popularity": 3
+    },
     "pool_rarity_review": {
       "by_tier": {
         "N": 2347,
