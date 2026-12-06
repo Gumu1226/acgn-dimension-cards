@@ -8,6 +8,7 @@ import { pilotScopes, pilotPackKinds } from '../src/game/pilot-packs.js';
 import { createPackRules } from '../src/game/pack-rules.js';
 import { createCatalog } from '../src/game/neptunia-catalog.js';
 import { PILOT_ARCHIVE_FORMAT, encodeArchive, decodeArchive } from '../src/game/archive-code.js';
+import { retireNeptuniaStorage } from '../src/game/save-storage.js';
 
 const rarities = ['N','R','SR','SSR','UR'];
 const rules = createPackRules(rarities.map(key=>({key})), undefined, {cards:pilotCards,works:pilotWorks});
@@ -95,4 +96,30 @@ test('pilot saves preserve a pending sequence, legacy IDs and favorites', async 
   assert.equal(restored.format,PILOT_ARCHIVE_FORMAT);
   assert.deepEqual(restored.save,save);
   await assert.rejects(decodeArchive(code.slice(0,-1)+(code.endsWith('f')?'0':'f')),/Damaged/);
+});
+
+test('standalone pilot contains only pilot packs and cards', () => {
+  const only=createPackRules(rarities.map(key=>({key})),undefined,{cards:pilotCards,works:pilotWorks,only:true});
+  assert.deepEqual(Object.keys(only.PACK_KINDS).sort(),Object.keys(pilotPackKinds()).sort());
+  assert.deepEqual(only.eligibleWeights('acgn:1'),[10,7,8,8,4]);
+  assert.equal(only.packKind('base:1'),only.PACK_KINDS.acgn);
+  for (const id of Object.keys(only.PACK_KINDS)) {
+    const weights=only.eligibleWeights(id);
+    if (weights.some(Boolean)) assert.ok(pilotCards.includes(only.drawCharacter(id,weights)));
+  }
+});
+
+test('retiring the old site clears its primary, backup and damaged saves while retaining pilot progress', () => {
+  const old=['neptunia-community-v1','neptunia-community-v1-backup','neptunia-community-v1-damaged','neptunia-community-lang'];
+  const entries=new Map([...old,'acgn-first-test-v1','acgn-first-test-v1-backup','other-app'].map(key=>[key,'saved']));
+  const events={};
+  retireNeptuniaStorage({
+    localStorage:{removeItem:key=>entries.delete(key)},
+    addEventListener:(name,fn)=>{events[name]=fn;},
+  });
+  assert.deepEqual([...entries.keys()],['acgn-first-test-v1','acgn-first-test-v1-backup','other-app']);
+  entries.set(old[0],'older tab');
+  events.storage({key:old[0],newValue:'older tab'});
+  assert.equal(entries.has(old[0]),false);
+  assert.equal(entries.get('acgn-first-test-v1'),'saved');
 });

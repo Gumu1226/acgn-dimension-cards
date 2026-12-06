@@ -4,7 +4,7 @@
 
 ## 跨作品首测与角色卡资产
 
-前 12 张双面卡已可开包、入图鉴和保存。荻野千寻 UR、镜音铃 SSR 使用原版正反面。每个卡号都有一对可直接查看的 1000 × 1400 成卡 PNG。五档工艺沿用 v1.4，未裁原图保存在本机。[进入跨作品首测](https://gumu1226.github.io/acgn-dimension-cards/?pool=pilot) · [查看全部成卡与标准](docs/project/design/角色卡资产/README.md) · [卡包与功能验收](docs/project/design/跨作品首测与功能验收.md)
+前 12 张双面卡已可开包、入图鉴和保存。荻野千寻 UR、镜音铃 SSR 使用原版正反面。每个卡号都有一对可直接查看的 1000 × 1400 成卡 PNG。五档工艺沿用 v1.4，未裁原图保存在本机。[进入跨作品首测](https://unbound-sketch-yeg9.here.now/) · [查看全部成卡与标准](docs/project/design/角色卡资产/README.md) · [卡包与功能验收](docs/project/design/跨作品首测与功能验收.md)
 
 ## 本期角色池
 
@@ -38,5 +38,7 @@
 ## 本地校验与运行
 
 在仓库根目录运行 `python3 scripts/check-project-data.py --rarity-pool --rarity-workers` 可复算卡位与各档数量。试玩需要 Node.js 22 或更高版本。运行 `npm run dev` 后打开 <http://127.0.0.1:5173/>，用 `npm test` 检查抽取、图鉴和存档。
+
+跨作品首测在原 here.now 网址独立发布。用 `node scripts/build-pilot-site.mjs` 生成带版本目录的完整静态站点，将整份文件清单更新到 `unbound-sketch-yeg9`。该站只装入首测卡表、卡包和成卡，浏览器打开新版时清理原海王星存档，使用 ACGN1 导入导出。
 
 GitHub Pages 从 `main` 分支根目录发布海王星试玩。其他静态托管可使用 `npm run build` 生成的 `dist/`，单文件试玩可用 `npm run build:offline` 生成 `dist/neptunia-offline.html`。

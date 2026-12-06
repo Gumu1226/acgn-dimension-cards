@@ -12,6 +12,7 @@
     "preview": "node scripts/serve.mjs --dist",
     "build:offline": "node scripts/offline.mjs",
     "build:pilot": "node scripts/offline.mjs --pilot",
+    "build:pilot-site": "node scripts/build-pilot-site.mjs",
     "test": "node --test"
   }
 }

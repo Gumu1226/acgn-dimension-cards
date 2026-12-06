@@ -1,4 +1,4 @@
-import { cards, works } from '../data/neptunia.js';
+import { cards, works } from '../data/edition.js';
 import { pilotPackKinds } from './pilot-packs.js';
 
 export function weighted(items, rng){
@@ -11,7 +11,7 @@ export function weighted(items, rng){
 
 export function createPackRules(rarities, chooseWeighted = weighted, pilot = null) {
   const BASE_CARD_WEIGHTS = [10, 10, 5, 2, 1];
-  const PACK_KINDS = {
+  const PACK_KINDS = pilot?.only ? {} : {
     base: { name: '游戏业界包', weights: BASE_CARD_WEIGHTS },
     rare: { name: '稀有角色包', shelf: 'blue', weights: [0, 50, 10, 5, 1] },
     superRare: { name: '女神变身包', shelf: 'purple', formsOnly: true, weights: [0, 0, 10, 5, 1] },
@@ -19,12 +19,13 @@ export function createPackRules(rarities, chooseWeighted = weighted, pilot = nul
     gold: { name: '至臻 SSR 包', shelf: 'gold', weights: [0, 0, 0, 1, 0] },
     ascension: { name: '女神之心包', shelf: 'gold', formsOnly: true, weights: [0, 0, 0, 5, 1] },
   };
-  for (const work of works) {
+  for (const work of pilot?.only ? [] : works) {
     PACK_KINDS[work.id] = { name: work.short + ' 包', shelf: 'normal', work: work.id, weights: BASE_CARD_WEIGHTS };
   }
   if (pilot) Object.assign(PACK_KINDS, pilotPackKinds());
 
-  const packKind = key => PACK_KINDS[String(key).split(':')[0]] ?? PACK_KINDS.base;
+  const defaultKind = pilot?.only ? PACK_KINDS.acgn : PACK_KINDS.base;
+  const packKind = key => PACK_KINDS[String(key).split(':')[0]] ?? defaultKind;
   const packCards = key => Number(String(key).split(':')[1]) || 1;
   const pools = new Map();
   for (const kind of Object.values(PACK_KINDS)) {

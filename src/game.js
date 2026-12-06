@@ -1,7 +1,6 @@
-import { portraitUrl } from './data/neptunia-art.js';
+import { portraitUrl, pilotOnly, cards as legacyCards, works as legacyWorks, groupNames as legacyGroups } from './data/edition.js';
 import { createPackRules, weighted } from './game/pack-rules.js';
 import { createDomTranslator } from './i18n/dom.js';
-import { cards as legacyCards, works as legacyWorks, groupNames as legacyGroups } from './data/neptunia.js';
 import { pilotCards, pilotWorks } from './data/pilot.js';
 import { mountPilot, pilotFaces, decoratePilotCard, pilotThumbnail } from './game/pilot-ui.js';
 import { createCatalog, cardPerson, duplicateShards } from './game/neptunia-catalog.js';
@@ -12,11 +11,12 @@ import { HISTORICAL_ROWS_ALL, RETIRED_HISTORICAL_IDS, HISTORICAL_FAME_ORDER_ALL,
 import { NL_TOK, NL_HAN, NL_LOCAL, NL_EARLY, S2T, S2T_PHRASES, S2T_NAME } from './data/names.js';
 import { BIRTH_ANCHORS, FAMOUS_MERIT_BY_NAME, ATTRIBUTE_QUANTILES, LONGEVITY_IDS, REGIONAL_RESERVES } from './data/generation.js';
 import { createLanguageLoader } from './i18n/loader.js';
-import { createSaveStorage } from './game/save-storage.js';
+import { createSaveStorage, retireNeptuniaStorage } from './game/save-storage.js';
 import { encodeArchive, decodeArchive, ARCHIVE_FORMAT, ARCHIVE_VERSION, PILOT_ARCHIVE_FORMAT } from './game/archive-code.js';
 
 (async()=>{
-const pilotMode = new URLSearchParams(location.search).get('pool') === 'pilot' || document.documentElement.hasAttribute('data-pilot-edition');
+const pilotMode = pilotOnly || new URLSearchParams(location.search).get('pool') === 'pilot' || document.documentElement.hasAttribute('data-pilot-edition');
+if (pilotOnly) retireNeptuniaStorage(window);
 const characterCards = pilotMode ? [...legacyCards, ...pilotCards] : legacyCards;
 const gameWorks = pilotMode ? [...legacyWorks, ...pilotWorks] : legacyWorks;
 const groupNames = pilotMode ? {...legacyGroups, 动画:'动画', 游戏:'游戏', 漫画:'漫画', 轻小说:'轻小说'} : legacyGroups;
@@ -3387,7 +3387,7 @@ function rollBirthGroup(rng=Math.random){
   return weighted(BIRTH_GROUP_WEIGHTS,rng);
 }
 
-const {PACK_KINDS,packKind,packCards,packTiers,eligibleWeights,drawCharacter}=createPackRules(RARITIES, weighted, pilotMode ? {cards:pilotCards, works:pilotWorks} : null);
+const {PACK_KINDS,packKind,packCards,packTiers,eligibleWeights,drawCharacter}=createPackRules(RARITIES, weighted, pilotMode ? {cards:pilotCards, works:pilotWorks, only:pilotOnly} : null);
 const ORDINARY_POPULATION=TOTAL-HISTORICAL_FAME_ORDER.length;
 const HISTORICAL_LIFETIMES=HISTORICAL_ROWS.flatMap(row=>row[7]===null?[]:[Math.max(1,row[7]-row[4])]);
 
@@ -3443,6 +3443,7 @@ function validPackKey(key){
   if(typeof key!=='string')return false;
   const [kind,cards,extra]=key.split(':');
   if(!owns(PACK_KINDS,kind))return false;
+  if(pilotOnly && !eligibleWeights(kind).some(Boolean))return false;
   return extra === undefined && ['1','3','5','10'].includes(cards);
 }
 const BASIC_PACK=pilotMode?'acgn:1':'base:1',BASE_START=10;
@@ -3464,7 +3465,7 @@ function normalizeSave(raw){
     keys.slice(-RECENT_WISH_LIMIT).map(key=>applyWish(loadPerson(key),cardWishes[key]).wishId);
   const drama={queue:[]};
   const packs=Object.fromEntries(Object.entries(raw.packs??{}).filter(([key,count])=>validPackKey(key)&&Number.isInteger(count)&&count>0));
-  if(raw.baseLimited!==true)packs['base:1']=BASE_START; // the basic pack used to be endless: every player starts the limited version with ten
+  if(raw.baseLimited!==true)packs[pilotOnly?BASIC_PACK:'base:1']=BASE_START;
   const currentPack=validPackKey(raw.currentPack)&&packs[raw.currentPack]?raw.currentPack:(Object.keys(packs)[0]??BASIC_PACK);
   const rm=raw.market,str=v=>typeof v==='string'?v.slice(0,24):'';
   const market=rm&&Array.isArray(rm.offers)&&rm.offers.length===6&&rm.offers.every(validPackKey)?{slot:str(rm.slot),offers:rm.offers.slice(),claimed:Array.isArray(rm.claimed)?rm.claimed.filter(i=>Number.isInteger(i)&&i>=0&&i<6):[],goldClaimLevel:readGoldClaimLevel(rm),baseAt:Number.isFinite(rm.baseAt)?rm.baseAt:0}:null;
@@ -3610,7 +3611,7 @@ const I18N_PATS=[
   ['packN',/^(.+包) ([\d,]+)张$/],['rarePack',/^稀有(.+)包$/],['pack',/^(.+)包$/], // the generic ones last
 ];
 let LANG='zh';
-const LANG_KEY='neptunia-community-lang';
+const LANG_KEY=pilotOnly?'acgn-first-test-lang':'neptunia-community-lang';
 function detectLang(){
   const supported=code=>LANGS.some(([available])=>available===code);
   try{
@@ -4405,10 +4406,10 @@ const pendingTier=()=>Math.max(pending?.tier??0,...(save.pending?.rest??[]).map(
 const glowTier=pendingTier;
 function parkPending(){ // set the pre-drawn pack aside, untouched, until the player comes back to it
   if(!pending||!save.pending)return;
-  (save.parked??={})[save.pending.pack??'base:1']=save.pending;pending=null;save.pending=null;
+  (save.parked??={})[save.pending.pack??BASIC_PACK]=save.pending;pending=null;save.pending=null;
 }
 function createPending(){
-  if(pending&&(save.pending?.pack??'base:1')!==save.currentPack)parkPending();
+  if(pending&&(save.pending?.pack??BASIC_PACK)!==save.currentPack)parkPending();
   if(pending)return;
   const parked=save.parked?.[save.currentPack];
   if(parked){
@@ -6069,15 +6070,19 @@ const tn=key=>save.trophy.n[key]??0;
 // a rung is [goal, grade]; grade 0 white, 1 blue, 2 purple, 3 orange, 4 rainbow. Hard goals start on a higher grade.
 const TW=0,TB=1,TP=2,TO=3,TX=4;
 const trophyText = (track, n) => [track.name, track.goal(n)];
+const collectionSteps=[[1,TW],[6,TB],[12,TP],[18,TO]].filter(([n])=>n<characterCards.length);
+collectionSteps.push([characterCards.length,TX]);
 const TROPHY_TRACKS = [
-  {id:'cards',name:'角色图鉴',goal:n=>`获得 ${n} 张不同的卡`,steps:[[1,TW],[6,TB],[12,TP],[18,TO],[characterCards.length,TX]],value:()=>save.keys.length},
+  {id:'cards',name:'角色图鉴',goal:n=>`获得 ${n} 张不同的卡`,steps:collectionSteps,value:()=>save.keys.length},
   {id:'forms',name:'女神觉醒',goal:n=>`获得 ${n} 张女神形态卡`,steps:[[1,TW],[3,TP],[6,TX]],value:s=>s.forms},
   {id:'works',name:'同作集齐',goal:n=>`集齐 ${n} 部作品的卡片`,steps:[[1,TB],[2,TP],[gameWorks.length,TX]],value:s=>s.works},
   {id:'open',name:'拆包日记',goal:n=>`开启 ${n} 个卡包`,steps:[[3,TW],[15,TB],[50,TP],[100,TO]],value:()=>save.draws},
   {id:'dupes',name:'星屑收藏家',goal:n=>`获得 ${n} 张重复卡`,steps:[[1,TW],[10,TB],[50,TP]],value:()=>save.dupes},
   {id:'fav',name:'心头好',goal:n=>`标记 ${n} 张喜欢的卡`,steps:[[1,TW],[6,TB],[12,TP]],value:()=>save.favorites.length},
-  {id:'total',name:'奖杯陈列室',goal:n=>`获得 ${n} 个其他奖杯`,steps:[[3,TW],[10,TB],[18,TP],[21,TX]],value:s=>s.total},
-];
+].filter(track=>!pilotOnly || track.id!=='forms');
+const attainableTrophies=TROPHY_TRACKS.reduce((sum,track)=>sum+track.steps.length,0);
+const totalSteps=pilotOnly ? [[3,TW],[10,TB],[attainableTrophies,TX]] : [[3,TW],[10,TB],[18,TP],[21,TX]];
+TROPHY_TRACKS.push({id:'total',name:'奖杯陈列室',goal:n=>`获得 ${n} 个其他奖杯`,steps:totalSteps,value:s=>s.total});
 const stepGoal=(track,k)=>track.steps[k][0],stepGrade=(track,k)=>k<0?-1:track.steps[k][1];
 function trophyStats() {
   const owned = new Set(save.keys);
@@ -6231,6 +6236,7 @@ document.body.append(archiveFile);
 
 function showArchiveMenu(message=saveStorage.blocked?'无法读取此存档文件。':''){
   openDialog('存档管理',`
+    ${pilotOnly?'<p>本站使用跨作品首测存档（ACGN1）。</p>':''}
     <div class="save-actions">
       <button class="archive-action" type="button" data-archive-action="export">导出存档</button>
       <button class="archive-action" type="button" data-archive-action="import">导入存档</button>
@@ -6327,7 +6333,8 @@ function readArchiveFile(file){
 }
 async function readArchive(text){
   const backup=await decodeArchive(text);
-  if(!(backup?.format===ARCHIVE_FORMAT || (pilotMode && backup?.format===PILOT_ARCHIVE_FORMAT))||backup.version!==ARCHIVE_VERSION)throw Error('Unknown save format');
+  const accepted = (pilotMode && backup?.format===PILOT_ARCHIVE_FORMAT) || (!pilotOnly && backup?.format===ARCHIVE_FORMAT);
+  if(!accepted || backup.version!==ARCHIVE_VERSION)throw Error('Unknown save format');
   const {save:raw}=backup;
   const {keys,packs,draws,level}=raw;
   if(!Array.isArray(keys)||!keys.every(validKey)||!packs||typeof packs!=='object'||Array.isArray(packs)||

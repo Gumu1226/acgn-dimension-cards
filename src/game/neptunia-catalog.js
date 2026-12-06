@@ -1,4 +1,4 @@
-import { cards, works, groupNames } from '../data/neptunia.js';
+import { cards, works, groupNames } from '../data/edition.js';
 
 const tiers = ['N', 'R', 'SR', 'SSR', 'UR'];
 export const duplicateShards = [1, 3, 8, 20, 50];

@@ -80,7 +80,7 @@
 
 **已上线的海王星版。** 代码从神户小德（双双最乖）原作《1000 亿分之一》的社区维护版提交 `107785b` 改编，已用固定卡号替代按历史人物和月龄生成的卡片。24 张卡由 18 位角色和另列的 6 张女神形态构成。《VII》《Re★Verse》《Sisters vs Sisters》分别可集齐 20、22、13 张，合计 55 条归属。作品之间共用卡片，所以个人图鉴上限为 24 张。[在线游戏](https://gumu1226.github.io/acgn-dimension-cards/) · [维护仓库](https://github.com/Gumu1226/acgn-dimension-cards) · [现版卡表](../../src/data/neptunia.js)
 
-主站从维护仓库的 `main` 分支通过 GitHub Pages 发布。玩家直接打开网页即可抽卡，无需 GPT 账号。卡图随站加载，进度存在当前浏览器，可用 `NEP1.` 存档码备份或迁移。换网址时先在旧站导出，新站首次开包并回首页，再粘贴存档码。发布时已记录上海电信、长沙联通、北京移动首页访问成功，西安电信卡图有过一次超时，随后复测成功。大陆访问情况以具体线路和测试时间为准。[此前使用的 here.now 网址](https://unbound-sketch-yeg9.here.now/) · [迁档说明](../../README.md) · [发布时的三网记录](https://api.globalping.io/v1/measurements/2tRBU3HtVVZ4xVRc700021dBI) · [卡图复测](https://api.globalping.io/v1/measurements/2heCv3iaE12tVQZQY00021dBJ)
+**跨作品首测主站。** 原 here.now 网址现直接打开 12 张卡、8 部作品的独立首测。开包和图鉴使用同一对正反面 PNG，进度按浏览器保存，可导出 ACGN1。老设备访问新版时清理海王星主存档、备份和损坏副本。GitHub Pages 保留发行版回归入口。[进入跨作品首测](https://unbound-sketch-yeg9.here.now/) · [站点构建和资产说明](../../README.md)
 
 **接下来按下表改造。** 已有版本保留了撕包、逐张揭晓、市场、星屑、作品图鉴和存档。扩充时以海王星 24 张卡做回归对照，先建立通用目录，再定首批跨作品卡表，最后验证并发布到现有网址。
 

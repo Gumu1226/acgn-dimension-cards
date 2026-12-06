@@ -1,3 +1,23 @@
+const retiredNeptuniaKeys = new Set([
+  'neptunia-community-v1', 'neptunia-community-v1-backup',
+  'neptunia-community-v1-damaged', 'neptunia-community-lang',
+]);
+
+export function retireNeptuniaStorage(browser) {
+  const clear = () => {
+    try {
+      for (const key of retiredNeptuniaKeys) browser.localStorage.removeItem(key);
+    } catch {
+      // Browsers that disable storage can still run the game.
+    }
+  };
+  clear();
+  browser.addEventListener('pageshow', clear);
+  browser.addEventListener('storage', event => {
+    if (event.newValue !== null && retiredNeptuniaKeys.has(event.key)) clear();
+  });
+}
+
 // Keep storage separate from game rules so loading never silently replaces a broken save.
 export function createSaveStorage(key, normalize, fresh) {
   const backupKey=key+'-backup', damagedKey=key+'-damaged';
