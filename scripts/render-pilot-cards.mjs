@@ -10,15 +10,17 @@ import { createStaticServer } from './serve.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const published = join(projectRoot, 'assets/card-prints');
 const [option, directory, ...ids] = process.argv.slice(2);
+const backsOnly = option === '--back-proof-dir';
+const sides = backsOnly ? ['back'] : ['front', 'back'];
 let root = published;
 let selection = pilotCards;
 if (option) {
-  if (option !== '--proof-dir' || !directory || !ids.length) {
-    throw Error('用法：node scripts/render-pilot-cards.mjs --proof-dir <校样目录> <卡号...>');
+  if ((!backsOnly && option !== '--proof-dir') || !directory || (!backsOnly && !ids.length)) {
+    throw Error('使用 --proof-dir <校样目录> <卡号...> 或 --back-proof-dir <校样目录> [卡号...]');
   }
   root = resolve(directory);
-  if (root === published) throw Error('换图校样需输出到单独目录。');
-  selection = ids.map(id => {
+  if (root === published) throw Error('成卡校样需输出到单独目录。');
+  if (ids.length) selection = ids.map(id => {
     const card = pilotCards.find(entry => entry.id === id);
     if (!card) throw Error('未知卡号：' + id);
     return card;
@@ -37,9 +39,13 @@ try {
   await page.goto(origin + '/print-proof');
   for (const card of selection) {
     const folder = join(root,card.id);
-    if (existsSync(join(folder,'front.png')) && existsSync(join(folder,'back.png'))) continue;
-    if (existsSync(folder) || card.printedSample) throw Error('请从原版资产恢复已有成卡：' + card.id);
-    const bytes = await readFile(join(projectRoot,'私人样卡/首测12张/卡图',card.id+'.webp'));
+    if (sides.every(side => existsSync(join(folder,side+'.png')))) continue;
+    if (existsSync(folder) || (!backsOnly && card.printedSample)) throw Error('请从原版资产恢复已有成卡：' + card.id);
+    let url = '';
+    if (!backsOnly) {
+      const bytes = await readFile(join(projectRoot,'私人样卡/首测12张/卡图',card.id+'.webp'));
+      url = 'data:image/webp;base64,'+bytes.toString('base64');
+    }
     const work = pilotWorks.find(w=>w.id === card.works[0]);
     const temp = await mkdtemp(join(root,'.print-'));
     try {
@@ -50,8 +56,8 @@ try {
         node.innerHTML = composeCard(card,work,url);
         await Promise.all(Array.from(node.querySelectorAll('img'), img => img.decode()));
         await document.fonts.ready;
-      }, { card, work, url:'data:image/webp;base64,'+bytes.toString('base64') });
-      for (const side of ['front','back']) {
+      }, { card, work, url });
+      for (const side of sides) {
         await page.evaluate(side => {
           for (const face of document.querySelectorAll('#print .face')) face.hidden = !face.classList.contains('pc-'+side);
         }, side);

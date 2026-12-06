@@ -1,4 +1,4 @@
-// 冻结卡位与已登记的图稿。成卡的试评分保存在 printedSample，收藏定档按全池主表。
+// 冻结卡位与已登记的图稿。六维取自同卡号的 pilot-scores；收藏档位取全池主表。
 export const pilotWorks = [
   {
     "id": "1557",
@@ -120,6 +120,7 @@ export const pilotCards = [
       "dateSource": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
       "kind": "官方单人角色展示图"
     },
+    "printRevision": 2,
     "printOrigin": "首测新制"
   },
   {
@@ -167,6 +168,7 @@ export const pilotCards = [
       "dateSource": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
       "kind": "官方单人角色展示图"
     },
+    "printRevision": 2,
     "printOrigin": "首测新制"
   },
   {
@@ -214,6 +216,7 @@ export const pilotCards = [
       "dateSource": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
       "kind": "官方单人角色展示图"
     },
+    "printRevision": 2,
     "printOrigin": "首测新制"
   },
   {
@@ -261,8 +264,8 @@ export const pilotCards = [
       "dateSource": "https://www.ufotable.co.jp/tales/30th-anniversary/#news",
       "kind": "官方角色立绘"
     },
-    "printOrigin": "首测新制",
-    "printRevision": 2
+    "printRevision": 3,
+    "printOrigin": "首测新制"
   },
   {
     "id": "bgm-11337",
@@ -311,8 +314,8 @@ export const pilotCards = [
       "kind": "官方角色立绘"
     },
     "otherSource": "https://www.primevideo.com/detail/0OL7RJWIN1Z8DRO793L0SVBVFQ?tr=as",
-    "printOrigin": "首测新制",
-    "printRevision": 2
+    "printRevision": 3,
+    "printOrigin": "首测新制"
   },
   {
     "id": "bgm-13299",
@@ -359,44 +362,13 @@ export const pilotCards = [
       "dateNote": "沿用 v1.4 已登记的同档取景。日期取原发布方公告。",
       "kind": "动画电影剧照"
     },
+    "printRevision": 2,
     "printOrigin": "双面成卡",
     "printedSample": {
       "observation": "2001 年剧场版 · 通常形象",
       "nameplate": "通常形象",
       "workLabel": "千与千寻",
       "imprint": "吉卜力工作室 · 电影剧照 #042",
-      "axes": [
-        {
-          "axis": "战力",
-          "state": "估算",
-          "value": 18.0
-        },
-        {
-          "axis": "智略",
-          "state": "估算",
-          "value": 50.0
-        },
-        {
-          "axis": "共情",
-          "state": "估算",
-          "value": 50.0
-        },
-        {
-          "axis": "人气",
-          "state": "已核",
-          "value": 90.55
-        },
-        {
-          "axis": "幸运",
-          "state": "基准",
-          "value": 50.0
-        },
-        {
-          "axis": "魅力",
-          "state": "估算",
-          "value": 63.0
-        }
-      ],
       "title": "水上列车",
       "caption": "千寻替白龙带上失窃的印章，和无脸男一起坐上开往沼底的列车。"
     }
@@ -446,46 +418,15 @@ export const pilotCards = [
       "dateNote": "沿用 v1.4 已登记的同档取景。日期取原发布方公告。",
       "kind": "官方联动插画"
     },
+    "printRevision": 2,
     "printOrigin": "双面成卡",
     "printedSample": {
       "observation": "《歌姬计划 F 2nd》· 通常形象",
       "nameplate": "联动异画",
       "workLabel": "宝可梦 × 初音未来 Project VOLTAGE",
       "imprint": "NEGI 绘 · Project VOLTAGE",
-      "axes": [
-        {
-          "axis": "战力",
-          "state": "未知",
-          "value": null
-        },
-        {
-          "axis": "智略",
-          "state": "基准",
-          "value": 50.0
-        },
-        {
-          "axis": "共情",
-          "state": "基准",
-          "value": 50.0
-        },
-        {
-          "axis": "人气",
-          "state": "已核",
-          "value": 98.31
-        },
-        {
-          "axis": "幸运",
-          "state": "基准",
-          "value": 50.0
-        },
-        {
-          "axis": "魅力",
-          "state": "基准",
-          "value": 50.0
-        }
-      ],
       "title": "《ココロ》",
-      "caption": "《ココロ》收录于《F 2nd》。本卡描绘镜音十七周年联动，六维按游戏中的通常形象试制。"
+      "caption": "《ココロ》收录于《F 2nd》。本卡描绘镜音十七周年联动，六维取自游戏中的通常形象。"
     }
   },
   {
@@ -533,6 +474,7 @@ export const pilotCards = [
       "dateNote": "沿用 v1.4 已登记的同档取景。日期取原发布方公告。",
       "kind": "官方联动插画"
     },
+    "printRevision": 2,
     "printOrigin": "已存工艺样张"
   },
   {
@@ -582,6 +524,7 @@ export const pilotCards = [
       "kind": "官方联动插画"
     },
     "otherSource": "https://raw.githubusercontent.com/Sekai-World/sekai-master-db-diff/1f5fa944ee88c61aa927996e957d2da7c69c8305/worldBlooms.json",
+    "printRevision": 2,
     "printOrigin": "已存工艺样张"
   },
   {
@@ -629,6 +572,7 @@ export const pilotCards = [
       "dateSource": "https://www.ghibli.jp/info/013344/",
       "kind": "动画电影剧照"
     },
+    "printRevision": 2,
     "printOrigin": "首测新制"
   },
   {
@@ -676,6 +620,7 @@ export const pilotCards = [
       "dateSource": "https://www.kadokawa.co.jp/topics/7627/",
       "kind": "原作周年插画"
     },
+    "printRevision": 2,
     "printOrigin": "首测新制"
   },
   {
@@ -723,6 +668,7 @@ export const pilotCards = [
       "dateSource": "https://www.kadokawa.co.jp/product/322101000120/",
       "kind": "原作漫画封面"
     },
+    "printRevision": 2,
     "printOrigin": "首测新制"
   }
 ];

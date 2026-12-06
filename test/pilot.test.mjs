@@ -4,8 +4,9 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { pilotCards, pilotWorks } from '../src/data/pilot.js';
 import { pilotPrint } from '../src/data/pilot-art.js';
-import { cardFaces } from '../src/game/card-faces.js';
-import { flipPilotCard } from '../src/game/pilot-ui.js';
+import { pilotScores } from '../src/data/pilot-scores.js';
+import { cardFaces, composeCard } from '../src/game/card-faces.js';
+import { flipPilotCard, pilotSources } from '../src/game/pilot-ui.js';
 import { pilotScopes, pilotPackKinds } from '../src/game/pilot-packs.js';
 import { createPackRules } from '../src/game/pack-rules.js';
 import { createCatalog } from '../src/game/neptunia-catalog.js';
@@ -69,10 +70,42 @@ test('all twelve permanent card IDs point to their registered 1000 × 1400 PNG p
     }
   }
   const old = assets.跨作品成卡.filter(r=>r.制作来源==='双面成卡');
-  assert.deepEqual(old.map(r=>[r.front.sha256,r.back.sha256]),[
-    ['24ab7c0f0744db35ce6c5f9fea5f3d96e6e460c4af4489336c8a6b82d8004e60','d9edf7290d7b534524e28041a9755804658c86bce4fbf09003a7659e282887ad'],
-    ['f496cc69ee28f81e2de5bff4ff822840f0c8e272f971948bcd244b76605e32d8','23b6046e338db750be8f452f1add36656ecab1b7f773dce7f56f536514c029cd'],
+  assert.deepEqual(old.map(r=>r.front.sha256),[
+    '24ab7c0f0744db35ce6c5f9fea5f3d96e6e460c4af4489336c8a6b82d8004e60',
+    'f496cc69ee28f81e2de5bff4ff822840f0c8e272f971948bcd244b76605e32d8',
   ]);
+  const original = fetchLocal('docs/project/design/角色卡资产/千寻与镜音铃双面原稿.png');
+  assert.equal(createHash('sha256').update(original).digest('hex'),'4f05e32b5f442a71b4ed8259f36c306c86b5ac23583835c0089dd0a8357a8b02');
+});
+
+test('each scored dossier plots six axes in print order and exposes the same numbers to the player', () => {
+  const axes = ['战力','智略','共情','人气','幸运','魅力'];
+  assert.deepEqual(Object.keys(pilotScores).sort(),pilotCards.map(card => card.id).sort());
+  assert.equal(pilotScores['bgm-8258'].智略,70);
+  assert.equal(pilotScores['bgm-23425'].智略,90);
+  for (const card of pilotCards) {
+    const scores = pilotScores[card.id];
+    const work = pilotWorks.find(entry => entry.id === card.works[0]);
+    const proof = composeCard(card,work,'');
+    const points = proof.match(/class="score-shape" points="([^"]+)"/)[1].split(' ');
+    const names = [...proof.matchAll(/class="axis-name">([^<]+)/g)].map(match => match[1]);
+    const labels = [...proof.matchAll(/class="axis-value">([^<]+)/g)].map(match => match[1]);
+    assert.deepEqual(names,axes);
+    assert.equal(scores.人气.toFixed(2),card.popularity.toFixed(2));
+    assert.deepEqual(labels,axes.map(axis => axis === '人气' ? scores[axis].toFixed(2) : String(scores[axis])));
+    const spokes = [...proof.matchAll(/<line x1="([^"]+)" y1="([^"]+)" x2="([^"]+)" y2="([^"]+)"/g)];
+    assert.equal(spokes.length,6);
+    assert.equal(points.length,6);
+    axes.forEach((axis,i) => {
+      const [x,y] = points[i].split(',').map(Number);
+      const [cx,cy,vx,vy] = spokes[i].slice(1).map(Number);
+      assert.ok(Math.abs(x - cx - (vx - cx) * scores[axis] / 100) < 1e-8);
+      assert.ok(Math.abs(y - cy - (vy - cy) * scores[axis] / 100) < 1e-8);
+    });
+    const description = axes.map((axis,i) => axis + ' ' + labels[i]).join('，');
+    assert.ok(cardFaces(card).includes(description));
+    assert.ok(pilotSources(card).includes(description));
+  }
 });
 
 test('both Symphonia reprints keep their card paths and load the new illustrated edition', () => {

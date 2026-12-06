@@ -49,8 +49,6 @@
 .pilot-card .chart svg { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
 .pilot-card .chart .axis-name { font: 650 15px var(--sans); fill: #34473c; }
 .pilot-card .chart .axis-value { font: 700 21px var(--latin); fill: #1c342e; font-variant-numeric: tabular-nums; }
-.pilot-card .chart .axis-state { font: 550 11px var(--sans); }
-.pilot-card .chart .no-value { font: 650 15px var(--sans); fill: #606761; }
 .pilot-card .back-caption { border-top: 1px solid var(--rule); padding-top: 1.8cqw; }
 .pilot-card .back-caption strong { display: block; color: var(--back-tone); font: 700 3.7cqw var(--serif); }
 .pilot-card .back-caption > span { display: block; margin-top: .5cqw; font: 450 3.35cqw/1.47 var(--sans); }
@@ -146,7 +144,6 @@
 .pilot-card .front-top { justify-content:flex-end; }
 .pilot-card .dossier { height:100%; width:100%; }
 .pilot-card .chart svg { display:block; width:100%; height:100%; max-width:none; max-height:none; }
-.pilot-card .chart .interval { stroke:#927138; stroke-width:3; }
 .pilot-card .form-short, .pilot-card .grade small { white-space:nowrap; }
 .pilot-card .caption-long .front-name { font-size:5.4cqw; line-height:1.16; }
 .pilot-card .back-name.long-name { font-size:5.6cqw; }

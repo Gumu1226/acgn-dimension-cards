@@ -1,6 +1,7 @@
 {
   "模板版本": "1.4",
   "本批": "跨作品首测前12张",
+  "六维评分体系": "五档初评",
   "跨作品成卡": [
     {
       "卡号": "bgm-72574",
@@ -30,9 +31,10 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-72574/back.png",
-        "sha256": "780d0ef13baf246ffc345ca3fa428d71f60608687728e090af1a926c1c060593"
+        "sha256": "eedc599e10dfef8a03ac6332341a6634d805aebcae3eb75fc10088d1075318ab"
       },
-      "素材类型": "官方单人角色展示图"
+      "素材类型": "官方单人角色展示图",
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-72575",
@@ -62,9 +64,10 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-72575/back.png",
-        "sha256": "8f7a8bc63e86fb430fb8c2f71442e18d968fa4226a49b892b6d00ed699234f80"
+        "sha256": "ba296c7948bdfa408218a70f552f248f55907d9df9357aa3bf795eb31c9baa76"
       },
-      "素材类型": "官方单人角色展示图"
+      "素材类型": "官方单人角色展示图",
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-72576",
@@ -94,9 +97,10 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-72576/back.png",
-        "sha256": "92f2ac9e58ed929def26cbd9641c5e22bbbf9c908979f5519cc7c3d42a8d92da"
+        "sha256": "51439ae056e3bc231f792be4bf113c2431c9959722de7d8c7113c635627eac01"
       },
-      "素材类型": "官方单人角色展示图"
+      "素材类型": "官方单人角色展示图",
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-17581",
@@ -126,10 +130,10 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-17581/back.png",
-        "sha256": "9091fac20b73c9ae3a3850b12be41c1b78c9cecd47a95e5d0db6eff4e69653bf"
+        "sha256": "6588ee54e3ed4cb0b9331b0350b88a6c44f85f974bcf78a98feac222a1213303"
       },
       "素材类型": "官方角色立绘",
-      "成卡版本": 2,
+      "成卡版本": 3,
       "完整原图链接": "https://www.ufotable.co.jp/tales/30th-anniversary/_assets/images/illust/tos/loid.webp"
     },
     {
@@ -161,10 +165,10 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-11337/back.png",
-        "sha256": "74d1982b85593765a1709e129044906192d8786576109061a62b6a0493b73409"
+        "sha256": "fd946cdfd633bb0b39f6dcc0ea213a86d6c09f60abe8f59a51c993c0f7a1c021"
       },
       "素材类型": "官方角色立绘",
-      "成卡版本": 2,
+      "成卡版本": 3,
       "完整原图链接": "https://www.ufotable.co.jp/tales/30th-anniversary/_assets/images/illust/tos/collet.webp"
     },
     {
@@ -195,9 +199,10 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-13299/back.png",
-        "sha256": "d9edf7290d7b534524e28041a9755804658c86bce4fbf09003a7659e282887ad"
+        "sha256": "6f20a85c7266e1fb5aaf66c03fa033730148d81d78ade4c98f6cbd58629d3ea7"
       },
-      "素材类型": "动画电影剧照"
+      "素材类型": "动画电影剧照",
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-10600",
@@ -227,9 +232,10 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-10600/back.png",
-        "sha256": "23b6046e338db750be8f452f1add36656ecab1b7f773dce7f56f536514c029cd"
+        "sha256": "263cfa51e7c5e9fe35ba51100dd33eb8918651a27e838b388875be320e8560f2"
       },
-      "素材类型": "官方联动插画"
+      "素材类型": "官方联动插画",
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-11807",
@@ -259,9 +265,10 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-11807/back.png",
-        "sha256": "7e4f880171e47f5e7b4f866fab2a2c3b63dc110821be9646b440f76c6d4ce554"
+        "sha256": "2c1c0051f3f8841b906c85c7d07e3b04832fdd5cee0dc625a5743e02d5da909c"
       },
-      "素材类型": "官方联动插画"
+      "素材类型": "官方联动插画",
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-10452",
@@ -292,9 +299,10 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-10452/back.png",
-        "sha256": "4f460981ffc0128c24bcd58fa216e034ac09af8d4e0ffec71de3f7af72c89d87"
+        "sha256": "bd9c2d289e38a7a45e2d08fa8c4a8cda62390172e850364040df25801828f43a"
       },
-      "素材类型": "官方联动插画"
+      "素材类型": "官方联动插画",
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-8258",
@@ -324,9 +332,10 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-8258/back.png",
-        "sha256": "72016d928650a7175f12f5c90e386c894d7d04b837fcc12d02c2972dd77e8001"
+        "sha256": "1353744935b4cfb2fe79522e1636fa200eca31a89528e436a966445995c8bc2c"
       },
-      "素材类型": "动画电影剧照"
+      "素材类型": "动画电影剧照",
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-23425",
@@ -356,9 +365,10 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-23425/back.png",
-        "sha256": "d86b781ee9cf047bd5fd309fb13785ee1aa386fb56cc20631b44dd78dbf006f5"
+        "sha256": "1e959873c4205e2fbcfc961f78f8b711a6aa7668897bb199d56cdbf2052e4ec1"
       },
-      "素材类型": "原作周年插画"
+      "素材类型": "原作周年插画",
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-104093",
@@ -388,9 +398,10 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-104093/back.png",
-        "sha256": "8b40f9ad407baa512fee88f4ee8abae02ef43eeb3a3d8f128d53c135260b93c5"
+        "sha256": "102954359ad41df5c5f36c6a8cd6fdb1689a0e0e780cd34c9a4780763d09d1b4"
       },
-      "素材类型": "原作漫画封面"
+      "素材类型": "原作漫画封面",
+      "成卡版本": 2
     }
   ],
   "原有工艺样张": [

@@ -1,6 +1,6 @@
 import { pilotCards, pilotWorks } from '../data/pilot.js';
 import { pilotPrint } from '../data/pilot-art.js';
-import { cardFaces, escape } from './card-faces.js';
+import { cardFaces, escape, scoreSummary } from './card-faces.js';
 import { pilotScopes } from './pilot-packs.js';
 
 const works = new Map(pilotWorks.map(work => [work.id, work]));
@@ -100,9 +100,8 @@ export function pilotSources(card) {
   return `<div class="pc-sources"><p><b>${escape(card.name)} · 通常形象</b><br>${escape(card.location)}</p>
     <p>${urlLink(card.source,'取分依据')} · ${urlLink('https://bgm.tv/character/'+card.bgmId,'人物档案')} · ${urlLink(work.source,work.name)}
     ${card.otherSource?' · '+urlLink(card.otherSource,'另挂作品依据'):''}</p>
-    <p>收藏评分 ${decimal(card.score)}，人物关注 ${decimal(card.attention)} ＋ 本作叙事 ${card.narrative} ＋ 形象意义 ${card.significance}。人气 ${decimal(card.popularity)}。</p>
-    <p>${card.printedSample ? '沿用原版双面样卡。卡背的估算、基准与未知保留试评标记，同一人物与形态按一个卡位收藏。' : '其余五轴按本作证据标注，空项保留待考。'}</p>
-    ${Object.entries(card.axisEvidence??{}).map(([axis,obs])=>`<p><b>${axis} · ${obs.range.join('–')}</b><br>${escape(obs.detail)} ${urlLink(obs.source,'观察出处')}</p>`).join('')}
+    <p>收藏评分 ${decimal(card.score)}，人物关注 ${decimal(card.attention)} ＋ 本作叙事 ${card.narrative} ＋ 形象意义 ${card.significance}。</p>
+    <p><b>角色六维</b><br>${escape(scoreSummary(card))}<br>${urlLink('https://github.com/Gumu1226/acgn-dimension-cards/blob/main/docs/project/design/首批500人/首批500人六维评分名单.csv','首批角色六维评分表')}</p>
     <p><b>${escape(art.title)}</b><br>${escape(art.kind)} · ${escape(art.edition)}<br>${escape(art.credit)}<br>${escape(art.published)} · ${escape(art.dateNote)}<br>
     ${urlLink(art.dateSource,'发表记录')} · ${urlLink(art.page,'取图出处')} · ${urlLink(art.original,'完整原图')}</p><p>成卡版式 v1.4。原图 ${art.size.join(' × ')}，取景［${art.crop.join('，')}］。</p></div>`;
 }
