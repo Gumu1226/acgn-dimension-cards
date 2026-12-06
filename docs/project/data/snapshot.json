@@ -61,14 +61,15 @@
     "popularity_missing": 3,
     "pool_rarity_review": {
       "by_tier": {
-        "N": 1029,
-        "R": 1565,
-        "SR": 2109,
-        "SSR": 1500,
-        "UR": 624
+        "N": 2347,
+        "R": 3478,
+        "SR": 4248,
+        "SSR": 2485,
+        "UR": 868
       },
-      "pending": 6630,
-      "card_work_scores": 7437
+      "pending": 31,
+      "card_work_scores": 15760,
+      "subjective_tier_cards": 26
     },
     "axis_cases": 12,
     "axis_relations": 3,

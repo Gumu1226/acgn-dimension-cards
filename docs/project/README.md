@@ -1,8 +1,8 @@
 # ACGN 角色收藏项目交接
 
-**项目资料索引 · 更新于 2026-12-06**。线上《海王星 · 次元图鉴》可抽 **24 张卡**，对应 18 位角色、3 部游戏。跨作品版已整理 **13,824 部作品**，依当前证据暂列 **13,457 个卡位**。卡位数包含可复用的海王星卡，首批上线名单仍待确定。[试玩海王星版](https://gumu1226.github.io/neptunia-dimension-cards/) · [完整规则、方案和判例](overview.md) · [制卡与评分入口](design/README.md) · [上次交接快照](https://github.com/Gumu1226/neptunia-dimension-cards/releases/tag/project-handoff-v2) · [首版原始资料](https://github.com/Gumu1226/neptunia-dimension-cards/releases/tag/project-data-2026-12-05)
+本期资料截至 2026-12-06。动画、漫画、游戏和轻小说共收录 **13,824 部作品**，冻结角色池共 **13,457 个卡位**。其中 **13,426 张已定档，31 张暂缓**。跨作品版的首批上线名单仍待确定。[完整规则、方案和判例](overview.md) · [制卡与评分入口](design/README.md) · [上次交接快照](https://github.com/Gumu1226/acgn-dimension-cards/releases/tag/project-handoff-v2) · [首版原始资料](https://github.com/Gumu1226/acgn-dimension-cards/releases/tag/project-data-2026-12-05)
 
-换账号继续时，可直接打开交接文件。文件整合最新规则、外审进度和可复制的首条消息。[2026-12-06 接续交接](交接-2026-12-06.md)
+按任务查阅下表，或从交接文件接续最新规则、评审结果和待办。[2026-12-06 项目交接](交接-2026-12-06.md) · [海王星试玩与存档说明](../../README.md#海王星试玩)
 
 ## 目前做到哪里
 
@@ -12,29 +12,29 @@
 | 人物选角 | 基础名册有 13,126 个档案，包括至少一作任主角的 13,116 个、已核关键配角 6 个、补回的既有档案 4 个。另列 40,584 个待审配角候选、2,636 个纯客串编号和 162 个特殊主角编号。 | 按本作的核心同伴、主要对手或完整个人剧情线核对关键配角。纯客串只登记出演。 |
 | 形态核查 | 全名册已做过筛查。273 个档案已证实多形态，8,409 个在已查资料中暂未发现额外形态，4,444 个仍待核。 | 待核名册里，43 个有变形能力记录、499 个有具体线索、2,936 个只有间接线索、966 个资料不足。逐人补证并标明作品版本。 |
 | 卡片制作 | 已核 349 条额外形态记录，其中 18 条有原卡位承接，净增 331 张。制作量为 **13,126 ＋ 331 ＝ 13,457**。455 条出处支持 415 组形态与作品的对应关系。 | 先选首批作品及形态，用下列试行规则校准评分，核对入池素材，再接入游戏。 |
-| 人气与稀有度 | 13,108 组归并人物中已有 13,105 组人气。收藏稀有度按人物关注度 40、叙事位置 35、形象意义 25 试评，新基础包建议单卡权重 10∶7∶4∶2∶1。 | 逐作补 B、C 与出处，校准后确定首批正式档位。 |
+| 人气与稀有度 | 13,108 组归并人物中已有 13,105 组人气。收藏稀有度按人物关注度 40、叙事位置 35、形象意义 25 计算。本期已定档 13,426 张，另有 31 张暂缓。 | 取得新证据后复核暂缓卡。跨作品首发名单确定后，按各档卡种数试算新基础包建议权重 10∶7∶4∶2∶1。 |
 | 六维与比较 | 评分量表 v1.0、12 条输入判例、3 条关系、7 项比较均有可运行的复算。13,457 个卡位均可表示空证据。 | 补其余五维的作品证据，按四种媒介做独立盲评并记录分歧。 |
 | 卡面与图片 | 完成四位角色、五种稀有度工艺的 20 个私人试排位置，选图、取景和图窗采用 v1.4。仓库附五档双面模板及来源清单。 | 选首批正式卡图。补充黑白单人格、长名及同一人物多形态的版式验收。 |
 
 ## 本次增补与状态变更
 
-首版记录了收录名册、逐人形态与旧版游戏。第二版把上次待定的“怎样定档、怎样做卡”落实为可复算的试行方案。以下记录可直接用于下次接手。
+首版保存作品和人物名册，第二版建立制卡与评分规则。本期归档了全池逐卡评审、九份外审回包及补证记录。
 
 - **人物与卡位。** 出演与形态判断仍以 Bangumi 为主。人物人气按同媒介的收藏数百分位计算，同一人物的形态共用。卡背其余五项缺证记“待考”。[人气底表](data/popularity.csv) · [五维固定量表](design/五维量表.json)
-- **定档与卡包。** 同形态跨作品取同一部作品内证据支持的最高 B＋C，再加 A。镜音铃为单作试评 SSR 80.33、荻野千寻为单作试评 UR 96.22，两人的样卡登记仍为待评。工艺预览中的五档代表同一张卡的五种示例。海王星 24 张已发行卡也按现行规则重评，21 张可计分，3 张缺 A。早期 26 个完整判例用于校准。五份外审首包已验收，全池已定档 6,827 张，待评 6,630 张。[全池分析](design/制卡方案.md#rarity-pool) · [逐卡评审与分工](design/全池稀有度/协作/README.md) · [早期判例](design/稀有度判例.csv) · [可改参数的试算簿](design/稀有度试评与卡包试算.xlsx)
+- **定档与卡包。** 同形态跨作品取同一部作品内证据支持的最高 B＋C，再加 A。镜音铃为单作试评 SSR 80.33、荻野千寻为单作试评 UR 96.22，两人的样卡登记仍为待评。工艺预览中的五档代表同一张卡的五种示例。海王星 24 张已发行卡也按现行规则重评，21 张可计分，3 张缺 A。早期 26 个完整判例用于校准。九份外审首包均已验收。全池 13,457 张中，13,426 张已定档（含 26 张主观定档），另有 31 张暂缓。[收尾明细](design/全池稀有度/协作/项目收尾/说明.md) · [全池分析](design/制卡方案.md#rarity-pool) · [逐卡评审与分工](design/全池稀有度/协作/README.md) · [早期判例](design/稀有度判例.csv) · [可改参数的试算簿](design/稀有度试评与卡包试算.xlsx)
 - **图源与版式。** 私人单人图取自第一个版本相符、能裁清的来源，顺序为 Bangumi、萌娘百科、官方来源。SSR、UR 优先采用有出处、自带场景的现成作品。图像只铺满本档图窗，保留 5∶7 外框及独立姓名栏。卡背放六维，角色页放证据和图源。[图窗和逐图出处](design/卡面选图与裁切.json) · [可翻面模板](design/双面卡模板.html)
 - **参考资料。** 次元万象的 3,076 张公开样本中，六维均值能复算其收藏评分，但同一组六维可对应多个档位。项目给自己的角色池建立独立定档与跨作比较规则。[参考站核查与复现](design/六维评分核查与制作规则.md) · [评分数据快照](design/次元万象评分快照.jsonl) · [实作标准](design/跨作品评分与五档卡面标准.md)
 
 ## 从明细追到证据
 
-表格为 UTF-8 CSV，第一行为中文字段名。克隆仓库后可按编号直接读取。大型表格也可在发布页下载对应 Excel 或证据包。[数据摘要与行数](data/snapshot.json) · [现行作品 Excel](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/works.xlsx) · [现行形态 Excel](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx)
+表格为 UTF-8 CSV，第一行为中文字段名。克隆仓库后可按编号直接读取。大型表格也可在发布页下载对应 Excel 或证据包。[数据摘要与行数](data/snapshot.json) · [现行作品 Excel](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/works.xlsx) · [现行形态 Excel](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx)
 
 | 要回答的问题 | 现行表 | 怎样查 |
 |---|---|---|
 | 这部作品为什么收录？ | [作品主表](data/works.csv) · [作品待核线索](data/work-leads.csv) | 用 Bangumi 作品编号查入选方式、评分日期、带入作品、系列路径和成人标记。分卷对照保存在作品 Excel。 |
 | 这个人入选了吗？在具体作品中是什么身份？ | [已选人物](data/characters.csv) · [出演关系](data/appearances.csv) · [待审配角候选](data/support-candidates.csv) · [已审批次](design/配角入池评审/) | 先查人物编号与入选理由，再按人物和作品编号查本作的主角、配角、客串或项目核实标记。候选资格与已入选资格分别记录。 |
 | 这个形态占几个卡位？在哪一作出现？ | [已核形态](data/forms.csv) · [逐作证据](data/form-evidence.csv) | 用人物编号和形态名连接两表。先看“额外卡位数”和“原编号承接”，再按作品编号取版本、定位和来源。同一部作品可以有多条证据。 |
-| 两处资料的说法为什么不同？ | [分歧与适用范围](data/source-differences.csv) · [完整证据包](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/evidence-csv.zip) | 区分人物、媒介和版本。两站对同一事实有明确冲突时以 Bangumi 为准。逐人来源、检索记录和待核线索在证据包的 14 份 CSV 中。 |
+| 两处资料的说法为什么不同？ | [分歧与适用范围](data/source-differences.csv) · [完整证据包](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/evidence-csv.zip) | 区分人物、媒介和版本。两站对同一事实有明确冲突时以 Bangumi 为准。逐人来源、检索记录和待核线索在证据包的 14 份 CSV 中。 |
 
 作品编号和人物编号均按**文本**读取。三个沿用游戏旧档案的人物使用 `older-neptune`、`croire`、`falcom`。作品出演只能证明这个人出现在本作。要把某个形态挂到本作，请查形态证据中的集、卷、章、路线或模式。
 
@@ -46,7 +46,7 @@
 
 1. **沿用本期口径。** 按四类媒介的排名与票数门槛确定达标作品，再沿有依据的系列关系补录。主角默认制卡，关键配角逐作核实。同一人物的每个明确形态可各占一张，同一形态跨作共用卡号。门槛与《兰斯》《海王星》等判例见[完整规则](overview.md)。
 2. **把改动落到具体记录。** 新增作品保留来源、入选原因和带入路径。新角色留入选理由。新形态在形态表填写卡位数，在证据表为每个已证实的作品添加出处。萌娘百科补充身份和形态线索，双方分歧与处理一并保留。本期取 Bangumi 2026-12-01 归档、2026-12-05 公开排名和萌娘百科 2026 年 11 月存档。成人标记作品的候选排名、票数取自 Bangumi 归档。[资料来源及口径](overview.md)
-3. **复算后登记版本。** 依据变动后的明细更新 `data/snapshot.json`、本页和总览中对应数字，写清本次增减与仍待核的范围。在仓库根目录运行 `python3 scripts/check-project-data.py` 校验。形成下一期资料时，用新的日期发布原表、证据和校验值，并更新仓库首页和本页的入口。历次发布可按标签回查。[资料版本](https://github.com/Gumu1226/neptunia-dimension-cards/releases)
+3. **复算后登记版本。** 依据变动后的明细更新 `data/snapshot.json`、本页和总览中对应数字，写清本次增减与仍待核的范围。在仓库根目录运行 `python3 scripts/check-project-data.py` 校验。形成下一期资料时，用新的日期发布原表、证据和校验值，并更新仓库首页和本页的入口。历次发布可按标签回查。[资料版本](https://github.com/Gumu1226/acgn-dimension-cards/releases)
 4. **发布卡牌时另做游戏验收。** 从既有角色表及图鉴索引接入首批卡，沿用已发布卡号、`characterId`、`formId`、本地存档键 `neptunia-community-v1` 和 `NEP1.` 导出格式。用旧收藏和未开卡包检查读取、抽取、跨作点亮和进度，然后运行 `npm test`。现有 24 张卡的官方素材来源已登记，公开转载授权仍待核实。[现版角色表](../../src/data/neptunia.js) · [图鉴索引](../../src/game/neptunia-catalog.js) · [素材表](../neptunia-card-materials.csv) · [开发与部署](../../README.md)
 
 5. **同步新增制卡资料。** 人气更新时核对分母、原始值与缺值，逐作试评写明卡号来源、形态、作用及出处，同步判例和工作簿。其余五维优先查对应版本的原作和官方资料，缺证时可采用 Bangumi 或萌娘百科记载的具体事实，并标明来源和适用场景。量表修改要复算既有判例与全卡位输入，图窗修改要复核裁切矩形与形态可辨识度。[五项评分的资料来源](design/跨作品评分与五档卡面标准.md#五项评分的资料来源) · [制卡交接](design/README.md)
@@ -55,9 +55,10 @@
 
 | 版本 | 用途 |
 |---|---|
-| [项目交接第二版](https://github.com/Gumu1226/neptunia-dimension-cards/releases/tag/project-handoff-v2) | 本次快照含当前总览、资料表、复算程序、工作簿与公开版式模板。Release 的 Source code ZIP 可一次下载该版本仓库。 |
-| [首次资料归档](https://github.com/Gumu1226/neptunia-dimension-cards/releases/tag/project-data-2026-12-05) | 大型原始 Excel、历次核算、形态证据包和当时的游戏源码快照。下方链接固定到首次资料标签。 |
+| [2026-12-06 全池稀有度定档](https://github.com/Gumu1226/acgn-dimension-cards/releases/tag/pool-rarity-2026-12-06) | 本期冻结名册的 13,426 张定档、31 张暂缓、逐作出处和九份外审验收记录。可在发布页下载该版本的完整资料。 |
+| [项目交接第二版](https://github.com/Gumu1226/acgn-dimension-cards/releases/tag/project-handoff-v2) | 该版快照含当时的总览、资料表、复算程序、工作簿与公开版式模板。Release 的 Source code ZIP 可一次下载该版本仓库。 |
+| [首次资料归档](https://github.com/Gumu1226/acgn-dimension-cards/releases/tag/project-data-2026-12-05) | 大型原始 Excel、历次核算、形态证据包和当时的游戏源码快照。下方链接固定到首次资料标签。 |
 
 ## 首版原始资料
 
-完整资料包含原始表格、历次核算、参考站作品表、逐人证据、离线游戏、静态发布包和对应的海王星源码快照 `8ba0a25`。原件保存在本期 Git 标签的 `archives/2026-12-05/` 目录中。可从发布页逐项下载，或下载下方的完整资料包。[下载完整资料包](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/acgn-project-materials-2026-12-05.zip) · [下载文件的 SHA-256](archives/2026-12-05-SHA256SUMS.txt) · [参考站作品 Excel](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/bangumi-reference-works.xlsx)
+完整资料包含原始表格、历次核算、参考站作品表、逐人证据、离线游戏、静态发布包和对应的海王星源码快照 `8ba0a25`。原件保存在本期 Git 标签的 `archives/2026-12-05/` 目录中。可从发布页逐项下载，或下载下方的完整资料包。[下载完整资料包](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/acgn-project-materials-2026-12-05.zip) · [下载文件的 SHA-256](archives/2026-12-05-SHA256SUMS.txt) · [参考站作品 Excel](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/bangumi-reference-works.xlsx)

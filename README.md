@@ -1,23 +1,38 @@
-# 海王星 · 次元图鉴
+# ACGN 角色收藏卡牌
 
-《海王星》系列的非官方角色收藏游戏。拆开卡包可收集 18 位角色的 24 张卡片，再按三部游戏作品查看收藏进度。[开始抽卡](https://gumu1226.github.io/neptunia-dimension-cards/)
+这个项目为动画、漫画、游戏和轻小说中的角色制作双面收藏卡。同一角色在多部作品中以相同形态登场时共用一张卡，形态有实质变化时可另设卡位。每张卡的收藏稀有度都能追到人物、形态、取分作品和评审依据。[项目资料索引](docs/project/README.md) · [收录与形态规则](docs/project/overview.md) · [制卡与评分](docs/project/design/README.md)
 
-游戏把进度保存在当前浏览器。更换设备或网址时，先在原站选择「存档 → 导出存档」并复制存档码。第一次打开新站时，先开一包并返回首页，随后选择「存档 → 粘贴存档码」。确认导入后，原站进度会替换新站进度。
+## 本期角色池
 
-## 跨作品扩充与项目交接
+截至 2026-12-06，已整理 **13,824 部作品**。冻结名册包含 13,126 个基础卡位和 331 个净增形态，共 **13,457 张规划卡**。其中 **13,426 张已定档，31 张暂缓**。跨作品版首批可抽名单仍待确定。[逐卡档位](docs/project/design/全池稀有度/已评.csv) · [暂缓清单](docs/project/design/全池稀有度/待评.csv) · [数据摘要](docs/project/data/snapshot.json)
 
-跨作品资料已整理 13,824 部作品与 13,457 个规划卡位。现版海王星可抽 24 张。跨作品收藏稀有度已定档 6,827 张，待评 6,630 张。资料包含全池明细、外审验收、关注分底表、六维规则、抽卡试算和双面卡设计。
+| N | R | SR | SSR | UR |
+|---:|---:|---:|---:|---:|
+| 2,347 | 3,478 | 4,248 | 2,485 | 868 |
 
-[2026-12-06 接续交接](docs/project/交接-2026-12-06.md) · [项目资料索引](docs/project/README.md) · [完整规则与方案](docs/project/overview.md) · [制卡与评分资料](docs/project/design/README.md) · [上次交接快照](https://github.com/Gumu1226/neptunia-dimension-cards/releases/tag/project-handoff-v2) · [首版原始资料](https://github.com/Gumu1226/neptunia-dimension-cards/releases/tag/project-data-2026-12-05)
+九份外审包均已验收。最后一轮处理 717 张，其中 691 张按证据定档，26 张由项目方授权作主观定档。另有 3 张按已发行版本暂定为 R，已计入上表。[逐作依据](docs/project/design/全池稀有度/逐作依据.csv) · [本轮收尾](docs/project/design/全池稀有度/协作/项目收尾/说明.md) · [主观定档明细](docs/project/design/全池稀有度/主观定档.csv) · [暂定 R 明细](docs/project/design/全池稀有度/项目方暂定档.csv)
 
-## 本地运行
+配角扩池另设候选名册。首批已审 100 人，65 张基础卡通过并定档，40,584 名候选仍待审。本页五档数量按上面的冻结名册统计。[首批配角评审与定档](docs/project/design/配角入池评审/) · [待审配角候选](docs/project/data/support-candidates.csv)
 
-使用 Node.js 22 或更高版本，在仓库根目录运行 `npm run dev`，然后打开 <http://127.0.0.1:5173/>。运行 `npm test` 可检查卡池、作品归属和存档格式。
+## 资料与制卡
 
-GitHub Pages 从 `main` 分支根目录发布。要部署到其他静态托管服务，可运行 `npm run build` 并上传 `dist/` 内的文件。执行 `npm run build:offline` 可生成单文件版 `dist/neptunia-offline.html`。
+| 想了解什么 | 从这里开始 |
+|---|---|
+| 哪些作品、人物和形态能入池 | [项目总览](docs/project/overview.md) · [作品名册](docs/project/data/works.csv) · [出演关系](docs/project/data/appearances.csv) |
+| 一张卡为什么得到这个稀有度 | [稀有度规则与卡包试算](docs/project/design/制卡方案.md) · [人物关注分](docs/project/data/popularity.csv) · [外审记录](docs/project/design/全池稀有度/协作/README.md) |
+| 卡面、卡背六维和用图如何制作 | [六维量表与五档卡面标准](docs/project/design/跨作品评分与五档卡面标准.md) · [双面卡模板](docs/project/design/双面卡模板.html) · [图源与裁切](docs/project/design/卡面选图与裁切.json) |
+| 如何继续维护项目 | [最新交接](docs/project/交接-2026-12-06.md) · [维护约定](AGENTS.md) · [历史资料版本](docs/project/README.md#资料版本) |
 
-## 角色与素材
+## 海王星试玩
 
-卡片编号、角色形态、稀有度和作品归属记录在角色表中。卡图位于 `assets/neptunia/`，逐卡素材表列有 Compile Heart 的角色页和原图地址。[角色表](src/data/neptunia.js) · [逐卡素材表](docs/neptunia-card-materials.csv)
+《海王星 · 次元图鉴》是本项目已上线的系列试玩。玩家可以抽取 **18 位角色的 24 张卡**，在 **3 部游戏**的图鉴中查看收藏进度。发行卡号、稀有度与跨作品重评结果可分别查阅。[在线试玩](https://gumu1226.github.io/acgn-dimension-cards/) · [已发行卡表](src/data/neptunia.js) · [新旧档对照](docs/project/design/稀有度判例.csv) · [素材出处](docs/neptunia-card-materials.csv)
 
-抽卡玩法改编自神户小德（双双最乖）创作的《1000 亿分之一》及其社区维护版，作品收藏集的设计参考了《次元万象 · Bangumi 角色收藏》。[上游社区源码](https://github.com/qiyongzheng/100bcards) · [改版说明](docs/neptunia-theme-study.md)
+进度保存在当前浏览器。换设备或浏览器前，在「存档 → 导出存档」复制存档码。在新设备首次打开试玩时，先开一包并返回首页，再选择「存档 → 粘贴存档码」恢复收藏。
+
+试玩的抽卡玩法改编自神户小德（双双最乖）创作的《1000 亿分之一》及其社区维护版，作品图鉴参考了《次元万象 · Bangumi 角色收藏》。[上游社区源码](https://github.com/qiyongzheng/100bcards) · [改版说明](docs/neptunia-theme-study.md)
+
+## 本地校验与运行
+
+在仓库根目录运行 `python3 scripts/check-project-data.py --rarity-pool --rarity-workers` 可复算卡位与各档数量。试玩需要 Node.js 22 或更高版本。运行 `npm run dev` 后打开 <http://127.0.0.1:5173/>，用 `npm test` 检查抽取、图鉴和存档。
+
+GitHub Pages 从 `main` 分支根目录发布海王星试玩。其他静态托管可使用 `npm run build` 生成的 `dist/`，单文件试玩可用 `npm run build:offline` 生成 `dist/neptunia-offline.html`。

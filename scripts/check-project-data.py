@@ -264,11 +264,11 @@ def main():
     audience = check_popularity(tables["popularity.csv"], design, person_ids,
                                 {r["Bangumi 编号"]: r["媒介"] for r in works})
     examples = check_design(design, audience, work_ids)
-    scored, pending, observations = check_rarity_review(
+    scored, pending, observations, judgment_count = check_rarity_review(
         people, forms, appearances, tables["form-evidence.csv"], audience, examples, rarity_grade
     )
     actual = {"by_tier": dict(Counter(r["本轮档位"] for r in scored)),
-              "pending": len(pending), "card_work_scores": observations}
+              "pending": len(pending), "card_work_scores": observations, "subjective_tier_cards": judgment_count}
     check(actual == design["pool_rarity_review"], "全池评分明细与摘要不符")
     scored_keys = {slot(r) for r in scored}
     assigned, judged, worker_counts = load_local_reviews(
@@ -284,7 +284,7 @@ def main():
           f"{len(people):,} 个基础卡位，{net:,} 个净增形态，合计 {len(people) + net:,} 个卡位。")
     print(f"制卡资料核对通过，{len(audience):,} 组人物，{design['art_sample_windows']} 个工艺位置。")
     if args.rarity_pool:
-        report_review(scored, pending, observations)
+        report_review(scored, pending, observations, judgment_count)
     if args.rarity_workers:
         print("小组  历史领取  已核查  已核且已定档入表  已查缺证  转交外审  尚待本地核查")
         for name, label in (("animation", "动画"), ("books", "漫画及轻小说"), ("games", "游戏")):

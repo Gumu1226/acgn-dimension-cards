@@ -28,6 +28,34 @@ def score_pair(row):
     return int(row["叙事B"]), int(row["形象意义C"])
 
 
+def has_appearance(key, work, work_roles, special):
+    if key[1] == "通常形象":
+        return (key[0], work) in work_roles
+    return (*key, work) in special
+
+
+def subjective_grades(work_roles, special):
+    """核对项目方授权直接定档的卡位和判定依据。"""
+    assignments = {
+        slot_key(row): row["任务编号"]
+        for path in (REVIEW / "协作").glob("*-占用清单.csv")
+        for row in read_rows(path)
+    }
+    decisions = {}
+    for row in read_rows("主观定档.csv"):
+        key, work = slot_key(row), row["参照作品编号"]
+        require(key not in decisions and row["最终档位"] in TIERS
+                and row["任务编号"] and assignments.get(key) == row["任务编号"],
+                f"主观档位的任务号或卡位有误 {key}")
+        require(has_appearance(key, work, work_roles, special), f"主观定档缺本作归属 {key}, {work}")
+        require(row["证据缺口"] and row["定档理由"] and row["定位"]
+                and row["资料链接"].startswith("https://"), f"主观定档缺核查记录 {key}")
+        require(row["已知叙事B下限"] in ("", "5", "12", "24", "35")
+                and row["已知形象意义C"] in ("", "0", "8", "17", "25"), f"主观定档的已知分项越界 {key}")
+        decisions[key] = row
+    return decisions
+
+
 def external_holds():
     """保留回包中有具体争议、尚未获采纳的较高组合。"""
     holds = defaultdict(list)
@@ -59,10 +87,7 @@ def check_rarity_review(people, forms, appearances, form_evidence, audience, exa
     for row in observations:
         key, work = slot_key(row), row["作品编号"]
         require(key in slots and work not in by_slot[key], f"判读卡位、作品重复或无效 {key}, {work}")
-        if key[1] == "通常形象":
-            require((key[0], work) in work_roles, f"评分作品无出演记录 {key}, {work}")
-        else:
-            require((*key, work) in special, f"尚未核实此形态在本作出现 {key}, {work}")
+        require(has_appearance(key, work, work_roles, special), f"评分作品或形态归属不符 {key}, {work}")
         b, c = score_pair(row)
         require(b in (5, 12, 24, 35) and c in (0, 8, 17, 25), f"分项越界 {key}, {work}")
         require(row["实际表现"] and row["定位"] and row["表现出处"].startswith("https://")
@@ -70,6 +95,14 @@ def check_rarity_review(people, forms, appearances, form_evidence, audience, exa
         by_slot[key][work] = row
 
     scored, pending = read_rows("已评.csv"), read_rows("待评.csv")
+    temporary_grades = {}
+    for decision in read_rows("项目方暂定档.csv"):
+        key = slot_key(decision)
+        require(key not in temporary_grades and decision["暂定档位"] in TIERS, f"暂定档重复或无效 {key}")
+        temporary_grades[key] = decision
+    judgments = subjective_grades(work_roles, special)
+    judgment_count = len(judgments)
+    require(not judgments.keys() & temporary_grades.keys(), "同一卡位同时登记了主观档和项目方暂定档")
     all_rows = scored + pending
     keys = [slot_key(r) for r in all_rows]
     require(len(keys) == len(set(keys)) and set(keys) == set(slots), "已评和待评须无重叠且覆盖整个卡位名册")
@@ -81,16 +114,42 @@ def check_rarity_review(people, forms, appearances, form_evidence, audience, exa
     for row in scored:
         key, work = slot_key(row), row["取分作品编号"]
         entries = by_slot[key]
-        require(work in entries and row["关注分A"] != "", f"评分缺少作品依据或 A {key}")
-        b, c = score_pair(entries[work])
-        require((b, c) == score_pair(row) and b + c == max(sum(score_pair(r)) for r in entries.values()),
-                f"未取同作最高组合 {key}")
-        total = Decimal(row["关注分A"]) + b + c
-        require(total == Decimal(row["总分（原精度）"]) and grade(total, c) == row["本轮档位"],
-                f"总分或档位错误 {key}")
+        judgment = judgments.pop(key, None)
+        if judgment:
+            require(row["角色"] == judgment["角色"], f"主观定档的角色名不符 {key}")
         require(int(row["可复核作品数"]) == len(entries), f"评分作品数不符 {key}")
-        require(all(row[k] == entries[work][k] for k in ("实际表现", "定位", "表现出处", "出演或视角出处")),
-                f"卡位未沿用取分作品的证据 {key}")
+        if entries:
+            require(work in entries, f"缺少取分作品 {key}")
+            b, c = score_pair(entries[work])
+            require((b, c) == score_pair(row) and b + c == max(sum(score_pair(r)) for r in entries.values()),
+                    f"未取同作最高组合 {key}")
+            require(all(row[k] == entries[work][k] for k in ("实际表现", "定位", "表现出处", "出演或视角出处")),
+                    f"卡位未沿用取分作品的证据 {key}")
+        else:
+            require(judgment and not any(row[k] for k in ("取分作品编号", "取分作品", "叙事B", "形象意义C",
+                                                         "实际表现", "定位", "表现出处", "出演或视角出处")),
+                    f"缺少完整逐作依据的卡须登记主观档，实评分项留空 {key}")
+        if entries and row["关注分A"]:
+            total = Decimal(row["关注分A"]) + b + c
+            require(row["总分（原精度）"] and total == Decimal(row["总分（原精度）"]), f"总分错误 {key}")
+            expected_grade = grade(total, c)
+        else:
+            require(judgment and not row["总分（原精度）"], f"原始分项不全须登记主观档，实评总分留空 {key}")
+            expected_grade = judgment["最终档位"]
+        if judgment:
+            expected_grade = judgment["最终档位"]
+        decision = temporary_grades.pop(key, None)
+        if decision:
+            review_work = decision["复评作品编号"]
+            review_appearance = ((key[0], review_work) in work_roles if key[1] == "通常形象"
+                                 else (*key, review_work) in special)
+            require(decision["角色"] == row["角色"] and decision["取分作品编号"] == work
+                    and review_work != work and review_appearance and decision["任务编号"] and decision["复评条件"],
+                    f"暂定档缺少匹配的取分作品或复评依据 {key}")
+            expected_grade = decision["暂定档位"]
+        require(row["本轮档位"] == expected_grade, f"档位错误 {key}")
+    require(not temporary_grades, f"暂定档缺少已评卡位 {list(temporary_grades)}")
+    require(not judgments, f"主观档缺少已评卡位 {list(judgments)}")
     holds = external_holds()
     for row in pending:
         key = slot_key(row)
@@ -120,15 +179,15 @@ def check_rarity_review(people, forms, appearances, form_evidence, audience, exa
             point = by_slot[key].get(row["定位作品编号"])
             require(point and score_pair(point) == (int(row["已知叙事B下限"]), int(row["已知形象意义C"])),
                     f"待补 A 的卡没有保留同作 B、C {key}")
-    return scored, pending, len(observations)
+    return scored, pending, len(observations), judgment_count
 
 
-def report_review(scored, pending, observations):
+def report_review(scored, pending, observations, judgment_count):
     counts = Counter(r["本轮档位"] for r in scored)
     total = len(scored) + len(pending)
     print("档位  " + "  ".join(TIERS) + "  待评  合计")
     print("卡数  " + "  ".join(str(counts[g]) for g in TIERS) + f"  {len(pending)}  {total}")
-    print(f"已计分 {len(scored):,} 张，逐作评分 {observations:,} 条。")
+    print(f"已定档 {len(scored):,} 张，其中主观定档 {judgment_count:,} 张。完整逐作评分 {observations:,} 条。")
     if scored:
         low = counts["N"] + counts["R"]
         print(f"N＋R 共 {low:,} 张，占已评 {low / len(scored):.2%}。")

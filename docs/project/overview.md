@@ -1,6 +1,6 @@
 # ACGN 角色收藏项目总览
 
-数据基线为 2026 年 12 月 5 日。当前可玩的是《海王星 · 次元图鉴》，有 **18 位角色、24 张卡、3 个作品图鉴**。跨作品版的收录主表已有 **13,824 部作品**，按现有证据暂列 **13,457 个可抽取卡位**。后一个数字用于估算制作量，首批上线名单仍待确定。[打开现有游戏](https://gumu1226.github.io/neptunia-dimension-cards/) · [查看最新角色核查表](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx)
+收录数据冻结于 2026-12-05，本期定档于 2026-12-06 完成。动画、漫画、游戏、轻小说共收录 **13,824 部作品**，规划 **13,457 个卡位**，已定档 **13,426 张**，另有 **31 张暂缓**。跨作品首批上线名单待确定。《海王星 · 次元图鉴》是已上线的系列试玩，收录 18 位角色、24 张卡和 3 部作品的图鉴。[打开现有游戏](https://gumu1226.github.io/acgn-dimension-cards/) · [查看最新角色核查表](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx)
 
 本版新增收藏稀有度和卡包试行规则、六维评分资料、私人用图顺序与五档双面模板。制卡数据、判例和复算命令集中在[制卡交接入口](design/README.md)。
 
@@ -16,11 +16,11 @@
 | 轻小说 | 书籍榜前 2,500 | 50 | 159 | 373 | **532** |
 | **合计** | | | **4,031** | **9,793** | **13,824** |
 
-- **系列补录。** 有一部达标，即沿明确关系查正作、前传、续作、外传、重制、不同演绎和官方改编，可以跨媒介。用 Bangumi 关系、同一系列名或主角、官方目录等确认归属。被带入的作品可以排名较低、票数较少或暂无排名。只有联动、客串、相同世界观或缺官方依据的同人作品，先登记线索。[作品清单与关联路径](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/works.xlsx)
-- **作品怎样计数。** 动画不同季、剧场版、游戏重制和跨媒介改编各可有独立图鉴。可明确归属的书籍分卷并回同一部作品，本轮归并 **22,411 个分卷**。轻小说须有出版书系、ISBN 书目或作品介绍支持。画集、一般小说、软件、试玩版、桌游和独立分类的 DLC 均在主表口径之外。形态若出现在 DLC，可在所属游戏下标明版本和模式。[分类与计数口径](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/works.xlsx)
-- **海王星和兰斯的实际结果。** 《新次元游戏 海王星 VII》凭自身排名和票数入围，《Sisters vs Sisters》和《Re★Verse》经官方系列目录补入。海王星已核到 23 个游戏编号。《兰斯》系列已收录 25 部，含 19 款游戏、2 部动画、3 部漫画和 1 部轻小说。《兰斯10 决战》自身达标。[海王星官方系列目录](https://www.compileheart.com/neptune/15th/) · [兰斯官方系列目录](https://www.alicesoft.com/rance35th/) · [兰斯逐作明细](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/works.xlsx)
+- **系列补录。** 有一部达标，即沿明确关系查正作、前传、续作、外传、重制、不同演绎和官方改编，可以跨媒介。用 Bangumi 关系、同一系列名或主角、官方目录等确认归属。被带入的作品可以排名较低、票数较少或暂无排名。只有联动、客串、相同世界观或缺官方依据的同人作品，先登记线索。[作品清单与关联路径](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/works.xlsx)
+- **作品怎样计数。** 动画不同季、剧场版、游戏重制和跨媒介改编各可有独立图鉴。可明确归属的书籍分卷并回同一部作品，本轮归并 **22,411 个分卷**。轻小说须有出版书系、ISBN 书目或作品介绍支持。画集、一般小说、软件、试玩版、桌游和独立分类的 DLC 均在主表口径之外。形态若出现在 DLC，可在所属游戏下标明版本和模式。[分类与计数口径](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/works.xlsx)
+- **海王星和兰斯的实际结果。** 《新次元游戏 海王星 VII》凭自身排名和票数入围，《Sisters vs Sisters》和《Re★Verse》经官方系列目录补入。海王星已核到 23 个游戏编号。《兰斯》系列已收录 25 部，含 19 款游戏、2 部动画、3 部漫画和 1 部轻小说。《兰斯10 决战》自身达标。[海王星官方系列目录](https://www.compileheart.com/neptune/15th/) · [兰斯官方系列目录](https://www.alicesoft.com/rance35th/) · [兰斯逐作明细](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/works.xlsx)
 
-主表另列 **1,910 条作品待核线索**。如果将《次元万象》原有的全部栏目作为历史收藏保留，还涉及 15 个原站标为轻小说的旧条目。这个可选方案对应 13,839 部，当前主表采用上表的 **13,824 部**。[作品清单的“待核线索”和“参考站旧条目”](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/works.xlsx)
+主表另列 **1,910 条作品待核线索**。如果将《次元万象》原有的全部栏目作为历史收藏保留，还涉及 15 个原站标为轻小说的旧条目。这个可选方案对应 13,839 部，当前主表采用上表的 **13,824 部**。[作品清单的“待核线索”和“参考站旧条目”](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/works.xlsx)
 
 ## 二、每部作品给谁制卡
 
@@ -31,7 +31,7 @@
 | 普通配角、纯客串 | 普通配角留在候选表，多作出演可提高核对顺序。纯客串只记出演。已入选人物在另一部作品中的身份按该作另记。 |
 | 机体、团体、地点等 | 有独立人格并承担角色作用的机体可逐项核查。军队、组织与地点作为作品资料保留。 |
 
-同一人物跨作品共用基础卡。系列页和分卷对同一人物有多条出演记录时，归并为本作的一条，并取主角、配角、客串中最高的标记。作品集齐进度的既有建议是计算本作主角及核准的关键配角，客串可在出演记录中查看。[角色候选表](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/role-candidates.xlsx) · [最新逐人核查](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx)
+同一人物跨作品共用基础卡。系列页和分卷对同一人物有多条出演记录时，归并为本作的一条，并取主角、配角、客串中最高的标记。作品集齐进度的既有建议是计算本作主角及核准的关键配角，客串可在出演记录中查看。[角色候选表](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/role-candidates.xlsx) · [最新逐人核查](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx)
 
 例如，《兰斯10 决战》在参考站的作品集有兰斯、艾尔·莫福斯两张卡。希露在其他数作是主角，Bangumi 在《兰斯10》下把她列作配角。本项目若要让她计入这部作品的集齐进度，就用本作剧情核对她是否符合关键配角标准。[Bangumi《兰斯10》角色表](https://bgm.tv/subject/226254/characters) · [次元万象参考站](https://canaangame1.ok.kimi.link/)
 
@@ -42,13 +42,13 @@
 1. **先核人物。** 使用稳定的人物编号，核对译名、原名、别名与具体作品。同名的不同人物、平行个体分别处理。一人有多个 Bangumi 编号时，记录它们是别名、不同形态还是不同个体。
 2. **再核变化。** 本人实际进入可辨识的身体、变身或觉醒状态，并有设定能与已有形态区分，哪怕只登场一次也可以制卡。普通换装、配色与战损可作同卡的其他卡面，单次招式记在技能资料。模糊的能力标签、愿望和传闻留作线索。
 3. **逐作挂接。** 动画尽量定位到集，漫画和轻小说到卷或章，游戏到版本、路线、战斗或可玩模式。一张卡关联多部作品，在总卡池只占一个位置。抽到它一次，各个有对应证据的作品图鉴都能点亮。将来给旧卡补上另一部作品，也可沿用原来的收藏。
-4. **已有卡号优先复用。** 同一个形态已经占用另一名册编号时，直接建立对应关系。例如工藤新一和江户川柯南各有卡位，确认身份关系后合计仍为两张。[跨编号及逐形态对照](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx)
+4. **已有卡号优先复用。** 同一个形态已经占用另一名册编号时，直接建立对应关系。例如工藤新一和江户川柯南各有卡位，确认身份关系后合计仍为两张。[跨编号及逐形态对照](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx)
 
 | 例子 | 卡片和作品的实际处理 |
 |---|---|
 | 孙悟空·超级赛亚人 3 | 漫画《龙珠》第 40 卷和动画《龙珠 Z》第 245 集都有登场证据，共用一张超三悟空卡。[漫画官方回顾](https://dragon-ball-official.com/news/01_3878.html) · [动画分集](https://lineup.toei-anim.co.jp/ja/tv/dragonz/episode/245/) |
 | 涅普缇努·NEXT Purple | 《海王星 VII》有明确的进化形态设定。现有证据将这张卡归到《VII》。将它挂到《Sisters vs Sisters》还需该作自己的登场依据。[《VII》官方角色页](https://www.compileheart.com/neptune/v2/characters/?page=nextpurple) |
-| 兰斯·魔王兰斯 | 《兰斯10 决战》第二部有实际登场记录，基础兰斯之外计一张。《战国兰斯》另有“女性兰斯”线索，事件性质仍待核实。[形态与具体作品证据](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx) |
+| 兰斯·魔王兰斯 | 《兰斯10 决战》第二部有实际登场记录，基础兰斯之外计一张。《战国兰斯》另有“女性兰斯”线索，事件性质仍待核实。[形态与具体作品证据](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx) |
 | 美树沙耶香·人鱼魔女 | 电视版《魔法少女小圆》第 9 话证明她发生变化。人鱼魔女另有 Bangumi 配角候选编号 181492，关联到沙耶香的这张形态卡，计一次。[分集记录](https://bgm.tv/ep/62741) · [形态编号](https://bgm.tv/character/181492) |
 
 ## 四、证据怎样裁定
@@ -57,11 +57,11 @@
 
 例如萌娘百科称野原美冴为《蜡笔小新》漫画的第一女主角，Bangumi 的漫画出演表将她列为配角，项目在**漫画这一条**登记配角。上白泽慧音的满月白泽形态则能由 Bangumi、萌娘百科和《东方永夜抄》随附设定相互印证。[野原美冴的漫画出演表](https://bgm.tv/subject/2669/characters) · [萌娘百科·野原美冴](https://zh.moegirl.org.cn/野原美冴) · [Bangumi·上白泽慧音](https://bgm.tv/character/23052) · [萌娘百科·上白泽慧音](https://zh.moegirl.org.cn/上白泽慧音)
 
-本版的 Bangumi 人物与作品关系取自 **2026-12-01 归档**。未标成人的达标候选沿用 **2026-12-05** 公开排名查询，带成人标记的候选使用归档的排名与票数。萌娘百科使用 **2026 年 11 月存档**并补查公开条目。VNDB、中日文百科、出版社书目等用于核对身份、版本或类别，保留逐项出处。[Bangumi 归档](https://github.com/bangumi/Archive/releases/tag/archive) · [萌娘百科存档](https://huggingface.co/datasets/milashkaarshif/MoeGirlPedia_wikitext_raw_archive/blob/2a0d7ec391ce36c8d65ad097d349e4e3621223d4/mgp_archive_2611.tar.gz) · [逐人证据包](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/evidence-csv.zip)
+本版的 Bangumi 人物与作品关系取自 **2026-12-01 归档**。未标成人的达标候选沿用 **2026-12-05** 公开排名查询，带成人标记的候选使用归档的排名与票数。萌娘百科使用 **2026 年 11 月存档**并补查公开条目。VNDB、中日文百科、出版社书目等用于核对身份、版本或类别，保留逐项出处。[Bangumi 归档](https://github.com/bangumi/Archive/releases/tag/archive) · [萌娘百科存档](https://huggingface.co/datasets/milashkaarshif/MoeGirlPedia_wikitext_raw_archive/blob/2a0d7ec391ce36c8d65ad097d349e4e3621223d4/mgp_archive_2611.tar.gz) · [逐人证据包](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/evidence-csv.zip)
 
 ## 五、13,457 个卡位是怎样得到的
 
-截至 2026-12-06，本轮收藏稀有度已定档 6,827 张，待评 6,630 张。[最新交接与外审进度](交接-2026-12-06.md)
+截至 2026-12-06，全池 13,457 张，已定档 13,426 张，31 张暂缓。已定档数含 26 张主观定档与 3 张项目方暂定档。[最新交接与外审进度](交接-2026-12-06.md) · [本轮收尾明细](design/全池稀有度/协作/项目收尾/说明.md)
 
 | 计数项目 | 当前数量 | 含义 |
 |---|---:|---|
@@ -71,14 +71,14 @@
 | 净增形态卡 | **331** | 349 减去 18。 |
 | **暂定制作规模** | **13,457** | **13,126 个基础卡位 ＋ 331 张额外形态卡**，其中包括可复用的海王星现有卡。 |
 
-上一轮全量核查暂列 13,433 个卡位。萌娘百科补查后，又为 **17 个角色新增核实 24 张形态卡**，得到本版数字。[最新核查表](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx) · [本轮证据明细](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/evidence-csv.zip)
+上一轮全量核查暂列 13,433 个卡位。萌娘百科补查后，又为 **17 个角色新增核实 24 张形态卡**，得到本版数字。[最新核查表](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx) · [本轮证据明细](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/evidence-csv.zip)
 
 - **已选人物的调查进度。** 273 个档案已证实多形态，8,409 个在已查资料中暂未发现额外形态，余下 **4,444 个**结论待核。其中 43 个有变形能力记录，499 个有具体线索，2,936 个只有间接线索，966 个资料不足。萌娘百科补查覆盖中，4,996 个能对应到人物页，另有 2,372 个仅在作品或系列页找到人名，1,282 个有待辨认的候选页，4,476 个尚未定位到可用的萌娘百科资料。
-- **尚待选角。** 另有 **40,584 个配角候选**等待判定关键性。首批 100 个已审核，结论见[配角入池评审批次](design/配角入池评审/)。另有 2,636 个纯客串编号只记出演，162 个特殊主角编号单列待核。13,824 部作品中，有 8,006 部登记了至少一项主角，其中 7,989 部登记了人物类主角。后续补全出演或合并重复编号，都可能改变制卡总数。[逐人核查、配角候选及数据口径](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx)
+- **尚待选角。** 另有 **40,584 个配角候选**等待判定关键性。首批 100 个已审核，结论见[配角入池评审批次](design/配角入池评审/)。另有 2,636 个纯客串编号只记出演，162 个特殊主角编号单列待核。13,824 部作品中，有 8,006 部登记了至少一项主角，其中 7,989 部登记了人物类主角。后续补全出演或合并重复编号，都可能改变制卡总数。[逐人核查、配角候选及数据口径](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx)
 
 ## 六、现有网站与跨作品版实施方案
 
-**已上线的海王星版。** 代码从神户小德（双双最乖）原作《1000 亿分之一》的社区维护版提交 `107785b` 改编，已用固定卡号替代按历史人物和月龄生成的卡片。24 张卡由 18 位角色和另列的 6 张女神形态构成。《VII》《Re★Verse》《Sisters vs Sisters》分别可集齐 20、22、13 张，合计 55 条归属。作品之间共用卡片，所以个人图鉴上限为 24 张。[在线游戏](https://gumu1226.github.io/neptunia-dimension-cards/) · [维护仓库](https://github.com/Gumu1226/neptunia-dimension-cards) · [现版卡表](../../src/data/neptunia.js)
+**已上线的海王星版。** 代码从神户小德（双双最乖）原作《1000 亿分之一》的社区维护版提交 `107785b` 改编，已用固定卡号替代按历史人物和月龄生成的卡片。24 张卡由 18 位角色和另列的 6 张女神形态构成。《VII》《Re★Verse》《Sisters vs Sisters》分别可集齐 20、22、13 张，合计 55 条归属。作品之间共用卡片，所以个人图鉴上限为 24 张。[在线游戏](https://gumu1226.github.io/acgn-dimension-cards/) · [维护仓库](https://github.com/Gumu1226/acgn-dimension-cards) · [现版卡表](../../src/data/neptunia.js)
 
 主站从维护仓库的 `main` 分支通过 GitHub Pages 发布。玩家直接打开网页即可抽卡，无需 GPT 账号。卡图随站加载，进度存在当前浏览器，可用 `NEP1.` 存档码备份或迁移。换网址时先在旧站导出，新站首次开包并回首页，再粘贴存档码。发布时已记录上海电信、长沙联通、北京移动首页访问成功，西安电信卡图有过一次超时，随后复测成功。大陆访问情况以具体线路和测试时间为准。[此前使用的 here.now 网址](https://unbound-sketch-yeg9.here.now/) · [迁档说明](../../README.md) · [发布时的三网记录](https://api.globalping.io/v1/measurements/2tRBU3HtVVZ4xVRc700021dBI) · [卡图复测](https://api.globalping.io/v1/measurements/2heCv3iaE12tVQZQY00021dBJ)
 
@@ -110,13 +110,13 @@
 
 | 要查的事情 | 打开的资料 | 最有用的位置 |
 |---|---|---|
-| 某部作品为什么收录 | [含成人作品的主清单](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/works.xlsx) | “作品清单”可查由哪部作品带入、系列证据和排名日期。“分卷对照”“兰斯逐作核对”给出明细。 |
-| 某个角色怎样入选 | [角色制卡候选清单](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/role-candidates.xlsx) · [最新核查表](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx) | 先查主角、配角和出演记录，再到最新表看入选与形态结论。早期候选数量保留了当时口径。 |
-| 某个形态能不能抽、挂在哪部作品 | [萌娘百科补充版核查表](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx) | 先看“已核形态”和“作品证据”，需要比对来源时看“形态逐项对照”或“资料分歧与范围”。 |
-| 查逐人出处或继续批量整理 | [逐人来源与形态交叉验证证据包](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/evidence-csv.zip) | 14 份 CSV，可按人物编号连接“已选人物”“已选人物出演记录”“已核形态与作品”等表。 |
-| 了解《次元万象》原先怎么选 | [参考站作品表](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/bangumi-reference-works.xlsx) · [源码与设计调研](../../docs/neptunia-theme-study.md) | 2026-12-01 的参考站采用排名前 1,000、至少 201 人评分，报告 1,883 个候选。成品是 1,436 个作品集、3,076 张卡、5,406 条关联。在这份快照中，5,406 条已发布关联都能对应到 Bangumi 的本作主角标记。 |
-| 开发、试玩或部署现有海王星版 | [维护版源码说明](../../README.md) · [可离线打开的完整版](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/neptunia-offline.html) · [静态发布包](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/neptunia-web.zip) | 资料包附维护仓库提交 `8ba0a25` 的源码、测试及 24 张 WebP 素材。可按说明运行、构建和导出离线版。[上游社区源码](https://github.com/qiyongzheng/100bcards) |
+| 某部作品为什么收录 | [含成人作品的主清单](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/works.xlsx) | “作品清单”可查由哪部作品带入、系列证据和排名日期。“分卷对照”“兰斯逐作核对”给出明细。 |
+| 某个角色怎样入选 | [角色制卡候选清单](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/role-candidates.xlsx) · [最新核查表](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx) | 先查主角、配角和出演记录，再到最新表看入选与形态结论。早期候选数量保留了当时口径。 |
+| 某个形态能不能抽、挂在哪部作品 | [萌娘百科补充版核查表](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx) | 先看“已核形态”和“作品证据”，需要比对来源时看“形态逐项对照”或“资料分歧与范围”。 |
+| 查逐人出处或继续批量整理 | [逐人来源与形态交叉验证证据包](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/evidence-csv.zip) | 14 份 CSV，可按人物编号连接“已选人物”“已选人物出演记录”“已核形态与作品”等表。 |
+| 了解《次元万象》原先怎么选 | [参考站作品表](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/bangumi-reference-works.xlsx) · [源码与设计调研](../../docs/neptunia-theme-study.md) | 2026-12-01 的参考站采用排名前 1,000、至少 201 人评分，报告 1,883 个候选。成品是 1,436 个作品集、3,076 张卡、5,406 条关联。在这份快照中，5,406 条已发布关联都能对应到 Bangumi 的本作主角标记。 |
+| 开发、试玩或部署现有海王星版 | [维护版源码说明](../../README.md) · [可离线打开的完整版](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/neptunia-offline.html) · [静态发布包](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/neptunia-web.zip) | 资料包附维护仓库提交 `8ba0a25` 的源码、测试及 24 张 WebP 素材。可按说明运行、构建和导出离线版。[上游社区源码](https://github.com/qiyongzheng/100bcards) |
 
 《次元万象》对外说明按“同一角色同一时期”制卡。该快照里，《龙珠》的孙悟空只有通常时期的一张 SR 卡，工藤新一和江户川柯南则各有卡号。1,110 张卡共同归属多部作品，参考站用 14 种固定卡包组织抽取。[次元万象](https://canaangame1.ok.kimi.link/) · [公开数据与玩法调研](../../docs/neptunia-theme-study.md)
 
-**历次核算。** 同系列扩充初版为 12,779 部作品，加入成人作品后为 13,824 部。早期只核实孙悟空及海王星人物的额外形态，暂计 13,148 张，全名册形态筛查后为 13,433 张，再经萌娘百科补查更新至 13,457 张。历史文件保留各自的范围和依据。[早期同系列核算](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/works-previous.xlsx) · [初次制卡核算](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/card-count-initial.xlsx) · [上轮全量形态表](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms-previous.xlsx) · [上轮证据包](https://github.com/Gumu1226/neptunia-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/evidence-previous.zip)
+**历次核算。** 同系列扩充初版为 12,779 部作品，加入成人作品后为 13,824 部。早期只核实孙悟空及海王星人物的额外形态，暂计 13,148 张，全名册形态筛查后为 13,433 张，再经萌娘百科补查更新至 13,457 张。历史文件保留各自的范围和依据。[早期同系列核算](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/works-previous.xlsx) · [初次制卡核算](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/card-count-initial.xlsx) · [上轮全量形态表](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms-previous.xlsx) · [上轮证据包](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/evidence-previous.zip)
