@@ -1,0 +1,278 @@
+{
+  "version": "ACGN-AXES-1.0",
+  "cases": [
+    {
+      "id": "超1",
+      "card": "3345/超级赛亚人1",
+      "scope": "布欧篇演示及破坏神篇同场对照",
+      "protocol": "单人自力·指定形态可发动时的短时正面对抗",
+      "facts": {}
+    },
+    {
+      "id": "超2",
+      "card": "3345/超级赛亚人2",
+      "scope": "布欧篇演示及破坏神篇同场对照",
+      "protocol": "单人自力·指定形态可发动时的短时正面对抗",
+      "facts": {}
+    },
+    {
+      "id": "超3",
+      "card": "3345/超级赛亚人3",
+      "scope": "布欧篇演示及破坏神篇同场对照",
+      "protocol": "单人自力·指定形态可发动时的短时正面对抗",
+      "facts": {}
+    },
+    {
+      "id": "银发",
+      "card": "3345/自在极意功（银发）",
+      "scope": "电视动画《龙珠超》力量大会，第130话，一度在速度和力量上压过当时的吉连。后段情况变化。",
+      "protocol": "单人自力·指定形态可发动时的短时正面对抗",
+      "facts": {
+        "战力": {
+          "临场反应": {
+            "bounds": [
+              2,
+              4
+            ],
+            "source": "https://www.toei-anim.co.jp/tv/dragon_s/episode/summary/130/",
+            "locator": "电视动画《龙珠超》第130话开场与吉连的交锋，银发完成形态",
+            "fact": "银发悟空在动态交手中应对吉连主动出击，分集说明此阶段悟空在速度、力量上一度占优。按共同标尺仅记录对单一对手临场响应的下界。"
+          }
+        }
+      },
+      "source": "https://www.fujitv.co.jp/b_hp/dragonball_super/backnumber/115000004-130.html"
+    },
+    {
+      "id": "琦玉",
+      "card": "19243/通常形象",
+      "scope": "《一拳超人》电视动画第一季末，对波罗斯。此记录不含能力上限。",
+      "protocol": "单人自力·指定形态可发动时的短时正面对抗",
+      "facts": {},
+      "source": "https://www.tv-tokyo.co.jp/anime/onepunchman/sp/episodes/index.html"
+    },
+    {
+      "id": "龟仙人",
+      "card": "3333/武天老师以成龙化名参赛",
+      "scope": "原作第21届天下第一武道会，全力龟派气功",
+      "protocol": "单人自力·指定形态可发动时的短时正面对抗",
+      "facts": {
+        "战力": {
+          "有效输出": {
+            "bounds": [
+              6,
+              10
+            ],
+            "source": "https://en.dragon-ball-official.com/news/01_659.html",
+            "locator": "原作第51话，第12页",
+            "fact": "龟仙人以全力龟派气功摧毁月球。本次只核实输出下界。"
+          }
+        }
+      }
+    },
+    {
+      "id": "未来配角",
+      "card": "fixture/incoming",
+      "scope": "尚待核实的未来配角",
+      "protocol": "常规本人",
+      "facts": {}
+    },
+    {
+      "id": "单场配角",
+      "card": "fixture/support",
+      "scope": "仅用于演示。有一场明确沟通，未据此推断其长期上限。",
+      "protocol": "常规本人",
+      "facts": {
+        "共情": {
+          "理解处境": {
+            "bounds": [
+              2,
+              4
+            ],
+            "source": "教学验收夹具（虚构场景，不进角色库）",
+            "locator": "虚构第1场",
+            "fact": "从退避动作识别对方恐惧，对方随后证实。"
+          }
+        }
+      }
+    },
+    {
+      "id": "常人设定",
+      "card": "fixture/ordinary",
+      "scope": "作者明确说明日常运势普通",
+      "protocol": "常态运势",
+      "facts": {
+        "幸运": {
+          "setting": "普通",
+          "source": "教学验收夹具（虚构场景，不进角色库）",
+          "locator": "虚构设定页1",
+          "fact": "明确设定为普通运势"
+        }
+      }
+    },
+    {
+      "id": "偏好运设定",
+      "card": "fixture/good",
+      "scope": "作者明确说明日常运势持续偏好",
+      "protocol": "常态运势",
+      "facts": {
+        "幸运": {
+          "setting": "持续偏好",
+          "source": "教学验收夹具（虚构场景，不进角色库）",
+          "locator": "虚构设定页2",
+          "fact": "明确设定为长期好运，并无必然成功机制"
+        }
+      }
+    },
+    {
+      "id": "L",
+      "card": "16684/通常形象",
+      "scope": "《死亡笔记》电视动画第2话，仅收录本场可见判断与规划。",
+      "protocol": "常规本人",
+      "facts": {
+        "智略": {
+          "判断": {
+            "bounds": [
+              3,
+              4
+            ],
+            "source": "https://www.ntv.co.jp/deathnote/static/story.html",
+            "locator": "电视动画《死亡笔记》第2话，限定关东地区的电视播出",
+            "fact": "L 利用只在关东播出的节目观察反应，以可检验的方式排除其他收视地区。"
+          },
+          "规划": {
+            "bounds": [
+              2,
+              4
+            ],
+            "source": "https://www.ntv.co.jp/deathnote/static/story.html",
+            "locator": "电视动画《死亡笔记》第2话，限定关东地区的电视播出",
+            "fact": "先安排限定地区的节目，再根据反应缩小范围。只确认本次有依赖的多步计划。"
+          }
+        }
+      }
+    },
+    {
+      "id": "埼玉拜师观察",
+      "card": "19243/通常形象",
+      "scope": "《一拳超人》电视动画第一季，杰诺斯决定正式拜师。",
+      "protocol": "常规本人",
+      "facts": {
+        "魅力": {
+          "自愿回应": {
+            "bounds": [
+              2,
+              4
+            ],
+            "source": "https://onepunchman-anime.net/news/archives/6279",
+            "locator": "第一季第5话前后的拜师段落，官方角色资料对杰诺斯的说明",
+            "fact": "官方明确写杰诺斯因憧憬琦玉的强大而自愿拜师，只记中立者主动投入的下界。"
+          }
+        }
+      },
+      "also": [
+        "https://www.tv-tokyo.co.jp/anime/onepunchman/sp/episodes/index.html"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "超1",
+      "to": "超2",
+      "axis": "战力",
+      "scope": "龙珠电视动画·悟空所列时期的短时交战表现",
+      "status": "confirmed",
+      "source": "https://lineup.toei-anim.co.jp/ja/tv/dragon_kai/episode/126/",
+      "locator": "《龙珠改》魔人布欧篇第126话，悟空逐级展示变身",
+      "fact": "同一人展示超越普通超赛，再超越该阶段。此处比短时战斗表现。"
+    },
+    {
+      "from": "超2",
+      "to": "超3",
+      "axis": "战力",
+      "scope": "龙珠电视动画·悟空所列时期的短时交战表现",
+      "status": "confirmed",
+      "source": "https://lineup.toei-anim.co.jp/ja/tv/dragon_super/episode/5/",
+      "locator": "《龙珠超》第5话，界王星对比鲁斯",
+      "fact": "一、二阶段接触不到比鲁斯，悟空转入三阶段首次命中。分集写明该战当时最强为三阶段。"
+    },
+    {
+      "from": "超3",
+      "to": "银发",
+      "axis": "战力",
+      "scope": "龙珠电视动画·悟空所列时期的短时交战表现",
+      "status": "editorial",
+      "source": "https://www.fujitv.co.jp/b_hp/dragonball_super/backnumber/115000004-130.html",
+      "locator": "跨篇编辑判例。对照《龙珠超》第5、127、130话的短时表现",
+      "fact": "前期超三对比鲁斯受限，力量大会悟空蓝色叠界王拳难撼吉连，银发完成后一度在速度、力量上压过吉连。时期、对手状态和训练均有变化，属演进推定。",
+      "also": [
+        "https://lineup.toei-anim.co.jp/ja/tv/dragon_super/episode/5/",
+        "https://www.toei-anim.co.jp/tv/dragon_s/episode/summary/127/"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "a": "超1",
+      "b": "超2",
+      "scope": "龙珠电视动画·悟空所列时期的短时交战表现",
+      "axis": "战力",
+      "mode": "hard",
+      "protocol": "单人自力·指定形态可发动时的短时正面对抗",
+      "expect": "A＜B（有据次序）"
+    },
+    {
+      "a": "超1",
+      "b": "超3",
+      "scope": "龙珠电视动画·悟空所列时期的短时交战表现",
+      "axis": "战力",
+      "mode": "hard",
+      "protocol": "单人自力·指定形态可发动时的短时正面对抗",
+      "expect": "A＜B（有据次序）"
+    },
+    {
+      "a": "超3",
+      "b": "银发",
+      "scope": "龙珠电视动画·悟空所列时期的短时交战表现",
+      "axis": "战力",
+      "mode": "hard",
+      "protocol": "单人自力·指定形态可发动时的短时正面对抗",
+      "expect": "条件或证据不足"
+    },
+    {
+      "a": "超1",
+      "b": "银发",
+      "scope": "龙珠电视动画·悟空所列时期的短时交战表现",
+      "axis": "战力",
+      "mode": "with_editorial",
+      "protocol": "单人自力·指定形态可发动时的短时正面对抗",
+      "expect": "A＜B（剧情推定）"
+    },
+    {
+      "a": "银发",
+      "b": "琦玉",
+      "scope": "跨作品比较",
+      "axis": "战力",
+      "mode": "hard",
+      "protocol": "单人自力·指定形态可发动时的短时正面对抗",
+      "expect": "条件或证据不足"
+    },
+    {
+      "a": "未来配角",
+      "b": "单场配角",
+      "scope": "任意作品",
+      "axis": "共情",
+      "mode": "hard",
+      "protocol": "常规本人",
+      "expect": "条件或证据不足"
+    },
+    {
+      "a": "常人设定",
+      "b": "偏好运设定",
+      "scope": "跨作品比较",
+      "axis": "幸运",
+      "mode": "hard",
+      "protocol": "常态运势",
+      "expect": "A＜B（项目指标）"
+    }
+  ]
+}

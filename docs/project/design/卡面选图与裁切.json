@@ -1,0 +1,780 @@
+{
+  "artVersion": "1.4",
+  "cardRatio": [
+    5,
+    7
+  ],
+  "windows": {
+    "N": {
+      "name": "内嵌矩形",
+      "approximateWidthOverHeight": 0.973
+    },
+    "R": {
+      "name": "拱顶银线",
+      "approximateWidthOverHeight": 0.918
+    },
+    "SR": {
+      "name": "斜切立绘",
+      "approximateWidthOverHeight": 0.84
+    },
+    "SSR": {
+      "name": "金箔场景窗",
+      "approximateWidthOverHeight": 0.816
+    },
+    "UR": {
+      "name": "虹彩场景窗",
+      "approximateWidthOverHeight": 0.815
+    }
+  },
+  "coordinates": "裁切坐标为所用原图的像素［左，上，宽，高］，原点在左上角。外框为 5∶7，各档图窗独立取景。",
+  "sources": {
+    "pv42": {
+      "title": "メガシンカ！",
+      "artist": "マツダユリコ",
+      "publisher": "宝可梦 × 初音未来 Project VOLTAGE",
+      "published": "2025-10-16",
+      "page": "https://www.project-voltage.jp/gallery.html#gallery42",
+      "post": "https://x.com/PokeMikuVOLTAGE/status/1978657159446503752",
+      "original": "https://www.project-voltage.jp/assets/img/gallery/42/42-a.jpg",
+      "size": [
+        848,
+        1200
+      ],
+      "use": "内部选图试排，公开卡池使用范围待核",
+      "kind": "scene",
+      "creatorRole": "绘",
+      "useStatus": "local-preview",
+      "conditions": "https://www.project-voltage.jp/gallery.html#gallery42",
+      "versionPage": "https://www.project-voltage.jp/gallery.html#gallery42",
+      "via": "Project VOLTAGE 官网"
+    },
+    "pv57": {
+      "title": "ポケミクライブへようこそ！",
+      "artist": "KEI",
+      "publisher": "宝可梦 × 初音未来 Project VOLTAGE",
+      "published": "2026-03-19",
+      "page": "https://www.project-voltage.jp/gallery.html#gallery57",
+      "post": "https://x.com/PokeMikuVOLTAGE/status/2034464890702680264",
+      "original": "https://www.project-voltage.jp/assets/img/gallery/57/57-1.jpg",
+      "size": [
+        975,
+        1200
+      ],
+      "use": "内部选图试排，公开卡池使用范围待核",
+      "kind": "scene",
+      "creatorRole": "绘",
+      "useStatus": "local-preview",
+      "conditions": "https://www.project-voltage.jp/gallery.html#gallery57",
+      "versionPage": "https://www.project-voltage.jp/gallery.html#gallery57",
+      "via": "Project VOLTAGE 官网"
+    },
+    "pv30": {
+      "title": "記念日（鏡音リン ＆ 鏡音レン 17th）",
+      "artist": "NEGI",
+      "publisher": "宝可梦 × 初音未来 Project VOLTAGE",
+      "published": "2024-12-27",
+      "page": "https://www.project-voltage.jp/gallery.html#gallery30",
+      "post": "https://x.com/PokeMikuVOLTAGE/status/1872575659517804902",
+      "original": "https://www.project-voltage.jp/assets/img/gallery/30/30-a.jpg",
+      "size": [
+        1200,
+        848
+      ],
+      "use": "内部选图试排，公开卡池使用范围待核",
+      "kind": "scene",
+      "creatorRole": "绘",
+      "useStatus": "local-preview",
+      "conditions": "https://www.project-voltage.jp/gallery.html#gallery30",
+      "versionPage": "https://www.project-voltage.jp/gallery.html#gallery30",
+      "via": "Project VOLTAGE 官网"
+    },
+    "pv47": {
+      "title": "記念日（鏡音リン ＆ 鏡音レン 18th）",
+      "artist": "鈴ノ助",
+      "publisher": "宝可梦 × 初音未来 Project VOLTAGE",
+      "published": "2025-12-27",
+      "page": "https://www.project-voltage.jp/gallery.html#gallery47",
+      "post": "https://x.com/PokeMikuVOLTAGE/status/2004847235838996929",
+      "original": "https://www.project-voltage.jp/assets/img/gallery/47/47-1.jpg",
+      "size": [
+        1200,
+        848
+      ],
+      "use": "内部选图试排，公开卡池使用范围待核",
+      "kind": "scene",
+      "creatorRole": "绘",
+      "useStatus": "local-preview",
+      "conditions": "https://www.project-voltage.jp/gallery.html#gallery47",
+      "versionPage": "https://www.project-voltage.jp/gallery.html#gallery47",
+      "via": "Project VOLTAGE 官网"
+    },
+    "pv15": {
+      "title": "記念日（巡音ルカ）",
+      "artist": "モゲラッタ",
+      "publisher": "宝可梦 × 初音未来 Project VOLTAGE",
+      "published": "2024-01-30",
+      "page": "https://www.project-voltage.jp/gallery.html#gallery15",
+      "post": "https://x.com/PokeMikuVOLTAGE/status/1752262895990362208",
+      "original": "https://www.project-voltage.jp/assets/img/gallery/15/15-a.jpg",
+      "size": [
+        1200,
+        1200
+      ],
+      "use": "内部选图试排，公开卡池使用范围待核",
+      "kind": "scene",
+      "creatorRole": "绘",
+      "useStatus": "local-preview",
+      "conditions": "https://www.project-voltage.jp/gallery.html#gallery15",
+      "versionPage": "https://www.project-voltage.jp/gallery.html#gallery15",
+      "via": "Project VOLTAGE 官网"
+    },
+    "pv50": {
+      "title": "記念日（巡音ルカ 17th）",
+      "artist": "hiko",
+      "publisher": "宝可梦 × 初音未来 Project VOLTAGE",
+      "published": "2026-01-30",
+      "page": "https://www.project-voltage.jp/gallery.html#gallery50",
+      "post": "https://x.com/PokeMikuVOLTAGE/status/2017168424418619724",
+      "original": "https://www.project-voltage.jp/assets/img/gallery/50/50-1.jpg",
+      "size": [
+        848,
+        1200
+      ],
+      "use": "内部选图试排，公开卡池使用范围待核",
+      "kind": "scene",
+      "creatorRole": "绘",
+      "useStatus": "local-preview",
+      "conditions": "https://www.project-voltage.jp/gallery.html#gallery50",
+      "versionPage": "https://www.project-voltage.jp/gallery.html#gallery50",
+      "via": "Project VOLTAGE 官网"
+    },
+    "gh024": {
+      "title": "在汤屋清扫",
+      "artist": "吉卜力工作室",
+      "publisher": "吉卜力工作室",
+      "published": "2020-09-18",
+      "workYear": "2001",
+      "page": "https://www.ghibli.jp/works/chihiro/",
+      "post": "https://www.ghibli.jp/info/013344/",
+      "original": "https://www.ghibli.jp/gallery/chihiro024.jpg",
+      "size": [
+        1920,
+        1038
+      ],
+      "use": "工作室剧照，使用说明为「常識の範囲でご自由にお使いください」",
+      "kind": "film-still",
+      "creatorRole": "出品",
+      "useStatus": "studio-still",
+      "conditions": "https://www.ghibli.jp/works/chihiro/",
+      "versionPage": "https://www.ghibli.jp/works/chihiro/",
+      "via": "吉卜力工作室官网"
+    },
+    "gh042": {
+      "title": "水上列车",
+      "artist": "吉卜力工作室",
+      "publisher": "吉卜力工作室",
+      "published": "2020-09-18",
+      "workYear": "2001",
+      "page": "https://www.ghibli.jp/works/chihiro/",
+      "post": "https://www.ghibli.jp/info/013344/",
+      "original": "https://www.ghibli.jp/gallery/chihiro042.jpg",
+      "size": [
+        1920,
+        1038
+      ],
+      "use": "工作室剧照，使用说明为「常識の範囲でご自由にお使いください」",
+      "kind": "film-still",
+      "creatorRole": "出品",
+      "useStatus": "studio-still",
+      "conditions": "https://www.ghibli.jp/works/chihiro/",
+      "versionPage": "https://www.ghibli.jp/works/chihiro/",
+      "via": "吉卜力工作室官网"
+    },
+    "gh050": {
+      "title": "林间回望",
+      "artist": "吉卜力工作室",
+      "publisher": "吉卜力工作室",
+      "published": "2020-09-18",
+      "workYear": "2001",
+      "page": "https://www.ghibli.jp/works/chihiro/",
+      "post": "https://www.ghibli.jp/info/013344/",
+      "original": "https://www.ghibli.jp/gallery/chihiro050.jpg",
+      "size": [
+        1920,
+        1038
+      ],
+      "use": "工作室剧照，使用说明为「常識の範囲でご自由にお使いください」",
+      "kind": "film-still",
+      "creatorRole": "出品",
+      "useStatus": "studio-still",
+      "conditions": "https://www.ghibli.jp/works/chihiro/",
+      "versionPage": "https://www.ghibli.jp/works/chihiro/",
+      "via": "吉卜力工作室官网"
+    },
+    "gh034": {
+      "title": "沿外墙水管奔跑",
+      "artist": "吉卜力工作室",
+      "publisher": "吉卜力工作室",
+      "published": "2020-09-18",
+      "workYear": "2001",
+      "page": "https://www.ghibli.jp/works/chihiro/",
+      "post": "https://www.ghibli.jp/info/013344/",
+      "original": "https://www.ghibli.jp/gallery/chihiro034.jpg",
+      "size": [
+        1920,
+        1038
+      ],
+      "use": "工作室剧照，使用说明为「常識の範囲でご自由にお使いください」",
+      "kind": "film-still",
+      "creatorRole": "出品",
+      "useStatus": "studio-still",
+      "conditions": "https://www.ghibli.jp/works/chihiro/",
+      "versionPage": "https://www.ghibli.jp/works/chihiro/",
+      "via": "吉卜力工作室官网",
+      "fileSha256": "4d736d8b21ff155b12b17363eab7ec0380a148dc408f3b374c2ba46514e4f154"
+    },
+    "miku-psp": {
+      "title": "初音未来 V2 · KEI 角色立绘",
+      "artist": "KEI",
+      "creatorRole": "原画",
+      "publisher": "Crypton Future Media",
+      "published": "2007",
+      "version": "初音未来 -Project DIVA-（PSP，2009）",
+      "versionYear": "2009",
+      "page": "https://zh.moegirl.org.cn/%E5%88%9D%E9%9F%B3%E6%9C%AA%E6%9D%A5",
+      "original": "https://storage.moegirl.org.cn/moegirl/commons/3/35/Hatsune_miku_v2.png",
+      "versionPage": "https://miku.sega.jp/pjd/",
+      "versionAsset": "https://miku.sega.jp/pjd/miku.swf",
+      "kind": "game-solo",
+      "useStatus": "personal",
+      "conditions": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "use": "本地个人欣赏，按图窗裁切。萌娘百科标注原画为 KEI。Crypton 单独公布了这幅原画及其指定文件的使用说明。",
+      "credit": "Hatsune Miku, © Crypton Future Media, Inc. 2007. Illustration by KEI.",
+      "size": [
+        800,
+        1206
+      ],
+      "via": "萌娘百科",
+      "filePage": "https://commons.moegirl.org.cn/File:Hatsune_miku_v2.png",
+      "officialReference": "https://piapro.net/intl/en_for_creators.html",
+      "versionCaption": "PSP · 2009",
+      "selection": "萌娘百科在“初音未来（V2）”图注中标明 KEI，构图与 PSP 初代人物页采用的原画一致。",
+      "fileSha256": "9c25dbc92d7059e8830eb657a081a7577679c1426ea6910df092d12241501d52"
+    },
+    "rin-f2": {
+      "title": "鏡音リン 蘇芳",
+      "artist": "田村ヒロ",
+      "creatorRole": "服装设计",
+      "publisher": "SEGA",
+      "published": "2014-01-23",
+      "version": "初音未来 -Project DIVA- F 2nd（PS3／PS Vita，2014）",
+      "versionYear": "2014",
+      "page": "https://info.miku.sega.jp/936",
+      "original": "https://miku.sega.jp/divastation_archive_image/201401/20140123_DIVA_19.jpg",
+      "versionPage": "https://miku.sega.jp/f2/ps3/module.html",
+      "kind": "game-solo",
+      "useStatus": "personal",
+      "conditions": "https://www.sega.co.jp/sitepolicy/index.html",
+      "use": "世嘉该作官方单人模型展示图。站点条款保留超出私人使用范围的复制、分发等权利，公开卡池使用待核。",
+      "credit": "© SEGA / © Crypton Future Media, INC.　服装设计 田村ヒロ",
+      "size": [
+        400,
+        600
+      ],
+      "via": "世嘉官网",
+      "versionCaption": "F 2nd · 2014",
+      "selection": "核对两站人物条目及萌娘百科游戏与模组条目后，采用世嘉标明本作与服装名的单人模型图。"
+    },
+    "luka-f2": {
+      "title": "巡音ルカ 華",
+      "artist": "OHSE",
+      "creatorRole": "服装设计",
+      "publisher": "SEGA",
+      "published": "2014-02-27",
+      "version": "初音未来 -Project DIVA- F 2nd（PS3／PS Vita，2014）",
+      "versionYear": "2014",
+      "page": "https://info.miku.sega.jp/965",
+      "original": "https://miku.sega.jp/divastation_archive_image/201402/140227_09.jpg",
+      "versionPage": "https://miku.sega.jp/f2/ps3/module.html",
+      "kind": "game-solo",
+      "useStatus": "personal",
+      "conditions": "https://www.sega.co.jp/sitepolicy/index.html",
+      "use": "世嘉该作官方单人模型展示图。站点条款保留超出私人使用范围的复制、分发等权利，公开卡池使用待核。",
+      "credit": "© SEGA / © Crypton Future Media, INC.　服装设计 OHSE",
+      "size": [
+        400,
+        600
+      ],
+      "via": "世嘉官网",
+      "versionCaption": "F 2nd · 2014",
+      "selection": "核对两站人物条目及萌娘百科游戏与模组条目后，采用世嘉标明本作与服装名的单人模型图。"
+    },
+    "chihiro-2001": {
+      "title": "荻野千寻 · 绿白条纹日常服单人图",
+      "artist": null,
+      "creatorRole": "单图画师",
+      "publisher": "图像文件页未注明首发方",
+      "via": "萌娘百科",
+      "version": "《千与千寻》2001 年剧场版",
+      "workYear": "2001",
+      "versionYear": "2001",
+      "kind": "animation-portrait",
+      "useStatus": "personal",
+      "page": "https://zh.moegirl.org.cn/%E8%8D%BB%E9%87%8E%E5%8D%83%E5%AF%BB",
+      "filePage": "https://commons.moegirl.org.cn/File:%E8%8D%BB%E9%87%8E%E5%8D%83%E5%AF%BB.png",
+      "original": "https://storage.moegirl.org.cn/moegirl/commons/b/be/%E8%8D%BB%E9%87%8E%E5%8D%83%E5%AF%BB.png",
+      "versionPage": "https://www.ghibli.jp/works/chihiro/",
+      "selection": "绿白条纹衫、粉红短裤与跑步动作清晰，和影片中的日常服造型一致。",
+      "credit": "《千与千寻》荻野千寻，单图画师未标明。图源为萌娘百科。",
+      "use": "本地个人欣赏，按图窗裁切。文件页可查上传记录，未注明原绘者。",
+      "size": [
+        576,
+        903
+      ],
+      "fileSha256": "7dd8b8e36658ef4f3392794bed001e8d9ba26ef41d4cf8a415588d80c81840c1"
+    }
+  },
+  "prints": [
+    {
+      "cardId": "10452",
+      "name": "初音未来",
+      "displayTier": "N",
+      "source": "miku-psp",
+      "window": "N",
+      "edition": "通常形象",
+      "alt": "初音的脸、青色双马尾发饰、耳机和肩上的 01 标记。",
+      "crop": [
+        204,
+        0,
+        379,
+        390
+      ]
+    },
+    {
+      "cardId": "10452",
+      "name": "初音未来",
+      "displayTier": "R",
+      "source": "miku-psp",
+      "window": "R",
+      "edition": "通常形象",
+      "alt": "初音的双马尾从两肩垂下，领带、袖套和肩上的 01 标记清晰可见。",
+      "crop": [
+        121,
+        0,
+        544,
+        593
+      ]
+    },
+    {
+      "cardId": "10452",
+      "name": "初音未来",
+      "displayTier": "SR",
+      "source": "miku-psp",
+      "window": "SR",
+      "edition": "通常形象",
+      "alt": "初音侧身站立，双马尾、袖套与短裙勾勒出 PSP 初代采用的 V2 造型。",
+      "crop": [
+        40,
+        0,
+        717,
+        853
+      ]
+    },
+    {
+      "cardId": "10452",
+      "name": "初音未来",
+      "displayTier": "SSR",
+      "source": "pv42",
+      "window": "SSR",
+      "edition": "联动异画",
+      "alt": "初音与超级沙奈朵回身伸臂，长发与彩带连成一股动势。",
+      "crop": [
+        0,
+        50,
+        848,
+        1039
+      ]
+    },
+    {
+      "cardId": "10452",
+      "name": "初音未来",
+      "displayTier": "UR",
+      "source": "pv57",
+      "window": "UR",
+      "edition": "演出服异画",
+      "alt": "初音穿联动演出服，与皮卡丘、美洛耶塔同框，大葱鸭在前景。",
+      "crop": [
+        62,
+        144,
+        782,
+        960
+      ]
+    },
+    {
+      "cardId": "10600",
+      "name": "镜音铃",
+      "displayTier": "N",
+      "source": "rin-f2",
+      "window": "N",
+      "edition": "蘇芳服装",
+      "alt": "镜音铃抬手行礼，金色短发、交叉发夹与红领口清晰可见。",
+      "crop": [
+        83,
+        86,
+        216,
+        222
+      ]
+    },
+    {
+      "cardId": "10600",
+      "name": "镜音铃",
+      "displayTier": "R",
+      "source": "rin-f2",
+      "window": "R",
+      "edition": "蘇芳服装",
+      "alt": "镜音铃穿《F 2nd》收录的蘇芳服装，白色宽袖沿手势展开。",
+      "crop": [
+        61,
+        80,
+        278,
+        303
+      ]
+    },
+    {
+      "cardId": "10600",
+      "name": "镜音铃",
+      "displayTier": "SR",
+      "source": "rin-f2",
+      "window": "SR",
+      "edition": "蘇芳服装",
+      "alt": "镜音铃左手伸向侧前方，袖口和红裙呼应抬腿的动作。",
+      "crop": [
+        34,
+        87,
+        348,
+        414
+      ]
+    },
+    {
+      "cardId": "10600",
+      "name": "镜音铃",
+      "displayTier": "SSR",
+      "source": "pv30",
+      "window": "SSR",
+      "edition": "超能力主题异画",
+      "alt": "镜音铃身着联动服装，向前伸手，衣摆与身边的宝可梦围成对角构图。",
+      "crop": [
+        509,
+        9,
+        650,
+        797
+      ]
+    },
+    {
+      "cardId": "10600",
+      "name": "镜音铃",
+      "displayTier": "UR",
+      "source": "pv47",
+      "window": "UR",
+      "edition": "周年异画",
+      "alt": "镜音铃和大牙狸、初音在玩偶之间拍下周年合影。",
+      "crop": [
+        461,
+        21,
+        650,
+        797
+      ]
+    },
+    {
+      "cardId": "11807",
+      "name": "巡音流歌",
+      "displayTier": "N",
+      "source": "luka-f2",
+      "window": "N",
+      "edition": "華服装",
+      "alt": "巡音流歌的粉发与红色发饰围住侧脸，头微微倾斜。",
+      "crop": [
+        96,
+        47,
+        213,
+        219
+      ]
+    },
+    {
+      "cardId": "11807",
+      "name": "巡音流歌",
+      "displayTier": "R",
+      "source": "luka-f2",
+      "window": "R",
+      "edition": "華服装",
+      "alt": "巡音穿着《F 2nd》收录的華服装，发饰、红袖与金色腰带入镜。",
+      "crop": [
+        56,
+        47,
+        292,
+        318
+      ]
+    },
+    {
+      "cardId": "11807",
+      "name": "巡音流歌",
+      "displayTier": "SR",
+      "source": "luka-f2",
+      "window": "SR",
+      "edition": "華服装",
+      "alt": "巡音轻抬一只手，粉色长发、红色衣袖和紫色裙摆一起向右展开。",
+      "crop": [
+        31,
+        50,
+        353,
+        420
+      ]
+    },
+    {
+      "cardId": "11807",
+      "name": "巡音流歌",
+      "displayTier": "SSR",
+      "source": "pv15",
+      "window": "SSR",
+      "edition": "周年异画",
+      "alt": "巡音和初音靠近彼此，美纳斯从两人上方经过。",
+      "crop": [
+        217,
+        54,
+        823,
+        1008
+      ]
+    },
+    {
+      "cardId": "11807",
+      "name": "巡音流歌",
+      "displayTier": "UR",
+      "source": "pv50",
+      "window": "UR",
+      "edition": "周年异画",
+      "alt": "巡音在蓝天下排练，初音在琴前伴奏，大嘴鸥从上方经过。",
+      "crop": [
+        0,
+        68,
+        848,
+        1040
+      ]
+    },
+    {
+      "cardId": "13299",
+      "name": "荻野千寻",
+      "displayTier": "N",
+      "source": "chihiro-2001",
+      "window": "N",
+      "edition": "通常形象",
+      "alt": "千寻转过脸微笑，额前的碎发和绿白条纹领口清晰可见。",
+      "crop": [
+        208,
+        0,
+        290,
+        298
+      ]
+    },
+    {
+      "cardId": "13299",
+      "name": "荻野千寻",
+      "displayTier": "R",
+      "source": "chihiro-2001",
+      "window": "R",
+      "edition": "通常形象",
+      "alt": "千寻奔跑时弯起手臂，绿白条纹衫、扎起的头发和抬起的手入镜。",
+      "crop": [
+        104,
+        0,
+        409,
+        445
+      ]
+    },
+    {
+      "cardId": "13299",
+      "name": "荻野千寻",
+      "displayTier": "SR",
+      "source": "chihiro-2001",
+      "window": "SR",
+      "edition": "通常形象",
+      "alt": "千寻穿绿白条纹衫和粉红短裤，双臂张开，抬腿向前跑。",
+      "crop": [
+        0,
+        0,
+        559,
+        666
+      ]
+    },
+    {
+      "cardId": "13299",
+      "name": "荻野千寻",
+      "displayTier": "SSR",
+      "source": "gh034",
+      "window": "SSR",
+      "edition": "通常形象",
+      "alt": "千寻穿红色工作服张开双臂，赤脚沿汤屋外墙的水管奔跑，屋檐与蓝色水面分列两侧。",
+      "crop": [
+        728,
+        0,
+        847,
+        1038
+      ]
+    },
+    {
+      "cardId": "13299",
+      "name": "荻野千寻",
+      "displayTier": "UR",
+      "source": "gh042",
+      "window": "UR",
+      "edition": "通常形象",
+      "alt": "千寻和无脸男坐在车窗前，头顶的吊环在水天之间排列。",
+      "crop": [
+        541,
+        5,
+        838,
+        1028
+      ]
+    }
+  ],
+  "sourcing": {
+    "use": "本地个人收藏与欣赏",
+    "order": [
+      "Bangumi",
+      "萌娘百科",
+      "作品官网或官方账号"
+    ],
+    "match": "先核作品版本、角色、形态、服装和图像清晰度。在第一个能提供合适原图的来源取图。保留作者署名、条目、文件出处和已知使用条件。",
+    "scenes": "SSR、UR 选已有背景的场景图，优先官方或有署名的知名画师作品。百科收录合适原图时可直接采用。",
+    "evidence": "Bangumi 优先核对人物、作品与出演。萌娘百科补充。单图的原绘署名与使用说明单独记录。",
+    "publicUse": "对外开放访问或共享含图资源包时，按单图核实公开展示与分发的条件。",
+    "lookupNote": "本轮 Bangumi 人物页暂时返回数据库错误。使用 Bangumi-Mono 快照定位条目主图，再从 Bangumi 图片服务器读取大图。记录涵盖实际核对的页面。"
+  },
+  "lowTierChecks": [
+    {
+      "cardId": "10452",
+      "tiers": [
+        "N",
+        "R",
+        "SR"
+      ],
+      "chosen": "miku-psp",
+      "checked": [
+        {
+          "site": "Bangumi",
+          "page": "https://bgm.tv/character/10452",
+          "image": "https://lain.bgm.tv/pic/crt/l/00/71/10452_crt_jXH73.jpg",
+          "size": [
+            1000,
+            1400
+          ],
+          "fileLocator": "https://github.com/czy0729/Bangumi-Mono/blob/master/data/104/10452.json",
+          "result": "Bangumi 人物主图的服装、画风与 PSP 初代的 KEI 原设不同。"
+        },
+        {
+          "site": "萌娘百科",
+          "page": "https://zh.moegirl.org.cn/%E5%88%9D%E9%9F%B3%E6%9C%AA%E6%9D%A5",
+          "result": "萌娘百科的 V2 原画与 PSP 初代人物图对应。"
+        }
+      ]
+    },
+    {
+      "cardId": "10600",
+      "tiers": [
+        "N",
+        "R",
+        "SR"
+      ],
+      "chosen": "rin-f2",
+      "checked": [
+        {
+          "site": "Bangumi",
+          "page": "https://bgm.tv/character/10600",
+          "image": "https://lain.bgm.tv/pic/crt/l/9d/9b/10600_crt_aaRm4.jpg",
+          "size": [
+            260,
+            586
+          ],
+          "fileLocator": "https://github.com/czy0729/Bangumi-Mono/blob/master/data/106/10600.json",
+          "result": "人物主图是白色服装的 Append 造型。"
+        },
+        {
+          "site": "萌娘百科",
+          "page": "https://zh.moegirl.org.cn/%E9%95%9C%E9%9F%B3%E9%93%83%C2%B7%E8%BF%9E",
+          "result": "人物条目和所查游戏、模组条目中未找到能核实为「蘇芳」的单人图。",
+          "additionalPages": [
+            "https://zh.moegirl.org.cn/%E5%88%9D%E9%9F%B3%E6%9C%AA%E6%9D%A5_-%E6%AD%8C%E5%A7%AC%E8%AE%A1%E5%88%92-_F_2nd",
+            "https://zh.moegirl.org.cn/%E5%88%9D%E9%9F%B3%E6%9C%AA%E6%9D%A5_-%E6%AD%8C%E5%A7%AC%E8%AE%A1%E5%88%92-_%E7%B3%BB%E5%88%97/%E6%A8%A1%E7%BB%84"
+          ]
+        },
+        {
+          "site": "世嘉官网",
+          "page": "https://info.miku.sega.jp/936",
+          "result": "有服装名、设计者及对应版本的单人模型图。"
+        }
+      ]
+    },
+    {
+      "cardId": "11807",
+      "tiers": [
+        "N",
+        "R",
+        "SR"
+      ],
+      "chosen": "luka-f2",
+      "checked": [
+        {
+          "site": "Bangumi",
+          "page": "https://bgm.tv/character/11807",
+          "image": "https://lain.bgm.tv/pic/crt/l/45/9e/11807_crt_fWJSU.jpg",
+          "size": [
+            640,
+            750
+          ],
+          "fileLocator": "https://github.com/czy0729/Bangumi-Mono/blob/master/data/118/11807.json",
+          "result": "人物主图穿黑色裙装，与「華」红袖紫裙的造型不同。"
+        },
+        {
+          "site": "萌娘百科",
+          "page": "https://zh.moegirl.org.cn/%E5%B7%A1%E9%9F%B3%E6%B5%81%E6%AD%8C",
+          "result": "人物条目和所查游戏、模组条目中未找到能核实为「華」的单人图。",
+          "additionalPages": [
+            "https://zh.moegirl.org.cn/%E5%88%9D%E9%9F%B3%E6%9C%AA%E6%9D%A5_-%E6%AD%8C%E5%A7%AC%E8%AE%A1%E5%88%92-_F_2nd",
+            "https://zh.moegirl.org.cn/%E5%88%9D%E9%9F%B3%E6%9C%AA%E6%9D%A5_-%E6%AD%8C%E5%A7%AC%E8%AE%A1%E5%88%92-_%E7%B3%BB%E5%88%97/%E6%A8%A1%E7%BB%84"
+          ]
+        },
+        {
+          "site": "世嘉官网",
+          "page": "https://info.miku.sega.jp/965",
+          "result": "有服装名、设计者及对应版本的单人模型图。"
+        }
+      ]
+    },
+    {
+      "cardId": "13299",
+      "tiers": [
+        "N",
+        "R",
+        "SR"
+      ],
+      "chosen": "chihiro-2001",
+      "checked": [
+        {
+          "site": "Bangumi",
+          "page": "https://bgm.tv/character/13299",
+          "image": "https://lain.bgm.tv/pic/crt/l/a8/ff/13299_crt_P28Hh.jpg",
+          "size": [
+            213,
+            312
+          ],
+          "fileLocator": "https://github.com/czy0729/Bangumi-Mono/blob/master/data/132/13299.json",
+          "result": "人物主图为花丛中的红衣半身画面，尺寸 213×312。"
+        },
+        {
+          "site": "萌娘百科",
+          "page": "https://zh.moegirl.org.cn/%E8%8D%BB%E9%87%8E%E5%8D%83%E5%AF%BB",
+          "result": "人物条目有影片日常服的完整单人图，可按前三档取景。"
+        }
+      ]
+    }
+  ]
+}

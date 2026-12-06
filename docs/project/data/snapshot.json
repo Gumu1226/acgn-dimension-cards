@@ -43,6 +43,38 @@
     "forms.csv": 349,
     "form-evidence.csv": 450,
     "support-candidates.csv": 40684,
-    "source-differences.csv": 21
+    "source-differences.csv": 21,
+    "popularity.csv": 13108
+  },
+  "handoff_tag": "project-handoff-v2",
+  "card_design": {
+    "axis_version": "ACGN-AXES-1.0",
+    "art_version": "1.4",
+    "popularity_snapshot": "2026-12-01",
+    "popularity_groups": 13108,
+    "popularity_scored_by_medium": {
+      "动画": 3603,
+      "游戏": 7116,
+      "漫画": 1881,
+      "轻小说": 505
+    },
+    "popularity_missing": 3,
+    "axis_cases": 12,
+    "axis_relations": 3,
+    "axis_comparisons": 7,
+    "art_sample_characters": 4,
+    "art_sample_windows": 20,
+    "rarity_examples_by_status": {
+      "单作试评": 5,
+      "待补证": 3,
+      "已发行旧卡": 2
+    },
+    "reference_scoring_snapshot": {
+      "cards": 3076,
+      "data_as_of": "2026-12-01",
+      "source": "https://canaangame1.ok.kimi.link/",
+      "source_sha256": "3fc15230ffeb5630c8ff6acdc9e2046c5d08491a7a4e2248b12c8244c6f3027f",
+      "jsonl_sha256": "4e75520e2a211c80b4709e63613c06ded606b4d89fd7de7138ec79e3500caca5"
+    }
   }
 }
