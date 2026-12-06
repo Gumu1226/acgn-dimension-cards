@@ -16,13 +16,47 @@ export function pilotFaces(card) {
   return cardFaces(card);
 }
 
-export function flipPilotCard(node) {
-  const back=node.dataset.side!=='back';
-  node.dataset.side=back?'back':'front';
-  node.querySelector('.pc-front').hidden=back;
-  node.querySelector('.pc-back').hidden=!back;
+export async function flipPilotCard(node, direction=1) {
+  const turner=node.querySelector('.pc-turner');
+  if(!turner||node.inert||node.classList.contains('hold')||node.classList.contains('pc-next-print'))return;
+  const back=(turner.dataset.requestedSide??node.dataset.side)!=='back';
+  const side=back?'back':'front';
+  turner.dataset.requestedSide=side;
+  const image=turner.querySelector('.pc-'+side+' img');
+  if(!image.complete||!image.naturalWidth){
+    try{await image.decode();}catch{if(turner.dataset.requestedSide===side)delete turner.dataset.requestedSide;return;}
+  }
+  if(!node.contains(turner)||turner.dataset.requestedSide!==side)return;
+  if(back&&!turner.getAnimations?.().length)turner.style.setProperty('--pc-turn-angle',direction<0?'-180deg':'180deg');
+  node.dataset.side=side;
+  turner.querySelector('.pc-front').setAttribute('aria-hidden',String(back));
+  turner.querySelector('.pc-back').setAttribute('aria-hidden',String(!back));
   node.setAttribute('aria-pressed',String(back));
   node.setAttribute('aria-label',`${node.dataset.name}，${back?'背面，查看正面':'正面，查看背面'}`);
+}
+
+// The incoming print starts with the same sleeve that was visible underneath the outgoing card.
+export async function turnUpStackPrint(node,onFront) {
+  const turner=node.querySelector('.pc-turner');
+  if(typeof turner.animate!=='function'){
+    node.classList.remove('pc-next-print');onFront();return;
+  }
+  const edge='rotateY(-90deg)';
+  turner.setAttribute('data-sleeve','');
+  turner.style.transform=edge;
+  const lift=turner.animate([{transform:'rotateY(-180deg)'},{transform:edge}],{
+    duration:190,easing:'cubic-bezier(.42,0,.77,.56)'
+  });
+  try{await lift.finished;}catch{}
+  if(!node.contains(turner))return;
+  turner.removeAttribute('data-sleeve');
+  turner.style.removeProperty('transform');
+  const settle=turner.animate([{transform:edge},{transform:'rotateY(0deg)'}],{
+    duration:240,easing:'cubic-bezier(.18,.48,.36,1)'
+  });
+  onFront();
+  try{await settle.finished;}catch{}
+  if(node.contains(turner))node.classList.remove('pc-next-print');
 }
 export function decoratePilotCard(node, card) {
   node.classList.add('pilot-card');
@@ -45,7 +79,7 @@ export function bindPilotFlips(container) {
     const {node,x,y}=down;down=null;
     const dx=Math.abs(event.clientX-x),dy=Math.abs(event.clientY-y);
     swipeClick=Math.max(dx,dy)>12;
-    if(dx>40 && dx>dy*1.2)flipPilotCard(node);
+    if(dx>40 && dx>dy*1.2)flipPilotCard(node,Math.sign(event.clientX-x));
   });
   container.addEventListener('pointercancel',event=>{if(down?.id===event.pointerId)down=null;});
   container.addEventListener('click',event=>{
@@ -55,7 +89,7 @@ export function bindPilotFlips(container) {
   });
   container.addEventListener('keydown',event=>{
     if(event.target.matches('.pilot-card') && ['Enter',' ','ArrowLeft','ArrowRight'].includes(event.key)){
-      event.preventDefault();flipPilotCard(event.target);
+      event.preventDefault();if(!event.repeat)flipPilotCard(event.target,event.key==='ArrowLeft'?-1:1);
     }
   });
 }

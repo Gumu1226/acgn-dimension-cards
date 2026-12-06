@@ -2,7 +2,8 @@ import { portraitUrl, pilotOnly, cards as legacyCards, works as legacyWorks, gro
 import { createPackRules, weighted } from './game/pack-rules.js';
 import { createDomTranslator } from './i18n/dom.js';
 import { pilotCards, pilotWorks } from './data/pilot.js';
-import { mountPilot, pilotFaces, decoratePilotCard, pilotThumbnail } from './game/pilot-ui.js';
+import { mountPilot, pilotFaces, decoratePilotCard, pilotThumbnail, turnUpStackPrint } from './game/pilot-ui.js';
+import { pilotPrint } from './data/pilot-art.js';
 import { paintPilotCover } from './game/pilot-cover.js';
 import { createCatalog, cardPerson, duplicateShards } from './game/neptunia-catalog.js';
 import { createGameAudio } from './game/audio.js';
@@ -2851,7 +2852,17 @@ function paintLabelSquare(square,back,key=pack3d.packKey){
   paintLabel(label,back,false,key);
   square.getContext('2d').drawImage(label,0,0,square.width,square.height);
 }
-function showPackFallback(){const c=byId('pack3d');if(!pack3d.fallback){const img=document.createElement('img');img.className='pack-fallback';img.alt='';c.insertAdjacentElement('afterend',img);pack3d.fallback=img;}pack3d.canvas=c;pack3d.fallback.src=packThumb(pack3d.packKey);pack3d.fallback.hidden=false;c.style.visibility='hidden';}
+function showPackFallback(){
+  const c=byId('pack3d');
+  if(!pack3d.fallback){
+    const flat=document.createElement('canvas');
+    flat.className='pack-fallback';flat.setAttribute('aria-hidden','true');
+    flat.width=312;flat.height=450;c.after(flat);pack3d.fallback=flat;
+  }
+  pack3d.canvas=c;
+  pack3d.fallback.getContext('2d').drawImage(flatPackArt(pack3d.packKey).canvas,0,0);
+  c.style.visibility='hidden';
+}
 function hidePackFallback(){if(pack3d.fallback){pack3d.fallback.remove();pack3d.fallback=null;}byId('pack3d').style.visibility='';}
 function sizePack3d(){
   if(!pack3d.ok)return;
@@ -2869,9 +2880,7 @@ function drawPack3d(now){
   pack3d.face+=(target-pack3d.face)*(still?1:1-Math.exp(-dt*11));
   pack3d.spin*=still?0:Math.exp(-dt*3.4);
   if(pack3d.spin<.001)pack3d.spin=0;
-  const loose=1-pack3d.face;
-  const yaw=(still?0:.44*Math.sin(t*.85))*loose-6.2*pack3d.spin*pack3d.spin;
-  const pitch=(still?0:.09*Math.sin(t*.6+1)-.05)*loose,roll=-.07*loose;
+  const {yaw,pitch,roll,scale}=bigPose(t);
   const cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pitch),sx=Math.sin(pitch),cz=Math.cos(roll),sz=Math.sin(roll);
   // M = Ry * Rx * Rz, column-major
   const m=[cy*cz+sy*sx*sz,cx*sz,-sy*cz+cy*sx*sz, -cy*sz+sy*sx*cz,cx*cz,sy*sz+cy*sx*cz, sy*cx,-sx,cy*cx];
@@ -2879,7 +2888,7 @@ function drawPack3d(now){
   gl.viewport(0,0,c.width,c.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.uniformMatrix3fv(u.uM,false,m);
   gl.uniform1f(u.uAspect,c.width/c.height);gl.uniform1f(u.uTear,progress);gl.uniform1f(u.uKappa,.55+1.25*progress);
-  gl.uniform1f(u.uScale,1-.45*pack3d.spin);gl.uniform1f(u.uTime,t);
+  gl.uniform1f(u.uScale,scale);gl.uniform1f(u.uTime,t);
   gl.uniform1f(u.uSpin,packSpin(pack3d.packKey));
   const shine=Math.min(1,progress*3);
   gl.uniform3f(u.uGlow,pack3d.glow[0]*shine,pack3d.glow[1]*shine,pack3d.glow[2]*shine);
@@ -2954,9 +2963,17 @@ function wakePack(){pack3d.active=performance.now();stage?.classList.remove('res
 
 // Flat pictures of a pack's front, for the tray and the market shelf.
 const packThumbs=new Map();
+function flatPackArt(key){
+  let art=cacheGet(packThumbs,key);
+  if(!art){
+    const canvas=document.createElement('canvas');canvas.width=312;canvas.height=450;
+    paintLabel(canvas,false,true,key);art={canvas};cachePut(packThumbs,key,art,mobileRender?18:36);
+  }
+  return art;
+}
 function packThumb(key){
-  if(!packThumbs.has(key)){const c=document.createElement('canvas');c.width=312;c.height=450;paintLabel(c,false,true,key);cachePut(packThumbs,key,c.toDataURL(),mobileRender?18:36);}
-  return packThumbs.get(key);
+  const art=flatPackArt(key);
+  return art.url??=art.canvas.toDataURL();
 }
 
 /* Small packs (tray, market) use the same foil shader: one hidden WebGL canvas draws each of them in turn. */
@@ -3024,6 +3041,18 @@ const miniCache=new Map();
 let miniInputUntil=0,miniInputTimer=0;
 for(const event of ['touchstart','touchend','pointerdown','pointerup'])document.addEventListener(event,()=>{miniInputUntil=performance.now()+160;},{capture:true,passive:true});
 function kickMini(){if(!miniPack.raf&&miniPack.items.size&&!document.hidden)miniPack.raf=requestAnimationFrame(miniLoop);}
+function paintMini(item,w){
+  const c=item.canvas,h=Math.round(c.clientHeight*2);
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h;}
+  const kept=cacheGet(miniCache,item.key+'|'+item.phase+'|'+w);
+  if(kept){item.ctx.clearRect(0,0,w,h);item.ctx.drawImage(kept,0,0);}
+  else if(miniPack.ok&&!miniPack.gl.isContextLost())drawMini(item,(item.phase*1.3+.6)*1000);
+  else{
+    item.ctx.clearRect(0,0,w,h);
+    item.ctx.drawImage(flatPackArt(item.key).canvas,w*.10,h*.05,w*.8,h*.9);
+  }
+  item.drawnAt=w;
+}
 function miniLoop(now){
   miniPack.raf=0;let left=false,rendered=0,more=false;
   for(const item of [...miniPack.items]){
@@ -3036,15 +3065,11 @@ function miniLoop(now){
     if(item.drawnAt===w&&w)continue;
     if(c.offsetParent===null||!w){left=true;continue;}
     if(performance.now()<miniInputUntil){clearTimeout(miniInputTimer);miniInputTimer=setTimeout(kickMini,Math.ceil(miniInputUntil-performance.now())+1);continue;}
-    const kept=cacheGet(miniCache,item.key+'|'+item.phase+'|'+w);
-    if(kept){if(c.width!==w){c.width=w;c.height=Math.round(c.clientHeight*2);}item.ctx.clearRect(0,0,c.width,c.height);item.ctx.drawImage(kept,0,0);item.fallback=false;}
-    else if(rendered>=(mobileRender?1:2)){more=true;continue;}
-    else{
+    if(!miniCache.has(item.key+'|'+item.phase+'|'+w)){
+      if(rendered>=(mobileRender?1:2)){more=true;continue;}
       rendered++;if(!miniPack.tried)initMiniPack();
-      if(miniPack.ok&&!miniPack.gl.isContextLost()){drawMini(item,(item.phase*1.3+.6)*1000);item.fallback=false;}
-      else{const img=new Image(),key=item.key,h=Math.round(c.clientHeight*2);item.fallback=true;img.onload=()=>{if(c.isConnected&&item.key===key&&key===c.dataset.mini&&item.fallback){if(c.width!==w){c.width=w;c.height=h;}item.ctx.clearRect(0,0,c.width,c.height);item.ctx.drawImage(img,c.width*.10,c.height*.05,c.width*.8,c.height*.9);}};img.src=packThumb(key);}
     }
-    item.drawnAt=w;
+    paintMini(item,w);
   }
   if(more)kickMini();
   if(left&&!miniWatch&&!document.hidden){clearTimeout(miniPack.retry);miniPack.retry=setTimeout(kickMini,400);} // IntersectionObserver wakes visible items
@@ -3099,7 +3124,11 @@ function swapLayerKey(layer,key){
   layer.key=key;
 }
 // Poses, matching drawPack3d (big) and drawMini (tray) exactly.
-const bigPose=t=>({yaw:.44*Math.sin(t*.85),pitch:.09*Math.sin(t*.6+1)-.05,roll:-.07,scale:1,time:t});
+function bigPose(t){
+  const loose=1-pack3d.face,still=motion.matches;
+  return {yaw:(still?0:.44*Math.sin(t*.85))*loose-6.2*pack3d.spin**2,
+    pitch:(still?0:.09*Math.sin(t*.6+1)-.05)*loose,roll:-.07*loose,scale:1-.45*pack3d.spin,time:t};
+}
 const miniPose=(t,mini,lift)=>({yaw:.38*Math.sin(t*.8+mini.phase),pitch:.08*Math.sin(t*.55+mini.phase*1.7)-.05,roll:mini.roll,scale:1.32+lift*.05,time:t+mini.phase*3});
 function drawSwapLayer(layer,rect,aspect,pose,key){
   const {gl,u,canvas}=layer,dpr=canvas.width/innerWidth;
@@ -3122,13 +3151,18 @@ function runPackSwap({outKey,inKey,bigCanvas,trayCanvas,trayRect,fromMini,toMini
   if(limitedRender)return false;
   const layers=initSwap3d();if(!layers)return false;
   const [outL,inL]=layers;
+  try{swapLayerKey(outL,outKey);swapLayerKey(inL,inKey);}catch{return false;}
   swap3d.busy=true;
-  const finish=()=>{if(!swap3d.busy)return;swap3d.busy=false;swap3d.finish=null;for(const L of layers){L.canvas.hidden=true;L.canvas.style.filter='';L.canvas.width=L.canvas.height=1;}onEnd();};
+  const finish=()=>{
+    if(swap3d.finish!==finish)return;
+    swap3d.busy=false;swap3d.finish=null;
+    try{onEnd();}finally{for(const L of layers){L.canvas.hidden=true;L.canvas.style.filter='';L.canvas.width=L.canvas.height=1;}}
+  };
   swap3d.finish=finish;
-  try{swapLayerKey(outL,outKey);swapLayerKey(inL,inKey);}catch(e){finish();return false;}
   const dpr=renderDpr();
   for(const L of layers){const w=Math.round(innerWidth*dpr),h=Math.round(innerHeight*dpr);if(L.canvas.width!==w||L.canvas.height!==h){L.canvas.width=w;L.canvas.height=h;}}
-  const start=performance.now(),total=swap3d.total||760;
+  const total=swap3d.total||760;
+  let start;
   const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
   const box=r=>({x:r.x,y:r.y,w:r.width,h:r.height});
   const lerpRect=(a,b,e,side)=>{const x=a.x+(b.x-a.x)*e,y=a.y+(b.y-a.y)*e,w=a.w+(b.w-a.w)*e,h=a.h+(b.h-a.h)*e,arc=Math.sin(Math.PI*e)*side;return {x:x+arc,y,w,h};};
@@ -3138,14 +3172,15 @@ function runPackSwap({outKey,inKey,bigCanvas,trayCanvas,trayRect,fromMini,toMini
     if(swap3d.finish!==finish)return;
     if(screen!=='home'||document.hidden||layers.some(L=>L.gl.isContextLost())){finish();return;}
     try{
-    const T=swap3d.forceT??Math.min(1,(performance.now()-start)/total),e=ease(T),t=now/1000;
+    start??=now;
+    const T=swap3d.forceT??Math.min(1,(now-start)/total),e=ease(T),t=now/1000;
     const big=box(bigCanvas.getBoundingClientRect()),bigAspect=big.w/big.h,tray=box(trayCanvas.getBoundingClientRect()),lift=trayCanvas.matches(':hover')?1:0;
     const side=Math.min(90,innerWidth*.18);
     // outgoing: big -> tray
-    drawSwapLayer(outL,lerpRect(big,tray,e,-side),bigAspect+(.75-bigAspect)*e,lerpPose(bigPose(t),miniPose(t,toMini,lift),e,-1),outKey);
+    drawSwapLayer(outL,lerpRect(big,tray,e,-side),bigAspect+(.75-bigAspect)*e,lerpPose(bigPose(t),miniPose(toMini.phase*1.3+.6,toMini,lift),e,-1),outKey);
     outL.canvas.style.filter=swapShadow(e);
     // incoming: tray slot -> big
-    drawSwapLayer(inL,lerpRect(box(trayRect),big,e,side),.75+(bigAspect-.75)*e,lerpPose(miniPose(t,fromMini,0),bigPose(t),e,1),inKey);
+    drawSwapLayer(inL,lerpRect(box(trayRect),big,e,side),.75+(bigAspect-.75)*e,lerpPose(miniPose(fromMini.phase*1.3+.6,fromMini,0),bigPose(t),e,1),inKey);
     inL.canvas.style.filter=swapShadow(1-e);
     if(!started){started=true;for(const L of layers)L.canvas.hidden=false;onStart();}
     if(T<1){requestAnimationFrame(frame);return;}
@@ -3911,7 +3946,6 @@ function ceremony(person,cue=null){
   const tier=person.tier,colors=TIER_COLORS[tier],at=(ms,run)=>revealTimers.push(setTimeout(run,ms));
   at(REVEAL_DONE[tier],()=>{ctaRow.classList.remove('waiting');if(resultSource!=='batch'&&!revealQueue.length)checkTrophies();});
   const present=()=>{
-    cardStage.classList.remove('stack-pending');
     cardStage.classList.add('lit');
     presentResultCard();
     card.classList.add('reveal-'+tier);
@@ -4218,11 +4252,18 @@ function characterImage(entry) {
 // Keep the print and its controls together, including a first visit with a cold image cache.
 function presentResultCard(){
   const front=card.querySelector('.pc-front img');
-  const present=()=>{
-    if(screen!=='result'||(front&&!card.contains(front)))return;
-    card.classList.remove('hold');
+  const current=()=>screen==='result'&&(!front||card.contains(front));
+  const showControls=()=>{
+    if(!current())return;
     views.result.removeAttribute('data-awaiting-card');
     if(front&&!batchOpening&&!dialog.open)card.focus({preventScroll:true});
+  };
+  const present=()=>{
+    if(!current())return;
+    cardStage.classList.remove('stack-pending');
+    card.classList.remove('hold');
+    if(card.classList.contains('pc-next-print')&&!motion.matches)turnUpStackPrint(card,showControls);
+    else{card.classList.remove('pc-next-print');showControls();}
   };
   if(front&&!front.complete){
     front.addEventListener('load',present,{once:true});
@@ -4239,7 +4280,10 @@ function renderPerson(p,source,animate=false,cue=null){
   const grade=RARITIES[p.tier].key;
   cardStage.className='card-stage '+grade+(reveal?'':' lit')+(quick?' batch-rarity':'');
   card.className=`card rarity-frame ${grade}${reveal||entry.bgmId?' hold':''}${quick?' batch-flip':''}`;
-  renderCardStack(source==='home'&&revealTotal>1?revealTotal:0,reveal);
+  const stack=source==='home'&&revealTotal>1;
+  const turnFromStack=stack&&animate&&entry.bgmId&&!motion.matches&&revealQueue.length<revealTotal-1;
+  card.classList.toggle('pc-next-print',Boolean(turnFromStack));
+  renderCardStack(stack?revealTotal:0,reveal||turnFromStack);
   views.result.toggleAttribute('data-awaiting-card',Boolean(entry.bgmId));
   if(entry.bgmId&&source==='binder')cardStage.dataset.binderTier=grade;
   else delete cardStage.dataset.binderTier;
@@ -4248,6 +4292,12 @@ function renderPerson(p,source,animate=false,cue=null){
   if(entry.bgmId){
     card.innerHTML=pilotFaces(entry);
     decoratePilotCard(card,entry);
+    const next=stack&&revealQueue[0]?.card;
+    if(next?.bgmId){
+      const image=new Image();
+      image.src=pilotPrint(next.id,'front',next.printRevision);
+      image.decode?.().catch(()=>{});
+    }
     byId('pilotDuplicate').textContent=p.gainedShards?'重复卡 · +'+p.gainedShards+' 星屑':'';
   }else{
     for(const attr of ['role','tabindex','aria-label','aria-pressed','data-side','data-name','data-tier'])card.removeAttribute(attr);
@@ -4935,7 +4985,8 @@ function renderCardStack(total,faceDown=false){
 
 function canAdvanceResult(){
   return screen==='result'&&resultSource!=='binder'&&!batchOpening&&!dialog.open&&
-    !views.result.hasAttribute('data-awaiting-card')&&!ctaRow.classList.contains('waiting')&&!cardStage.classList.contains('advancing');
+    !views.result.hasAttribute('data-awaiting-card')&&!card.classList.contains('pc-next-print')&&
+    !ctaRow.classList.contains('waiting')&&!cardStage.classList.contains('advancing');
 }
 function resetCardSwipe(settle=false){
   card.classList.toggle('swipe-reset',settle);
@@ -4946,24 +4997,28 @@ async function advanceResult(direction=-1){
   if(!canAdvanceResult())return;
   if(!revealQueue.length&&resultSource!=='home'){sfx('tick');prepareNext();return;}
   cardStage.classList.add('advancing');
+  const outgoing=viewed;
+  let slide;
   sfx(revealQueue.length?'flip':'tick');
   try{
     if(!motion.matches&&typeof card.animate==='function'){
       const start=getComputedStyle(card).transform;
-      const exit=direction*(innerWidth+card.offsetWidth)/2;
-      const slide=card.animate([
+      const exit=direction*Math.min(innerWidth,card.offsetWidth*1.4);
+      slide=card.animate([
         {transform:start,opacity:1},
-        {transform:`translate3d(${exit}px,16px,0) rotate(${direction*13}deg)`,opacity:0},
-      ],{duration:220,easing:'cubic-bezier(.18,.65,.37,1)',fill:'forwards'});
-      try{await slide.finished;}catch{}finally{slide.cancel();}
+        {transform:`translate3d(${exit*.34}px,-8px,0) rotate(${direction*6}deg)`,opacity:.98,offset:.46},
+        {transform:`translate3d(${exit}px,10px,0) rotate(${direction*14}deg)`,opacity:0},
+      ],{duration:revealQueue.length?320:240,easing:'cubic-bezier(.32,.06,.5,1)',fill:'forwards'});
+      try{await slide.finished;}catch{}
     }
   }finally{
-    resetCardSwipe();
-    cardStage.classList.remove('advancing');
-    if(screen==='result'){
+    if(screen==='result'&&viewed===outgoing&&cardStage.classList.contains('advancing')){
+      resetCardSwipe();
+      cardStage.classList.remove('advancing');
       if(revealQueue.length)renderPerson(revealQueue.shift(),'home',true);
       else prepareNext();
     }
+    slide?.cancel();
   }
 }
 byId('againButton').addEventListener('click',()=>advanceResult());
@@ -5362,9 +5417,30 @@ function renderPile(){
   chip.hidden=false;if(chip.textContent!=='×'+total)domI18n.text(chip,'×'+total);stage.classList.toggle('no-packs',total<1);
   updateBatchButton();
 }
-function syncCurrentPack(){
+function changePackArt(key,blend=false){
+  if(pack3d.packKey===key)return;
+  const source=pack3d.ok?pack3d.canvas:pack3d.fallback;
+  let previous;
+  if(blend&&!motion.matches&&source?.clientWidth&&typeof source.animate==='function'){
+    if(pack3d.ok)drawPack3d(performance.now());
+    previous=document.createElement('canvas');previous.className='pack-snapshot';previous.setAttribute('aria-hidden','true');
+    previous.width=source.width;previous.height=source.height;
+    previous.getContext('2d').drawImage(source,0,0);
+    const geometry=getComputedStyle(source);
+    for(const prop of ['left','top','width','height','filter'])previous.style[prop]=geometry[prop];
+  }
+  pack3d.packKey=key;paintPackTextures();
+  if(pack3d.ok&&screen==='home'&&!stage.classList.contains('swapping'))drawPack3d(performance.now());
+  if(previous){
+    source.after(previous);
+    const fade=previous.animate([{opacity:1},{opacity:0}],{duration:250,easing:'ease-in-out'});
+    fade.finished.then(()=>previous.remove(),()=>previous.remove());
+  }
+  wakePack();
+}
+function syncCurrentPack(blend=false){
   if(!save.packs[save.currentPack]){const next=ownedPacks()[0]??BASIC_PACK;if(next!==save.currentPack){save.currentPack=next;storeSave();}} // the next pack in the tray takes the empty spot
-  if(pack3d.packKey!==save.currentPack){pack3d.packKey=save.currentPack;paintPackTextures();wakePack();}
+  changePackArt(save.currentPack,blend);
   renderTray();
 }
 let swapping=false;
@@ -5379,17 +5455,33 @@ tray.addEventListener('click',event=>{
   // state changes now; the pictures follow when the flight lands
   save.currentPack=key;storeSave();
   if(pending){parkPending();storeSave();}
-  const reveal=()=>{stage.classList.remove('swapping');trayCanvas.style.visibility='';swapping=false;};
-  // the clicked slot becomes the outgoing pack, in place, so nothing else in the tray moves
-  item.dataset.pack=old;trayCanvas.dataset.mini=old;
-  domI18n.text(item.querySelector('.tray-count'),packCountLabel(old));
-  domI18n.attribute(item,'aria-label',packKind(old).name+' '+packCards(old)+'张');
-  if(fromMini.canvas){fromMini.key=old;fromMini.drawnAt=null;kickMini();}
-  pack3d.packKey=key;paintPackTextures();wakePack();renderPile();
-  const toMini=fromMini;
-  const ok=!motion.matches&&pack3d.ok&&runPackSwap({outKey:old,inKey:key,bigCanvas:pack3d.canvas,trayCanvas,trayRect,fromMini:{...fromMini},toMini,
-    onStart:()=>{stage.classList.add('swapping');trayCanvas.style.visibility='hidden';},onEnd:reveal});
-  if(!ok)reveal();
+  let committed=false;
+  const replacePictures=(blend=false)=>{
+    if(committed)return;
+    // The clicked slot becomes the outgoing pack without reflowing its neighbours.
+    item.dataset.pack=old;trayCanvas.dataset.mini=old;
+    domI18n.text(item.querySelector('.tray-count'),packCountLabel(old));
+    domI18n.attribute(item,'aria-label',packKind(old).name+' '+packCards(old)+'张');
+    if(fromMini.canvas){
+      fromMini.key=old;fromMini.drawnAt=null;
+      const width=Math.round(trayCanvas.clientWidth*2);
+      if(width)paintMini(fromMini,width);
+    }
+    changePackArt(key,blend);renderPile();committed=true;
+  };
+  const finish=()=>{
+    // The flight layers still cover the endpoints until the newly visible canvases are painted.
+    stage.classList.remove('swapping');trayCanvas.style.visibility='';
+    try{
+      replacePictures();
+      if(pack3d.ok&&screen==='home'&&!document.hidden)drawPack3d(performance.now());
+    }finally{
+      swapping=false;
+    }
+  };
+  const flying=!motion.matches&&pack3d.ok&&runPackSwap({outKey:old,inKey:key,bigCanvas:pack3d.canvas,trayCanvas,trayRect,fromMini,toMini:fromMini,
+    onStart:()=>{stage.classList.add('swapping');trayCanvas.style.visibility='hidden';replacePictures();},onEnd:finish});
+  if(!flying){replacePictures(true);swapping=false;}
   }catch(e){console.warn('Pack selection interrupted',e);swap3d.finish?.();swapping=false;stage.classList.remove('swapping');trayCanvas.style.visibility='';try{syncCurrentPack();}catch{}}
 });
 syncCurrentPack();updateMarketDot();
@@ -5401,7 +5493,7 @@ if(pilotMode){
       if(opening || grip || swapping || chestBusy || !validPackKey(key) || !eligibleWeights(key).some(Boolean))return false;
       if(pending && save.currentPack!==key)parkPending();
       save.packs[key]=(save.packs[key]??0)+1;
-      save.currentPack=key;storeSave();syncCurrentPack();renderPile();counters();sfx('claim');return true;
+      save.currentPack=key;storeSave();syncCurrentPack(true);renderPile();counters();sfx('claim');return true;
     }
   });
 }

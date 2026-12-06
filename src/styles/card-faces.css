@@ -114,6 +114,28 @@
 
 .pilot-card .face { transform:none; }
 .pilot-card .face[hidden] { display:none; }
+.pilot-card[data-side] { perspective:1300px; }
+.pc-turner {
+  --pc-turn-time:.5s; --pc-turn-ease:cubic-bezier(.22,.67,.28,1);
+  position:absolute; inset:0; display:block; pointer-events:none;
+  transform-style:preserve-3d; -webkit-transform-style:preserve-3d;
+  transform:rotateY(0deg); transition:transform var(--pc-turn-time) var(--pc-turn-ease);
+}
+.pilot-card[data-side="back"] .pc-turner { transform:rotateY(var(--pc-turn-angle,180deg)); }
+/* Keep WebKit's composited PNGs in the matching paint order as the card crosses edge-on. */
+.pc-turner .face.pc-front {
+  transform:translateZ(.1px); z-index:1; transition:z-index var(--pc-turn-time) var(--pc-turn-ease);
+}
+.pc-turner .face.pc-back { transform:rotateY(180deg) translateZ(.1px); z-index:0; }
+.pilot-card[data-side="back"] .pc-front,.pc-turner[data-sleeve] .face.pc-front { z-index:0; }
+.pc-next-print .pc-turner,.pc-next-print .pc-turner .pc-front { transition:none; }
+#personCard.pc-next-print .pc-back {
+  background:#201d36 var(--card-back-art,none) center / 100% 100% no-repeat;
+  border:1.5px solid #c8b38e; border-radius:13px;
+  box-shadow:0 2px 0 #3c2d4e,inset 0 0 0 1px #131023;
+}
+.pc-next-print .pc-back img { visibility:hidden; }
+@media (prefers-reduced-motion:reduce) { .pc-turner,.pc-turner .face.pc-front { transition:none; } }
 .pilot-card[data-tier] .face.ready-print { background:none; padding:0; border-radius:0; box-shadow:none; }
 .pilot-card .ready-print .original-face { display:block; width:100%; height:100%; object-fit:contain; }
 .pilot-card .scene-window .window-art { max-width:none; max-height:none; }

@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { pilotCards, pilotWorks } from '../src/data/pilot.js';
 import { pilotPrint } from '../src/data/pilot-art.js';
+import { cardFaces } from '../src/game/card-faces.js';
+import { flipPilotCard } from '../src/game/pilot-ui.js';
 import { pilotScopes, pilotPackKinds } from '../src/game/pilot-packs.js';
 import { createPackRules } from '../src/game/pack-rules.js';
 import { createCatalog } from '../src/game/neptunia-catalog.js';
@@ -14,6 +16,37 @@ const rarities = ['N','R','SR','SSR','UR'];
 const rules = createPackRules(rarities.map(key=>({key})), undefined, {cards:pilotCards,works:pilotWorks});
 const fetchLocal = path => readFileSync(new URL('../'+path, import.meta.url));
 const assets = JSON.parse(fetchLocal('docs/project/design/角色卡资产/资产清单.json'));
+
+test('both print faces stay mounted on the same turning surface', () => {
+  for(const entry of pilotCards){
+    const faces=cardFaces(entry);
+    assert.match(faces,/class="pc-turner"/);
+    assert.match(faces,/pc-front" aria-hidden="false"/);
+    assert.match(faces,/pc-back" aria-hidden="true"/);
+    assert.doesNotMatch(faces,/\shidden(?:[\s=>])/);
+  }
+});
+
+test('a second tap supersedes a flip waiting for a cold image', async () => {
+  let decoded;
+  const ready=new Promise(resolve=>{decoded=resolve;});
+  const face=()=>({attributes:{},setAttribute(name,value){this.attributes[name]=value;}});
+  const front=face(), back=face();
+  const children={'.pc-front':front,'.pc-back':back,
+    '.pc-front img':{complete:true,naturalWidth:1000},'.pc-back img':{complete:false,decode:()=>ready}};
+  const turner={dataset:{},querySelector:s=>children[s],getAnimations:()=>[],style:{setProperty(){}}};
+  const node={...face(),dataset:{side:'front',name:'样卡'},classList:{contains:()=>false},
+    querySelector:()=>turner,contains:t=>t===turner};
+  const first=flipPilotCard(node);
+  await flipPilotCard(node);
+  decoded();await first;
+  assert.equal(node.dataset.side,'front');
+  assert.equal(front.attributes['aria-hidden'],'false');
+  assert.equal(back.attributes['aria-hidden'],'true');
+  await flipPilotCard(node);
+  assert.equal(node.dataset.side,'back');
+  assert.equal(node.attributes['aria-pressed'],'true');
+});
 
 test('all twelve permanent card IDs point to their registered 1000 × 1400 PNG pair', () => {
   assert.equal(new Set(pilotCards.map(c=>c.characterId+'/'+c.formId)).size,12);
