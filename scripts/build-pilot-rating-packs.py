@@ -1,36 +1,18 @@
 """Rebuild the ten first-pass scoring packets from the 500-person roster."""
 import csv
-import io
 import re
 from pathlib import Path
-from tempfile import NamedTemporaryFile
-from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+try:
+    from rating_packets import AXES, csv_bytes, write_archive, zip_bytes
+except ModuleNotFoundError as exc:
+    if exc.name != "rating_packets":
+        raise
+    from scripts.rating_packets import AXES, csv_bytes, write_archive, zip_bytes
 
 
 DESIGN = Path(__file__).resolve().parents[1] / "docs/project/design"
 ROSTER = DESIGN / "首批500人"
-AXES = ["战力", "智略", "共情", "魅力", "幸运"]
 RETURN_FIELDS = ["顺序", "永久卡号", "角色", "人气", *AXES]
-
-
-def csv_bytes(fields, rows):
-    stream = io.StringIO(newline="")
-    writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore")
-    writer.writeheader()
-    writer.writerows(rows)
-    return stream.getvalue().encode("utf-8-sig")
-
-
-def zip_bytes(files):
-    stream = io.BytesIO()
-    with ZipFile(stream, "w") as archive:
-        for name, data in files.items():
-            # Stable metadata makes a rebuild comparable byte for byte.
-            entry = ZipInfo(name)
-            entry.create_system = 3
-            entry.external_attr = 0o100644 << 16
-            archive.writestr(entry, data, compress_type=ZIP_DEFLATED)
-    return stream.getvalue()
 
 
 def build():
@@ -78,11 +60,6 @@ def build():
 
 
 if __name__ == "__main__":
-    content = build()
     target = ROSTER / "首批500人六维评分分包.zip"
-    if not target.exists() or target.read_bytes() != content:
-        with NamedTemporaryFile(dir=target.parent, delete=False) as temp:
-            temp.write(content)
-        Path(temp.name).chmod(0o644)
-        Path(temp.name).replace(target)
+    write_archive(target, build())
     print(target)

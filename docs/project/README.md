@@ -1,6 +1,6 @@
 # ACGN 角色收藏项目交接
 
-本期资料截至 2026-12-06。动画、漫画、游戏和轻小说共收录 **13,824 部作品**，冻结角色池共 **13,457 个卡位**。其中 **13,426 张已定档，31 张暂缓**。首批 500 名角色已选定，前 12 张已制成双面卡。[500 人评分名单与任务包](design/首批500人/) · [完整规则、方案和判例](overview.md) · [制卡与评分入口](design/README.md) · [上次交接快照](https://github.com/Gumu1226/acgn-dimension-cards/releases/tag/project-handoff-v2) · [首版原始资料](https://github.com/Gumu1226/acgn-dimension-cards/releases/tag/project-data-2026-12-05)
+本期资料截至 2026-12-06。动画、漫画、游戏和轻小说共收录 **13,824 部作品**，冻结角色池共 **13,457 个卡位**。其中 **13,426 张已定档，31 张暂缓**。首批 500 名角色已选定，前 12 张已制成双面卡。[500 人评分名单与任务包](design/首批500人/) · [其余定档角色评分包](design/其余定档卡六维初评/其余定档角色五档评分包.zip) · [完整规则、方案和判例](overview.md) · [制卡与评分入口](design/README.md) · [上次交接快照](https://github.com/Gumu1226/acgn-dimension-cards/releases/tag/project-handoff-v2) · [首版原始资料](https://github.com/Gumu1226/acgn-dimension-cards/releases/tag/project-data-2026-12-05)
 
 按任务查阅下表，或从交接文件接续最新规则、评审结果和待办。[2026-12-06 项目交接](交接-2026-12-06.md) · [海王星试玩与存档说明](../../README.md#海王星试玩)
 
