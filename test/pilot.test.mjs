@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { pilotCards, pilotWorks } from '../src/data/pilot.js';
+import { pilotPrint } from '../src/data/pilot-art.js';
 import { pilotScopes, pilotPackKinds } from '../src/game/pilot-packs.js';
 import { createPackRules } from '../src/game/pack-rules.js';
 import { createCatalog } from '../src/game/neptunia-catalog.js';
@@ -22,6 +23,10 @@ test('all twelve permanent card IDs point to their registered 1000 × 1400 PNG p
     const card=pilotCards.find(c=>c.id===row.卡号);
     assert.equal(card.bgmId,row.人物主编号);
     assert.equal(row.稀有度,card.rarity);
+    assert.ok(card.art.kind);
+    assert.equal(row.素材类型,card.art.kind);
+    assert.equal(row.成卡版本 ?? 1,card.printRevision ?? 1);
+    assert.equal(row.未裁原图SHA256,card.art.sha256);
     for (const side of ['front','back']) {
       assert.equal(row[side].文件,'assets/card-prints/'+card.id+'/'+side+'.png');
       const bytes=fetchLocal(row[side].文件);
@@ -34,6 +39,21 @@ test('all twelve permanent card IDs point to their registered 1000 × 1400 PNG p
     ['24ab7c0f0744db35ce6c5f9fea5f3d96e6e460c4af4489336c8a6b82d8004e60','d9edf7290d7b534524e28041a9755804658c86bce4fbf09003a7659e282887ad'],
     ['f496cc69ee28f81e2de5bff4ff822840f0c8e272f971948bcd244b76605e32d8','23b6046e338db750be8f452f1add36656ecab1b7f773dce7f56f536514c029cd'],
   ]);
+});
+
+test('both Symphonia reprints keep their card paths and load the new illustrated edition', () => {
+  for (const [id,rarity] of [['bgm-17581','SSR'],['bgm-11337','UR']]) {
+    const card=pilotCards.find(c=>c.id===id);
+    assert.equal(card.formId,'base');
+    assert.equal(card.rarity,rarity);
+    assert.equal(card.art.kind,'官方角色立绘');
+    assert.ok(card.printRevision>=2);
+    for(const side of ['front','back']) {
+      const path=pilotPrint(card.id,side,card.printRevision);
+      assert.equal(path,'./assets/card-prints/'+id+'/'+side+'.png?v='+card.printRevision);
+    }
+  }
+  assert.equal(pilotPrint('bgm-13299'),'./assets/card-prints/bgm-13299/front.png');
 });
 
 test('fourteen reference recipes draw only eligible prints, seven scope selectors include one empty series', () => {

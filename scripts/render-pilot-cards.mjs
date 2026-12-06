@@ -1,14 +1,29 @@
 import { createRequire } from 'node:module';
 import { existsSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { pilotCards, pilotWorks } from '../src/data/pilot.js';
 import { projectRoot } from './project.mjs';
 import { createStaticServer } from './serve.mjs';
 
 // Playwright is an authoring tool. Players use the exported PNGs.
 const { chromium } = createRequire(import.meta.url)('playwright');
-const root = join(projectRoot, 'assets/card-prints');
+const published = join(projectRoot, 'assets/card-prints');
+const [option, directory, ...ids] = process.argv.slice(2);
+let root = published;
+let selection = pilotCards;
+if (option) {
+  if (option !== '--proof-dir' || !directory || !ids.length) {
+    throw Error('用法：node scripts/render-pilot-cards.mjs --proof-dir <校样目录> <卡号...>');
+  }
+  root = resolve(directory);
+  if (root === published) throw Error('换图校样需输出到单独目录。');
+  selection = ids.map(id => {
+    const card = pilotCards.find(entry => entry.id === id);
+    if (!card) throw Error('未知卡号：' + id);
+    return card;
+  });
+}
 await mkdir(root, { recursive: true });
 const server = createStaticServer();
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -20,7 +35,7 @@ try {
   await page.route(origin + '/print-proof', route => route.fulfill({ contentType: 'text/html', body:
     '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><link rel="stylesheet" href="/src/styles/card-faces.css"><style>body{margin:0;background:transparent}#print{width:400px;margin:12px}</style><div id="print" class="pilot-card"></div></html>' }));
   await page.goto(origin + '/print-proof');
-  for (const card of pilotCards) {
+  for (const card of selection) {
     const folder = join(root,card.id);
     if (existsSync(join(folder,'front.png')) && existsSync(join(folder,'back.png'))) continue;
     if (existsSync(folder) || card.printedSample) throw Error('请从原版资产恢复已有成卡：' + card.id);

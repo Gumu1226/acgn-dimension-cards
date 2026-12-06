@@ -11,8 +11,8 @@
 | 72574 | 莉菲尔·赛吉 | 仙乐传说 | N | 本批新制 | [正面](../../../../assets/card-prints/bgm-72574/front.png) · [背面](../../../../assets/card-prints/bgm-72574/back.png) |
 | 72575 | 藤林椎名 | 仙乐传说 | R | 本批新制 | [正面](../../../../assets/card-prints/bgm-72575/front.png) · [背面](../../../../assets/card-prints/bgm-72575/back.png) |
 | 72576 | 普蕾瑟亚·康巴迪尔 | 仙乐传说 | SR | 本批新制 | [正面](../../../../assets/card-prints/bgm-72576/front.png) · [背面](../../../../assets/card-prints/bgm-72576/back.png) |
-| 17581 | 罗伊德·埃尔文 | 仙乐传说 | SSR | 本批新制 | [正面](../../../../assets/card-prints/bgm-17581/front.png) · [背面](../../../../assets/card-prints/bgm-17581/back.png) |
-| 11337 | 柯蕾特·布鲁尼 | 仙乐传说 | UR | 本批新制 | [正面](../../../../assets/card-prints/bgm-11337/front.png) · [背面](../../../../assets/card-prints/bgm-11337/back.png) |
+| 17581 | 罗伊德·埃尔文 | 仙乐传说 | SSR | 第二版立绘 | [正面](../../../../assets/card-prints/bgm-17581/front.png) · [背面](../../../../assets/card-prints/bgm-17581/back.png) |
+| 11337 | 柯蕾特·布鲁尼 | 仙乐传说 | UR | 第二版立绘 | [正面](../../../../assets/card-prints/bgm-11337/front.png) · [背面](../../../../assets/card-prints/bgm-11337/back.png) |
 | 13299 | 荻野千寻 | 千与千寻 | UR | 复用双面原稿 | [正面](../../../../assets/card-prints/bgm-13299/front.png) · [背面](../../../../assets/card-prints/bgm-13299/back.png) |
 | 10600 | 镜音铃 | 歌姬计划 F 2nd | SSR | 复用双面原稿 | [正面](../../../../assets/card-prints/bgm-10600/front.png) · [背面](../../../../assets/card-prints/bgm-10600/back.png) |
 | 11807 | 巡音流歌 | 歌姬计划 F 2nd | SSR | 复用同档原图窗 | [正面](../../../../assets/card-prints/bgm-11807/front.png) · [背面](../../../../assets/card-prints/bgm-11807/back.png) |
@@ -29,7 +29,13 @@
 
 ![千寻和镜音铃原版正反面](千寻与镜音铃双面原稿.png)
 
-两张原卡保留卡面印着的“试评”及当时的六维取值。它们属于项目已有试样，“已核／估算／基准”尚待统一定稿。新卡参照现行量表，对已有材料标分或区间，缺证留待考。新选图先核人物、作品版本、形态和图窗，在合格候选中优先最近发表的好图。原图首发或官方发布与百科换图日期分别登记。
+两张原卡保留卡面印着的“试评”及当时的六维取值。它们属于项目已有试样，“已核／估算／基准”尚待统一定稿。新卡参照现行量表，对已有材料标分或区间，缺证留待考。所有档位禁用游戏内画面。游戏角色优先独立发表的立绘，缺少合适立绘时可用设定图或宣传插画。新选图先核人物、作品版本、形态和图窗，在合格候选中优先最近发表的好图。原图首发或官方发布与百科换图日期分别登记。
+
+### 《仙乐传说》两张卡的第二版
+
+罗伊德·埃尔文 SSR（17581）与柯蕾特·布鲁尼 UR（11337）使用 ufotable × Production I.G 三十周年画廊分别列出的通常服装单人立绘。该组新绘于 2026 年 9 月 1 日公开，画廊可按作品及角色核对。旧版首测截图已从在用资产中替换。开包、作品图鉴和原有存档继续用各自的原卡号。[官方画廊](https://www.ufotable.co.jp/tales/30th-anniversary/#illust) · [官方发布记录](https://www.ufotable.co.jp/tales/30th-anniversary/#news) · [原始卡位及版本历史](https://github.com/Gumu1226/acgn-dimension-cards/commit/138f4f0e2defb1aad8152645064415af069bd0c2)
+
+<p><img src="../../../../assets/card-prints/bgm-17581/front.png" width="240" alt="罗伊德 SSR 三十周年立绘版正面"> <img src="../../../../assets/card-prints/bgm-11337/front.png" width="240" alt="柯蕾特 UR 三十周年立绘版正面"></p>
 
 ## 已制作的其他图稿
 
@@ -42,4 +48,4 @@
 1. 查资产清单、原图窗和同一形态的已制卡。找到成卡就复用正面与背面，找到工艺样张就复用相应取景。
 2. 新卡登记永久卡号、作品、形态、档位、选图版本、署名、发表日期依据及裁切。使用既有五档模板，核对桌面、320 像素手机和约 110 像素的缩略图。
 3. 正反面以 PNG 保存于 `assets/card-prints/<卡号>/`，补充资产清单的 SHA-256。现有成卡保留原件，需要异画时另记版本。公开仓库保存项目方确认展示的合成卡及署名，未裁素材存于本机。第三方图像的权利归原作者或权利人。
-4. 本机备有经核对的裁片时，可用 `node scripts/render-pilot-cards.mjs` 生成首测名单中尚未存在的成卡。制卡工具使用 Playwright 与 Chromium，`CHROME_PATH` 可指定 Chrome。已有成对 PNG 会直接跳过。游戏本身直接读取成卡文件。
+4. 本机备有经核对的裁片时，可用 `node scripts/render-pilot-cards.mjs` 生成首测名单中尚未存在的成卡。制卡工具使用 Playwright 与 Chromium，`CHROME_PATH` 可指定 Chrome。已有成对 PNG 会直接跳过。获准换图时可用 `--proof-dir <校样目录> <卡号...>` 为指定卡导出待核新版，再更新原卡路径、版次和清单指纹。游戏本身直接读取成卡文件。

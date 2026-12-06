@@ -59,7 +59,7 @@ export function cardFaces(card) {
   const values = printedAxes(card);
   return ['front','back'].map((side, index) => {
     const label = index ? '卡背，'+summary(values) : card.rarity+' 正面，'+card.art.alt;
-    return `<span class="face ready-print pc-${side}" ${index ? 'hidden' : ''}><img class="original-face" draggable="false" src="${escape(pilotPrint(card.id,side))}" alt="${escape(card.name+' · '+label)}"></span>`;
+    return `<span class="face ready-print pc-${side}" ${index ? 'hidden' : ''}><img class="original-face" draggable="false" src="${escape(pilotPrint(card.id,side,card.printRevision))}" alt="${escape(card.name+' · '+label)}"></span>`;
   }).join('');
 }
 

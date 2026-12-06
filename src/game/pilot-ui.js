@@ -9,7 +9,7 @@ const decimal = value => Number(value).toFixed(2);
 const urlLink = (url, label) => `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>`;
 
 export function pilotThumbnail(entry) {
-  return `<img src="${escape(pilotPrint(entry.id))}" alt="${escape(entry.name+' · '+entry.rarity+' 正面')}" decoding="async" loading="lazy">`;
+  return `<img src="${escape(pilotPrint(entry.id, 'front', entry.printRevision))}" alt="${escape(entry.name+' · '+entry.rarity+' 正面')}" decoding="async" loading="lazy">`;
 }
 
 export function pilotFaces(card) {
@@ -66,7 +66,7 @@ export function pilotSources(card) {
     <p>收藏评分 ${decimal(card.score)}，人物关注 ${decimal(card.attention)} ＋ 本作叙事 ${card.narrative} ＋ 形象意义 ${card.significance}。人气 ${decimal(card.popularity)}。</p>
     <p>${card.printedSample ? '沿用原版双面样卡。卡背的估算、基准与未知保留试评标记，同一人物与形态按一个卡位收藏。' : '其余五轴按本作证据标注，空项保留待考。'}</p>
     ${Object.entries(card.axisEvidence??{}).map(([axis,obs])=>`<p><b>${axis} · ${obs.range.join('–')}</b><br>${escape(obs.detail)} ${urlLink(obs.source,'观察出处')}</p>`).join('')}
-    <p><b>${escape(art.title)}</b><br>${escape(art.credit)} · ${escape(art.edition)}<br>${escape(art.published)} · ${escape(art.dateNote)}<br>
+    <p><b>${escape(art.title)}</b><br>${escape(art.kind)} · ${escape(art.edition)}<br>${escape(art.credit)}<br>${escape(art.published)} · ${escape(art.dateNote)}<br>
     ${urlLink(art.dateSource,'发表记录')} · ${urlLink(art.page,'取图出处')} · ${urlLink(art.original,'完整原图')}</p><p>成卡版式 v1.4。原图 ${art.size.join(' × ')}，取景［${art.crop.join('，')}］。</p></div>`;
 }
 

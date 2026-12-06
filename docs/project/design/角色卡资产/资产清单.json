@@ -31,7 +31,8 @@
       "back": {
         "文件": "assets/card-prints/bgm-72574/back.png",
         "sha256": "780d0ef13baf246ffc345ca3fa428d71f60608687728e090af1a926c1c060593"
-      }
+      },
+      "素材类型": "官方单人角色展示图"
     },
     {
       "卡号": "bgm-72575",
@@ -62,7 +63,8 @@
       "back": {
         "文件": "assets/card-prints/bgm-72575/back.png",
         "sha256": "8f7a8bc63e86fb430fb8c2f71442e18d968fa4226a49b892b6d00ed699234f80"
-      }
+      },
+      "素材类型": "官方单人角色展示图"
     },
     {
       "卡号": "bgm-72576",
@@ -93,7 +95,8 @@
       "back": {
         "文件": "assets/card-prints/bgm-72576/back.png",
         "sha256": "92f2ac9e58ed929def26cbd9641c5e22bbbf9c908979f5519cc7c3d42a8d92da"
-      }
+      },
+      "素材类型": "官方单人角色展示图"
     },
     {
       "卡号": "bgm-17581",
@@ -106,25 +109,28 @@
       ],
       "图版": "通常形象",
       "制作来源": "首测新制",
-      "图稿发表": "2023-02-16",
-      "发表依据": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
-      "图源": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
-      "署名": "Bandai Namco Entertainment · 任天堂发布",
-      "未裁原图SHA256": "f5c7fa3de461183382926ee0e58c3a43a07deab1665374ecb5d24e71bae1603b",
+      "图稿发表": "2026-09-01",
+      "发表依据": "https://www.ufotable.co.jp/tales/30th-anniversary/#news",
+      "图源": "https://www.ufotable.co.jp/tales/30th-anniversary/#illust",
+      "署名": "ufotable × Production I.G · 三十周年企划",
+      "未裁原图SHA256": "e7cd0034aa4aa26310c3fe8b17db2f32f53b26b365636c1a4b07b1cd02df7b2f",
       "图窗裁切": [
-        351,
-        0,
-        587,
-        720
+        285,
+        60,
+        1020,
+        1250
       ],
       "front": {
         "文件": "assets/card-prints/bgm-17581/front.png",
-        "sha256": "8252ede094ae7eb0dbc623a91b2d6d7221efc10c06de1317673721b91f247405"
+        "sha256": "ad846d77948851b81a4c6e087ffa33d898369a65c33ed48df41d52b14e2e7ac5"
       },
       "back": {
         "文件": "assets/card-prints/bgm-17581/back.png",
-        "sha256": "d68fa6a79f075b72ab16a4a7f7f5a5f9005441696064b0e4b3c5d99093e58a10"
-      }
+        "sha256": "9091fac20b73c9ae3a3850b12be41c1b78c9cecd47a95e5d0db6eff4e69653bf"
+      },
+      "素材类型": "官方角色立绘",
+      "成卡版本": 2,
+      "完整原图链接": "https://www.ufotable.co.jp/tales/30th-anniversary/_assets/images/illust/tos/loid.webp"
     },
     {
       "卡号": "bgm-11337",
@@ -138,25 +144,28 @@
       ],
       "图版": "通常形象",
       "制作来源": "首测新制",
-      "图稿发表": "2023-02-16",
-      "发表依据": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
-      "图源": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
-      "署名": "Bandai Namco Entertainment · 任天堂发布",
-      "未裁原图SHA256": "79063cd3229726b64cac549d14f4d2a89670957697c34621f57816d843f0cb5e",
+      "图稿发表": "2026-09-01",
+      "发表依据": "https://www.ufotable.co.jp/tales/30th-anniversary/#news",
+      "图源": "https://www.ufotable.co.jp/tales/30th-anniversary/#illust",
+      "署名": "ufotable × Production I.G · 三十周年企划",
+      "未裁原图SHA256": "806c284a358af973f20303e9a41775358438cdaee95f0efc67b282f307a6f51d",
       "图窗裁切": [
-        355,
-        0,
-        587,
-        720
+        372,
+        78,
+        884,
+        1085
       ],
       "front": {
         "文件": "assets/card-prints/bgm-11337/front.png",
-        "sha256": "9bfc018350c0244eb2928e7a22df6873ad8d601149d3eeabf8402d103dc69ab8"
+        "sha256": "66575062928efebcdee3c1c07a743864c3810acbe88df2fe7f8ebb014a9d62a9"
       },
       "back": {
         "文件": "assets/card-prints/bgm-11337/back.png",
-        "sha256": "9380c333eaf5dd464cc16e519b540471ce6c81952dc2a4a0acee81a378f4c6aa"
-      }
+        "sha256": "74d1982b85593765a1709e129044906192d8786576109061a62b6a0493b73409"
+      },
+      "素材类型": "官方角色立绘",
+      "成卡版本": 2,
+      "完整原图链接": "https://www.ufotable.co.jp/tales/30th-anniversary/_assets/images/illust/tos/collet.webp"
     },
     {
       "卡号": "bgm-13299",
@@ -187,7 +196,8 @@
       "back": {
         "文件": "assets/card-prints/bgm-13299/back.png",
         "sha256": "d9edf7290d7b534524e28041a9755804658c86bce4fbf09003a7659e282887ad"
-      }
+      },
+      "素材类型": "动画电影剧照"
     },
     {
       "卡号": "bgm-10600",
@@ -218,7 +228,8 @@
       "back": {
         "文件": "assets/card-prints/bgm-10600/back.png",
         "sha256": "23b6046e338db750be8f452f1add36656ecab1b7f773dce7f56f536514c029cd"
-      }
+      },
+      "素材类型": "官方联动插画"
     },
     {
       "卡号": "bgm-11807",
@@ -249,7 +260,8 @@
       "back": {
         "文件": "assets/card-prints/bgm-11807/back.png",
         "sha256": "7e4f880171e47f5e7b4f866fab2a2c3b63dc110821be9646b440f76c6d4ce554"
-      }
+      },
+      "素材类型": "官方联动插画"
     },
     {
       "卡号": "bgm-10452",
@@ -281,7 +293,8 @@
       "back": {
         "文件": "assets/card-prints/bgm-10452/back.png",
         "sha256": "4f460981ffc0128c24bcd58fa216e034ac09af8d4e0ffec71de3f7af72c89d87"
-      }
+      },
+      "素材类型": "官方联动插画"
     },
     {
       "卡号": "bgm-8258",
@@ -312,7 +325,8 @@
       "back": {
         "文件": "assets/card-prints/bgm-8258/back.png",
         "sha256": "72016d928650a7175f12f5c90e386c894d7d04b837fcc12d02c2972dd77e8001"
-      }
+      },
+      "素材类型": "动画电影剧照"
     },
     {
       "卡号": "bgm-23425",
@@ -343,7 +357,8 @@
       "back": {
         "文件": "assets/card-prints/bgm-23425/back.png",
         "sha256": "d86b781ee9cf047bd5fd309fb13785ee1aa386fb56cc20631b44dd78dbf006f5"
-      }
+      },
+      "素材类型": "原作周年插画"
     },
     {
       "卡号": "bgm-104093",
@@ -374,7 +389,8 @@
       "back": {
         "文件": "assets/card-prints/bgm-104093/back.png",
         "sha256": "8b40f9ad407baa512fee88f4ee8abae02ef43eeb3a3d8f128d53c135260b93c5"
-      }
+      },
+      "素材类型": "原作漫画封面"
     }
   ],
   "原有工艺样张": [

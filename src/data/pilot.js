@@ -117,7 +117,8 @@ export const pilotCards = [
       "alt": "莉菲尔的银发、面部与橙色衣领。",
       "published": "2023-02-16",
       "dateNote": "任天堂在再制版发售日发布的图片。角色造型沿用原作；图稿首次创作日未单独标注。",
-      "dateSource": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48"
+      "dateSource": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
+      "kind": "官方单人角色展示图"
     },
     "printOrigin": "首测新制"
   },
@@ -163,7 +164,8 @@ export const pilotCards = [
       "alt": "椎名与肩旁伙伴同框，手势和紫色服装清楚可辨。",
       "published": "2023-02-16",
       "dateNote": "任天堂在再制版发售日发布的图片。角色造型沿用原作；图稿首次创作日未单独标注。",
-      "dateSource": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48"
+      "dateSource": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
+      "kind": "官方单人角色展示图"
     },
     "printOrigin": "首测新制"
   },
@@ -209,7 +211,8 @@ export const pilotCards = [
       "alt": "普蕾瑟亚的双马尾、持斧的手和斧刃。",
       "published": "2023-02-16",
       "dateNote": "任天堂在再制版发售日发布的图片。角色造型沿用原作；图稿首次创作日未单独标注。",
-      "dateSource": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48"
+      "dateSource": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
+      "kind": "官方单人角色展示图"
     },
     "printOrigin": "首测新制"
   },
@@ -236,28 +239,30 @@ export const pilotCards = [
     "score": 80.8628442945475,
     "source": "https://bgm.tv/subject/1557",
     "art": {
-      "title": "罗伊德拔剑",
-      "credit": "Bandai Namco Entertainment · 任天堂发布",
-      "page": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
-      "original": "https://assets.topics.apps-jp.nintendo.com/image/2023/02/09033329518975/1280/05.jpg",
+      "title": "罗伊德 · 三十周年立绘",
+      "credit": "ufotable × Production I.G · 三十周年企划",
+      "page": "https://www.ufotable.co.jp/tales/30th-anniversary/#illust",
+      "original": "https://www.ufotable.co.jp/tales/30th-anniversary/_assets/images/illust/tos/loid.webp",
       "edition": "通常形象",
       "size": [
-        1280,
-        720
+        1500,
+        1771
       ],
       "crop": [
-        351,
-        0,
-        587,
-        720
+        285,
+        60,
+        1020,
+        1250
       ],
-      "sha256": "f5c7fa3de461183382926ee0e58c3a43a07deab1665374ecb5d24e71bae1603b",
-      "alt": "罗伊德握剑戒备，吉尼亚斯站在他身后。",
-      "published": "2023-02-16",
-      "dateNote": "任天堂在再制版发售日发布的图片。角色造型沿用原作；图稿首次创作日未单独标注。",
-      "dateSource": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48"
+      "sha256": "e7cd0034aa4aa26310c3fe8b17db2f32f53b26b365636c1a4b07b1cd02df7b2f",
+      "alt": "红衣罗伊德侧身站立，保留面部、腰间剑柄和身后的白色飘带。",
+      "published": "2026-09-01",
+      "dateNote": "官方活动站记载《仙乐传说》组新绘于该日公开。采用画廊中以角色姓名单列的等身立绘。",
+      "dateSource": "https://www.ufotable.co.jp/tales/30th-anniversary/#news",
+      "kind": "官方角色立绘"
     },
-    "printOrigin": "首测新制"
+    "printOrigin": "首测新制",
+    "printRevision": 2
   },
   {
     "id": "bgm-11337",
@@ -283,29 +288,31 @@ export const pilotCards = [
     "score": 92.85272625070264,
     "source": "https://aselia.fandom.com/wiki/Colette_Brunel",
     "art": {
-      "title": "星空下的交谈",
-      "credit": "Bandai Namco Entertainment · 任天堂发布",
-      "page": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
-      "original": "https://assets.topics.apps-jp.nintendo.com/image/2023/02/15044104977599/1280/02.jpg",
+      "title": "柯蕾特 · 三十周年立绘",
+      "credit": "ufotable × Production I.G · 三十周年企划",
+      "page": "https://www.ufotable.co.jp/tales/30th-anniversary/#illust",
+      "original": "https://www.ufotable.co.jp/tales/30th-anniversary/_assets/images/illust/tos/collet.webp",
       "edition": "通常形象",
       "size": [
-        1280,
-        720
+        1500,
+        1771
       ],
       "crop": [
-        355,
-        0,
-        587,
-        720
+        372,
+        78,
+        884,
+        1085
       ],
-      "sha256": "79063cd3229726b64cac549d14f4d2a89670957697c34621f57816d843f0cb5e",
-      "alt": "夜晚的露台上，柯蕾特面向罗伊德，星空和栏杆交代两人所处的环境。",
-      "published": "2023-02-16",
-      "dateNote": "任天堂在再制版发售日发布的图片。角色造型沿用原作；图稿首次创作日未单独标注。",
-      "dateSource": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48"
+      "sha256": "806c284a358af973f20303e9a41775358438cdaee95f0efc67b282f307a6f51d",
+      "alt": "柯蕾特身穿白蓝神子服，金发垂落，抬起的手和胸前饰物清晰可见。",
+      "published": "2026-09-01",
+      "dateNote": "官方活动站记载《仙乐传说》组新绘于该日公开。采用画廊中以角色姓名单列的等身立绘。",
+      "dateSource": "https://www.ufotable.co.jp/tales/30th-anniversary/#news",
+      "kind": "官方角色立绘"
     },
     "otherSource": "https://www.primevideo.com/detail/0OL7RJWIN1Z8DRO793L0SVBVFQ?tr=as",
-    "printOrigin": "首测新制"
+    "printOrigin": "首测新制",
+    "printRevision": 2
   },
   {
     "id": "bgm-13299",
@@ -349,7 +356,8 @@ export const pilotCards = [
       "alt": "千寻和无脸男坐在车窗前，头顶的吊环在水天之间排列。",
       "published": "2020-09-18",
       "dateSource": "https://www.ghibli.jp/info/013344/",
-      "dateNote": "沿用 v1.4 已登记的同档取景。日期取原发布方公告。"
+      "dateNote": "沿用 v1.4 已登记的同档取景。日期取原发布方公告。",
+      "kind": "动画电影剧照"
     },
     "printOrigin": "双面成卡",
     "printedSample": {
@@ -435,7 +443,8 @@ export const pilotCards = [
       "alt": "镜音铃身着联动服装，向前伸手，衣摆与身边的宝可梦围成对角构图。",
       "published": "2024-12-27",
       "dateSource": "https://x.com/PokeMikuVOLTAGE/status/1872575659517804902",
-      "dateNote": "沿用 v1.4 已登记的同档取景。日期取原发布方公告。"
+      "dateNote": "沿用 v1.4 已登记的同档取景。日期取原发布方公告。",
+      "kind": "官方联动插画"
     },
     "printOrigin": "双面成卡",
     "printedSample": {
@@ -521,7 +530,8 @@ export const pilotCards = [
       "alt": "巡音和初音靠近彼此，美纳斯从两人上方经过。",
       "published": "2024-01-30",
       "dateSource": "https://x.com/PokeMikuVOLTAGE/status/1752262895990362208",
-      "dateNote": "沿用 v1.4 已登记的同档取景。日期取原发布方公告。"
+      "dateNote": "沿用 v1.4 已登记的同档取景。日期取原发布方公告。",
+      "kind": "官方联动插画"
     },
     "printOrigin": "已存工艺样张"
   },
@@ -568,7 +578,8 @@ export const pilotCards = [
       "alt": "初音穿联动演出服，与皮卡丘、美洛耶塔同框，大葱鸭在前景。",
       "published": "2026-03-19",
       "dateSource": "https://x.com/PokeMikuVOLTAGE/status/2034464890702680264",
-      "dateNote": "沿用 v1.4 已登记的同档取景。日期取原发布方公告。"
+      "dateNote": "沿用 v1.4 已登记的同档取景。日期取原发布方公告。",
+      "kind": "官方联动插画"
     },
     "otherSource": "https://raw.githubusercontent.com/Sekai-World/sekai-master-db-diff/1f5fa944ee88c61aa927996e957d2da7c69c8305/worldBlooms.json",
     "printOrigin": "已存工艺样张"
@@ -615,7 +626,8 @@ export const pilotCards = [
       "alt": "白和千寻在花丛旁坐下，千寻手中捧着饭团。",
       "published": "2020-09-18",
       "dateNote": "2001 年电影画面。日期取工作室首次公布该批剧照的公告。",
-      "dateSource": "https://www.ghibli.jp/info/013344/"
+      "dateSource": "https://www.ghibli.jp/info/013344/",
+      "kind": "动画电影剧照"
     },
     "printOrigin": "首测新制"
   },
@@ -661,7 +673,8 @@ export const pilotCards = [
       "alt": "白坐在色彩缤纷的周年纪念场景中央。",
       "published": "2022-04-22",
       "dateNote": "原作十周年新绘发表日。比较了第十三卷封面，本图在竖裁后仍保留纪念场景。",
-      "dateSource": "https://www.kadokawa.co.jp/topics/7627/"
+      "dateSource": "https://www.kadokawa.co.jp/topics/7627/",
+      "kind": "原作周年插画"
     },
     "printOrigin": "首测新制"
   },
@@ -707,7 +720,8 @@ export const pilotCards = [
       "alt": "精灵的尖耳、侧脸、手势与肩甲。",
       "published": "2021-06-23",
       "dateNote": "出版社列明的第六卷发售日。较新数卷封面选取了其他人物或服装，本图能保留精灵的侧脸、手势与护甲。",
-      "dateSource": "https://www.kadokawa.co.jp/product/322101000120/"
+      "dateSource": "https://www.kadokawa.co.jp/product/322101000120/",
+      "kind": "原作漫画封面"
     },
     "printOrigin": "首测新制"
   }

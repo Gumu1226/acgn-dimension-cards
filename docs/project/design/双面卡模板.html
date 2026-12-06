@@ -295,19 +295,21 @@ function wireModes(c,inDetail){main.querySelectorAll('[data-mode]').forEach(el=>
 })}
 function showPrintStandard(){
  const source='../../../assets/card-prints/bgm-';
- const links=[['72574','莉菲尔','N'],['72575','藤林椎名','R'],['72576','普蕾瑟亚','SR'],['17581','罗伊德','SSR'],['11337','柯蕾特','UR']];
- main.innerHTML='<section><div class="page-intro"><div><h1 tabindex="-1">五档正式制卡标准</h1><p>五档沿用 v1.4 图窗与姓名栏。点击成卡可翻面。</p></div></div>'+
-  '<div class="finishes-grid">'+links.map(([id,name,tier])=>'<figure><button type="button" data-print="'+id+'" aria-label="'+name+'，查看背面" aria-pressed="false" style="display:block;width:100%;border:0;padding:0"><img width="1000" height="1400" style="width:100%;height:auto" src="'+source+id+'/front.png" alt="'+name+' '+tier+' 正面"></button><figcaption class="tile-meta"><b>'+tier+' · '+finishes[tier].name+'</b><small>'+name+'</small></figcaption></figure>').join('')+'</div>'+
+ const links=[['72574','莉菲尔','N'],['72575','藤林椎名','R'],['72576','普蕾瑟亚','SR'],['17581','罗伊德','SSR',2],['11337','柯蕾特','UR',2]];
+ const printFile=([id,,,revision],side)=>source+id+'/'+side+'.png'+(revision?'?v='+revision:'');
+ main.innerHTML='<section><div class="page-intro"><div><h1 tabindex="-1">五档正式制卡标准</h1><p>五档沿用 v1.4 图窗与姓名栏。游戏角色优先立绘，各档均禁用游戏内画面。点击成卡可翻面。</p></div></div>'+
+  '<div class="finishes-grid">'+links.map(row=>{const [id,name,tier]=row;return '<figure><button type="button" data-print="'+id+'" aria-label="'+name+'，查看背面" aria-pressed="false" style="display:block;width:100%;border:0;padding:0"><img width="1000" height="1400" style="width:100%;height:auto" src="'+printFile(row,'front')+'" alt="'+name+' '+tier+' 正面"></button><figcaption class="tile-meta"><b>'+tier+' · '+finishes[tier].name+'</b><small>'+name+'</small></figcaption></figure>'}).join('')+'</div>'+
   '<div class="page-intro"><div><h2>双面原稿</h2><p>千寻 UR 和镜音铃 SSR 是正式参照。样卡的六维试评分随原稿保存。</p></div></div>'+
   '<img src="角色卡资产/千寻与镜音铃双面原稿.png" style="width:min(100%,800px);height:auto" alt="千寻和镜音铃的正反面原稿">'+
   '<p class="backlink"><a href="https://github.com/Gumu1226/acgn-dimension-cards/tree/main/docs/project/design/角色卡资产">全部成卡、取景与署名</a></p></section>';
  for(const button of main.querySelectorAll('[data-print]')){
   button.onclick=()=>{
    const back=button.getAttribute('aria-pressed')==='false';
-   const [id,name,tier]=links.find(row=>row[0]===button.dataset.print);
+   const row=links.find(row=>row[0]===button.dataset.print);
+   const [,name,tier]=row;
    button.setAttribute('aria-pressed',String(back));
    button.setAttribute('aria-label',name+'，查看'+(back?'正面':'背面'));
-   button.firstElementChild.src=source+id+'/'+(back?'back':'front')+'.png';
+   button.firstElementChild.src=printFile(row,back?'back':'front');
    button.firstElementChild.alt=name+' '+tier+(back?' 背面':' 正面');
   };
  }
