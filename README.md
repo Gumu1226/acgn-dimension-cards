@@ -6,9 +6,9 @@
 
 ## 跨作品扩充与项目交接
 
-交接第二版沿用 13,824 部作品、13,457 个规划卡位的基线。当前线上海王星版可抽 24 张。跨作品资料新增稀有度与卡包试算、全人物关注分底表、六维取证规则、双面卡五档图窗和逐图出处。交接页列出已核数据、单作试评和待办。
+跨作品资料已整理 13,824 部作品与 13,457 个规划卡位。现版海王星可抽 24 张。跨作品收藏稀有度已定档 6,827 张，待评 6,630 张。资料包含全池明细、外审验收、关注分底表、六维规则、抽卡试算和双面卡设计。
 
-[项目交接入口](docs/project/README.md) · [完整规则与方案](docs/project/overview.md) · [制卡与评分资料](docs/project/design/README.md) · [本次交接快照](https://github.com/Gumu1226/neptunia-dimension-cards/releases/tag/project-handoff-v2) · [首版原始资料](https://github.com/Gumu1226/neptunia-dimension-cards/releases/tag/project-data-2026-12-05)
+[2026-12-06 接续交接](docs/project/交接-2026-12-06.md) · [项目资料索引](docs/project/README.md) · [完整规则与方案](docs/project/overview.md) · [制卡与评分资料](docs/project/design/README.md) · [上次交接快照](https://github.com/Gumu1226/neptunia-dimension-cards/releases/tag/project-handoff-v2) · [首版原始资料](https://github.com/Gumu1226/neptunia-dimension-cards/releases/tag/project-data-2026-12-05)
 
 ## 本地运行
 

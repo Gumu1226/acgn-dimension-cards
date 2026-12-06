@@ -1,0 +1,1364 @@
+Gemini-01 第 01 批　GM01-0001 至 GM01-0100，共 100 张。
+请逐卡核实对应作品与形态的实际表现，返回两张 UTF-8 CSV。角色原文名、任务编号和人物主编号用于消歧。A 由项目给定。
+B 仅取 5 一般登场、12 已核实的关键配角、24 Bangumi 出演表或官方确认的主角及群像主角、35 有具体依据的主要视角／题名主演／贯穿主线的核心推动者。
+C 仅取 0 核过具体段落且只有一般登场、8 有稳定且可辨认的反复用途、17 在具体章节转折／对局／玩法段落起关键作用、25 构成全作前提／核心玩法身份或直接改变主线结局。没有实际表现证据时留空。
+优先原作、官方资料；不足时可用 Bangumi、萌娘百科的具体记载。两站同一事实冲突时按项目规则采 Bangumi，并标出冲突。核对行动主体、形态、季别、版本和资料实质内容。检索入口、同名命中和收藏分不能直接推出 C。
+每张卡取同一作品中最高的完整 B＋C，再加一次 A。总分 <45 为 N，45～<60 为 R，60～<75 为 SR，≥75 为 SSR；总分 ≥90 且 C＝25 为 UR。按原精度比较。
+状态只填“已评”“缺证待评”“未评”。查过仍缺证的留来源、定位和缺口，尚未查完的保留未评。同一卡位和作品只写一行，B、C 均须有对应的事实、定位和链接。出处每格一个完整网址。
+表一卡位状态.csv 的表头
+任务编号,人物主编号,形态,状态,已查范围及待补项
+表二逐作依据.csv 的表头
+任务编号,人物主编号,形态,作品编号,叙事B,B事实,B定位,B出处,形象意义C,C事实,C定位,C出处,仍缺的证据
+回传文件名可用 Gemini-01-回传-01.zip。没有文件工具时分两个 CSV 代码块给项目方，按原表头保留任务编号。
+下列每张卡都列出候选作品。作品条目的角色表可由其网址加 /characters 打开。资料入口需自行打开核读。
+
+GM01-0001　小遥（ハルカ）　通常形象　人物主编号 12815　名册编号 12815　A 32.25645295587011
+  3020 《宝可梦 超世代》 动画　主角　https://bgm.tv/subject/3020
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/3020
+  3027 《剧场版宝可梦 超世代: 七夜的许愿星 基拉祈》 动画　主角　https://bgm.tv/subject/3027
+    萌娘百科作品页　劇情簡介／归档第1001句　https://zh.moegirl.org.cn/%E5%89%A7%E5%9C%BA%E7%89%88%E5%AE%9D%E5%8F%AF%E6%A2%A6%20%E8%B6%85%E4%B8%96%E4%BB%A3%20%E4%B8%83%E5%A4%9C%E7%9A%84%E8%AE%B8%E6%84%BF%E6%98%9F%20%E5%9F%BA%E6%8B%89%E7%A5%88
+    作品简介　作品简介／归档第2句　https://bgm.tv/subject/3027
+  3030 《剧场版宝可梦 超世代: 宝可梦巡护员与苍海的王子 玛纳霏》 动画　主角　https://bgm.tv/subject/3030
+    作品简介　作品简介／归档第7句　https://bgm.tv/subject/3030
+  3028 《剧场版宝可梦 超世代: 裂空的访问者 代欧奇希斯》 动画　主角　https://bgm.tv/subject/3028
+  3029 《剧场版宝可梦 超世代: 梦幻与波导的勇者 路卡利欧》 动画　主角　https://bgm.tv/subject/3029
+  3021 《宝可梦 钻石&珍珠》 动画　客串　https://bgm.tv/subject/3021
+  92432 《幻影宝可梦的主谋者》 动画　配角　https://bgm.tv/subject/92432
+  202242 《剧场版宝可梦: 就决定是你了！》 动画　客串　https://bgm.tv/subject/202242
+  人物档案　https://bgm.tv/character/12815
+  萌娘百科作品或系列页点名（补充）　需核版本　剧场版宝可梦 超世代 七夜的许愿星 基拉祈／主要角色　https://zh.moegirl.org.cn/%E5%89%A7%E5%9C%BA%E7%89%88%E5%AE%9D%E5%8F%AF%E6%A2%A6_%E8%B6%85%E4%B8%96%E4%BB%A3_%E4%B8%83%E5%A4%9C%E7%9A%84%E8%AE%B8%E6%84%BF%E6%98%9F_%E5%9F%BA%E6%8B%89%E7%A5%88
+
+GM01-0002　祈本里香　通常形象　人物主编号 101915　名册编号 101915　A 27.17735220649459
+  331559 《剧场版 咒术回战 0》 动画　主角　https://bgm.tv/subject/331559
+    萌娘百科作品页　劇情簡介／归档第1101句　https://zh.moegirl.org.cn/%E5%89%A7%E5%9C%BA%E7%89%88%20%E5%92%92%E6%9C%AF%E5%9B%9E%E6%88%980
+  214260 《咒术回战 0 东京都立咒术高等专门学校》 漫画　配角　https://bgm.tv/subject/214260
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/214260
+  472741 《咒术回战 死灭回游 前篇》 动画　配角　https://bgm.tv/subject/472741
+  582005 《咒术回战≡》 漫画　客串　https://bgm.tv/subject/582005
+    萌娘百科人物；版本须复核　余谈／归档第33句　https://zh.moegirl.org.cn/%E7%A5%88%E6%9C%AC%E9%87%8C%E9%A6%99
+  人物档案　https://bgm.tv/character/101915
+  公开检索匹配的制作或发行等网站　需核版本　https://jujutsukaisen-movie.jp/?krbn_uid=b9fc9d7b-2706-4766-ace1-30d0f3f9b7e5
+  公开检索匹配的制作或发行等网站　需核版本　https://jujutsukaisen-movie.jp/character/
+  萌娘百科人物条目（补充）　需核版本　祈本里香　https://zh.moegirl.org.cn/%E7%A5%88%E6%9C%AC%E9%87%8C%E9%A6%99
+  萌娘百科作品或系列页点名（补充）　需核版本　剧场版 咒术回战0／劇情簡介　https://zh.moegirl.org.cn/%E5%89%A7%E5%9C%BA%E7%89%88_%E5%92%92%E6%9C%AF%E5%9B%9E%E6%88%980
+
+GM01-0003　森友望未　通常形象　人物主编号 28927　名册编号 28927　A 32.61171246183736
+  110600 《旋转少女》 动画　主角　https://bgm.tv/subject/110600
+    作品简介　作品简介／归档第2句　https://bgm.tv/subject/110600
+    人物档案　角色简介／归档第2句　https://bgm.tv/character/28927
+  人物档案　https://bgm.tv/character/28927
+  萌娘百科人物条目（补充）　需核版本　森友望未　https://zh.moegirl.org.cn/%E6%A3%AE%E5%8F%8B%E6%9C%9B%E6%9C%AA
+  萌娘百科作品或系列页点名（补充）　需核版本　THE ROLLING GIRLS／原作介绍　https://zh.moegirl.org.cn/THE_ROLLING_GIRLS
+
+GM01-0004　小坂结季奈（小坂結季奈）　通常形象　人物主编号 28928　名册编号 28928　A 33.92728281987233
+  110600 《旋转少女》 动画　主角　https://bgm.tv/subject/110600
+    作品简介　作品简介／归档第3句　https://bgm.tv/subject/110600
+    人物档案　角色简介／归档第1句　https://bgm.tv/character/28928
+  人物档案　https://bgm.tv/character/28928
+  萌娘百科人物条目（补充）　需核版本　小坂结季奈　https://zh.moegirl.org.cn/%E5%B0%8F%E5%9D%82%E7%BB%93%E5%AD%A3%E5%A5%88
+  萌娘百科作品或系列页点名（补充）　需核版本　THE ROLLING GIRLS／原作介绍　https://zh.moegirl.org.cn/THE_ROLLING_GIRLS
+
+GM01-0005　响逢衣（響逢衣）　通常形象　人物主编号 28929　名册编号 28929　A 26.866500138773244
+  110600 《旋转少女》 动画　主角　https://bgm.tv/subject/110600
+    作品简介　作品简介／归档第3句　https://bgm.tv/subject/110600
+    人物档案　角色简介／归档第1句　https://bgm.tv/character/28929
+  人物档案　https://bgm.tv/character/28929
+  萌娘百科人物条目（补充）　需核版本　响逢衣　https://zh.moegirl.org.cn/%E5%93%8D%E9%80%A2%E8%A1%A3
+  萌娘百科作品或系列页点名（补充）　需核版本　THE ROLLING GIRLS／CAST　https://zh.moegirl.org.cn/THE_ROLLING_GIRLS
+
+GM01-0006　御园千绫（御園千綾）　通常形象　人物主编号 28930　名册编号 28930　A 37.48542880932556
+  110600 《旋转少女》 动画　主角　https://bgm.tv/subject/110600
+    作品简介　作品简介／归档第3句　https://bgm.tv/subject/110600
+    人物档案　角色简介／归档第3句　https://bgm.tv/character/28930
+  人物档案　https://bgm.tv/character/28930
+  萌娘百科人物条目（补充）　需核版本　御园千绫　https://zh.moegirl.org.cn/%E5%BE%A1%E5%9B%AD%E5%8D%83%E7%BB%AB
+  萌娘百科作品或系列页点名（补充）　需核版本　THE ROLLING GIRLS／原作介绍　https://zh.moegirl.org.cn/THE_ROLLING_GIRLS
+
+GM01-0007　吉尔伯特·F·亚尔特斯坦因（ギルベルト・F・アルトシュタイン）　通常形象　人物主编号 31981　名册编号 31981　A 15.181792950319178
+  238430 《血界战线 & BEYOND OAD》 动画　主角　https://bgm.tv/subject/238430
+  394485 《血界战线 Beat 3 Peat》 漫画　主角　https://bgm.tv/subject/394485
+  199392 《血界战线 & BEYOND》 动画　配角　https://bgm.tv/subject/199392
+    Bangumi 分集　第5话 某管家的电击作战／归档第5句　https://bgm.tv/ep/708457
+  75116 《血界战线》 漫画　配角　https://bgm.tv/subject/75116
+  105075 《血界战线》 动画　配角　https://bgm.tv/subject/105075
+  139050 《血界战线 Back 2 Back》 漫画　配角　https://bgm.tv/subject/139050
+  人物档案　https://bgm.tv/character/31981
+  公开检索匹配的制作或发行等网站　需核版本　https://kekkaisensen.com/1st/news/infomation/index.html
+
+GM01-0008　杰德·欧布莱恩（ツェッド・オブライエン）　通常形象　人物主编号 31997　名册编号 31997　A 24.11323896752706
+  238430 《血界战线 & BEYOND OAD》 动画　主角　https://bgm.tv/subject/238430
+  394485 《血界战线 Beat 3 Peat》 漫画　主角　https://bgm.tv/subject/394485
+  199392 《血界战线 & BEYOND》 动画　配角　https://bgm.tv/subject/199392
+    Bangumi 分集　第7话 蓝调鳃呼吸／归档第5句　https://bgm.tv/ep/708459
+  139050 《血界战线 Back 2 Back》 漫画　配角　https://bgm.tv/subject/139050
+    已归属本作的分卷　血界戦線 Back 2 Back (04)／卷简介／归档第3句　https://bgm.tv/subject/234395
+  105075 《血界战线》 动画　配角　https://bgm.tv/subject/105075
+    Bangumi 分集　第10话 Run!Lunch!!Run!!!／to the end.／归档第5句　https://bgm.tv/ep/512742
+    Bangumi 分集　第9话 Z最长的一天(后篇)／归档第9句　https://bgm.tv/ep/512741
+  75116 《血界战线》 漫画　配角　https://bgm.tv/subject/75116
+  133901 《血界戦線 オンリー・ア・ペイパームーン》 轻小说　配角　https://bgm.tv/subject/133901
+  166348 《血界战线 王者餐厅的王者》 动画　配角　https://bgm.tv/subject/166348
+  人物档案　https://bgm.tv/character/31997
+
+GM01-0009　伏见弥生（伏見やよゐ）　通常形象　人物主编号 1866　名册编号 1866　A 16.36414099361643
+  2604 《夏之岚!～春夏冬中～》 动画　主角　https://bgm.tv/subject/2604
+    制作或发行网站资料　作品官网人物栏／伏見やよゐ／归档第3801句　https://king-cr.jp/special/natsunoarashi2/character.html
+  1454 《夏之岚!》 动画　配角　https://bgm.tv/subject/1454
+  人物档案　https://bgm.tv/character/1866
+  公开检索匹配的制作或发行等网站　需核版本　https://king-cr.jp/special/natsunoarashi2/character.html
+  公开检索匹配的制作或发行等网站　需核版本　https://king-cr.jp/special/natsunoarashi2/welcome/02.html
+  公开检索匹配的制作或发行等网站　需核版本　https://www.tv-tokyo.co.jp/contents/natsunoarashi2/staff/index.html
+  萌娘百科作品或系列页点名（补充）　需核版本　夏日风暴！／CAST　https://zh.moegirl.org.cn/%E5%A4%8F%E6%97%A5%E9%A3%8E%E6%9A%B4%EF%BC%81
+
+GM01-0010　山崎加奈子　通常形象　人物主编号 1867　名册编号 1867　A 10.263669164585068
+  2604 《夏之岚!～春夏冬中～》 动画　主角　https://bgm.tv/subject/2604
+  1454 《夏之岚!》 动画　配角　https://bgm.tv/subject/1454
+  人物档案　https://bgm.tv/character/1867
+  萌娘百科作品或系列页点名（补充）　需核版本　夏日风暴！／CAST　https://zh.moegirl.org.cn/%E5%A4%8F%E6%97%A5%E9%A3%8E%E6%9A%B4%EF%BC%81
+
+GM01-0011　雷吉斯·路西斯·契拉姆（レギス・ルシス・チェラム）　通常形象　人物主编号 21362　名册编号 21362　A 18.351373855120734
+  176296 《最终幻想15 王者之剑》 动画　主角　https://bgm.tv/subject/176296
+    作品简介　作品简介／归档第5句　https://bgm.tv/subject/176296
+  1928 《最终幻想15》 游戏　配角　https://bgm.tv/subject/1928
+  人物档案　https://bgm.tv/character/21362
+  原登记网站中点名的页面　需核版本　Character | KINGSGLAIVE FINAL FANTASY XV　https://kingsglaive-jp.com/character/
+
+GM01-0012　露娜弗蕾亚·诺克斯·芙尔雷（ルナフレーナ・ノックス・フルーレ）　通常形象　人物主编号 35691　名册编号 35691　A 30.65223424923675
+  176296 《最终幻想15 王者之剑》 动画　主角　https://bgm.tv/subject/176296
+    制作或发行网站资料　作品官网人物栏／ルナフレーナ・ノックス・フルーレ／归档第901句　https://kingsglaive-jp.com/character/
+  1928 《最终幻想15》 游戏　主角　https://bgm.tv/subject/1928
+  176292 《最终幻想15 兄弟情》 动画　配角　https://bgm.tv/subject/176292
+    作品简介　作品简介／归档第5句　https://bgm.tv/subject/176292
+  人物档案　https://bgm.tv/character/35691
+  原登记网站中点名的页面　需核版本　Character | KINGSGLAIVE FINAL FANTASY XV　https://kingsglaive-jp.com/character/
+  萌娘百科人物条目（补充）　需核版本　露娜弗蕾亚·诺克斯·芙尔雷　https://zh.moegirl.org.cn/%E9%9C%B2%E5%A8%9C%E5%BC%97%E8%95%BE%E4%BA%9A%C2%B7%E8%AF%BA%E5%85%8B%E6%96%AF%C2%B7%E8%8A%99%E5%B0%94%E9%9B%B7
+
+GM01-0013　尼克斯·乌尔里克（ニックス・ウリック）　通常形象　人物主编号 45408　名册编号 45408　A 19.239522620038855
+  176296 《最终幻想15 王者之剑》 动画　主角　https://bgm.tv/subject/176296
+    制作或发行网站资料　作品官网人物栏／ニックス・ウリック／归档第801句　https://kingsglaive-jp.com/character/
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/176296
+  1928 《最终幻想15》 游戏　客串　https://bgm.tv/subject/1928
+  人物档案　https://bgm.tv/character/45408
+  原登记网站中点名的页面　需核版本　Character | KINGSGLAIVE FINAL FANTASY XV　https://kingsglaive-jp.com/character/
+  公开检索匹配的制作或发行等网站　需核版本　https://kingsglaive-jp.com/staffcast/
+
+GM01-0014　蓝神（藍神）　通常形象　人物主编号 54685　名册编号 54685　A 13.882875381626423
+  106329 《游戏王 次元之暗面》 动画　主角　https://bgm.tv/subject/106329
+    作品简介　作品简介／归档第3句　https://bgm.tv/subject/106329
+  162428 《游戏王：决斗链接》 游戏　主角　https://bgm.tv/subject/162428
+  534100 《游戏王：Transcend Game》 漫画　客串　https://bgm.tv/subject/534100
+  人物档案　https://bgm.tv/character/54685
+  公开检索匹配的制作或发行等网站　需核版本　https://www.konami.com/yugioh/duel_links/ja/series/dsod/
+
+GM01-0015　一目连（一目連）　通常形象　人物主编号 446　名册编号 446　A 31.40716069941715
+  210231 《地狱少女 宵伽》 动画　主角　https://bgm.tv/subject/210231
+    制作或发行网站资料　作品官网人物栏／一目連／归档第5701句　https://www.jigokushoujo.com/sp/character/
+    制作或发行网站资料　作品官网人物栏／一目連／归档第5801句　https://www.jigokushoujo.com/character/
+    制作或发行网站资料　作品官网人物栏／一目連／归档第5801句　https://www.jigokushoujo.com/character/index.html
+  1120 《地狱少女 三鼎》 动画　主角　https://bgm.tv/subject/1120
+  1260 《地狱少女》 动画　主角　https://bgm.tv/subject/1260
+  1261 《地狱少女 二笼》 动画　主角　https://bgm.tv/subject/1261
+  人物档案　https://bgm.tv/character/446
+  公开检索匹配的制作或发行等网站　需核版本　https://www.aniplex.co.jp/lineup/jigokushojo/
+  公开检索匹配的制作或发行等网站　需核版本　https://www.jigokushoujo.com/character/
+  公开检索匹配的制作或发行等网站　需核版本　https://www.jigokushoujo.com/character/index.html
+  公开检索匹配的制作或发行等网站　需核版本　https://www.jigokushoujo.com/sp/character/
+  公开检索匹配的制作或发行等网站　需核版本　https://www.jigokushoujo.com/sp/staff_cast/
+  公开检索匹配的制作或发行等网站　需核版本　https://www.jigokushoujo.com/staff_cast/
+
+GM01-0016　轮入道　通常形象　人物主编号 448　名册编号 448　A 21.304468498473494
+  210231 《地狱少女 宵伽》 动画　主角　https://bgm.tv/subject/210231
+    制作或发行网站资料　作品官网人物栏／輪入道／归档第4001句　https://www.jigokushoujo.com/sp/character/
+    制作或发行网站资料　作品官网人物栏／輪入道／归档第4101句　https://www.jigokushoujo.com/character/
+    制作或发行网站资料　作品官网人物栏／輪入道／归档第4101句　https://www.jigokushoujo.com/character/index.html
+  1120 《地狱少女 三鼎》 动画　主角　https://bgm.tv/subject/1120
+  1260 《地狱少女》 动画　主角　https://bgm.tv/subject/1260
+  1261 《地狱少女 二笼》 动画　主角　https://bgm.tv/subject/1261
+  人物档案　https://bgm.tv/character/448
+  公开检索匹配的制作或发行等网站　需核版本　https://www.jigokushoujo.com/character/
+  公开检索匹配的制作或发行等网站　需核版本　https://www.jigokushoujo.com/character/index.html
+  公开检索匹配的制作或发行等网站　需核版本　https://www.jigokushoujo.com/character/wanyudo.html
+  公开检索匹配的制作或发行等网站　需核版本　https://www.jigokushoujo.com/character/wanyudo02.html
+  公开检索匹配的制作或发行等网站　需核版本　https://www.jigokushoujo.com/sp/character/
+  萌娘百科作品或系列页点名（补充）　需核版本　地狱少女／CAST　https://zh.moegirl.org.cn/%E5%9C%B0%E7%8B%B1%E5%B0%91%E5%A5%B3
+
+GM01-0017　寒河江满（寒河江ミチル）　通常形象　人物主编号 51861　名册编号 51861　A 17.39661393283375
+  210231 《地狱少女 宵伽》 动画　主角　https://bgm.tv/subject/210231
+    人物档案　角色简介／归档第2句　https://bgm.tv/character/51861
+  人物档案　https://bgm.tv/character/51861
+  萌娘百科人物条目（补充）　需核版本　寒河江满　https://zh.moegirl.org.cn/%E5%AF%92%E6%B2%B3%E6%B1%9F%E6%BB%A1
+
+GM01-0018　遥大地　通常形象　人物主编号 33245　名册编号 33245　A 18.351373855120734
+  25422 《魔动王 冒险篇》 动画　主角　https://bgm.tv/subject/25422
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/25422
+  5467 《魔动王》 动画　主角　https://bgm.tv/subject/5467
+  25423 《魔动王 最后的魔法大战》 动画　主角　https://bgm.tv/subject/25423
+  271927 《超级机器人大战DD》 游戏　配角　https://bgm.tv/subject/271927
+  人物档案　https://bgm.tv/character/33245
+  公开检索匹配的制作或发行等网站　需核版本　https://www.granzort.net/mechanic/
+  萌娘百科作品或系列页点名（补充）　需核版本　光能使者／CAST　https://zh.moegirl.org.cn/%E5%85%89%E8%83%BD%E4%BD%BF%E8%80%85
+
+GM01-0019　卢帕（ルパ）　通常形象　人物主编号 130667　名册编号 130667　A 38.506799888981405
+  431767 《少女乐队的呐喊》 动画　主角　https://bgm.tv/subject/431767
+    Bangumi 分集　第6话 独行侠赞歌／归档第3句　https://bgm.tv/ep/1299361
+    Bangumi 分集　第7话 为它取名／归档第1句　https://bgm.tv/ep/1299362
+  512792 《剧场版总集篇 少女乐队的呐喊 青春狂走曲》 动画　主角　https://bgm.tv/subject/512792
+    作品简介　作品简介／归档第5句　https://bgm.tv/subject/512792
+  587772 《少女乐队的呐喊 THE MOVIE》 动画　主角　https://bgm.tv/subject/587772
+    作品简介　作品简介／归档第3句　https://bgm.tv/subject/587772
+  512793 《剧场版总集篇 少女乐队的呐喊 呐、未来。》 动画　主角　https://bgm.tv/subject/512793
+  587773 《ガールズバンドクライ First Riff》 游戏　主角　https://bgm.tv/subject/587773
+  人物档案　https://bgm.tv/character/130667
+  原登记网站中点名的页面　需核版本　河原木 桃香 | CHARACTER | アニメ「ガールズバンドクライ」公式サイト　https://girls-band-cry.com/character/momoka/
+  原登记网站中点名的页面　需核版本　海老塚 智 | CHARACTER | アニメ「ガールズバンドクライ」公式サイト　https://girls-band-cry.com/character/tomo/
+  公开检索匹配的制作或发行等网站　需核版本　https://gbc-firstriff.com/
+  公开检索匹配的制作或发行等网站　需核版本　https://gbc-firstriff.com/magazine/vol1/03.html
+  公开检索匹配的制作或发行等网站　需核版本　https://girls-band-cry.com/character/
+  公开检索匹配的制作或发行等网站　需核版本　https://girls-band-cry.com/cinema/character/
+
+GM01-0020　真鱼（真魚）　通常形象　人物主编号 29216　名册编号 29216　A 21.909519844573968
+  52826 《人鱼之森》 动画　主角　https://bgm.tv/subject/52826
+    作品简介　作品简介／归档第5句　https://bgm.tv/subject/52826
+  1947 《人鱼之森》 动画　主角　https://bgm.tv/subject/1947
+    作品简介　作品简介／归档第7句　https://bgm.tv/subject/1947
+  52827 《人鱼之伤》 动画　主角　https://bgm.tv/subject/52827
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/52827
+  人物档案　https://bgm.tv/character/29216
+  公开检索匹配的制作或发行等网站　需核版本　https://www.tms-e.co.jp/alltitles/2000s/607102.html
+
+GM01-0021　湧太　通常形象　人物主编号 9188　名册编号 9188　A 16.36414099361643
+  52826 《人鱼之森》 动画　主角　https://bgm.tv/subject/52826
+    作品简介　作品简介／归档第2句　https://bgm.tv/subject/52826
+  1947 《人鱼之森》 动画　主角　https://bgm.tv/subject/1947
+    作品简介　作品简介／归档第3句　https://bgm.tv/subject/1947
+  52827 《人鱼之伤》 动画　主角　https://bgm.tv/subject/52827
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/52827
+  人物档案　https://bgm.tv/character/9188
+  公开检索匹配的制作或发行等网站　需核版本　https://www.tms-e.co.jp/alltitles/2000s/607102.html
+
+GM01-0022　潘纳科达·福葛（パンナコッタ・フーゴ）　通常形象　人物主编号 18588　名册编号 18588　A 25.789619761310018
+  235128 《JOJO的奇妙冒险 黄金之风》 动画　主角　https://bgm.tv/subject/235128
+    Bangumi 分集　第5话 目标是波尔波的遗产！／归档第3句　https://bgm.tv/ep/830017
+    Bangumi 分集　第13话 镜中人与紫烟／归档第6句　https://bgm.tv/ep/830025
+    Bangumi 分集　第12话 老板下达的第二道指令／归档第6句　https://bgm.tv/ep/830024
+  47695 《JOJO奇妙冒险 黄金旋风》 游戏　配角　https://bgm.tv/subject/47695
+  52969 《JoJo的奇妙冒险 第五部 黄金之风》 漫画　配角　https://bgm.tv/subject/52969
+  61480 《JOJO的奇妙冒险 全明星大乱斗》 游戏　配角　https://bgm.tv/subject/61480
+  84860 《JOJO的奇妙冒险 群星之战 重制版》 游戏　配角　https://bgm.tv/subject/84860
+  120227 《JOJO的奇妙冒险 天国之眼》 游戏　配角　https://bgm.tv/subject/120227
+  人物档案　https://bgm.tv/character/18588
+  萌娘百科人物条目（补充）　需核版本　潘纳科达·福葛　https://zh.moegirl.org.cn/%E6%BD%98%E7%BA%B3%E7%A7%91%E8%BE%BE%C2%B7%E7%A6%8F%E8%91%9B
+  萌娘百科作品或系列页点名（补充）　需核版本　JOJO的奇妙冒险 天堂之眼／可用角色　https://zh.moegirl.org.cn/JOJO%E7%9A%84%E5%A5%87%E5%A6%99%E5%86%92%E9%99%A9_%E5%A4%A9%E5%A0%82%E4%B9%8B%E7%9C%BC
+  萌娘百科作品或系列页点名（补充）　需核版本　JOJO的奇妙冒险 群星之战 重制版／可用角色　https://zh.moegirl.org.cn/JOJO%E7%9A%84%E5%A5%87%E5%A6%99%E5%86%92%E9%99%A9_%E7%BE%A4%E6%98%9F%E4%B9%8B%E6%88%98_%E9%87%8D%E5%88%B6%E7%89%88
+
+GM01-0023　特莉休·乌纳（トリッシュ・ウナ）　通常形象　人物主编号 18600　名册编号 18600　A 31.268387454898697
+  235128 《JOJO的奇妙冒险 黄金之风》 动画　主角　https://bgm.tv/subject/235128
+    Bangumi 分集　第21话 绯红之王的谜题／归档第4句　https://bgm.tv/ep/830033
+    Bangumi 分集　特别篇28.5 特别节目 JOJO的奇妙冒险 黄金之风 命运／归档第1句　https://bgm.tv/ep/880587
+    Bangumi 分集　第22话 充满干劲的「G」／归档第5句　https://bgm.tv/ep/830034
+    Bangumi 分集　第11话 纳兰迦的航空史密斯／归档第6句　https://bgm.tv/ep/830023
+  47695 《JOJO奇妙冒险 黄金旋风》 游戏　配角　https://bgm.tv/subject/47695
+  52969 《JoJo的奇妙冒险 第五部 黄金之风》 漫画　配角　https://bgm.tv/subject/52969
+  84860 《JOJO的奇妙冒险 群星之战 重制版》 游戏　配角　https://bgm.tv/subject/84860
+  120227 《JOJO的奇妙冒险 天国之眼》 游戏　配角　https://bgm.tv/subject/120227
+  人物档案　https://bgm.tv/character/18600
+  萌娘百科人物条目（补充）　需核版本　特里休·乌纳　https://zh.moegirl.org.cn/%E7%89%B9%E9%87%8C%E4%BC%91%C2%B7%E4%B9%8C%E7%BA%B3
+
+GM01-0024　嘟嘟（ポヨ）　通常形象　人物主编号 14372　名册编号 14372　A 24.11323896752706
+  23537 《嘟嘟猫观察日记》 动画　主角　https://bgm.tv/subject/23537
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/23537
+  人物档案　https://bgm.tv/character/14372
+
+GM01-0025　佐藤萌　通常形象　人物主编号 14687　名册编号 14687　A 13.882875381626423
+  23537 《嘟嘟猫观察日记》 动画　主角　https://bgm.tv/subject/23537
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/23537
+    人物档案　角色简介／归档第2句　https://bgm.tv/character/14687
+  人物档案　https://bgm.tv/character/14687
+
+GM01-0026　佐藤英　通常形象　人物主编号 14689　名册编号 14689　A 13.882875381626423
+  23537 《嘟嘟猫观察日记》 动画　主角　https://bgm.tv/subject/23537
+    人物档案　角色简介／归档第2句　https://bgm.tv/character/14689
+  人物档案　https://bgm.tv/character/14689
+
+GM01-0027　夷川海星　通常形象　人物主编号 19934　名册编号 19934　A 37.82958645573134
+  193042 《有顶天家族 第二季》 动画　主角　https://bgm.tv/subject/193042
+  68035 《有顶天家族》 动画　配角　https://bgm.tv/subject/68035
+  人物档案　https://bgm.tv/character/19934
+  萌娘百科作品或系列页点名（补充）　需核版本　有顶天家族／登场人物　https://zh.moegirl.org.cn/%E6%9C%89%E9%A1%B6%E5%A4%A9%E5%AE%B6%E6%97%8F
+
+GM01-0028　马科（Mako）　通常形象　人物主编号 15750　名册编号 15750　A 13.882875381626423
+  365702 《Avatar:Republic City Hustle》 动画　主角　https://bgm.tv/subject/365702
+    作品简介　作品简介／归档第2句　https://bgm.tv/subject/365702
+  10599 《科拉传奇 第一季：气和》 动画　主角　https://bgm.tv/subject/10599
+  43180 《科拉传奇 第二季：神灵》 动画　主角　https://bgm.tv/subject/43180
+  88411 《科拉传奇 第三季：易》 动画　主角　https://bgm.tv/subject/88411
+  114184 《科拉传奇 第四季：平衡》 动画　主角　https://bgm.tv/subject/114184
+  人物档案　https://bgm.tv/character/15750
+
+GM01-0029　博林（Bolin）　通常形象　人物主编号 15751　名册编号 15751　A 12.31196225367749
+  365702 《Avatar:Republic City Hustle》 动画　主角　https://bgm.tv/subject/365702
+    作品简介　作品简介／归档第2句　https://bgm.tv/subject/365702
+  10599 《科拉传奇 第一季：气和》 动画　主角　https://bgm.tv/subject/10599
+  43180 《科拉传奇 第二季：神灵》 动画　主角　https://bgm.tv/subject/43180
+  88411 《科拉传奇 第三季：易》 动画　主角　https://bgm.tv/subject/88411
+  114184 《科拉传奇 第四季：平衡》 动画　主角　https://bgm.tv/subject/114184
+  人物档案　https://bgm.tv/character/15751
+
+GM01-0030　列奥那多（レオナルド）　通常形象　人物主编号 28963　名册编号 28963　A 10.263669164585068
+  422914 《忍者神龟：变种大乱斗》 动画　主角　https://bgm.tv/subject/422914
+  100517 《记录的地平线 第二季》 动画　配角　https://bgm.tv/subject/100517
+  298698 《记录的地平线 圆桌崩坏》 动画　配角　https://bgm.tv/subject/298698
+  人物档案　https://bgm.tv/character/28963
+
+GM01-0031　斯普林特（Splinter）　通常形象　人物主编号 4614　名册编号 4614　A 7.271718012767138
+  422914 《忍者神龟：变种大乱斗》 动画　主角　https://bgm.tv/subject/422914
+  94893 《忍者神龟》 动画　配角　https://bgm.tv/subject/94893
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/94893
+  9570 《忍者神龟》 动画　配角　https://bgm.tv/subject/9570
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/9570
+  50026 《忍者神龟2012 第一季》 动画　配角　https://bgm.tv/subject/50026
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/50026
+  25552 《忍者神龟》 动画　配角　https://bgm.tv/subject/25552
+  89743 《忍者神龟2012 第二季》 动画　配角　https://bgm.tv/subject/89743
+  94892 《忍者神龟 超人传说篇》 动画　配角　https://bgm.tv/subject/94892
+  390975 《忍者神龟：崛起》 动画　配角　https://bgm.tv/subject/390975
+  人物档案　https://bgm.tv/character/4614
+  萌娘百科作品或系列页点名（补充）　需核版本　忍者神龟崛起／主要角色　https://zh.moegirl.org.cn/%E5%BF%8D%E8%80%85%E7%A5%9E%E9%BE%9F%E5%B4%9B%E8%B5%B7
+  萌娘百科作品或系列页点名（补充）　需核版本　忍者神龟：变种大乱斗／登場角色　https://zh.moegirl.org.cn/%E5%BF%8D%E8%80%85%E7%A5%9E%E9%BE%9F%EF%BC%9A%E5%8F%98%E7%A7%8D%E5%A4%A7%E4%B9%B1%E6%96%97
+
+GM01-0032　基里连科（キレネンコ）　通常形象　人物主编号 10501　名册编号 10501　A 32.15653621981682
+  1373 《监狱兔 第一季》 动画　主角　https://bgm.tv/subject/1373
+    作品简介　作品简介／归档第5句　https://bgm.tv/subject/1373
+  58345 《监狱兔 第五季》 动画　主角　https://bgm.tv/subject/58345
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/58345
+  58864 《监狱兔 第二季》 动画　主角　https://bgm.tv/subject/58864
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/58864
+  10553 《监狱兔 第四季》 动画　主角　https://bgm.tv/subject/10553
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/10553
+  58865 《监狱兔 第三季》 动画　主角　https://bgm.tv/subject/58865
+    作品简介　作品简介／归档第2句　https://bgm.tv/subject/58865
+  242615 《USAVICH ゲームの時間》 游戏　主角　https://bgm.tv/subject/242615
+    作品简介　作品简介／归档第2句　https://bgm.tv/subject/242615
+  人物档案　https://bgm.tv/character/10501
+  萌娘百科作品或系列页点名（补充）　需核版本　越狱兔／剧情介绍　https://zh.moegirl.org.cn/%E8%B6%8A%E7%8B%B1%E5%85%94
+
+GM01-0033　普京（プーチン）　通常形象　人物主编号 2505　名册编号 2505　A 29.897307799056343
+  1373 《监狱兔 第一季》 动画　主角　https://bgm.tv/subject/1373
+    作品简介　作品简介／归档第5句　https://bgm.tv/subject/1373
+  10553 《监狱兔 第四季》 动画　主角　https://bgm.tv/subject/10553
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/10553
+  58345 《监狱兔 第五季》 动画　主角　https://bgm.tv/subject/58345
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/58345
+  58864 《监狱兔 第二季》 动画　主角　https://bgm.tv/subject/58864
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/58864
+  242615 《USAVICH ゲームの時間》 游戏　主角　https://bgm.tv/subject/242615
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/242615
+  58865 《监狱兔 第三季》 动画　主角　https://bgm.tv/subject/58865
+    作品简介　作品简介／归档第3句　https://bgm.tv/subject/58865
+  人物档案　https://bgm.tv/character/2505
+
+GM01-0034　伊万里曜子　通常形象　人物主编号 173048　名册编号 173048　A 30.274771024146546
+  512190 《琉璃的宝石》 动画　主角　https://bgm.tv/subject/512190
+  317314 《瑠璃的宝石》 漫画　配角　https://bgm.tv/subject/317314
+  人物档案　https://bgm.tv/character/173048
+  萌娘百科人物条目（补充）　需核版本　伊万里曜子　https://zh.moegirl.org.cn/%E4%BC%8A%E4%B8%87%E9%87%8C%E6%9B%9C%E5%AD%90
+
+GM01-0035　濑户硝子（瀬戸硝子）　通常形象　人物主编号 173049　名册编号 173049　A 36.69164585067999
+  512190 《琉璃的宝石》 动画　主角　https://bgm.tv/subject/512190
+  317314 《瑠璃的宝石》 漫画　配角　https://bgm.tv/subject/317314
+  人物档案　https://bgm.tv/character/173049
+  萌娘百科人物条目（补充）　需核版本　濑户硝子　https://zh.moegirl.org.cn/%E6%BF%91%E6%88%B7%E7%A1%9D%E5%AD%90
+
+GM01-0036　吉田步美（吉田歩美）　通常形象　人物主编号 7045　名册编号 7045　A 29.09797391063003
+  38123 《名侦探柯南 目标是小五郎！！少年侦探团的秘密调查》 动画　主角　https://bgm.tv/subject/38123
+  18361 《名侦探柯南 来自伦敦的秘密指令》 动画　主角　https://bgm.tv/subject/18361
+  565 《名侦探柯南》 漫画　配角　https://bgm.tv/subject/565
+  823 《名侦探柯南 瞳孔中的暗杀者》 动画　配角　https://bgm.tv/subject/823
+  899 《名侦探柯南》 动画　配角　https://bgm.tv/subject/899
+  932 《名侦探柯南&金田一少年事件薄：交错的两位名侦探》 游戏　配角　https://bgm.tv/subject/932
+    VNDB 人物档案，版本待对照　人物档案／v18398／归档第1句　https://vndb.org/c83422
+  2783 《名侦探柯南 漆黑的追迹者》 动画　配角　https://bgm.tv/subject/2783
+  2968 《名侦探柯南 计时引爆摩天楼》 动画　配角　https://bgm.tv/subject/2968
+  2969 《名侦探柯南 第14号目标》 动画　配角　https://bgm.tv/subject/2969
+  2970 《名侦探柯南 世纪末的魔术师》 动画　配角　https://bgm.tv/subject/2970
+  2971 《名侦探柯南 通往天国的倒数计时》 动画　配角　https://bgm.tv/subject/2971
+  2972 《名侦探柯南 贝克街的亡灵》 动画　配角　https://bgm.tv/subject/2972
+  2973 《名侦探柯南 迷宫的十字路口》 动画　配角　https://bgm.tv/subject/2973
+  2974 《名侦探柯南 银翼的魔术师》 动画　配角　https://bgm.tv/subject/2974
+  2975 《名侦探柯南 水平线上的阴谋》 动画　配角　https://bgm.tv/subject/2975
+  2976 《名侦探柯南 侦探们的镇魂歌》 动画　配角　https://bgm.tv/subject/2976
+  2977 《名侦探柯南 绀碧之棺》 动画　配角　https://bgm.tv/subject/2977
+  2978 《名侦探柯南 战栗的乐谱》 动画　配角　https://bgm.tv/subject/2978
+  3628 《名侦探柯南 天空的遇难船》 动画　配角　https://bgm.tv/subject/3628
+  10308 《名侦探柯南 沉默的15分钟》 动画　配角　https://bgm.tv/subject/10308
+  38126 《名侦探柯南 16名嫌疑犯！？》 动画　客串　https://bgm.tv/subject/38126
+  38128 《名侦探柯南 MAGIC FILE 3 ～新一与小兰·麻将牌与七夕的回忆～》 动画　配角　https://bgm.tv/subject/38128
+  38129 《名侦探柯南 MAGIC FILE 2 ～工藤新一 谜之墙壁与黑色拉布犬事件～》 动画　配角　https://bgm.tv/subject/38129
+  46940 《名侦探柯南 第11位前锋》 动画　配角　https://bgm.tv/subject/46940
+  54614 《名侦探柯南 绝海的侦探》 动画　配角　https://bgm.tv/subject/54614
+  71259 《鲁邦三世VS名侦探柯南 剧场版》 动画　配角　https://bgm.tv/subject/71259
+  89279 《名侦探柯南 异次元的狙击手》 动画　配角　https://bgm.tv/subject/89279
+  103232 《逃亡者·毛利小五郎》 动画　配角　https://bgm.tv/subject/103232
+  114745 《江户川柯南失踪事件～史上最糟糕的两天～》 动画　配角　https://bgm.tv/subject/114745
+  119187 《名侦探柯南 业火的向日葵》 动画　配角　https://bgm.tv/subject/119187
+  131427 《名侦探柯南 纯黑的恶梦》 动画　配角　https://bgm.tv/subject/131427
+  192732 《名侦探柯南 Episode“ONE” 变小的名侦探》 动画　配角　https://bgm.tv/subject/192732
+  198962 《名侦探柯南 殷红的恋歌》 动画　配角　https://bgm.tv/subject/198962
+  227724 《名侦探柯南 零的执行人》 动画　配角　https://bgm.tv/subject/227724
+  268067 《名侦探柯南 绀青之拳》 动画　配角　https://bgm.tv/subject/268067
+  295318 《名侦探柯南 绯色的子弹》 动画　配角　https://bgm.tv/subject/295318
+  351712 《名侦探柯南：犯人犯泽先生》 动画　配角　https://bgm.tv/subject/351712
+  359930 《名侦探柯南 万圣节的新娘》 动画　配角　https://bgm.tv/subject/359930
+  407515 《名侦探柯南 黑铁的鱼影》 动画　配角　https://bgm.tv/subject/407515
+  429644 《名侦探柯南 百万美元的五棱星》 动画　配角　https://bgm.tv/subject/429644
+  489499 《名侦探柯南 独眼的残像》 动画　配角　https://bgm.tv/subject/489499
+  592343 《名侦探柯南 BLACK HISTORY 与黑衣组织对决的历史》 动画　配角　https://bgm.tv/subject/592343
+  596405 《名侦探柯南 灰原哀的科学事件档案》 漫画　配角　https://bgm.tv/subject/596405
+  618199 《名侦探柯南 第30号杀人事件》 动画　配角　https://bgm.tv/subject/618199
+  640673 《名侦探柯南 两个名侦探》 动画　配角　https://bgm.tv/subject/640673
+  人物档案　https://bgm.tv/character/7045
+  萌娘百科人物条目（补充）　需核版本　吉田步美　https://zh.moegirl.org.cn/%E5%90%89%E7%94%B0%E6%AD%A5%E7%BE%8E
+  VNDB同作品匹配档案　932　名侦探柯南&金田一少年事件薄：交错的两位名侦探　https://vndb.org/c83422
+  萌娘百科作品或系列页点名（补充）　需核版本　名侦探柯南／CAST　https://zh.moegirl.org.cn/%E5%90%8D%E4%BE%A6%E6%8E%A2%E6%9F%AF%E5%8D%97
+  萌娘百科作品或系列页点名（补充）　需核版本　名侦探柯南 侦探们的镇魂歌／原作角色　https://zh.moegirl.org.cn/%E5%90%8D%E4%BE%A6%E6%8E%A2%E6%9F%AF%E5%8D%97_%E4%BE%A6%E6%8E%A2%E4%BB%AC%E7%9A%84%E9%95%87%E9%AD%82%E6%AD%8C
+  萌娘百科作品或系列页点名（补充）　需核版本　名侦探柯南 天空的遇难船／原作角色　https://zh.moegirl.org.cn/%E5%90%8D%E4%BE%A6%E6%8E%A2%E6%9F%AF%E5%8D%97_%E5%A4%A9%E7%A9%BA%E7%9A%84%E9%81%87%E9%9A%BE%E8%88%B9
+  萌娘百科作品或系列页点名（补充）　需核版本　名侦探柯南 犯人犯泽先生／CAST　https://zh.moegirl.org.cn/%E5%90%8D%E4%BE%A6%E6%8E%A2%E6%9F%AF%E5%8D%97_%E7%8A%AF%E4%BA%BA%E7%8A%AF%E6%B3%BD%E5%85%88%E7%94%9F
+
+GM01-0037　圆谷光彦（円谷光彦）　通常形象　人物主编号 7046　名册编号 7046　A 20.682764363030806
+  38123 《名侦探柯南 目标是小五郎！！少年侦探团的秘密调查》 动画　主角　https://bgm.tv/subject/38123
+  18361 《名侦探柯南 来自伦敦的秘密指令》 动画　主角　https://bgm.tv/subject/18361
+  565 《名侦探柯南》 漫画　配角　https://bgm.tv/subject/565
+  823 《名侦探柯南 瞳孔中的暗杀者》 动画　配角　https://bgm.tv/subject/823
+  899 《名侦探柯南》 动画　配角　https://bgm.tv/subject/899
+  932 《名侦探柯南&金田一少年事件薄：交错的两位名侦探》 游戏　配角　https://bgm.tv/subject/932
+    VNDB 人物档案，版本待对照　人物档案／v18398／归档第1句　https://vndb.org/c83307
+  2783 《名侦探柯南 漆黑的追迹者》 动画　配角　https://bgm.tv/subject/2783
+  2968 《名侦探柯南 计时引爆摩天楼》 动画　配角　https://bgm.tv/subject/2968
+  2969 《名侦探柯南 第14号目标》 动画　配角　https://bgm.tv/subject/2969
+  2970 《名侦探柯南 世纪末的魔术师》 动画　配角　https://bgm.tv/subject/2970
+  2971 《名侦探柯南 通往天国的倒数计时》 动画　配角　https://bgm.tv/subject/2971
+  2972 《名侦探柯南 贝克街的亡灵》 动画　配角　https://bgm.tv/subject/2972
+  2973 《名侦探柯南 迷宫的十字路口》 动画　配角　https://bgm.tv/subject/2973
+  2974 《名侦探柯南 银翼的魔术师》 动画　配角　https://bgm.tv/subject/2974
+  2975 《名侦探柯南 水平线上的阴谋》 动画　配角　https://bgm.tv/subject/2975
+  2976 《名侦探柯南 侦探们的镇魂歌》 动画　配角　https://bgm.tv/subject/2976
+  2977 《名侦探柯南 绀碧之棺》 动画　配角　https://bgm.tv/subject/2977
+  2978 《名侦探柯南 战栗的乐谱》 动画　配角　https://bgm.tv/subject/2978
+  3628 《名侦探柯南 天空的遇难船》 动画　配角　https://bgm.tv/subject/3628
+  10308 《名侦探柯南 沉默的15分钟》 动画　配角　https://bgm.tv/subject/10308
+  38126 《名侦探柯南 16名嫌疑犯！？》 动画　客串　https://bgm.tv/subject/38126
+  38128 《名侦探柯南 MAGIC FILE 3 ～新一与小兰·麻将牌与七夕的回忆～》 动画　配角　https://bgm.tv/subject/38128
+  38129 《名侦探柯南 MAGIC FILE 2 ～工藤新一 谜之墙壁与黑色拉布犬事件～》 动画　配角　https://bgm.tv/subject/38129
+  46940 《名侦探柯南 第11位前锋》 动画　配角　https://bgm.tv/subject/46940
+  54614 《名侦探柯南 绝海的侦探》 动画　配角　https://bgm.tv/subject/54614
+  71259 《鲁邦三世VS名侦探柯南 剧场版》 动画　配角　https://bgm.tv/subject/71259
+  89279 《名侦探柯南 异次元的狙击手》 动画　配角　https://bgm.tv/subject/89279
+  103232 《逃亡者·毛利小五郎》 动画　配角　https://bgm.tv/subject/103232
+  114745 《江户川柯南失踪事件～史上最糟糕的两天～》 动画　配角　https://bgm.tv/subject/114745
+  119187 《名侦探柯南 业火的向日葵》 动画　配角　https://bgm.tv/subject/119187
+  131427 《名侦探柯南 纯黑的恶梦》 动画　配角　https://bgm.tv/subject/131427
+  192732 《名侦探柯南 Episode“ONE” 变小的名侦探》 动画　配角　https://bgm.tv/subject/192732
+  198962 《名侦探柯南 殷红的恋歌》 动画　配角　https://bgm.tv/subject/198962
+  227724 《名侦探柯南 零的执行人》 动画　配角　https://bgm.tv/subject/227724
+  268067 《名侦探柯南 绀青之拳》 动画　配角　https://bgm.tv/subject/268067
+  295318 《名侦探柯南 绯色的子弹》 动画　配角　https://bgm.tv/subject/295318
+  351712 《名侦探柯南：犯人犯泽先生》 动画　配角　https://bgm.tv/subject/351712
+  359930 《名侦探柯南 万圣节的新娘》 动画　配角　https://bgm.tv/subject/359930
+  407515 《名侦探柯南 黑铁的鱼影》 动画　配角　https://bgm.tv/subject/407515
+  429644 《名侦探柯南 百万美元的五棱星》 动画　配角　https://bgm.tv/subject/429644
+  489499 《名侦探柯南 独眼的残像》 动画　配角　https://bgm.tv/subject/489499
+  592343 《名侦探柯南 BLACK HISTORY 与黑衣组织对决的历史》 动画　配角　https://bgm.tv/subject/592343
+  596405 《名侦探柯南 灰原哀的科学事件档案》 漫画　配角　https://bgm.tv/subject/596405
+  618199 《名侦探柯南 第30号杀人事件》 动画　配角　https://bgm.tv/subject/618199
+  640673 《名侦探柯南 两个名侦探》 动画　配角　https://bgm.tv/subject/640673
+  人物档案　https://bgm.tv/character/7046
+  萌娘百科人物条目（补充）　需核版本　圆谷光彦　https://zh.moegirl.org.cn/%E5%9C%86%E8%B0%B7%E5%85%89%E5%BD%A6
+  VNDB同作品匹配档案　932　名侦探柯南&金田一少年事件薄：交错的两位名侦探　https://vndb.org/c83307
+  萌娘百科作品或系列页点名（补充）　需核版本　名侦探柯南／CAST　https://zh.moegirl.org.cn/%E5%90%8D%E4%BE%A6%E6%8E%A2%E6%9F%AF%E5%8D%97
+  萌娘百科作品或系列页点名（补充）　需核版本　名侦探柯南 侦探们的镇魂歌／原作角色　https://zh.moegirl.org.cn/%E5%90%8D%E4%BE%A6%E6%8E%A2%E6%9F%AF%E5%8D%97_%E4%BE%A6%E6%8E%A2%E4%BB%AC%E7%9A%84%E9%95%87%E9%AD%82%E6%AD%8C
+  萌娘百科作品或系列页点名（补充）　需核版本　名侦探柯南 天空的遇难船／原作角色　https://zh.moegirl.org.cn/%E5%90%8D%E4%BE%A6%E6%8E%A2%E6%9F%AF%E5%8D%97_%E5%A4%A9%E7%A9%BA%E7%9A%84%E9%81%87%E9%9A%BE%E8%88%B9
+  萌娘百科作品或系列页点名（补充）　需核版本　名侦探柯南 犯人犯泽先生／CAST　https://zh.moegirl.org.cn/%E5%90%8D%E4%BE%A6%E6%8E%A2%E6%9F%AF%E5%8D%97_%E7%8A%AF%E4%BA%BA%E7%8A%AF%E6%B3%BD%E5%85%88%E7%94%9F
+
+GM01-0038　小岛元太（小嶋元太）　通常形象　人物主编号 7047　名册编号 7047　A 19.239522620038855
+  38123 《名侦探柯南 目标是小五郎！！少年侦探团的秘密调查》 动画　主角　https://bgm.tv/subject/38123
+  18361 《名侦探柯南 来自伦敦的秘密指令》 动画　主角　https://bgm.tv/subject/18361
+  932 《名侦探柯南&金田一少年事件薄：交错的两位名侦探》 游戏　配角　https://bgm.tv/subject/932
+    VNDB 人物档案　人物档案／v18398／归档第2句　https://vndb.org/c83421
+  565 《名侦探柯南》 漫画　配角　https://bgm.tv/subject/565
+  823 《名侦探柯南 瞳孔中的暗杀者》 动画　配角　https://bgm.tv/subject/823
+  899 《名侦探柯南》 动画　配角　https://bgm.tv/subject/899
+  2783 《名侦探柯南 漆黑的追迹者》 动画　配角　https://bgm.tv/subject/2783
+  2968 《名侦探柯南 计时引爆摩天楼》 动画　配角　https://bgm.tv/subject/2968
+  2969 《名侦探柯南 第14号目标》 动画　配角　https://bgm.tv/subject/2969
+  2970 《名侦探柯南 世纪末的魔术师》 动画　配角　https://bgm.tv/subject/2970
+  2971 《名侦探柯南 通往天国的倒数计时》 动画　配角　https://bgm.tv/subject/2971
+  2972 《名侦探柯南 贝克街的亡灵》 动画　配角　https://bgm.tv/subject/2972
+  2973 《名侦探柯南 迷宫的十字路口》 动画　配角　https://bgm.tv/subject/2973
+  2974 《名侦探柯南 银翼的魔术师》 动画　配角　https://bgm.tv/subject/2974
+  2975 《名侦探柯南 水平线上的阴谋》 动画　配角　https://bgm.tv/subject/2975
+  2976 《名侦探柯南 侦探们的镇魂歌》 动画　配角　https://bgm.tv/subject/2976
+  2977 《名侦探柯南 绀碧之棺》 动画　配角　https://bgm.tv/subject/2977
+  2978 《名侦探柯南 战栗的乐谱》 动画　配角　https://bgm.tv/subject/2978
+  3628 《名侦探柯南 天空的遇难船》 动画　配角　https://bgm.tv/subject/3628
+  10308 《名侦探柯南 沉默的15分钟》 动画　配角　https://bgm.tv/subject/10308
+  38126 《名侦探柯南 16名嫌疑犯！？》 动画　客串　https://bgm.tv/subject/38126
+  38128 《名侦探柯南 MAGIC FILE 3 ～新一与小兰·麻将牌与七夕的回忆～》 动画　配角　https://bgm.tv/subject/38128
+  38129 《名侦探柯南 MAGIC FILE 2 ～工藤新一 谜之墙壁与黑色拉布犬事件～》 动画　配角　https://bgm.tv/subject/38129
+  46940 《名侦探柯南 第11位前锋》 动画　配角　https://bgm.tv/subject/46940
+  54614 《名侦探柯南 绝海的侦探》 动画　配角　https://bgm.tv/subject/54614
+  71259 《鲁邦三世VS名侦探柯南 剧场版》 动画　配角　https://bgm.tv/subject/71259
+  89279 《名侦探柯南 异次元的狙击手》 动画　配角　https://bgm.tv/subject/89279
+  103232 《逃亡者·毛利小五郎》 动画　配角　https://bgm.tv/subject/103232
+  114745 《江户川柯南失踪事件～史上最糟糕的两天～》 动画　配角　https://bgm.tv/subject/114745
+  119187 《名侦探柯南 业火的向日葵》 动画　配角　https://bgm.tv/subject/119187
+  131427 《名侦探柯南 纯黑的恶梦》 动画　配角　https://bgm.tv/subject/131427
+  192732 《名侦探柯南 Episode“ONE” 变小的名侦探》 动画　配角　https://bgm.tv/subject/192732
+  198962 《名侦探柯南 殷红的恋歌》 动画　配角　https://bgm.tv/subject/198962
+  227724 《名侦探柯南 零的执行人》 动画　配角　https://bgm.tv/subject/227724
+  268067 《名侦探柯南 绀青之拳》 动画　配角　https://bgm.tv/subject/268067
+  295318 《名侦探柯南 绯色的子弹》 动画　配角　https://bgm.tv/subject/295318
+  351712 《名侦探柯南：犯人犯泽先生》 动画　配角　https://bgm.tv/subject/351712
+  359930 《名侦探柯南 万圣节的新娘》 动画　配角　https://bgm.tv/subject/359930
+  407515 《名侦探柯南 黑铁的鱼影》 动画　配角　https://bgm.tv/subject/407515
+  429644 《名侦探柯南 百万美元的五棱星》 动画　配角　https://bgm.tv/subject/429644
+  489499 《名侦探柯南 独眼的残像》 动画　配角　https://bgm.tv/subject/489499
+  592343 《名侦探柯南 BLACK HISTORY 与黑衣组织对决的历史》 动画　配角　https://bgm.tv/subject/592343
+  596405 《名侦探柯南 灰原哀的科学事件档案》 漫画　配角　https://bgm.tv/subject/596405
+  618199 《名侦探柯南 第30号杀人事件》 动画　配角　https://bgm.tv/subject/618199
+  640673 《名侦探柯南 两个名侦探》 动画　配角　https://bgm.tv/subject/640673
+  人物档案　https://bgm.tv/character/7047
+  公开检索匹配的制作或发行等网站　需核版本　https://www.ytv.co.jp/conan/character/genta/
+  萌娘百科人物条目（补充）　需核版本　小岛元太　https://zh.moegirl.org.cn/%E5%B0%8F%E5%B2%9B%E5%85%83%E5%A4%AA
+  VNDB同作品匹配档案　932　名侦探柯南&金田一少年事件薄：交错的两位名侦探　https://vndb.org/c83421
+  萌娘百科作品或系列页点名（补充）　需核版本　名侦探柯南／CAST　https://zh.moegirl.org.cn/%E5%90%8D%E4%BE%A6%E6%8E%A2%E6%9F%AF%E5%8D%97
+  萌娘百科作品或系列页点名（补充）　需核版本　名侦探柯南 侦探们的镇魂歌／原作角色　https://zh.moegirl.org.cn/%E5%90%8D%E4%BE%A6%E6%8E%A2%E6%9F%AF%E5%8D%97_%E4%BE%A6%E6%8E%A2%E4%BB%AC%E7%9A%84%E9%95%87%E9%AD%82%E6%AD%8C
+  萌娘百科作品或系列页点名（补充）　需核版本　名侦探柯南 天空的遇难船／原作角色　https://zh.moegirl.org.cn/%E5%90%8D%E4%BE%A6%E6%8E%A2%E6%9F%AF%E5%8D%97_%E5%A4%A9%E7%A9%BA%E7%9A%84%E9%81%87%E9%9A%BE%E8%88%B9
+
+GM01-0039　长曾我部元亲（長曾我部元親）　通常形象　人物主编号 11037　名册编号 11037　A 18.351373855120734
+  1429 《战国BASARA》 动画　主角　https://bgm.tv/subject/1429
+    萌娘百科人物；版本须复核　经历 / 战国BASARA3／归档第27句　https://zh.moegirl.org.cn/%E6%88%98%E5%9B%BDBASARA%EF%BC%9A%E9%95%BF%E6%9B%BE%E6%88%91%E9%83%A8%E5%85%83%E4%BA%B2
+    萌娘百科人物；版本须复核　经历 / 战国BASARA／归档第10句　https://zh.moegirl.org.cn/%E6%88%98%E5%9B%BDBASARA%EF%BC%9A%E9%95%BF%E6%9B%BE%E6%88%91%E9%83%A8%E5%85%83%E4%BA%B2
+  1750 《战国BASARA 贰》 动画　主角　https://bgm.tv/subject/1750
+    作品简介　作品简介／归档第17句　https://bgm.tv/subject/1750
+  15395 《战国BASARA 剧场版 -The Last Party-》 动画　主角　https://bgm.tv/subject/15395
+  753 《战国婆娑罗》 游戏　配角　https://bgm.tv/subject/753
+  1993 《战国BASARA 2》 游戏　配角　https://bgm.tv/subject/1993
+  1994 《战国BASARA 2 英雄外传》 游戏　配角　https://bgm.tv/subject/1994
+  7731 《战国BASARA 3》 游戏　配角　https://bgm.tv/subject/7731
+  23440 《战国BASARA3 宴》 游戏　配角　https://bgm.tv/subject/23440
+  人物档案　https://bgm.tv/character/11037
+  萌娘百科人物条目（补充）　需核版本　战国BASARA：长曾我部元亲　https://zh.moegirl.org.cn/%E6%88%98%E5%9B%BDBASARA%EF%BC%9A%E9%95%BF%E6%9B%BE%E6%88%91%E9%83%A8%E5%85%83%E4%BA%B2
+  萌娘百科人物条目（补充）　需核版本　长曾我部元亲(战国basara)　https://zh.moegirl.org.cn/%E9%95%BF%E6%9B%BE%E6%88%91%E9%83%A8%E5%85%83%E4%BA%B2(%E6%88%98%E5%9B%BDbasara)
+
+GM01-0040　铁刃（鉄刃）　通常形象　人物主编号 89266　名册编号 89266　A 10.263669164585068
+  6776 《柯南对基德对铁剑 宝刀争夺大决战》 动画　主角　https://bgm.tv/subject/6776
+    作品简介　作品简介／归档第6句　https://bgm.tv/subject/6776
+  899 《名侦探柯南》 动画　客串　https://bgm.tv/subject/899
+  人物档案　https://bgm.tv/character/89266
+
+GM01-0041　Al（アル）　通常形象　人物主编号 62593　名册编号 62593　A 19.99444907021926
+  150246 《全金属狂潮 Invisible Victory》 动画　主角　https://bgm.tv/subject/150246
+    Bangumi 分集　第8话 一人部队／归档第4句　https://bgm.tv/ep/785202
+    Bangumi 分集　第6话 腐败的小憩／归档第5句　https://bgm.tv/ep/785200
+    Bangumi 分集　第7话 巨人搏杀／归档第4句　https://bgm.tv/ep/785201
+  337 《全金属狂潮 The Second Raid》 动画　客串　https://bgm.tv/subject/337
+    Bangumi 分集　第10话 两个香港／归档第4句　https://bgm.tv/ep/8767
+  334 《全金属狂潮》 动画　客串　https://bgm.tv/subject/334
+  1831 《全金属狂潮》 轻小说　客串　https://bgm.tv/subject/1831
+  2689 《全金属狂潮 The Second Raid OVA 战队长悠闲的一天》 动画　客串　https://bgm.tv/subject/2689
+  人物档案　https://bgm.tv/character/62593
+  原登记网站中点名的页面　需核版本　「フルメタル・パニック！」スペシャルサイト　https://fullmetal-panic.jp/
+  公开检索匹配的制作或发行等网站　需核版本　https://fullmeta-iv.com/chara/
+  萌娘百科人物条目（补充）　需核版本　AL　https://zh.moegirl.org.cn/AL
+
+GM01-0042　新藤千寻（新藤千尋）　通常形象　人物主编号 609　名册编号 609　A 38.14043852345268
+  799 《悠久之翼》 动画　主角　https://bgm.tv/subject/799
+    Bangumi 分集　第1话 eve／归档第4句　https://bgm.tv/ep/4165
+    Bangumi 分集　第2话 upon a time／归档第3句　https://bgm.tv/ep/4166
+  1089 《悠久之翼-后篇》 游戏　主角　https://bgm.tv/subject/1089
+  4219 《ef - a fairy tale of the two.》 游戏　主角　https://bgm.tv/subject/4219
+  4881 《天使的星期日》 游戏　主角　https://bgm.tv/subject/4881
+    VNDB 人物档案，版本待对照　人物档案／v4189／归档第1句　https://vndb.org/c1586
+  497594 《悠久之翼Prologue》 动画　主角　https://bgm.tv/subject/497594
+  1029 《悠久之翼2》 动画　配角　https://bgm.tv/subject/1029
+    Bangumi 分集　第3话 union／归档第4句　https://bgm.tv/ep/2265
+  人物档案　https://bgm.tv/character/609
+  萌娘百科人物条目（补充）　需核版本　新藤千寻　https://zh.moegirl.org.cn/%E6%96%B0%E8%97%A4%E5%8D%83%E5%AF%BB
+  VNDB同作品匹配档案　1089　悠久之翼-后篇　https://vndb.org/c1586
+
+GM01-0043　麻生莲治（麻生蓮治）　通常形象　人物主编号 610　名册编号 610　A 25.08465167915626
+  799 《悠久之翼》 动画　主角　https://bgm.tv/subject/799
+    Bangumi 分集　第2话 upon a time／归档第3句　https://bgm.tv/ep/4166
+    Bangumi 分集　第1话 eve／归档第4句　https://bgm.tv/ep/4165
+  1089 《悠久之翼-后篇》 游戏　主角　https://bgm.tv/subject/1089
+    作品简介　作品简介／归档第5句　https://bgm.tv/subject/1089
+  4219 《ef - a fairy tale of the two.》 游戏　主角　https://bgm.tv/subject/4219
+  4881 《天使的星期日》 游戏　主角　https://bgm.tv/subject/4881
+    VNDB 人物档案，版本待对照　人物档案／v4189／归档第1句　https://vndb.org/c1585
+  290941 《天使的星期日 「续·公主的夏日」》 游戏　主角　https://bgm.tv/subject/290941
+    VNDB 人物档案，版本待对照　人物档案／v20275／归档第1句　https://vndb.org/c1585
+  497594 《悠久之翼Prologue》 动画　主角　https://bgm.tv/subject/497594
+  1029 《悠久之翼2》 动画　配角　https://bgm.tv/subject/1029
+    Bangumi 分集　第1话 ever／归档第4句　https://bgm.tv/ep/2263
+  人物档案　https://bgm.tv/character/610
+  萌娘百科人物条目（补充）　需核版本　麻生莲治　https://zh.moegirl.org.cn/%E9%BA%BB%E7%94%9F%E8%8E%B2%E6%B2%BB
+  VNDB同作品匹配档案　1089　悠久之翼-后篇　https://vndb.org/c1585
+
+GM01-0044　世界末日（エンドオブザワールド）　通常形象　人物主编号 160990　名册编号 160990　A 28.06550097141271
+  490824 《哎咕岛消失的舔甜歌姬》 动画　主角　https://bgm.tv/subject/490824
+    Bangumi 分集　第1话 消失的歌姬／归档第1句　https://bgm.tv/ep/1365660
+    Bangumi 分集　第2话 好想受人待见／归档第1句　https://bgm.tv/ep/1365661
+    作品简介　作品简介／归档第3句　https://bgm.tv/subject/490824
+    人物档案　角色简介／归档第3句　https://bgm.tv/character/160990
+  人物档案　https://bgm.tv/character/160990
+  萌娘百科作品或系列页点名（补充）　需核版本　哎咕岛消失的舔甜歌姬／剧情简介　https://zh.moegirl.org.cn/%E5%93%8E%E5%92%95%E5%B2%9B%E6%B6%88%E5%A4%B1%E7%9A%84%E8%88%94%E7%94%9C%E6%AD%8C%E5%A7%AC
+
+GM01-0045　黄金猎犬（ゴールデンレトリーバー）　通常形象　人物主编号 160992　名册编号 160992　A 24.11323896752706
+  490824 《哎咕岛消失的舔甜歌姬》 动画　主角　https://bgm.tv/subject/490824
+    Bangumi 分集　第3话 撕裂恶魔／归档第3句　https://bgm.tv/ep/1365662
+    人物档案　角色简介／归档第6句　https://bgm.tv/character/160992
+  人物档案　https://bgm.tv/character/160992
+  萌娘百科作品或系列页点名（补充）　需核版本　哎咕岛消失的舔甜歌姬／CAST　https://zh.moegirl.org.cn/%E5%93%8E%E5%92%95%E5%B2%9B%E6%B6%88%E5%A4%B1%E7%9A%84%E8%88%94%E7%94%9C%E6%AD%8C%E5%A7%AC
+
+GM01-0046　不速之客（招かれざる客）　通常形象　人物主编号 160993　名册编号 160993　A 7.271718012767138
+  490824 《哎咕岛消失的舔甜歌姬》 动画　主角　https://bgm.tv/subject/490824
+    Bangumi 分集　第2话 好想受人待见／归档第1句　https://bgm.tv/ep/1365661
+    人物档案　角色简介／归档第8句　https://bgm.tv/character/160993
+  人物档案　https://bgm.tv/character/160993
+  萌娘百科作品或系列页点名（补充）　需核版本　哎咕岛消失的舔甜歌姬／CAST　https://zh.moegirl.org.cn/%E5%93%8E%E5%92%95%E5%B2%9B%E6%B6%88%E5%A4%B1%E7%9A%84%E8%88%94%E7%94%9C%E6%AD%8C%E5%A7%AC
+
+GM01-0047　霜月美佳　通常形象　人物主编号 18476　名册编号 18476　A 31.40716069941715
+  239923 《心理测量者 Sinners of the System Case.1 罪与罚》 动画　主角　https://bgm.tv/subject/239923
+    作品简介　作品简介／归档第5句　https://bgm.tv/subject/239923
+  37685 《心理测量者》 动画　配角　https://bgm.tv/subject/37685
+    萌娘百科作品页　动画 / 心理测量者 SS／归档第22901句　https://zh.moegirl.org.cn/%E5%BF%83%E7%90%86%E6%B5%8B%E9%87%8F%E8%80%85
+  77625 《心理测量者2》 动画　配角　https://bgm.tv/subject/77625
+  83067 《剧场版 心理测量者》 动画　配角　https://bgm.tv/subject/83067
+  103906 《心理测量者 新编集版》 动画　配角　https://bgm.tv/subject/103906
+  239924 《心理测量者 Sinners of the System Case.2 First Guardian》 动画　配角　https://bgm.tv/subject/239924
+  277105 《心理测量者3》 动画　配角　https://bgm.tv/subject/277105
+  296308 《心理测量者3 FIRST INSPECTOR》 动画　配角　https://bgm.tv/subject/296308
+  396302 《剧场版 心理测量者 PROVIDENCE》 动画　配角　https://bgm.tv/subject/396302
+  人物档案　https://bgm.tv/character/18476
+  公开检索匹配的制作或发行等网站　需核版本　https://psycho-pass.com/ss/character/case1.php
+  公开检索匹配的制作或发行等网站　需核版本　https://psycho-pass.com/ss/story/
+  萌娘百科人物条目（补充）　需核版本　霜月美佳　https://zh.moegirl.org.cn/%E9%9C%9C%E6%9C%88%E7%BE%8E%E4%BD%B3
+  萌娘百科作品或系列页点名（补充）　需核版本　心理测量者／CAST　https://zh.moegirl.org.cn/%E5%BF%83%E7%90%86%E6%B5%8B%E9%87%8F%E8%80%85
+
+GM01-0048　涅梅西斯（ネメシス）　通常形象　人物主编号 21009　名册编号 21009　A 33.355537052456285
+  120763 《出包王女Darkness 第二季》 动画　主角　https://bgm.tv/subject/120763
+    Bangumi 分集　第13话 Power and power ~守护的东西和被守护的东西~／归档第2句　https://bgm.tv/ep/542207
+    Bangumi 分集　第2话 Uneasy ~心灵的迷茫~／归档第2句　https://bgm.tv/ep/538085
+    Bangumi 分集　第6话 Manservant ~争夺战~／归档第2句　https://bgm.tv/ep/538089
+    Bangumi 分集　第12话 Prediction is impossible ~暴走的暗影~／归档第3句　https://bgm.tv/ep/542206
+  24308 《出包王女DARKNESS》 漫画　配角　https://bgm.tv/subject/24308
+    已归属本作的分卷　To LOVEる -とらぶる- ダークネス (11)／卷简介／归档第3句　https://bgm.tv/subject/110088
+    已归属本作的分卷　To LOVEる -とらぶる- ダークネス (8)／卷简介／归档第1句　https://bgm.tv/subject/81433
+  37694 《出包王女Darkness》 动画　配角　https://bgm.tv/subject/37694
+  45884 《出包王女Darkness OAD》 动画　配角　https://bgm.tv/subject/45884
+  210486 《出包王女Darkness OVA》 动画　配角　https://bgm.tv/subject/210486
+  人物档案　https://bgm.tv/character/21009
+  公开检索匹配的制作或发行等网站　需核版本　https://jumpsq.shueisha.co.jp/rensai/toloveru_d/index.html
+  分集记录　120763　资料提及变身或变形　https://bgm.tv/ep/538085
+  萌娘百科人物条目（补充）　需核版本　涅墨西斯(出包王女)　https://zh.moegirl.org.cn/%E6%B6%85%E5%A2%A8%E8%A5%BF%E6%96%AF(%E5%87%BA%E5%8C%85%E7%8E%8B%E5%A5%B3)
+
+GM01-0049　エンテイ　通常形象　人物主编号 2608　名册编号 2608　A 10.263669164585068
+  3024 《剧场版宝可梦: 结晶塔的帝王 炎帝》 动画　主角　https://bgm.tv/subject/3024
+  202242 《剧场版宝可梦: 就决定是你了！》 动画　客串　https://bgm.tv/subject/202242
+  人物档案　https://bgm.tv/character/2608
+
+GM01-0050　未知图腾（アンノーン）　通常形象　人物主编号 30707　名册编号 30707　A 10.263669164585068
+  3024 《剧场版宝可梦: 结晶塔的帝王 炎帝》 动画　主角　https://bgm.tv/subject/3024
+    作品简介　作品简介／归档第3句　https://bgm.tv/subject/3024
+  143 《精灵宝可梦 白金》 游戏　配角　https://bgm.tv/subject/143
+  1073 《精灵宝可梦 钻石》 游戏　配角　https://bgm.tv/subject/1073
+  1929 《精灵宝可梦 珍珠》 游戏　配角　https://bgm.tv/subject/1929
+  60896 《精灵宝可梦 X》 游戏　配角　https://bgm.tv/subject/60896
+  60897 《精灵宝可梦 Y》 游戏　配角　https://bgm.tv/subject/60897
+  人物档案　https://bgm.tv/character/30707
+
+GM01-0051　糊涂塌客（Woodstock）　通常形象　人物主编号 175367　名册编号 175367　A 10.263669164585068
+  568785 《史努比太空历险记 第二季》 动画　主角　https://bgm.tv/subject/568785
+    作品简介　作品简介／归档第2句　https://bgm.tv/subject/568785
+  293924 《史努比太空历险记 第一季》 动画　主角　https://bgm.tv/subject/293924
+  43981 《花生漫画》 漫画　配角　https://bgm.tv/subject/43981
+  人物档案　https://bgm.tv/character/175367
+  原登记网站中点名的页面　需核版本　Charlie Brown | Peanuts　https://www.peanuts.com/about/charlie-brown
+  原登记网站中点名的页面　需核版本　Lucy | Peanuts　https://www.peanuts.com/about/lucy
+  原登记网站中点名的页面　需核版本　Mr. Sack | Peanuts　https://www.peanuts.com/about/mr-sack
+  萌娘百科作品或系列页点名（补充）　需核版本　花生漫画／章节标题　https://zh.moegirl.org.cn/%E8%8A%B1%E7%94%9F%E6%BC%AB%E7%94%BB
+
+GM01-0052　加斯（ガス山本）　通常形象　人物主编号 63177　名册编号 63177　A 10.263669164585068
+  5467 《魔动王》 动画　主角　https://bgm.tv/subject/5467
+    制作或发行网站资料　作品官网人物栏／ガス山本／归档第3902句　https://www.granzort.net/character/
+  25423 《魔动王 最后的魔法大战》 动画　主角　https://bgm.tv/subject/25423
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/25423
+  25422 《魔动王 冒险篇》 动画　主角　https://bgm.tv/subject/25422
+  人物档案　https://bgm.tv/character/63177
+  公开检索匹配的制作或发行等网站　需核版本　https://www.granzort.net/character/
+  萌娘百科作品或系列页点名（补充）　需核版本　光能使者／CAST　https://zh.moegirl.org.cn/%E5%85%89%E8%83%BD%E4%BD%BF%E8%80%85
+
+GM01-0053　拉比（ラビ）　通常形象　人物主编号 63178　名册编号 63178　A 18.351373855120734
+  5467 《魔动王》 动画　主角　https://bgm.tv/subject/5467
+    作品简介　作品简介／归档第5句　https://bgm.tv/subject/5467
+  25423 《魔动王 最后的魔法大战》 动画　主角　https://bgm.tv/subject/25423
+    作品简介　作品简介／归档第2句　https://bgm.tv/subject/25423
+  25422 《魔动王 冒险篇》 动画　主角　https://bgm.tv/subject/25422
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/25422
+  人物档案　https://bgm.tv/character/63178
+  公开检索匹配的制作或发行等网站　需核版本　https://www.granzort.net/character/
+  公开检索匹配的制作或发行等网站　需核版本　https://www.granzort.net/character/04.html
+  公开检索匹配的制作或发行等网站　需核版本　https://www.granzort.net/character/index.html
+  公开检索匹配的制作或发行等网站　需核版本　https://www.granzort.net/mechanic/
+  萌娘百科作品或系列页点名（补充）　需核版本　光能使者／CAST　https://zh.moegirl.org.cn/%E5%85%89%E8%83%BD%E4%BD%BF%E8%80%85
+
+GM01-0054　比阿特丽斯（ベアトリス）　通常形象　人物主编号 52766　名册编号 52766　A 34.238134887593674
+  211936 《Princess Principal》 动画　主角　https://bgm.tv/subject/211936
+    制作或发行网站资料　作品官网人物栏／ベアトリス／归档第5602句　https://pripri-anime.jp/tv/sp/character.php
+    Bangumi 分集　第1话 案件13 说谎的木偶／归档第5句　https://bgm.tv/ep/728157
+    Bangumi 分集　第3话 案件2 第二道声音／归档第2句　https://bgm.tv/ep/728159
+    Bangumi 分集　第6话 案件18 胭脂停尸房／归档第4句　https://bgm.tv/ep/728162
+  244931 《Princess Principal Crown Handler 第4章》 动画　主角　https://bgm.tv/subject/244931
+    作品简介　作品简介／归档第5句　https://bgm.tv/subject/244931
+  244928 《Princess Principal Crown Handler 第1章》 动画　主角　https://bgm.tv/subject/244928
+  244929 《Princess Principal Crown Handler 第2章》 动画　主角　https://bgm.tv/subject/244929
+  244930 《Princess Principal Crown Handler 第3章》 动画　主角　https://bgm.tv/subject/244930
+  154744 《少女与战车 战车道大作战！》 游戏　客串　https://bgm.tv/subject/154744
+  人物档案　https://bgm.tv/character/52766
+  公开检索匹配的制作或发行等网站　需核版本　https://pripri-anime.jp/character/
+  公开检索匹配的制作或发行等网站　需核版本　https://pripri-anime.jp/staffcast/case1/
+  公开检索匹配的制作或发行等网站　需核版本　https://pripri-anime.jp/tv/character.php
+  公开检索匹配的制作或发行等网站　需核版本　https://pripri-anime.jp/tv/sp/character.php
+  公开检索匹配的制作或发行等网站　需核版本　https://pripri-anime.jp/tv/staff_cast.php
+  萌娘百科人物条目（补充）　需核版本　比阿特丽斯　https://zh.moegirl.org.cn/%E6%AF%94%E9%98%BF%E7%89%B9%E4%B8%BD%E6%96%AF
+
+GM01-0055　冈野日向（岡野ひなた）　通常形象　人物主编号 28940　名册编号 28940　A 19.239522620038855
+  170762 《暗杀教室 第二季 课外授课篇》 动画　主角　https://bgm.tv/subject/170762
+  583746 《剧场版 暗杀教室 大家的时间》 动画　主角　https://bgm.tv/subject/583746
+  48620 《暗杀教室》 漫画　配角　https://bgm.tv/subject/48620
+  91868 《暗杀教室 修学旅行篇》 动画　配角　https://bgm.tv/subject/91868
+  106818 《暗杀教室》 动画　配角　https://bgm.tv/subject/106818
+  131891 《暗杀教室 第二季》 动画　配角　https://bgm.tv/subject/131891
+  186099 《剧场版 暗杀教室 365天的时间》 动画　配角　https://bgm.tv/subject/186099
+  人物档案　https://bgm.tv/character/28940
+  萌娘百科人物条目（补充）　需核版本　冈野日向　https://zh.moegirl.org.cn/%E5%86%88%E9%87%8E%E6%97%A5%E5%90%91
+  萌娘百科作品或系列页点名（补充）　需核版本　暗杀教室／座次表　https://zh.moegirl.org.cn/%E6%9A%97%E6%9D%80%E6%95%99%E5%AE%A4
+
+GM01-0056　竹林孝太郎　通常形象　人物主编号 28947　名册编号 28947　A 7.271718012767138
+  170762 《暗杀教室 第二季 课外授课篇》 动画　主角　https://bgm.tv/subject/170762
+  583746 《剧场版 暗杀教室 大家的时间》 动画　主角　https://bgm.tv/subject/583746
+  48620 《暗杀教室》 漫画　配角　https://bgm.tv/subject/48620
+  106818 《暗杀教室》 动画　配角　https://bgm.tv/subject/106818
+  131891 《暗杀教室 第二季》 动画　配角　https://bgm.tv/subject/131891
+  186099 《剧场版 暗杀教室 365天的时间》 动画　配角　https://bgm.tv/subject/186099
+  人物档案　https://bgm.tv/character/28947
+  萌娘百科人物条目（补充）　需核版本　竹林孝太郎　https://zh.moegirl.org.cn/%E7%AB%B9%E6%9E%97%E5%AD%9D%E5%A4%AA%E9%83%8E
+  萌娘百科作品或系列页点名（补充）　需核版本　暗杀教室／座次表　https://zh.moegirl.org.cn/%E6%9A%97%E6%9D%80%E6%95%99%E5%AE%A4
+
+GM01-0057　皮诺可（ピノコ）　通常形象　人物主编号 8498　名册编号 8498　A 26.20593949486539
+  504455 《怪医黑杰克WEB版》 动画　主角　https://bgm.tv/subject/504455
+    作品简介　作品简介／归档第5句　https://bgm.tv/subject/504455
+  227563 《怪医黑杰克 从天而降的孩子》 动画　主角　https://bgm.tv/subject/227563
+  28287 《铁臂阿童木》 动画　客串　https://bgm.tv/subject/28287
+    Bangumi 分集　第27话 ブラック・ジャックの大作戦／归档第1句　https://bgm.tv/ep/134866
+  38080 《怪医黑杰克》 漫画　配角　https://bgm.tv/subject/38080
+    作品简介　作品简介／归档第9句　https://bgm.tv/subject/38080
+  120067 《怪医黑杰克 完结篇》 动画　配角　https://bgm.tv/subject/120067
+    作品简介　作品简介／归档第2句　https://bgm.tv/subject/120067
+  46036 《怪医黑杰克》 动画　配角　https://bgm.tv/subject/46036
+  52787 《怪医黑杰克 OVA》 动画　配角　https://bgm.tv/subject/52787
+  74542 《怪医黑杰克 剧场版》 动画　配角　https://bgm.tv/subject/74542
+  80918 《怪医黑杰克21》 动画　配角　https://bgm.tv/subject/80918
+  120069 《怪医黑杰克 两位神秘医师》 动画　配角　https://bgm.tv/subject/120069
+  120070 《怪医黑杰克特别篇 4个生命的奇迹》 动画　配角　https://bgm.tv/subject/120070
+  人物档案　https://bgm.tv/character/8498
+  原登记网站中点名的页面　需核版本　OVA（ブラック・ジャックシリーズ）｜アニメ｜手塚治虫 TEZUKA OSAMU OFFICIAL　https://tezukaosamu.net/jp/anime/ova-2/
+  公开检索匹配的制作或发行等网站　需核版本　https://post.tv-asahi.co.jp/post-253237
+  公开检索匹配的制作或发行等网站　需核版本　https://tezukaosamu.net/jp/anime/subtitle/a0123/index.html
+  公开检索匹配的制作或发行等网站　需核版本　https://tezukaosamu.net/jp/character/601.html
+  公开检索匹配的制作或发行等网站　需核版本　https://www.tv-asahi.co.jp/bj/news/0005/
+  萌娘百科人物条目（补充）　需核版本　皮诺可　https://zh.moegirl.org.cn/%E7%9A%AE%E8%AF%BA%E5%8F%AF
+
+GM01-0058　木蔑　通常形象　人物主编号 132663　名册编号 132663　A 2.719955592561754
+  309937 《狐妖小红娘9 沐天城篇》 动画　主角　https://bgm.tv/subject/309937
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/309937
+  328707 《狐妖小红娘10 两生花篇》 动画　主角　https://bgm.tv/subject/328707
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/328707
+  153124 《狐妖小红娘》 漫画　配角　https://bgm.tv/subject/153124
+    已归属本作的分卷　相思树下 (21)／卷简介／归档第2句　https://bgm.tv/subject/414656
+    人物档案的作品段落　角色简介／归档第1句　https://bgm.tv/character/132663
+  282635 《狐妖小红娘8 金晨曦篇》 动画　配角　https://bgm.tv/subject/282635
+  人物档案　https://bgm.tv/character/132663
+  萌娘百科作品或系列页点名（补充）　需核版本　狐妖小红娘／CAST　https://zh.moegirl.org.cn/%E7%8B%90%E5%A6%96%E5%B0%8F%E7%BA%A2%E5%A8%98
+
+GM01-0059　涂山雅雅　通常形象　人物主编号 40258　名册编号 40258　A 28.698306966416876
+  309937 《狐妖小红娘9 沐天城篇》 动画　主角　https://bgm.tv/subject/309937
+    作品简介　作品简介／归档第5句　https://bgm.tv/subject/309937
+  449344 《狐妖小红娘12 镜花缘篇》 动画　主角　https://bgm.tv/subject/449344
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/449344
+  506836 《狐妖小红娘13 黄风岭篇》 动画　主角　https://bgm.tv/subject/506836
+  153124 《狐妖小红娘》 漫画　配角　https://bgm.tv/subject/153124
+    已归属本作的分卷　相思树下 (22)／卷简介／归档第3句　https://bgm.tv/subject/414657
+    已归属本作的分卷　相思树下 (8)／卷简介／归档第2句　https://bgm.tv/subject/214395
+  281271 《狐妖小红娘2 王权篇》 动画　配角　https://bgm.tv/subject/281271
+    Bangumi 分集　第25话 苏苏之死？白月初vs.涂山雅雅／归档第1句　https://bgm.tv/ep/543483
+  137937 《狐妖小红娘1 下沙篇》 动画　配角　https://bgm.tv/subject/137937
+  215920 《狐妖小红娘 日语版》 动画　配角　https://bgm.tv/subject/215920
+  281272 《狐妖小红娘3 月红篇》 动画　配角　https://bgm.tv/subject/281272
+  281277 《狐妖小红娘4 千颜篇》 动画　配角　https://bgm.tv/subject/281277
+  281282 《狐妖小红娘5 南国篇》 动画　配角　https://bgm.tv/subject/281282
+  281283 《狐妖小红娘6 竹业篇》 动画　配角　https://bgm.tv/subject/281283
+  282634 《狐妖小红娘7 尾生篇》 动画　配角　https://bgm.tv/subject/282634
+  282635 《狐妖小红娘8 金晨曦篇》 动画　配角　https://bgm.tv/subject/282635
+  328707 《狐妖小红娘10 两生花篇》 动画　配角　https://bgm.tv/subject/328707
+  331099 《狐妖小红娘·月红2》 动画　配角　https://bgm.tv/subject/331099
+  345761 《狐妖小红娘11 无暮篇》 动画　配角　https://bgm.tv/subject/345761
+  人物档案　https://bgm.tv/character/40258
+  萌娘百科人物条目（补充）　需核版本　涂山雅雅　https://zh.moegirl.org.cn/%E6%B6%82%E5%B1%B1%E9%9B%85%E9%9B%85
+  萌娘百科作品或系列页点名（补充）　需核版本　狐妖小红娘／角色介绍　https://zh.moegirl.org.cn/%E7%8B%90%E5%A6%96%E5%B0%8F%E7%BA%A2%E5%A8%98
+
+GM01-0060　惊破天（Galvatron (G1)）　通常形象　人物主编号 218278　名册编号 218278　A 2.719955592561754
+  47721 《变形金刚大电影》 动画　主角　https://bgm.tv/subject/47721
+    作品简介　作品简介／归档第6句　https://bgm.tv/subject/47721
+  607653 《变形金刚 第三季（G1）》 动画　主角　https://bgm.tv/subject/607653
+    作品简介　作品简介／归档第2句　https://bgm.tv/subject/607653
+  77218 《变形金刚：头领战士》 动画　配角　https://bgm.tv/subject/77218
+    萌娘百科作品页　剧情简介／归档第501句　https://zh.moegirl.org.cn/%E5%8F%98%E5%BD%A2%E9%87%91%E5%88%9A%EF%BC%9A%E5%A4%B4%E9%A2%86%E6%88%98%E5%A3%AB
+  人物档案　https://bgm.tv/character/218278
+  萌娘百科作品或系列页点名（补充）　需核版本　变形金刚：头领战士／剧情简介　https://zh.moegirl.org.cn/%E5%8F%98%E5%BD%A2%E9%87%91%E5%88%9A%EF%BC%9A%E5%A4%B4%E9%A2%86%E6%88%98%E5%A3%AB
+
+GM01-0061　リューズ　通常形象　人物主编号 9847　名册编号 9847　A 20.682764363030806
+  3893 《原罪的卡辛》 动画　主角　https://bgm.tv/subject/3893
+    人物档案　角色简介／归档第2句　https://bgm.tv/character/9847
+  人物档案　https://bgm.tv/character/9847
+  公开检索匹配的制作或发行等网站　需核版本　https://tatsunoko.co.jp/pastworks/casshern-sins/staff.html
+
+GM01-0062　仓下月海（倉下月海）　通常形象　人物主编号 10797　名册编号 10797　A 21.909519844573968
+  6811 《海月姬》 动画　主角　https://bgm.tv/subject/6811
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/6811
+    人物档案　角色简介／归档第7句　https://bgm.tv/character/10797
+  人物档案　https://bgm.tv/character/10797
+
+GM01-0063　鲤渊藏之介（鯉淵藏之介）　通常形象　人物主编号 10798　名册编号 10798　A 27.81015820149875
+  6811 《海月姬》 动画　主角　https://bgm.tv/subject/6811
+    人物档案　角色简介／归档第2句　https://bgm.tv/character/10798
+  人物档案　https://bgm.tv/character/10798
+
+GM01-0064　渥佛根·米达麦亚（ウォルフガング・ミッターマイヤー）　通常形象　人物主编号 2129　名册编号 2129　A 26.866500138773244
+  2907 《银河英雄传说》 动画　主角　https://bgm.tv/subject/2907
+    作品简介　作品简介／归档第22句　https://bgm.tv/subject/2907
+  143694 《银河英雄传说 Die Neue These 邂逅》 动画　主角　https://bgm.tv/subject/143694
+  39531 《银河英雄传说 我的征途是星辰大海》 动画　配角　https://bgm.tv/subject/39531
+  79656 《银河英雄传说 新战争的序曲》 动画　配角　https://bgm.tv/subject/79656
+  79662 《银河英雄传说外传 千亿的星辰、千亿的光芒》 动画　配角　https://bgm.tv/subject/79662
+  226218 《银河英雄传说 Die Neue These 星乱 第1章》 动画　配角　https://bgm.tv/subject/226218
+  226223 《银河英雄传说 Die Neue These 星乱 第2章》 动画　配角　https://bgm.tv/subject/226223
+  226224 《银河英雄传说 Die Neue These 星乱 第3章》 动画　配角　https://bgm.tv/subject/226224
+  315026 《银河英雄传说 Die Neue These 激突 第1章》 动画　配角　https://bgm.tv/subject/315026
+  361384 《银河英雄传说 Die Neue These 激突 第2章》 动画　配角　https://bgm.tv/subject/361384
+  361385 《银河英雄传说 Die Neue These 激突 第3章》 动画　配角　https://bgm.tv/subject/361385
+  381839 《银河英雄传说 Die Neue These 策谋 第1章》 动画　配角　https://bgm.tv/subject/381839
+  381841 《银河英雄传说 Die Neue These 策谋 第2章》 动画　配角　https://bgm.tv/subject/381841
+  381842 《银河英雄传说 Die Neue These 策谋 第3章》 动画　配角　https://bgm.tv/subject/381842
+  人物档案　https://bgm.tv/character/2129
+  公开检索匹配的制作或发行等网站　需核版本　https://www.ginei.jp/character_g.php
+  萌娘百科作品或系列页点名（补充）　需核版本　银河英雄传说／CAST　https://zh.moegirl.org.cn/%E9%93%B6%E6%B2%B3%E8%8B%B1%E9%9B%84%E4%BC%A0%E8%AF%B4
+
+GM01-0065　奥斯卡·冯·罗严塔尔（オスカー・フォン・ロイエンタール）　通常形象　人物主编号 2130　名册编号 2130　A 32.15653621981682
+  2907 《银河英雄传说》 动画　主角　https://bgm.tv/subject/2907
+    作品简介　作品简介／归档第21句　https://bgm.tv/subject/2907
+  143694 《银河英雄传说 Die Neue These 邂逅》 动画　主角　https://bgm.tv/subject/143694
+  39531 《银河英雄传说 我的征途是星辰大海》 动画　配角　https://bgm.tv/subject/39531
+  79656 《银河英雄传说 新战争的序曲》 动画　配角　https://bgm.tv/subject/79656
+  79662 《银河英雄传说外传 千亿的星辰、千亿的光芒》 动画　配角　https://bgm.tv/subject/79662
+  226218 《银河英雄传说 Die Neue These 星乱 第1章》 动画　配角　https://bgm.tv/subject/226218
+  226223 《银河英雄传说 Die Neue These 星乱 第2章》 动画　配角　https://bgm.tv/subject/226223
+  226224 《银河英雄传说 Die Neue These 星乱 第3章》 动画　配角　https://bgm.tv/subject/226224
+  315026 《银河英雄传说 Die Neue These 激突 第1章》 动画　配角　https://bgm.tv/subject/315026
+  361384 《银河英雄传说 Die Neue These 激突 第2章》 动画　配角　https://bgm.tv/subject/361384
+  361385 《银河英雄传说 Die Neue These 激突 第3章》 动画　配角　https://bgm.tv/subject/361385
+  381839 《银河英雄传说 Die Neue These 策谋 第1章》 动画　配角　https://bgm.tv/subject/381839
+  381841 《银河英雄传说 Die Neue These 策谋 第2章》 动画　配角　https://bgm.tv/subject/381841
+  381842 《银河英雄传说 Die Neue These 策谋 第3章》 动画　配角　https://bgm.tv/subject/381842
+  人物档案　https://bgm.tv/character/2130
+  公开检索匹配的制作或发行等网站　需核版本　https://ginei.jp/character_g.php
+  公开检索匹配的制作或发行等网站　需核版本　https://gineiden-anime.com/character.html
+  公开检索匹配的制作或发行等网站　需核版本　https://gineiden-anime.com/ntv/character.html
+  公开检索匹配的制作或发行等网站　需核版本　https://www.ginei.jp/character_g.php
+  萌娘百科人物条目（补充）　需核版本　奥斯卡·冯·罗严塔尔　https://zh.moegirl.org.cn/%E5%A5%A5%E6%96%AF%E5%8D%A1%C2%B7%E5%86%AF%C2%B7%E7%BD%97%E4%B8%A5%E5%A1%94%E5%B0%94
+  萌娘百科作品或系列页点名（补充）　需核版本　银河英雄传说／银河帝国　https://zh.moegirl.org.cn/%E9%93%B6%E6%B2%B3%E8%8B%B1%E9%9B%84%E4%BC%A0%E8%AF%B4
+
+GM01-0066　巴尔·冯·奥贝斯坦（パウル・フォン・オーベルシュタイン）　通常形象　人物主编号 2131　名册编号 2131　A 31.723563696919236
+  2907 《银河英雄传说》 动画　主角　https://bgm.tv/subject/2907
+    Bangumi 分集　第8话 冷徹的义眼／归档第6句　https://bgm.tv/ep/19244
+  143694 《银河英雄传说 Die Neue These 邂逅》 动画　主角　https://bgm.tv/subject/143694
+  79656 《银河英雄传说 新战争的序曲》 动画　配角　https://bgm.tv/subject/79656
+  226218 《银河英雄传说 Die Neue These 星乱 第1章》 动画　配角　https://bgm.tv/subject/226218
+  226223 《银河英雄传说 Die Neue These 星乱 第2章》 动画　配角　https://bgm.tv/subject/226223
+  226224 《银河英雄传说 Die Neue These 星乱 第3章》 动画　配角　https://bgm.tv/subject/226224
+  315026 《银河英雄传说 Die Neue These 激突 第1章》 动画　配角　https://bgm.tv/subject/315026
+  361384 《银河英雄传说 Die Neue These 激突 第2章》 动画　配角　https://bgm.tv/subject/361384
+  361385 《银河英雄传说 Die Neue These 激突 第3章》 动画　配角　https://bgm.tv/subject/361385
+  381839 《银河英雄传说 Die Neue These 策谋 第1章》 动画　配角　https://bgm.tv/subject/381839
+  381841 《银河英雄传说 Die Neue These 策谋 第2章》 动画　配角　https://bgm.tv/subject/381841
+  381842 《银河英雄传说 Die Neue These 策谋 第3章》 动画　配角　https://bgm.tv/subject/381842
+  人物档案　https://bgm.tv/character/2131
+  公开检索匹配的制作或发行等网站　需核版本　https://gineiden-anime.com/character.html
+  公开检索匹配的制作或发行等网站　需核版本　https://gineiden-anime.com/ntv/character.html
+  萌娘百科作品或系列页点名（补充）　需核版本　银河英雄传说／银河帝国　https://zh.moegirl.org.cn/%E9%93%B6%E6%B2%B3%E8%8B%B1%E9%9B%84%E4%BC%A0%E8%AF%B4
+
+GM01-0067　希尔德·冯·玛林道夫（ヒルデガルド・フォン・マリーンドルフ）　通常形象　人物主编号 2135　名册编号 2135　A 30.274771024146546
+  2907 《银河英雄传说》 动画　主角　https://bgm.tv/subject/2907
+    Bangumi 分集　第5话 卡斯特罗普动乱／归档第3句　https://bgm.tv/ep/19241
+  226218 《银河英雄传说 Die Neue These 星乱 第1章》 动画　配角　https://bgm.tv/subject/226218
+    Bangumi 分集　第16话 起火点／归档第3句　https://bgm.tv/ep/749905
+  79662 《银河英雄传说外传 千亿的星辰、千亿的光芒》 动画　配角　https://bgm.tv/subject/79662
+  143694 《银河英雄传说 Die Neue These 邂逅》 动画　配角　https://bgm.tv/subject/143694
+  226224 《银河英雄传说 Die Neue These 星乱 第3章》 动画　配角　https://bgm.tv/subject/226224
+  315026 《银河英雄传说 Die Neue These 激突 第1章》 动画　配角　https://bgm.tv/subject/315026
+  361384 《银河英雄传说 Die Neue These 激突 第2章》 动画　配角　https://bgm.tv/subject/361384
+  381839 《银河英雄传说 Die Neue These 策谋 第1章》 动画　配角　https://bgm.tv/subject/381839
+  381841 《银河英雄传说 Die Neue These 策谋 第2章》 动画　配角　https://bgm.tv/subject/381841
+  381842 《银河英雄传说 Die Neue These 策谋 第3章》 动画　配角　https://bgm.tv/subject/381842
+  人物档案　https://bgm.tv/character/2135
+  萌娘百科作品或系列页点名（补充）　需核版本　银河英雄传说／CAST　https://zh.moegirl.org.cn/%E9%93%B6%E6%B2%B3%E8%8B%B1%E9%9B%84%E4%BC%A0%E8%AF%B4
+
+GM01-0068　尤里安·敏兹（ユリアン・ミンツ）　通常形象　人物主编号 2527　名册编号 2527　A 27.81015820149875
+  2907 《银河英雄传说》 动画　主角　https://bgm.tv/subject/2907
+    作品简介　作品简介／归档第24句　https://bgm.tv/subject/2907
+  143694 《银河英雄传说 Die Neue These 邂逅》 动画　主角　https://bgm.tv/subject/143694
+  226218 《银河英雄传说 Die Neue These 星乱 第1章》 动画　主角　https://bgm.tv/subject/226218
+  226223 《银河英雄传说 Die Neue These 星乱 第2章》 动画　主角　https://bgm.tv/subject/226223
+  226224 《银河英雄传说 Die Neue These 星乱 第3章》 动画　主角　https://bgm.tv/subject/226224
+  315026 《银河英雄传说 Die Neue These 激突 第1章》 动画　主角　https://bgm.tv/subject/315026
+  361384 《银河英雄传说 Die Neue These 激突 第2章》 动画　主角　https://bgm.tv/subject/361384
+  361385 《银河英雄传说 Die Neue These 激突 第3章》 动画　主角　https://bgm.tv/subject/361385
+  381839 《银河英雄传说 Die Neue These 策谋 第1章》 动画　主角　https://bgm.tv/subject/381839
+  381841 《银河英雄传说 Die Neue These 策谋 第2章》 动画　主角　https://bgm.tv/subject/381841
+  381842 《银河英雄传说 Die Neue These 策谋 第3章》 动画　主角　https://bgm.tv/subject/381842
+  79656 《银河英雄传说 新战争的序曲》 动画　配角　https://bgm.tv/subject/79656
+  404024 《银河英雄传说 Die Neue Saga》 游戏　配角　https://bgm.tv/subject/404024
+  人物档案　https://bgm.tv/character/2527
+  公开检索匹配的制作或发行等网站　需核版本　https://ginei.jp/character_d.php
+  公开检索匹配的制作或发行等网站　需核版本　https://gineiden-anime.com/cast-comment.html
+  公开检索匹配的制作或发行等网站　需核版本　https://gineiden-anime.com/character-fpdf.html
+  公开检索匹配的制作或发行等网站　需核版本　https://gineiden-anime.com/character-fpdf.html/img/css/img/img/js/special.html
+  公开检索匹配的制作或发行等网站　需核版本　https://gineiden-anime.com/ntv/character-fpdf.html
+  公开检索匹配的制作或发行等网站　需核版本　https://gineiden-anime.com/ntv/staff.html
+
+GM01-0069　菲列特利加·格林希尔（フレデリカ・グリーンヒル）　通常形象　人物主编号 2534　名册编号 2534　A 31.723563696919236
+  2907 《银河英雄传说》 动画　主角　https://bgm.tv/subject/2907
+    Bangumi 分集　第6话 蔷薇骑士／归档第4句　https://bgm.tv/ep/19242
+    作品简介　作品简介／归档第20句　https://bgm.tv/subject/2907
+  143694 《银河英雄传说 Die Neue These 邂逅》 动画　主角　https://bgm.tv/subject/143694
+  79678 《银河英雄传说外传 螺旋迷宫》 动画　配角　https://bgm.tv/subject/79678
+  226218 《银河英雄传说 Die Neue These 星乱 第1章》 动画　配角　https://bgm.tv/subject/226218
+  226223 《银河英雄传说 Die Neue These 星乱 第2章》 动画　配角　https://bgm.tv/subject/226223
+  226224 《银河英雄传说 Die Neue These 星乱 第3章》 动画　配角　https://bgm.tv/subject/226224
+  315026 《银河英雄传说 Die Neue These 激突 第1章》 动画　配角　https://bgm.tv/subject/315026
+  361384 《银河英雄传说 Die Neue These 激突 第2章》 动画　配角　https://bgm.tv/subject/361384
+  361385 《银河英雄传说 Die Neue These 激突 第3章》 动画　配角　https://bgm.tv/subject/361385
+  381839 《银河英雄传说 Die Neue These 策谋 第1章》 动画　配角　https://bgm.tv/subject/381839
+  381841 《银河英雄传说 Die Neue These 策谋 第2章》 动画　配角　https://bgm.tv/subject/381841
+  381842 《银河英雄传说 Die Neue These 策谋 第3章》 动画　配角　https://bgm.tv/subject/381842
+  404024 《银河英雄传说 Die Neue Saga》 游戏　配角　https://bgm.tv/subject/404024
+  人物档案　https://bgm.tv/character/2534
+  萌娘百科作品或系列页点名（补充）　需核版本　银河英雄传说／CAST　https://zh.moegirl.org.cn/%E9%93%B6%E6%B2%B3%E8%8B%B1%E9%9B%84%E4%BC%A0%E8%AF%B4
+
+GM01-0070　如月久远（如月久遠）　通常形象　人物主编号 26308　名册编号 26308　A 30.65223424923675
+  1030 《翼神传说》 动画　主角　https://bgm.tv/subject/1030
+    Bangumi 分集　第4话 自己的时间-Watch The Year Hand-／归档第3句　https://bgm.tv/ep/2278
+    Bangumi 分集　第12话 黑卵-Resonance-／归档第2句　https://bgm.tv/ep/2286
+  3997 《翼神传说 多元变奏曲》 动画　主角　https://bgm.tv/subject/3997
+  38936 《翼神传说 间奏曲「她与她自己」》 动画　主角　https://bgm.tv/subject/38936
+  人物档案　https://bgm.tv/character/26308
+  萌娘百科作品或系列页点名（补充）　需核版本　翼神传说／CAST　https://zh.moegirl.org.cn/%E7%BF%BC%E7%A5%9E%E4%BC%A0%E8%AF%B4
+
+GM01-0071　美屿玲香（美嶋玲香）　通常形象　人物主编号 2953　名册编号 2953　A 29.897307799056343
+  1030 《翼神传说》 动画　主角　https://bgm.tv/subject/1030
+    Bangumi 分集　第12话 黑卵-Resonance-／归档第5句　https://bgm.tv/ep/2286
+    Bangumi 分集　第23话 从现在到永远-Where The Sweet Bird Song-／归档第6句　https://bgm.tv/ep/35358
+    Bangumi 分集　第1话 首都侵攻-Over Lord-／归档第3句　https://bgm.tv/ep/2275
+    作品简介　作品简介／归档第3句　https://bgm.tv/subject/1030
+  人物档案　https://bgm.tv/character/2953
+  萌娘百科作品或系列页点名（补充）　需核版本　翼神传说／简介　https://zh.moegirl.org.cn/%E7%BF%BC%E7%A5%9E%E4%BC%A0%E8%AF%B4
+
+GM01-0072　紫东惠（紫東恵）　通常形象　人物主编号 44445　名册编号 44445　A 22.525673050235916
+  1030 《翼神传说》 动画　主角　https://bgm.tv/subject/1030
+    Bangumi 分集　第16话 他人的岛-The Moon Princess-／归档第2句　https://bgm.tv/ep/2290
+  3997 《翼神传说 多元变奏曲》 动画　主角　https://bgm.tv/subject/3997
+  人物档案　https://bgm.tv/character/44445
+  萌娘百科作品或系列页点名（补充）　需核版本　翼神传说／CAST　https://zh.moegirl.org.cn/%E7%BF%BC%E7%A5%9E%E4%BC%A0%E8%AF%B4
+
+GM01-0073　莱昂纳多·达·芬奇（レオナルド・ダ・ヴィンチ）　通常形象　人物主编号 164959　名册编号 164959　A 20.682764363030806
+  413806 《Fate/Grand Order 藤丸立香想不明白》 动画　主角　https://bgm.tv/subject/413806
+  565472 《Fate/Grand Order 藤丸立香想不明白 第3季》 动画　配角　https://bgm.tv/subject/565472
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/565472
+  109378 《命运-冠位指定》 游戏　配角　https://bgm.tv/subject/109378
+  467713 《Fate/Grand Order 藤丸立香想不明白～大忘年愉快会2023～》 动画　配角　https://bgm.tv/subject/467713
+  506873 《Fate/Grand Order 藤丸立香想不明白 第2季》 动画　配角　https://bgm.tv/subject/506873
+  688838 《Fate/Grand Order 藤丸立香想不明白 第4季》 动画　配角　https://bgm.tv/subject/688838
+  人物档案　https://bgm.tv/character/164959
+  原登记网站中点名的页面　需核版本　ショートアニメ「Fate/Grand Order 藤丸立香はわからない」　https://anime.fate-go.jp/nazomaru/?ref=character-catalog
+  公开检索匹配的制作或发行等网站　需核版本　https://anime.fate-go.jp/nazomaru/
+  公开检索匹配的制作或发行等网站　需核版本　https://www.aniplex.co.jp/lineup/fgo_fujiwaka/
+  公开检索匹配的制作或发行等网站　需核版本　https://www.aniplex.co.jp/lineup/fgo_fujiwaka2/
+  公开检索匹配的制作或发行等网站　需核版本　https://www.aniplex.co.jp/lineup/fgo_fujiwaka4/
+
+GM01-0074　颇仑（ポルン）　通常形象　人物主编号 18290　名册编号 18290　A 12.31196225367749
+  15946 《光之美少女 Max Heart》 动画　主角　https://bgm.tv/subject/15946
+    萌娘百科作品页　剧场版 / 春季剧场版／归档第12201句　https://zh.moegirl.org.cn/%E5%85%89%E4%B9%8B%E7%BE%8E%E5%B0%91%E5%A5%B3%20Max%20Heart
+    萌娘百科作品页　剧情简介／归档第1801句　https://zh.moegirl.org.cn/%E5%85%89%E4%B9%8B%E7%BE%8E%E5%B0%91%E5%A5%B3%20Max%20Heart
+    作品简介　作品简介／归档第8句　https://bgm.tv/subject/15946
+  4243 《光之美少女》 动画　主角　https://bgm.tv/subject/4243
+  4396 《电影 光之美少女 Max Heart》 动画　主角　https://bgm.tv/subject/4396
+  4397 《电影 光之美少女 Max Heart 2 雪空的朋友》 动画　主角　https://bgm.tv/subject/4397
+  4395 《电影 光之美少女 All Stars DX 大家都是朋友☆奇迹的全员大集合！》 动画　配角　https://bgm.tv/subject/4395
+  13041 《电影 光之美少女 All Stars DX2 希望之光☆守护彩虹宝石！》 动画　配角　https://bgm.tv/subject/13041
+  人物档案　https://bgm.tv/character/18290
+  公开检索匹配的制作或发行等网站　需核版本　https://cocreco.kodansha.co.jp/anehime/news/precure/afAiL
+  公开检索匹配的制作或发行等网站　需核版本　https://cocreco.kodansha.co.jp/anehime/news/precure/afAiL?rec_type=metric
+  公开检索匹配的制作或发行等网站　需核版本　https://lineup.toei-anim.co.jp/ja/tv/precure/
+  公开检索匹配的制作或发行等网站　需核版本　https://lineup.toei-anim.co.jp/ja/tv/precure/character/
+  公开检索匹配的制作或发行等网站　需核版本　https://lineup.toei-anim.co.jp/ja/tv/precure/episode/
+  公开检索匹配的制作或发行等网站　需核版本　https://lineup.toei-anim.co.jp/ja/tv/precure/song/
+
+GM01-0075　キング　通常形象　人物主编号 102373　名册编号 102373　A 12.31196225367749
+  1981 《蓝宝石之谜》 动画　主角　https://bgm.tv/subject/1981
+    制作或发行网站资料　作品官网人物栏／キング／归档第7001句　https://www.nhk-character.com/chara/nadia/
+    人物档案　角色简介／归档第8句　https://bgm.tv/character/102373
+  人物档案　https://bgm.tv/character/102373
+  公开检索匹配的制作或发行等网站　需核版本　https://www.nhk-character.com/chara/nadia/
+  公开检索匹配的制作或发行等网站　需核版本　https://www.nhk-character.com/character/nadia.html
+
+GM01-0076　让·洛克·罗狄克（ジャン・ロック・ラルティーグ）　通常形象　人物主编号 24544　名册编号 24544　A 21.304468498473494
+  1981 《蓝宝石之谜》 动画　主角　https://bgm.tv/subject/1981
+  人物档案　https://bgm.tv/character/24544
+  萌娘百科作品或系列页点名（补充）　需核版本　蓝宝石之谜／CAST　https://zh.moegirl.org.cn/%E8%93%9D%E5%AE%9D%E7%9F%B3%E4%B9%8B%E8%B0%9C
+
+GM01-0077　玛丽·恩·卡尔斯巴古（マリー・エン・カールスバーグ）　通常形象　人物主编号 24545　名册编号 24545　A 13.882875381626423
+  1981 《蓝宝石之谜》 动画　主角　https://bgm.tv/subject/1981
+    萌娘百科作品页　各话标题／归档第4801句　https://zh.moegirl.org.cn/%E8%93%9D%E5%AE%9D%E7%9F%B3%E4%B9%8B%E8%B0%9C
+  人物档案　https://bgm.tv/character/24545
+
+GM01-0078　娜蒂亚·拉·阿瓦尔（ナディア・ラ・アルウォール）　通常形象　人物主编号 6514　名册编号 6514　A 32.00111018595615
+  1981 《蓝宝石之谜》 动画　主角　https://bgm.tv/subject/1981
+    萌娘百科作品页　系列作品 / 剧场版／归档第12601句　https://zh.moegirl.org.cn/%E8%93%9D%E5%AE%9D%E7%9F%B3%E4%B9%8B%E8%B0%9C
+    萌娘百科作品页　各话标题／归档第7701句　https://zh.moegirl.org.cn/%E8%93%9D%E5%AE%9D%E7%9F%B3%E4%B9%8B%E8%B0%9C
+  人物档案　https://bgm.tv/character/6514
+
+GM01-0079　八神疾风（八神はやて）　通常形象　人物主编号 16683　名册编号 16683　A 37.25784068831529
+  1263 《魔法少女奈叶A's》 动画　主角　https://bgm.tv/subject/1263
+    作品简介　作品简介／归档第6句　https://bgm.tv/subject/1263
+  1264 《魔法少女奈叶StrikerS》 动画　主角　https://bgm.tv/subject/1264
+    作品简介　作品简介／归档第4句　https://bgm.tv/subject/1264
+  35679 《魔法少女奈叶 The MOVIE 2nd A’s》 动画　主角　https://bgm.tv/subject/35679
+    制作或发行网站资料　作品官网人物栏／八神はやて／归档第701句　https://www.nanoha.com/archive5/spn/chara_hayate.html
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/35679
+  68284 《魔法少女奈叶 Reflection》 动画　主角　https://bgm.tv/subject/68284
+    作品简介　作品简介／归档第7句　https://bgm.tv/subject/68284
+  2873 《魔法战记奈叶Force》 漫画　主角　https://bgm.tv/subject/2873
+  8374 《魔法少女奈叶As 携带版-王牌之战-》 游戏　主角　https://bgm.tv/subject/8374
+  29048 《魔法少女奈叶As 携带版-命运齿轮-》 游戏　主角　https://bgm.tv/subject/29048
+  62052 《魔法少女奈叶A's 漫画版》 漫画　主角　https://bgm.tv/subject/62052
+  62090 《魔法少女奈叶StrikerS 漫画版》 漫画　主角　https://bgm.tv/subject/62090
+  220403 《魔法少女奈叶 Detonation》 动画　主角　https://bgm.tv/subject/220403
+    作品简介　作品简介／归档第11句　https://bgm.tv/subject/220403
+  228811 《魔法少女奈叶 Reflection 漫画版》 漫画　主角　https://bgm.tv/subject/228811
+  530729 《魔法少女奈叶 EXCEEDS Gun Blaze Vengeance》 动画　配角　https://bgm.tv/subject/530729
+    制作或发行网站资料　作品官网人物栏／八神はやて｜CHARACTER｜完全新作TVアニメーション「魔法少女リリカルなのは EXCEEDS ／归档第101句　https://www.nanoha.com/EXGV/character/hayate.html
+    Bangumi 分集　第2话 联合国调查机构EXCEEDS／猎杀魔人／归档第1句　https://bgm.tv/ep/1704733
+  2872 《魔法少女奈叶Vivid》 漫画　配角　https://bgm.tv/subject/2872
+  41279 《魔法战记奈叶Force 全彩版》 漫画　配角　https://bgm.tv/subject/41279
+  74380 《魔法少女奈叶ViVid 全彩版》 漫画　配角　https://bgm.tv/subject/74380
+  110867 《魔法少女奈叶ViVid》 动画　配角　https://bgm.tv/subject/110867
+  151369 《中二节奏》 游戏　客串　https://bgm.tv/subject/151369
+  208779 《魔法纪录 魔法少女小圆外传》 游戏　客串　https://bgm.tv/subject/208779
+  218220 《战姬绝唱SYMPHOGEAR XD UNLIMITED》 游戏　客串　https://bgm.tv/subject/218220
+  人物档案　https://bgm.tv/character/16683
+  公开检索匹配的制作或发行等网站　需核版本　https://nanoha.com/archive7/caststaff.html
+  公开检索匹配的制作或发行等网站　需核版本　https://www.nanoha.com/EXGV/character/hayate.html
+  公开检索匹配的制作或发行等网站　需核版本　https://www.nanoha.com/archive2/cast.html
+  公开检索匹配的制作或发行等网站　需核版本　https://www.nanoha.com/archive5/spn/chara_hayate.html
+  公开检索匹配的制作或发行等网站　需核版本　https://www.nanoha.com/archive6/character_hayate.html
+  公开检索匹配的制作或发行等网站　需核版本　https://www.nanoha.com/archive7/character_dearche.html
+
+GM01-0080　米斯蒂娅·萝蕾拉（ミスティア・ローレライ）　通常形象　人物主编号 29684　名册编号 29684　A 19.239522620038855
+  339525 《东方夜雀食堂》 游戏　主角　https://bgm.tv/subject/339525
+    萌娘百科具名资料　二次设定／归档第241句　https://zh.moegirl.org.cn/%E7%B1%B3%E6%96%AF%E8%92%82%E5%A8%85%C2%B7%E8%90%9D%E8%95%BE%E6%8B%89
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/339525
+  62571 《第三届东方M-1漫才大赛》 动画　主角　https://bgm.tv/subject/62571
+  125025 《第九届东方M-1漫才大赛》 动画　主角　https://bgm.tv/subject/125025
+  234266 《第十二届东方M-1漫才大赛》 动画　主角　https://bgm.tv/subject/234266
+  274232 《第十三届东方M-1漫才大赛》 动画　主角　https://bgm.tv/subject/274232
+  366493 《第十六届东方M-1漫才大赛》 动画　主角　https://bgm.tv/subject/366493
+  1148 《东方永夜抄 ～ Imperishable Night.》 游戏　配角　https://bgm.tv/subject/1148
+  1150 《东方花映塚 ～ Phantasmagoria of Flower View.》 游戏　配角　https://bgm.tv/subject/1150
+  101989 《东方年代记 双姬蓬莱物语》 游戏　配角　https://bgm.tv/subject/101989
+  人物档案　https://bgm.tv/character/29684
+  萌娘百科人物条目（补充）　需核版本　米斯蒂娅·萝蕾拉　https://zh.moegirl.org.cn/%E7%B1%B3%E6%96%AF%E8%92%82%E5%A8%85%C2%B7%E8%90%9D%E8%95%BE%E6%8B%89
+  萌娘百科作品或系列页点名（补充）　需核版本　东方夜雀食堂／简介　https://zh.moegirl.org.cn/%E4%B8%9C%E6%96%B9%E5%A4%9C%E9%9B%80%E9%A3%9F%E5%A0%82
+
+GM01-0081　花语叶　通常形象　人物主编号 94819　名册编号 94819　A 23.54149320011102
+  206924 《凸变英雄 LEAF》 动画　主角　https://bgm.tv/subject/206924
+    Bangumi 分集　第1话 一脱成神／归档第4句　https://bgm.tv/ep/786675
+    Bangumi 分集　第2话 东南西北皆“兄弟”／归档第1句　https://bgm.tv/ep/786676
+    萌娘百科作品页　剧情简介／归档第501句　https://zh.moegirl.org.cn/%E5%87%B8%E5%8F%98%E8%8B%B1%E9%9B%84LEAF
+  人物档案　https://bgm.tv/character/94819
+  分集记录　206924　资料中有外形或身份变化相关表述　https://bgm.tv/ep/786675
+  萌娘百科作品或系列页点名（补充）　需核版本　凸变英雄LEAF／人物简介　https://zh.moegirl.org.cn/%E5%87%B8%E5%8F%98%E8%8B%B1%E9%9B%84LEAF
+
+GM01-0082　沙小光　通常形象　人物主编号 94820　名册编号 94820　A 15.181792950319178
+  206924 《凸变英雄 LEAF》 动画　主角　https://bgm.tv/subject/206924
+    Bangumi 分集　第2话 东南西北皆“兄弟”／归档第2句　https://bgm.tv/ep/786676
+    人物档案　角色简介／归档第4句　https://bgm.tv/character/94820
+  人物档案　https://bgm.tv/character/94820
+  萌娘百科作品或系列页点名（补充）　需核版本　凸变英雄LEAF／人物简介　https://zh.moegirl.org.cn/%E5%87%B8%E5%8F%98%E8%8B%B1%E9%9B%84LEAF
+
+GM01-0083　莉安·卡特曼（Liane Cartman）　通常形象　人物主编号 30804　名册编号 30804　A 2.719955592561754
+  76319 《南方公园 第17季》 动画　主角　https://bgm.tv/subject/76319
+  25442 《南方公园 第1季》 动画　配角　https://bgm.tv/subject/25442
+  56239 《南方公园 第2季》 动画　配角　https://bgm.tv/subject/56239
+  56423 《南方公园：真理之杖》 游戏　配角　https://bgm.tv/subject/56423
+  60493 《南方公园剧场版》 动画　配角　https://bgm.tv/subject/60493
+  人物档案　https://bgm.tv/character/30804
+
+GM01-0084　满潮永澄　通常形象　人物主编号 226　名册编号 226　A 19.99444907021926
+  805 《濑户的花嫁》 动画　主角　https://bgm.tv/subject/805
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/805
+  3070 《濑户的花嫁 OVA》 动画　主角　https://bgm.tv/subject/3070
+  人物档案　https://bgm.tv/character/226
+  萌娘百科作品或系列页点名（补充）　需核版本　濑户的花嫁／剧情简介　https://zh.moegirl.org.cn/%E6%BF%91%E6%88%B7%E7%9A%84%E8%8A%B1%E5%AB%81
+
+GM01-0085　濑户灿（瀬戸燦）　通常形象　人物主编号 227　名册编号 227　A 36.63058562309187
+  805 《濑户的花嫁》 动画　主角　https://bgm.tv/subject/805
+    Bangumi 分集　特别篇7 穷凶极恶的恶魔父亲 极道之妻Kejme／归档第1句　https://bgm.tv/ep/832551
+    Bangumi 分集　特别篇1 今天的政先生～莲篇～／归档第7句　https://bgm.tv/ep/832545
+    Bangumi 分集　特别篇4 今天的政先生～中岛篇～／归档第7句　https://bgm.tv/ep/832548
+    作品简介　作品简介／归档第2句　https://bgm.tv/subject/805
+  3070 《濑户的花嫁 OVA》 动画　主角　https://bgm.tv/subject/3070
+  人物档案　https://bgm.tv/character/227
+  公开检索匹配的制作或发行等网站　需核版本　https://www.tv-tokyo.co.jp/contents/setohana/staff/index.html
+  萌娘百科人物条目（补充）　需核版本　濑户灿　https://zh.moegirl.org.cn/%E6%BF%91%E6%88%B7%E7%81%BF
+  萌娘百科作品或系列页点名（补充）　需核版本　濑户的花嫁／剧情简介　https://zh.moegirl.org.cn/%E6%BF%91%E6%88%B7%E7%9A%84%E8%8A%B1%E5%AB%81
+
+GM01-0086　江户前留奈（江戸前留奈）　通常形象　人物主编号 228　名册编号 228　A 32.00111018595615
+  805 《濑户的花嫁》 动画　主角　https://bgm.tv/subject/805
+    Bangumi 分集　特别篇4 今天的政先生～中岛篇～／归档第7句　https://bgm.tv/ep/832548
+  3070 《濑户的花嫁 OVA》 动画　配角　https://bgm.tv/subject/3070
+  人物档案　https://bgm.tv/character/228
+  萌娘百科作品或系列页点名（补充）　需核版本　濑户的花嫁／CAST　https://zh.moegirl.org.cn/%E6%BF%91%E6%88%B7%E7%9A%84%E8%8A%B1%E5%AB%81
+
+GM01-0087　世良真纯（世良真純）　通常形象　人物主编号 27133　名册编号 27133　A 31.851235081876215
+  89279 《名侦探柯南 异次元的狙击手》 动画　主角　https://bgm.tv/subject/89279
+    萌娘百科作品页　简介／归档第1001句　https://zh.moegirl.org.cn/%E5%90%8D%E4%BE%A6%E6%8E%A2%E6%9F%AF%E5%8D%97%20%E5%BC%82%E6%AC%A1%E5%85%83%E7%9A%84%E7%8B%99%E5%87%BB%E6%89%8B
+    作品简介　作品简介／归档第7句　https://bgm.tv/subject/89279
+  581920 《名侦探柯南 高速公路的堕天使》 动画　主角　https://bgm.tv/subject/581920
+    作品简介　作品简介／归档第12句　https://bgm.tv/subject/581920
+  565 《名侦探柯南》 漫画　配角　https://bgm.tv/subject/565
+    已归属本作的分卷　名探偵コナン (99)／卷简介／归档第3句　https://bgm.tv/subject/341528
+    已归属本作的分卷　名探偵コナン (98)／卷简介／归档第9句　https://bgm.tv/subject/303300
+  899 《名侦探柯南》 动画　配角　https://bgm.tv/subject/899
+  295318 《名侦探柯南 绯色的子弹》 动画　配角　https://bgm.tv/subject/295318
+  410166 《名侦探柯南 灰原哀物语～黑铁的神秘列车～》 动画　配角　https://bgm.tv/subject/410166
+  人物档案　https://bgm.tv/character/27133
+  公开检索匹配的制作或发行等网站　需核版本　https://www.ytv.co.jp/conan/character/sera/
+  萌娘百科人物条目（补充）　需核版本　世良真纯　https://zh.moegirl.org.cn/%E4%B8%96%E8%89%AF%E7%9C%9F%E7%BA%AF
+  萌娘百科作品或系列页点名（补充）　需核版本　名侦探柯南 异次元的狙击手／简介　https://zh.moegirl.org.cn/%E5%90%8D%E4%BE%A6%E6%8E%A2%E6%9F%AF%E5%8D%97_%E5%BC%82%E6%AC%A1%E5%85%83%E7%9A%84%E7%8B%99%E5%87%BB%E6%89%8B
+  萌娘百科作品或系列页点名（补充）　需核版本　名侦探柯南 高速公路的堕天使／CAST　https://zh.moegirl.org.cn/%E5%90%8D%E4%BE%A6%E6%8E%A2%E6%9F%AF%E5%8D%97_%E9%AB%98%E9%80%9F%E5%85%AC%E8%B7%AF%E7%9A%84%E5%A0%95%E5%A4%A9%E4%BD%BF
+
+GM01-0088　罗贝尔特・丹尼洛（ロバート・デニーロ）　通常形象　人物主编号 117913　名册编号 117913　A 2.719955592561754
+  388170 《枪神 斯坦比特》 动画　主角　https://bgm.tv/subject/388170
+    Bangumi 分集　第1话 荒漠之星／归档第5句　https://bgm.tv/ep/1156329
+    Bangumi 分集　特别篇1 『TRIGUN STAMPEDE』先行上映イベント舞台挨拶／归档第12句　https://bgm.tv/ep/1151570
+    人物档案　角色简介／归档第4句　https://bgm.tv/character/117913
+  人物档案　https://bgm.tv/character/117913
+
+GM01-0089　三栗麻耶（ミクリ・マヤ）　通常形象　人物主编号 51573　名册编号 51573　A 21.304468498473494
+  189446 《ID-0》 动画　主角　https://bgm.tv/subject/189446
+    Bangumi 分集　第1话 魂魄迁移 精神飘忽／归档第1句　https://bgm.tv/ep/710752
+    Bangumi 分集　第2话 时空结节 无形矿石／归档第6句　https://bgm.tv/ep/710753
+    Bangumi 分集　第7话 生存宙域 超出极限／归档第6句　https://bgm.tv/ep/710758
+    作品简介　作品简介／归档第2句　https://bgm.tv/subject/189446
+  人物档案　https://bgm.tv/character/51573
+  公开检索匹配的制作或发行等网站　需核版本　https://www.bandainamco.co.jp/files/pr20170825_ID-0_g.pdf#page=2
+  公开检索匹配的制作或发行等网站　需核版本　https://www.id-zero.com/sp/special03.html
+
+GM01-0090　柯莱雅·北条（クレア・ホウジョウ）　通常形象　人物主编号 51574　名册编号 51574　A 22.525673050235916
+  189446 《ID-0》 动画　主角　https://bgm.tv/subject/189446
+    人物档案　角色简介／归档第2句　https://bgm.tv/character/51574
+  人物档案　https://bgm.tv/character/51574
+
+GM01-0091　谜之少女（謎の少女）　通常形象　人物主编号 51575　名册编号 51575　A 13.882875381626423
+  189446 《ID-0》 动画　主角　https://bgm.tv/subject/189446
+    Bangumi 分集　第3话 空漠回廊 米格尔通道／归档第1句　https://bgm.tv/ep/710754
+    Bangumi 分集　第5话 结晶幼女 自由意志之石／归档第5句　https://bgm.tv/ep/710756
+    Bangumi 分集　第6话 搅乱世界 观察者／归档第2句　https://bgm.tv/ep/710757
+    Bangumi 分集　第4话 转移奇袭 非凡策略／归档第5句　https://bgm.tv/ep/710755
+  人物档案　https://bgm.tv/character/51575
+  公开检索匹配的制作或发行等网站　需核版本　https://id-zero.com/sp/special01.html
+  公开检索匹配的制作或发行等网站　需核版本　https://id-zero.com/sp/staffcast.html
+
+GM01-0092　泉野明　通常形象　人物主编号 7611　名册编号 7611　A 35.97002497918401
+  8484 《机动警察》 动画　主角　https://bgm.tv/subject/8484
+    Bangumi 分集　第1话 英格拉姆启动／归档第4句　https://bgm.tv/ep/48746
+  78847 《机动警察PATLABOR》 漫画　主角　https://bgm.tv/subject/78847
+    作品简介　作品简介／归档第3句　https://bgm.tv/subject/78847
+  202916 《机动警察》 轻小说　主角　https://bgm.tv/subject/202916
+    已归属本作的分卷　機動警察パトレイバー2 シンタックス・エラー／卷简介／归档第4句　https://bgm.tv/subject/202919
+  8696 《机动警察 OVA》 动画　主角　https://bgm.tv/subject/8696
+  9979 《机动警察剧场版1 东京毁灭战》 动画　主角　https://bgm.tv/subject/9979
+  13552 《机动警察 NEW OVA》 动画　主角　https://bgm.tv/subject/13552
+  13612 《机动警察迷你版》 动画　主角　https://bgm.tv/subject/13612
+  25015 《机动警察 文库版》 漫画　主角　https://bgm.tv/subject/25015
+  321 《机动警察剧场版2 和平保卫战》 动画　配角　https://bgm.tv/subject/321
+  3499 《机动警察 十三号废弃物》 动画　客串　https://bgm.tv/subject/3499
+  人物档案　https://bgm.tv/character/7611
+  公开检索匹配的制作或发行等网站　需核版本　https://patlabor.tokyo/story/216/
+  萌娘百科人物条目（补充）　需核版本　泉野明　https://zh.moegirl.org.cn/%E6%B3%89%E9%87%8E%E6%98%8E
+  萌娘百科作品或系列页点名（补充）　需核版本　机动警察／人物　https://zh.moegirl.org.cn/%E6%9C%BA%E5%8A%A8%E8%AD%A6%E5%AF%9F
+
+GM01-0093　后藤喜一（後藤喜一）　通常形象　人物主编号 7616　名册编号 7616　A 36.325284485151265
+  8484 《机动警察》 动画　主角　https://bgm.tv/subject/8484
+    Bangumi 分集　第17话 目标是后藤队长／归档第2句　https://bgm.tv/ep/48762
+  321 《机动警察剧场版2 和平保卫战》 动画　主角　https://bgm.tv/subject/321
+  8696 《机动警察 OVA》 动画　主角　https://bgm.tv/subject/8696
+  9979 《机动警察剧场版1 东京毁灭战》 动画　主角　https://bgm.tv/subject/9979
+  13552 《机动警察 NEW OVA》 动画　主角　https://bgm.tv/subject/13552
+  13612 《机动警察迷你版》 动画　主角　https://bgm.tv/subject/13612
+  25015 《机动警察 文库版》 漫画　主角　https://bgm.tv/subject/25015
+  78847 《机动警察PATLABOR》 漫画　主角　https://bgm.tv/subject/78847
+  3499 《机动警察 十三号废弃物》 动画　配角　https://bgm.tv/subject/3499
+  622412 《机动警察 EZY 第二章》 动画　客串　https://bgm.tv/subject/622412
+  人物档案　https://bgm.tv/character/7616
+  公开检索匹配的制作或发行等网站　需核版本　https://patlabor.tokyo/
+  公开检索匹配的制作或发行等网站　需核版本　https://patlabor.tokyo/about/
+  公开检索匹配的制作或发行等网站　需核版本　https://patlabor.tokyo/character/
+  公开检索匹配的制作或发行等网站　需核版本　https://patlabor.tokyo/character/284/
+  萌娘百科作品或系列页点名（补充）　需核版本　机动警察／人物　https://zh.moegirl.org.cn/%E6%9C%BA%E5%8A%A8%E8%AD%A6%E5%AF%9F
+
+GM01-0094　太田功　通常形象　人物主编号 9291　名册编号 9291　A 17.39661393283375
+  8484 《机动警察》 动画　主角　https://bgm.tv/subject/8484
+    Bangumi 分集　第12话 太田 困惑的下午／归档第2句　https://bgm.tv/ep/48757
+  8696 《机动警察 OVA》 动画　主角　https://bgm.tv/subject/8696
+  9979 《机动警察剧场版1 东京毁灭战》 动画　主角　https://bgm.tv/subject/9979
+  13552 《机动警察 NEW OVA》 动画　主角　https://bgm.tv/subject/13552
+  25015 《机动警察 文库版》 漫画　主角　https://bgm.tv/subject/25015
+  78847 《机动警察PATLABOR》 漫画　主角　https://bgm.tv/subject/78847
+  321 《机动警察剧场版2 和平保卫战》 动画　配角　https://bgm.tv/subject/321
+  3499 《机动警察 十三号废弃物》 动画　客串　https://bgm.tv/subject/3499
+  13612 《机动警察迷你版》 动画　客串　https://bgm.tv/subject/13612
+  217071 《机动警察 EZY 第一章》 动画　客串　https://bgm.tv/subject/217071
+  人物档案　https://bgm.tv/character/9291
+  公开检索匹配的制作或发行等网站　需核版本　https://ezy.patlabor.tokyo/
+  公开检索匹配的制作或发行等网站　需核版本　https://patlabor.tokyo/character/290/
+  萌娘百科作品或系列页点名（补充）　需核版本　机动警察／人物　https://zh.moegirl.org.cn/%E6%9C%BA%E5%8A%A8%E8%AD%A6%E5%AF%9F
+
+GM01-0095　烈莲（Lie Ren）　通常形象　人物主编号 21088　名册编号 21088　A 27.504857063558145
+  285936 《红白黑黄 第七季》 动画　主角　https://bgm.tv/subject/285936
+  316105 《红白黑黄 第八季》 动画　主角　https://bgm.tv/subject/316105
+  256155 《红白黑黄 第六季》 动画　配角　https://bgm.tv/subject/256155
+    Bangumi 分集　第8话 Dead End／归档第2句　https://bgm.tv/ep/838857
+    Bangumi 分集　第9话 Lost／归档第1句　https://bgm.tv/ep/838858
+  375531 《红白黑黄 冰雪帝国》 动画　配角　https://bgm.tv/subject/375531
+    Bangumi 分集　第3话 噩梦／归档第3句　https://bgm.tv/ep/1109140
+  75055 《红白黑黄》 动画　配角　https://bgm.tv/subject/75055
+  95445 《红白黑黄 第二季》 动画　配角　https://bgm.tv/subject/95445
+  138180 《红白黑黄 第三季》 动画　配角　https://bgm.tv/subject/138180
+  148746 《RWBY:戮兽之蚀》 游戏　配角　https://bgm.tv/subject/148746
+  182215 《RWBY Chibi》 动画　配角　https://bgm.tv/subject/182215
+  186257 《红白黑黄 第四季》 动画　配角　https://bgm.tv/subject/186257
+  212008 《RWBY Volume 1-3: The Beginning》 动画　配角　https://bgm.tv/subject/212008
+  215096 《RWBY Chibi Season 2》 动画　配角　https://bgm.tv/subject/215096
+  224720 《红白黑黄 第五季》 动画　配角　https://bgm.tv/subject/224720
+  人物档案　https://bgm.tv/character/21088
+  萌娘百科人物条目（补充）　需核版本　Lie Ren　https://zh.moegirl.org.cn/Lie_Ren
+  萌娘百科作品或系列页点名（补充）　需核版本　RWBY 冰雪帝国／CAST　https://zh.moegirl.org.cn/RWBY_%E5%86%B0%E9%9B%AA%E5%B8%9D%E5%9B%BD
+
+GM01-0096　Ozpin　通常形象　人物主编号 21505　名册编号 21505　A 18.351373855120734
+  285936 《红白黑黄 第七季》 动画　主角　https://bgm.tv/subject/285936
+  316105 《红白黑黄 第八季》 动画　主角　https://bgm.tv/subject/316105
+  375531 《红白黑黄 冰雪帝国》 动画　配角　https://bgm.tv/subject/375531
+    制作或发行网站资料　作品官网人物栏／Ozpin／归档第26201句　https://anime.team-rwby-project.jp/character/index.html
+    Bangumi 分集　第12话 最棒的一天／归档第3句　https://bgm.tv/ep/1109149
+    Bangumi 分集　第1话 启程／归档第1句　https://bgm.tv/ep/1109138
+    Bangumi 分集　第10话 白雪黑炎／归档第2句　https://bgm.tv/ep/1109147
+  75055 《红白黑黄》 动画　配角　https://bgm.tv/subject/75055
+  95445 《红白黑黄 第二季》 动画　配角　https://bgm.tv/subject/95445
+  138180 《红白黑黄 第三季》 动画　配角　https://bgm.tv/subject/138180
+  224720 《红白黑黄 第五季》 动画　配角　https://bgm.tv/subject/224720
+  256155 《红白黑黄 第六季》 动画　配角　https://bgm.tv/subject/256155
+  人物档案　https://bgm.tv/character/21505
+  公开检索匹配的制作或发行等网站　需核版本　https://anime.team-rwby-project.jp/character/index.html
+  萌娘百科作品或系列页点名（补充）　需核版本　RWBY 冰雪帝国／CAST　https://zh.moegirl.org.cn/RWBY_%E5%86%B0%E9%9B%AA%E5%B8%9D%E5%9B%BD
+
+GM01-0097　诺拉·瓦尔基里（Nora Valkyrie）　通常形象　人物主编号 21508　名册编号 21508　A 28.509575353871774
+  285936 《红白黑黄 第七季》 动画　主角　https://bgm.tv/subject/285936
+  316105 《红白黑黄 第八季》 动画　主角　https://bgm.tv/subject/316105
+  256155 《红白黑黄 第六季》 动画　配角　https://bgm.tv/subject/256155
+    Bangumi 分集　第8话 Dead End／归档第2句　https://bgm.tv/ep/838857
+    Bangumi 分集　第9话 Lost／归档第1句　https://bgm.tv/ep/838858
+  75055 《红白黑黄》 动画　配角　https://bgm.tv/subject/75055
+    萌娘百科人物；版本须复核　人设&性格&简历 / 简历 / 在《RWBY Chibi》中／归档第72句　https://zh.moegirl.org.cn/Nora%20Valkyrie
+  375531 《红白黑黄 冰雪帝国》 动画　配角　https://bgm.tv/subject/375531
+    Bangumi 分集　第3话 噩梦／归档第3句　https://bgm.tv/ep/1109140
+  95445 《红白黑黄 第二季》 动画　配角　https://bgm.tv/subject/95445
+  138180 《红白黑黄 第三季》 动画　配角　https://bgm.tv/subject/138180
+  148746 《RWBY:戮兽之蚀》 游戏　配角　https://bgm.tv/subject/148746
+  182215 《RWBY Chibi》 动画　配角　https://bgm.tv/subject/182215
+  186257 《红白黑黄 第四季》 动画　配角　https://bgm.tv/subject/186257
+  212008 《RWBY Volume 1-3: The Beginning》 动画　配角　https://bgm.tv/subject/212008
+  215096 《RWBY Chibi Season 2》 动画　配角　https://bgm.tv/subject/215096
+  224720 《红白黑黄 第五季》 动画　配角　https://bgm.tv/subject/224720
+  人物档案　https://bgm.tv/character/21508
+  萌娘百科人物条目（补充）　需核版本　Nora Valkyrie　https://zh.moegirl.org.cn/Nora_Valkyrie
+  萌娘百科作品或系列页点名（补充）　需核版本　RWBY 冰雪帝国／CAST　https://zh.moegirl.org.cn/RWBY_%E5%86%B0%E9%9B%AA%E5%B8%9D%E5%9B%BD
+
+GM01-0098　Penny Polendina　通常形象　人物主编号 21990　名册编号 21990　A 26.555648071051902
+  285936 《红白黑黄 第七季》 动画　主角　https://bgm.tv/subject/285936
+  375531 《红白黑黄 冰雪帝国》 动画　配角　https://bgm.tv/subject/375531
+    制作或发行网站资料　作品官网人物栏／Penny Polendina／归档第53601句　https://anime.team-rwby-project.jp/character/index.html
+    制作或发行网站资料　作品官网人物栏／PennyPolendina／归档第5901句　https://anime.team-rwby-project.jp/character/index.html
+    Bangumi 分集　第7话 为了自由／归档第1句　https://bgm.tv/ep/1109144
+  75055 《红白黑黄》 动画　配角　https://bgm.tv/subject/75055
+  95445 《红白黑黄 第二季》 动画　配角　https://bgm.tv/subject/95445
+  138180 《红白黑黄 第三季》 动画　配角　https://bgm.tv/subject/138180
+  212008 《RWBY Volume 1-3: The Beginning》 动画　配角　https://bgm.tv/subject/212008
+  215096 《RWBY Chibi Season 2》 动画　配角　https://bgm.tv/subject/215096
+  人物档案　https://bgm.tv/character/21990
+  公开检索匹配的制作或发行等网站　需核版本　https://anime.team-rwby-project.jp/character/
+  公开检索匹配的制作或发行等网站　需核版本　https://anime.team-rwby-project.jp/character/index.html
+  萌娘百科人物条目（补充）　需核版本　Penny Polendina　https://zh.moegirl.org.cn/Penny_Polendina
+  萌娘百科作品或系列页点名（补充）　需核版本　RWBY 冰雪帝国／CAST　https://zh.moegirl.org.cn/RWBY_%E5%86%B0%E9%9B%AA%E5%B8%9D%E5%9B%BD
+
+GM01-0099　Neo Politan　通常形象　人物主编号 29606　名册编号 29606　A 29.408825978351373
+  285936 《红白黑黄 第七季》 动画　主角　https://bgm.tv/subject/285936
+  256155 《红白黑黄 第六季》 动画　配角　https://bgm.tv/subject/256155
+    Bangumi 分集　第7话 The Grimm Reaper／归档第1句　https://bgm.tv/ep/838856
+  95445 《红白黑黄 第二季》 动画　配角　https://bgm.tv/subject/95445
+  138180 《红白黑黄 第三季》 动画　配角　https://bgm.tv/subject/138180
+  215096 《RWBY Chibi Season 2》 动画　配角　https://bgm.tv/subject/215096
+  390395 《红白黑黄 第九季》 动画　配角　https://bgm.tv/subject/390395
+  人物档案　https://bgm.tv/character/29606
+  萌娘百科人物条目（补充）　需核版本　Neopolitan　https://zh.moegirl.org.cn/Neopolitan
+  萌娘百科作品或系列页点名（补充）　需核版本　RWBY／小说　https://zh.moegirl.org.cn/RWBY
+
+GM01-0100　Cinder Fall　通常形象　人物主编号 29607　名册编号 29607　A 21.909519844573968
+  285936 《红白黑黄 第七季》 动画　主角　https://bgm.tv/subject/285936
+  256155 《红白黑黄 第六季》 动画　配角　https://bgm.tv/subject/256155
+    Bangumi 分集　第6话 Alone in the Woods／归档第1句　https://bgm.tv/ep/838855
+    Bangumi 分集　第7话 The Grimm Reaper／归档第1句　https://bgm.tv/ep/838856
+    Bangumi 分集　第9话 Lost／归档第1句　https://bgm.tv/ep/838858
+  186257 《红白黑黄 第四季》 动画　配角　https://bgm.tv/subject/186257
+    Bangumi 分集　第1话 The Next Step／归档第1句　https://bgm.tv/ep/669705
+    Bangumi 分集　第2话 Remembrance／归档第1句　https://bgm.tv/ep/669706
+    作品简介　作品简介／归档第1句　https://bgm.tv/subject/186257
+  75055 《红白黑黄》 动画　配角　https://bgm.tv/subject/75055
+  95445 《红白黑黄 第二季》 动画　配角　https://bgm.tv/subject/95445
+  138180 《红白黑黄 第三季》 动画　配角　https://bgm.tv/subject/138180
+  212008 《RWBY Volume 1-3: The Beginning》 动画　配角　https://bgm.tv/subject/212008
+  215096 《RWBY Chibi Season 2》 动画　配角　https://bgm.tv/subject/215096
+  224720 《红白黑黄 第五季》 动画　配角　https://bgm.tv/subject/224720
+  316105 《红白黑黄 第八季》 动画　配角　https://bgm.tv/subject/316105
+  人物档案　https://bgm.tv/character/29607
+  萌娘百科人物条目（补充）　需核版本　Cinder Fall　https://zh.moegirl.org.cn/Cinder_Fall

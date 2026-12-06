@@ -33,15 +33,15 @@
     "reused_slots": 18,
     "net_new_forms": 331,
     "planned_cards": 13457,
-    "distinct_form_work_associations": 410
+    "distinct_form_work_associations": 415
   },
   "tables": {
     "works.csv": 13824,
     "work-leads.csv": 1910,
     "characters.csv": 13126,
-    "appearances.csv": 50874,
+    "appearances.csv": 50883,
     "forms.csv": 349,
-    "form-evidence.csv": 450,
+    "form-evidence.csv": 455,
     "support-candidates.csv": 40684,
     "source-differences.csv": 21,
     "popularity.csv": 13108
@@ -59,15 +59,26 @@
       "轻小说": 505
     },
     "popularity_missing": 3,
+    "pool_rarity_review": {
+      "by_tier": {
+        "N": 1029,
+        "R": 1565,
+        "SR": 2109,
+        "SSR": 1500,
+        "UR": 624
+      },
+      "pending": 6630,
+      "card_work_scores": 7437
+    },
     "axis_cases": 12,
     "axis_relations": 3,
     "axis_comparisons": 7,
     "art_sample_characters": 4,
     "art_sample_windows": 20,
     "rarity_examples_by_status": {
-      "单作试评": 5,
+      "单作试评": 26,
       "待补证": 3,
-      "已发行旧卡": 2
+      "待补关注分": 3
     },
     "reference_scoring_snapshot": {
       "cards": 3076,

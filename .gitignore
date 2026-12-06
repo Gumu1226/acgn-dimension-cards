@@ -10,3 +10,9 @@ Thumbs.db
 *.log
 100bcards-save-*.json
 100bcards-save-*.txt
+
+# Local previews and working files
+/私人样卡/
+/ACGN-角色卡设计讨论稿.zip
+/outputs/
+__pycache__/
