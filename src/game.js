@@ -1662,6 +1662,20 @@ function paperTexture(strength){
 }
 function drawCardBack(canvas){
   const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,u=w/100;
+  if (pilotMode) {
+    const paper = ctx.createLinearGradient(0, 0, w, h);
+    paper.addColorStop(0, '#315759');
+    paper.addColorStop(1, '#193536');
+    ctx.fillStyle = paper;
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#bca777';
+    for (const inset of [5, 6.4]) {
+      ctx.lineWidth = (inset === 5 ? .55 : .18) * u;
+      ctx.strokeRect(inset*u, inset*u, w-2*inset*u, h-2*inset*u);
+    }
+    paintEmblem(ctx, w/2, h/2, w*.23, '#c1b58b');
+    return;
+  }
   paintSpace(ctx,w,h,13);
   ctx.strokeStyle='rgba(225,232,255,.85)';ctx.lineWidth=1.1*u;ctx.strokeRect(5*u,5*u,w-10*u,h-10*u);
   ctx.strokeStyle='rgba(205,215,255,.35)';ctx.lineWidth=.35*u;ctx.strokeRect(7.4*u,7.4*u,w-14.8*u,h-14.8*u);
@@ -3949,7 +3963,10 @@ function burstFx(rect,tier){
   emit(x,y,30+tier*22,{colors:DOT_COLORS[tier],spread:2.2,speed:[90,420+tier*60],life:[.8,1.6+tier*.2],size:[1.2,3.4],gravity:-40,drag:2.2,jitter:rect.width*.6});
 }
 const dim=byId('dim'),urSplash=byId('urSplash'),frame=byId('frame'),rays=byId('rays'),beat=byId('beat');
-function dimTo(value){dim.style.opacity=String(value);}
+function dimTo(value){
+  dim.style.opacity=String(value);
+  if(pilotMode) document.body.toggleAttribute('data-dimmed',value > 0.25);
+}
 function endCeremony(){
   revealTimers.forEach(clearTimeout);revealTimers=[];ctaRow?.classList.remove('waiting');
   clearTransientFx();dimTo(0);urSplash.classList.remove('go');rays.classList.remove('go');beat.classList.remove('go');card?.classList.remove('foil','dissolve');
@@ -4102,13 +4119,43 @@ try {
 const binderDirection=()=>binderOrder.direction ?? defaultSortDirection(binderOrder.sort);
 const binderSearch=byId('binderSearch'),binderRegion=byId('binderRegion'),binderEra=byId('binderEra');
 let showWorks = false;
+const filterToggle = byId('binderFilterToggle');
+const wideFilters = matchMedia('(min-width: 680px)');
+let filtersExpanded = wideFilters.matches;
+function updateFilterPanel() {
+  byId('binderSelects').hidden = showWorks || (pilotMode && !filtersExpanded);
+  filterToggle.hidden = !pilotMode || showWorks;
+  if (!pilotMode) return;
+  filterToggle.setAttribute('aria-expanded', String(filtersExpanded && !showWorks));
+  const count = Number(Boolean(binderRegion.value)) + Number(Boolean(binderEra.value));
+  const badge = byId('binderFilterCount');
+  badge.hidden = count === 0;
+  badge.textContent = String(count);
+  filterToggle.setAttribute('aria-label', count ? `筛选，已选 ${count} 项` : '筛选');
+}
+if (pilotMode) {
+  const closeButton = byId('dialogClose');
+  closeButton.hidden = false;
+  closeButton.addEventListener('click', () => dialog.close());
+  document.querySelector('.pilot-tear-hint').hidden = false;
+  document.querySelector('meta[name="theme-color"]').content = '#f4efe4';
+  filterToggle.addEventListener('click', () => {
+    filtersExpanded = !filtersExpanded;
+    updateFilterPanel();
+  });
+  wideFilters.addEventListener('change', event => {
+    filtersExpanded = event.matches;
+    updateFilterPanel();
+  });
+}
 function paintBinderFilters() {
   binderSearch.setAttribute('aria-label', '搜索角色或作品');
   binderSearch.placeholder = showWorks ? '搜索作品名称' : '搜索角色、形态或作品';
   binderRegion.setAttribute('aria-label', '按作品筛选');
-  binderEra.setAttribute('aria-label', '按角色组筛选');
+  binderEra.setAttribute('aria-label', pilotMode ? '按媒介筛选' : '按角色组筛选');
   binderRegion.replaceChildren(new Option('全部作品',''), ...gameWorks.map(work => new Option(work.short, work.id)));
-  binderEra.replaceChildren(new Option('全部角色组',''), ...Object.entries(groupNames).map(([id,name]) => new Option(name,id)));
+  binderEra.replaceChildren(new Option(pilotMode ? '全部媒介' : '全部角色组',''), ...Object.entries(groupNames).map(([id,name]) => new Option(name,id)));
+  updateFilterPanel();
 }
 function paintBinderSort() {
   binderSortSelect.replaceChildren(...Array.from(binderOptions, ([key,label])=>new Option(label,key)));
@@ -4871,7 +4918,7 @@ function renderBinder(){
   const favored=new Set(save.favorites);
   byId('worksTab').setAttribute('aria-pressed', String(showWorks));
   byId('binderOrder').hidden = showWorks;
-  binderRegion.parentElement.hidden = showWorks;
+  updateFilterPanel();
   tierFilter.hidden = showWorks;
   binderSearch.placeholder = showWorks ? '搜索作品名称' : '搜索角色、形态或作品';
   if (showWorks) {
@@ -4907,11 +4954,10 @@ function renderBinder(){
     const active = favored.has(entry.id), label = active ? '取消收藏' : '收藏角色';
     const axis=binderOrder.sort, score=pilotScores[entry.id]?.[axis];
     const rating=Number.isFinite(score)?`<span class="binder-axis">${axis} ${formatAxisValue(axis,score)}</span>`:'';
-    const grade = pilotMode ? `<span class="binder-print-grade">${entry.rarity}</span>` : '';
     return `<article class="binder-card rarity-frame ${entry.rarity}">
       <button type="button" class="binder-open" data-person="${entry.id}">
         <span class="thumb nep-thumb" data-group="${entry.group}">${characterImage(entry)}</span>
-        <span class="binder-meta"><strong>${safe(entry.name)}</strong><small class="binder-facts"><span>${safe(groupNames[entry.group])}${pilotMode?'':' · '+entry.rarity}</span>${rating}${isGifted(entry.id)?'<span>受赠</span>':''}</small>${grade}</span>
+        <span class="binder-meta"><strong>${safe(entry.name)}</strong><small class="binder-facts"><span>${safe(groupNames[entry.group])}${pilotMode?'':' · '+entry.rarity}</span>${rating}${isGifted(entry.id)?'<span>受赠</span>':''}</small></span>
       </button>
       <button type="button" class="binder-favorite favorite" data-favorite="${entry.id}" aria-pressed="${active}" aria-label="${label}">${icon('heart')}</button>
     </article>`;
@@ -4922,7 +4968,8 @@ function renderWorkCollections(list) {
   const visible = gameWorks.filter(work => (work.name + ' ' + work.english).toLowerCase().includes(query));
   domI18n.html(list, visible.map(work => {
     const members = cardsByWork.get(work.id), count = members.filter(card => owned.has(card.id)).length;
-    return `<button type="button" class="nep-work" data-work="${work.id}">
+    const complete = pilotMode && members.length > 0 && count === members.length;
+    return `<button type="button" class="nep-work${complete ? ' complete' : ''}" data-work="${work.id}">
       <strong>${safe(work.name)}</strong><span>${count} / ${members.length} 张</span>
       <progress value="${count}" max="${members.length}" aria-label="${safe(work.name)}收集进度"></progress>
     </button>`;
@@ -4934,8 +4981,8 @@ function openWork(id) {
   const owned = new Set(save.keys), members = cardsByWork.get(id);
   openDialog(work.name, `<p>已获得 ${members.filter(card => owned.has(card.id)).length} / ${members.length} 张</p>
     <ul class="nep-checklist">${members.map(card => `<li>${pilotMode&&owned.has(card.id)?`<button type="button" data-owned-card="${card.id}">${safe(card.name)} · ${card.rarity}</button>`:`<span>${safe(card.name)} · ${card.rarity}</span>`}<small>${owned.has(card.id) ? '已获得' : '未获得'}</small></li>`).join('')}</ul>
-    <button type="button" class="archive-action" id="nepWorkClose">关闭</button>`);
-  byId('nepWorkClose').addEventListener('click', () => dialog.close());
+    ${pilotMode ? '' : '<button type="button" class="archive-action" id="nepWorkClose">关闭</button>'}`);
+  byId('nepWorkClose')?.addEventListener('click', () => dialog.close());
   for(const button of byId('dialogBody').querySelectorAll('[data-owned-card]'))button.onclick=()=>{dialog.close();renderPerson(loadCollectedPerson(button.dataset.ownedCard),'binder');};
 }
 function showBinder(){
@@ -4954,6 +5001,7 @@ function openDialog(title,html,back=null){
     sfx('sheet');
   }
   dialog.scrollTop=0;
+  byId('dialogBody').scrollTop=0;
 }
 function rankPanel(tier,value,place){
   const rarity=RARITIES[tier];

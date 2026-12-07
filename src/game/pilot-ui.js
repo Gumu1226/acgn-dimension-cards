@@ -116,8 +116,8 @@ export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights,
     const nav=pilotScopes.map(s=>`<button type="button" data-pilot-scope="${s.id}" aria-pressed="${s===scope}">${s.name}</button>`).join('');
     const options=scope.variants.map(id=>{
       const kind=packKind(id), weights=eligibleWeights(id), total=weights.reduce((a,b)=>a+b,0);
-      const chances=weights.map((n,i)=>n?colors[i]+' '+(n/total*100).toFixed(1)+'%':'').filter(Boolean).join(' · ');
-      return `<button class="pc-offer" type="button" data-pilot-pack="${id}:${kind.size}" ${total?'':'disabled'}><strong>${kind.name}</strong><span>${kind.size} 张</span><small>${total?chances:'待制卡 · 暂无可抽卡'}</small></button>`;
+      const chances=weights.map((n,i)=>n?`<span>${colors[i]}&nbsp;${(n/total*100).toFixed(1)}%</span>`:'').filter(Boolean).join(' · ');
+      return `<button class="pc-offer" type="button" data-shelf="${kind.shelf}" data-pilot-pack="${id}:${kind.size}" ${total?'':'disabled'}><strong>${kind.name}</strong><span>${kind.size} 张</span><small>${total?chances:'待制卡 · 暂无可抽卡'}</small></button>`;
     }).join('');
     openDialog('首测选包',`<nav class="pc-scope" aria-label="七个常用选包入口">${nav}</nav><p class="pc-note">领取一包并选中。下列为无加成基础几率，主页概率窗显示本次实际几率。</p><div class="pc-offers">${options}</div>`);
   }
@@ -137,7 +137,7 @@ export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights,
     sheet.querySelector('[data-gallery-forward]').disabled=page+1>=pages;
   }
   function gallery() {
-    openDialog('全卡预览',`<input type="search" class="pc-gallery-search" aria-label="搜索角色、作品或卡号" placeholder="搜索角色、作品或卡号" value="${escape(query)}"><nav class="pc-actions pc-gallery-pager" aria-label="预览分页"><button data-gallery-back>上一页</button><span data-gallery-count aria-live="polite"></span><button data-gallery-forward>下一页</button></nav><div class="pc-gallery"></div>`);
+    openDialog('全卡预览',`<input type="search" class="pc-gallery-search" id="pilotGallerySearch" name="pilotGallerySearch" aria-label="搜索角色、作品或卡号" placeholder="搜索角色、作品或卡号" value="${escape(query)}"><nav class="pc-actions pc-gallery-pager" aria-label="预览分页"><button data-gallery-back>上一页</button><span data-gallery-count aria-live="polite"></span><button data-gallery-forward>下一页</button></nav><div class="pc-gallery"></div>`);
     drawGalleryPage();
   }
   function showPreview(i) {

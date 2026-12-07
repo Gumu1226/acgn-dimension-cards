@@ -31,6 +31,7 @@ try {
   }
 
   const page = readFileSync(join(projectRoot, 'index.html'), 'utf8')
+    .replace('content="#f4f1f8"', 'content="#f4efe4"')
     .replace('<html lang="zh-CN" class="tab-layout">','<html lang="zh-CN" class="tab-layout pilot-edition" data-pilot-edition>')
     .replace('<title>海王星 · 次元图鉴</title>','<title>跨作品 · 角色收藏卡首测</title>')
     .replace('拆开卡包，按游戏作品收集海王星角色与女神形态。','收集动画、漫画、游戏和轻小说中的角色，查看双面卡与作品图鉴。')
