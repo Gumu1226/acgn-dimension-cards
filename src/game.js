@@ -11,6 +11,7 @@ import { mountPilot, pilotFaces, decoratePilotCard, pilotThumbnail, turnUpStackP
 import { pilotPrint } from './data/pilot-art.js';
 import { decodePrint, printAttribute } from './game/print-media.js';
 import { paintPilotCover } from './game/pilot-cover.js';
+import { currentTheme, packWeek } from './game/pilot-packs.js';
 import { createCatalog, cardPerson, duplicateShards, defaultSortDirection } from './game/neptunia-catalog.js';
 import { createGameAudio } from './game/audio.js';
 import { LEVEL_CELLS, LEVEL_CHARGE, LEVEL_REFERENCE } from './game/level-rules.js';
@@ -2680,8 +2681,7 @@ function paintLabel(canvas, back, flatGlobe, packKey = pack3d.packKey) {
   const {kind, name, foil} = packLook(packKey);
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
   if (kind.pilot) {
-    paintPilotCover(ctx, kind.id, kind.name, packCards(packKey), back);
-    if (!back) paintTierRow(ctx, 52, 125, packTiers(packKey), .88);
+    paintPilotCover(ctx, kind, packCards(packKey), back);
     return;
   }
   const colors = {vii: ['#32243f', '#944f87'], reverse: ['#273264', '#7763c0'], svs: ['#3e2858', '#9275be']};
@@ -3448,7 +3448,7 @@ function rollBirthGroup(rng=Math.random){
   return weighted(BIRTH_GROUP_WEIGHTS,rng);
 }
 
-const {PACK_KINDS,hasPackKind,packKind,packCards,packTiers,eligibleWeights,drawCharacter}=createPackRules(RARITIES, weighted, pilotMode ? {cards:pilotCards, works:pilotWorks, only:pilotOnly} : null);
+const {PACK_KINDS,hasPackKind,validPack,packKind,packCards,packTiers,eligibleWeights,eligibleCards,drawCharacter}=createPackRules(RARITIES, weighted, pilotMode ? {cards:pilotCards, works:pilotWorks, only:pilotOnly} : null);
 const ORDINARY_POPULATION=TOTAL-HISTORICAL_FAME_ORDER.length;
 const HISTORICAL_LIFETIMES=HISTORICAL_ROWS.flatMap(row=>row[7]===null?[]:[Math.max(1,row[7]-row[4])]);
 
@@ -3501,11 +3501,7 @@ const STORE=pilotMode?'acgn-first-test-v1':'neptunia-community-v1';
 let storageIssue=false;
 const validKey = key => cardsById.has(key);
 function validPackKey(key){
-  if(typeof key!=='string')return false;
-  const [kind,cards,extra]=key.split(':');
-  if(!hasPackKind(kind))return false;
-  if(pilotOnly && !eligibleWeights(kind).some(Boolean))return false;
-  return extra === undefined && ['1','3','5','10'].includes(cards);
+  return validPack(key)&&(!pilotOnly||eligibleWeights(key).some(Boolean));
 }
 const BASIC_PACK=pilotMode?'acgn:1':'base:1',BASE_START=10;
 const pilotMarket=pilotMode?createPilotMarket(PACK_KINDS,id=>eligibleWeights(id).some(Boolean)):null;
@@ -3517,7 +3513,7 @@ function readUrPity(value,keys,gifted){
   const gifts=new Set(gifted);
   return keys.some(key=>!gifts.has(key)&&loadPerson(key).tier===4)?-1:0;
 }
-const freshSave=()=>({shards:0,dupes:0,keys:[],favorites:[],pending:null,draws:0,sound:true,guideSeen:false,wishHistory:[],cardWishes:{},drama:{queue:[]},packs:{[BASIC_PACK]:BASE_START},baseLimited:true,chests:0,pity:{off:false,boost:0},pitySR:{off:false,boost:0},urPity:0,currentPack:BASIC_PACK,market:null,gifted:[],pastLives:{},nameOverrides:{},freeUsed:[],giftDay:null,trophy:null,level:{lv:1,charge:0},parked:{}});
+const freshSave=()=>({weeklyPacks:{played:null,claimed:null},shards:0,dupes:0,keys:[],favorites:[],pending:null,draws:0,sound:true,guideSeen:false,wishHistory:[],cardWishes:{},drama:{queue:[]},packs:{[BASIC_PACK]:BASE_START},baseLimited:true,chests:0,pity:{off:false,boost:0},pitySR:{off:false,boost:0},urPity:0,currentPack:BASIC_PACK,market:null,gifted:[],pastLives:{},nameOverrides:{},freeUsed:[],giftDay:null,trophy:null,level:{lv:1,charge:0},parked:{}});
 function normalizeSave(raw){
   const keys=Array.isArray(raw.keys)?[...new Set(raw.keys.filter(validKey))]:[];
   const present=new Set(keys);
@@ -3558,7 +3554,9 @@ function normalizeSave(raw){
   const pending = readPending(raw.pending);
   const parked = Object.fromEntries(Object.entries(raw.parked ?? {})
     .map(([key, value]) => [key, readPending(value)]).filter(([key, value]) => value && key === value.pack));
-  return {keys,favorites,wishHistory,cardWishes,pending,shards:cnt(raw.shards),dupes:cnt(raw.dupes),draws:Number.isSafeInteger(raw.draws)&&raw.draws>=0?raw.draws:0,sound:raw.sound!==false,guideSeen:raw.guideSeen===true,drama,packs,currentPack,market,gifted,pastLives,nameOverrides,freeUsed,giftDay,trophy,level,parked,baseLimited:true,chests:Number.isSafeInteger(raw.chests)&&raw.chests>=0?raw.chests:0,pity:readPity(raw.pity,.8,keys),pitySR:readPity(raw.pitySR,.5,keys),urPity};
+  const savedWeek=value=>Number.isSafeInteger(value)?value:null;
+  const weeklyPacks={played:savedWeek(raw.weeklyPacks?.played),claimed:savedWeek(raw.weeklyPacks?.claimed)};
+  return {weeklyPacks,keys,favorites,wishHistory,cardWishes,pending,shards:cnt(raw.shards),dupes:cnt(raw.dupes),draws:Number.isSafeInteger(raw.draws)&&raw.draws>=0?raw.draws:0,sound:raw.sound!==false,guideSeen:raw.guideSeen===true,drama,packs,currentPack,market,gifted,pastLives,nameOverrides,freeUsed,giftDay,trophy,level,parked,baseLimited:true,chests:Number.isSafeInteger(raw.chests)&&raw.chests>=0?raw.chests:0,pity:readPity(raw.pity,.8,keys),pitySR:readPity(raw.pitySR,.5,keys),urPity};
 }
 const saveStorage=createSaveStorage(STORE,normalizeSave,freshSave,pilotMode);
 let save=saveStorage.load();
@@ -4541,15 +4539,16 @@ function pityAfterPack(people){
     if(save.draws>=2)p.boost=Math.min(cap,(p.boost??0)+step);
   }
 }
-function packOdds(key, lv = save.level.lv) {
-  const base = eligibleWeights(key);
+function packOdds(key, lv = save.level.lv, slot=0) {
+  const base = eligibleWeights(key,undefined,slot);
   let weights = pityWeights(base);
   if (base[4] > 0) weights = urPityWeights(weights, lv);
-  const allowed = eligibleWeights(key, weights);
+  const allowed = eligibleWeights(key, weights, slot);
   return allowed.some(weight => weight > 0) ? allowed : base;
 }
-function drawFromPack(key, state = save.drama, lv = save.level.lv) {
-  return { person: cardPerson(drawCharacter(key, packOdds(key, lv))), queue: [] };
+function drawFromPack(key, state = save.drama, lv = save.level.lv, slot=0) {
+  const owned=slot===0&&packKind(key).id==='acgnComplete'?new Set(save.keys):undefined;
+  return { person:cardPerson(drawCharacter(key,packOdds(key,lv,slot),Math.random,slot,owned)), queue:[] };
 }
 function collectCard(person, queue, preview = false) {
   const key = personKey(person);
@@ -4572,7 +4571,7 @@ function drawPackRest(first,queue,packKey){
     collectCard(first,queue,true);
     advancePackPity(progress,first.tier);
     for(let n=1;n<total;n++){
-      const next=drawFromPack(packKey,save.drama,progress.lv);
+      const next=drawFromPack(packKey,save.drama,progress.lv,n);
       const who=availableWish(next.person,new Set(save.wishHistory));
       collectCard(who,next.queue,true);
       advancePackPity(progress,who.tier);
@@ -4785,9 +4784,10 @@ function collectPendingPack(batch=false){
     advancePackPity(pityProgress,who.tier);
   };
   save.draws++;trophyDay();
+  if(pilotMode)save.weeklyPacks.played=packWeek();
   collect(person,save.pending?.queue??save.drama.queue);
   if(rest)for(const card of rest){const who=applyWish(loadPerson(card.key),card.wishId);collect(who,card.queue);revealQueue.push(who);}
-  else for(let n=1;n<total;n++){const next=drawFromPack(packKey,save.drama,pityProgress.lv);const who=availableWish(next.person,new Set(save.wishHistory));collect(who,next.queue);revealQueue.push(who);}
+  else for(let n=1;n<total;n++){const next=drawFromPack(packKey,save.drama,pityProgress.lv,n);const who=availableWish(next.person,new Set(save.wishHistory));collect(who,next.queue);revealQueue.push(who);}
   revealTotal=total;
   if(save.packs[packKey]){save.packs[packKey]--;if(!save.packs[packKey]){delete save.packs[packKey];save.currentPack=ownedPacks()[0]??BASIC_PACK;}}
   save.pending=null;
@@ -5376,7 +5376,7 @@ function tickMarket(){
   if(box&&box.classList.contains('taken')!==(left>0))renderBaseOffer();
   else if(left)domI18n.html(byId('baseTimer'),`重置 <b>${pad(Math.ceil(left/1000))}</b>`);
 }
-const MARKET_FREE=pilotMode?'acgnPremium:1':'gold:1';
+const MARKET_FREE=pilotMode?'acgnSSR:1':'gold:1';
 const FREE_CLAIM_LABEL='免费领取<i class="entry-badge" aria-hidden="true">1</i>';
 function renderBaseOffer(){
   const left=baseLeft(marketState());let box=byId('baseOffer');
@@ -5399,7 +5399,7 @@ function renderExchange(state,message='') {
     <div class="exchange-grid">${keys.map(key=>{
       const kind=packKind(key),cost=exchangePrice(key);
       return `<button type="button" class="exchange-offer" data-exchange="${key}" data-shelf="${kind.shelf}" aria-label="兑换${safe(kind.name)}，${packCards(key)} 张，${cost} 星屑" ${save.shards<cost?'disabled':''}>
-        <b>${safe(kind.name)}</b><span>${packCards(key)} 张</span><strong>${cost} 星屑</strong></button>`;
+        <b>${safe(kind.name)}</b><span>${packCards(key)} 张${kind.pilot?' · '+kind.range:''}</span><strong>${cost} 星屑</strong></button>`;
     }).join('')}</div><p class="exchange-message" id="exchangeMessage" role="status">${safe(message)}</p>`);
 }
 byId('nepExchange').addEventListener('click', async event => {
@@ -5551,7 +5551,7 @@ function renderTray(){
     const key=others[i];let slot=existing.get(key);
     if(!slot){
       slot=document.createElement('button');slot.type='button';slot.className='tray-pack tray-new';slot.setAttribute('role','listitem');slot.dataset.pack=key;
-      domI18n.attribute(slot,'aria-label',packKind(key).name+' '+packCards(key)+'张');
+      domI18n.attribute(slot,'aria-label',packKind(key).name+' '+packCards(key)+'张 '+(packKind(key).volume||''));
       domI18n.html(slot,`<span class="tray-art"><canvas data-mini="${key}" aria-hidden="true"></canvas></span><b class="tray-count"></b>`);
       // Existing slots never restart their entrance. New ones keep the original animation.
       slot.addEventListener('animationend',e=>{if(e.target===slot&&e.animationName==='tray-pack-in')slot.classList.remove('tray-new');});
@@ -5642,16 +5642,58 @@ tray.addEventListener('click',event=>{
   }catch(e){console.warn('Pack selection interrupted',e);swap3d.finish?.();swapping=false;stage.classList.remove('swapping');trayCanvas.style.visibility='';try{syncCurrentPack();}catch{}}
 });
 syncCurrentPack();updateMarketDot();
+function packMenuAction(key,now=Date.now()){
+  const kind=packKind(key), week=packWeek(now), count=save.packs[key]||0;
+  if(kind.id==='acgnComplete'){
+    if(save.weeklyPacks.played===week&&save.weeklyPacks.claimed!==week)return {code:'weekly',label:'领取本周奖励'};
+    if(count)return {code:'owned',label:'选用库存 ×'+count};
+    return {code:'locked',label:save.weeklyPacks.claimed===week?'本周已领取':'本周开 1 包后可领'};
+  }
+  if(!['acgnStar','acgnPremium','acgnSSR'].includes(kind.id))return {code:'grant',label:'领取并选中'};
+  if(count)return {code:'owned',label:'选用库存 ×'+count};
+  const state=marketState(now);
+  if(key===MARKET_FREE&&!goldTaken(state))return {code:'milestone',label:'领取等级奖励'};
+  const slot=state.offers.findIndex((offer,i)=>offer===key&&!state.claimed.includes(i));
+  if(slot>=0)return {code:'shelf',label:'领取货架现货',slot};
+  if(state.exchange?.offers.includes(key)&&save.shards>=exchangePrice(key))return {code:'exchange',label:'兑换 '+exchangePrice(key)+' 星屑'};
+  const hint=kind.id==='acgnSSR'?'每十级可领，也可在市场遇到。':'市场轮换上架 · '+exchangePrice(key)+' 星屑';
+  return {code:'market',label:'查看市场',hint};
+}
+
+function selectPilotPack(key,expected){
+  if(opening||grip||swapping||chestBusy||!validPackKey(key))return false;
+  const kind=packKind(key),now=Date.now();
+  if(!owns(PACK_KINDS,kind.id)||(kind.id==='acgnTheme'&&kind.edition!==currentTheme(now).edition))return false;
+  const action=packMenuAction(key,now);
+  if(action.code!==expected||action.code==='locked')return false;
+  if(action.code==='market'){
+    dialog.close();showMarket();return true;
+  }
+  const next={...save,currentPack:key};
+  if(action.code!=='owned')next.packs={...save.packs,[key]:(save.packs[key]||0)+1};
+  if(action.code==='weekly')next.weeklyPacks={...save.weeklyPacks,claimed:packWeek(now)};
+  if(action.code==='exchange')next.shards-=exchangePrice(key);
+  if(action.code==='shelf')next.market={...save.market,claimed:[...save.market.claimed,action.slot]};
+  if(action.code==='milestone')next.market={...save.market,goldClaimLevel:goldNeed(save.market)};
+  const park=save.pending&&save.currentPack!==key;
+  if(park){next.parked={...save.parked,[save.pending.pack]:save.pending};next.pending=null;}
+  if(!storeSave(next))return false;
+  if(park)pending=null;
+  if(['shelf','exchange','milestone'].includes(action.code))trophyBump('market');
+  syncCurrentPack(true);renderPile();counters();updateMarketDot();sfx('claim');return true;
+}
+
 if(pilotMode){
   mountPilot({
-    openDialog, closeDialog:()=>dialog.close(), packKind, eligibleWeights,
+    openDialog,closeDialog:()=>dialog.close(),packKind,eligibleWeights,eligibleCards,
+    packAction:packMenuAction,
+    selectPack(key,action,stillOpen){
+      const apply=()=>stillOpen()&&selectPilotPack(key,action);
+      if(navigator.locks&&['weekly','shelf','milestone','exchange'].includes(action))
+        return navigator.locks.request(STORE+'-exchange',apply);
+      return apply();
+    },
     binderCard:()=>screen==='result'&&resultSource==='binder'?viewed?.card:null,
-    selectPack(key){
-      if(opening || grip || swapping || chestBusy || !validPackKey(key) || !owns(PACK_KINDS,packKind(key).id) || !eligibleWeights(key).some(Boolean))return false;
-      if(pending && save.currentPack!==key)parkPending();
-      save.packs[key]=(save.packs[key]??0)+1;
-      save.currentPack=key;storeSave();syncCurrentPack(true);renderPile();counters();sfx('claim');return true;
-    }
   });
 }
 
@@ -6104,9 +6146,14 @@ levelDialog.addEventListener('click',event=>{
   sfx('nav');levelDialogFrom=levelDialogTo=null;levelDialog.classList.remove('in');levelDialog.hidden=true;blockForLevel(false);
 });
 function showOdds(){
-  const weights=packOdds(save.currentPack);
-  sfx('nav');
-  openDialog('抽卡几率',`<p class="odds-sub">${safe(packKind(save.currentPack).name)} · 当前单张概率</p><div class="odds">${RARITIES.map((r,i)=>`<div class="odds-row"><span class="rarity ${r.key}">${r.key}</span><b>${oddsPct(weights,i)}</b></div>`).join('')}</div><p class="odds-note">同一档内均匀抽取。连续开包时，首张稀有卡加成可能随进度变化。</p>`);
+  const key=save.currentPack,kind=packKind(key);
+  const slots=kind.id==='acgnDebut'?['本期 '+kind.volume+'新卡位','另外两个全池位']:['当前单张概率'];
+  const odds=slots.map((label,slot)=>{
+    const weights=packOdds(key,save.level.lv,slot);
+    return `<p class="odds-sub">${safe(kind.name)} · ${label}</p><div class="odds">${RARITIES.map((r,i)=>`<div class="odds-row"><span class="rarity ${r.key}">${r.key}</span><b>${oddsPct(weights,i)}</b></div>`).join('')}</div>`;
+  }).join('');
+  const note=kind.id==='acgnComplete'?'第一张先抽档位，再优先从同档未收录卡中抽取。该档已集齐时按同档常规抽取。':'同一档内均匀抽取。稀有卡加成可能随进度变化。';
+  sfx('nav');openDialog('抽卡几率',odds+'<p class="odds-note">'+note+'</p>');
 }
 byId('levelInfo').addEventListener('click',showOdds);
 renderLevel();

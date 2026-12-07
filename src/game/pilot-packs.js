@@ -1,38 +1,76 @@
-// The scope identifies a player's entry. A recipe sets the eligible tiers and pack size.
+import { debutGroups, firstWaveIds, themeEditions } from '../data/pilot-pack-editions.js';
+
+const media = [
+  ['Anime','动画','正片开播','特别放送'], ['Manga','漫画','连载开幕','卷头彩'],
+  ['Game','游戏','按下 START','EX 关卡'], ['Novel','轻小说','文库本','文库特装版'],
+];
+
 export const pilotScopes = [
-  { id: 'acgn', name: '综合', variants: ['acgn','acgnRare','acgnTen','acgnStar','acgnSSR','acgnPremium'] },
-  ...[['Anime','动画'], ['Game','游戏'], ['Manga','漫画'], ['Novel','轻小说']].map(([key, name]) => ({
-    id: 'acgn' + key, name, medium: name, variants: ['acgn' + key, 'acgn' + key + 'Rare'],
-  })),
+  {id:'standard', name:'常驻', variants:['acgn','acgnRare','acgnTen', ...media.flatMap(([key])=>['acgn'+key,'acgn'+key+'Rare'])]},
+  {id:'current', name:'本期', variants:['acgnDebut','acgnTheme']},
+  {id:'collection', name:'收藏', variants:['acgnStar','acgnSSR','acgnPremium','acgnComplete']},
 ];
 
-const perCard = [10, 7, 4, 2, 1];
-// Issued packs keep their original pools when opened from a player's save.
+const perCard = [10,7,4,2,1];
+const fullRange = ['N 至 UR','R 至 UR','SR 至 UR','SSR 或 UR'];
+const weekMs = 7 * 86400000;
+const launchWeek = Date.UTC(2026,11,6,16); // Monday 00:00 in Beijing.
+export const packWeek = (now=Date.now()) => Math.floor((now-launchWeek)/weekMs);
+
+export const debutVolumes = debutGroups.map((ids,i)=>{
+  const letter=String.fromCharCode(65+i);
+  return {edition:'w2'+letter, volume:letter+' 组', members:new Set(ids)};
+});
+const releasePool = new Set([...firstWaveIds,...debutGroups.flat()]);
+const themes = themeEditions.map(({ids,...theme})=>({...theme,members:new Set(ids)}));
+export const currentTheme = (now=Date.now()) => themes[Math.max(0,packWeek(now))%themes.length];
+
+// Keep retired serials valid for inventories, archives and pre-drawn packs.
 export const retiredPilotPacks = [
-  ['acgnTales', '仙乐传说包', '1557'],
-  ['acgnClass', '暗杀教室包', '48620'],
-].map(([id, name, work]) => ({ id, name, work, weights: perCard, size: 3, shelf: 'normal', pilot: true }));
-
-const full = [
-  ['acgn','综合普通包',0,1,'base'],
-  ['acgnRare','综合稀有包',1,3,'blue'],
-  ['acgnTen','群星十张包',1,10,'purple'],
-  ['acgnStar','星辉包',2,1,'purple'],
-  ['acgnSSR','至臻 SSR 包',3,1,'gold'],
-  ['acgnPremium','典藏包',3,1,'gold'],
-];
+  ['acgnTales','仙乐传说包','1557'], ['acgnClass','暗杀教室包','48620'],
+].map(([id,name,work])=>({id,name,work,weights:perCard,size:3,shelf:'normal',pilot:true,scope:name.slice(0,-1),range:fullRange[0]}));
 
 export function pilotPackKinds() {
-  const kinds = {};
-  function add(id, name, firstTier, size, shelf, scope) {
-    const weights = perCard.map((value, tier) =>
-      tier >= firstTier && (id !== 'acgnSSR' || tier === 3) ? value : 0);
-    kinds[id] = { id, name, weights, size, shelf, pilot: true, medium: scope.medium };
+  const kinds={};
+  function add(id,name,min,size,shelf,medium) {
+    const fixed=id==='acgnSSR';
+    kinds[id]={id,name,size,shelf,medium,pilot:true,scope:medium||'综合',
+      range:fixed?'固定 SSR':fullRange[min],
+      weights:perCard.map((w,i)=>i>=min&&(!fixed||i===3)?w:0)};
   }
-  for (const [id, name, first, size, shelf] of full) add(id, name, first, size, shelf, pilotScopes[0]);
-  for (const scope of pilotScopes.slice(1)) {
-    add(scope.id, scope.name + '包', 0, 3, 'normal', scope);
-    add(scope.variants[1], '稀有' + scope.name + '包', 1, 3, 'blue', scope);
+  add('acgn','随机登场',0,1,'base');
+  add('acgnRare','增援登场',1,3,'blue');
+  add('acgnTen','角色大乱入！',1,10,'purple');
+  for(const [key,medium,ordinary,rare] of media) {
+    add('acgn'+key,ordinary,0,3,'normal',medium);
+    add('acgn'+key+'Rare',rare,1,3,'blue',medium);
   }
+  add('acgnStar','前方高能',2,1,'purple');
+  add('acgnSSR','金框锁定',3,1,'gold');
+  add('acgnPremium','保金冲虹',3,1,'gold');
+  add('acgnDebut','新卡实装',0,3,'event');
+  add('acgnTheme',themes[0].name,0,3,'event');
+  add('acgnComplete','图鉴补完计划',0,3,'weekly');
   return kinds;
+}
+
+export function issuedPilotKinds(kinds) {
+  return [
+    ...debutVolumes.map(v=>({...kinds.acgnDebut,...v,restMembers:releasePool})),
+    ...themes.map(t=>({...kinds.acgnTheme,...t})),
+  ];
+}
+
+export function currentPackKey(kind, volume=debutVolumes[0].edition, now=Date.now()) {
+  const stem=kind.id+':'+kind.size;
+  if(kind.id==='acgnDebut')return stem+':'+volume;
+  if(kind.id==='acgnTheme')return stem+':'+currentTheme(now).edition;
+  return stem;
+}
+
+export function packScopeLines(kind) {
+  if(kind.id==='acgnDebut')return ['至少 1 张本期'+(kind.volume?' '+kind.volume:'')+'新卡','其余 2 张同期全池'];
+  if(kind.id==='acgnTheme')return ['每张'+(kind.axis||themes[0].axis)+' ≥ '+(kind.minimum||70)];
+  if(kind.id==='acgnComplete')return ['全池 · 1 张同档优先补缺'];
+  return [kind.scope+' · '+kind.range];
 }

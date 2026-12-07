@@ -9,7 +9,8 @@ import { pilotScores } from '../src/data/pilot-scores.js';
 import { cardFaces, composeCard } from '../src/game/card-faces.js';
 import { giftCodeFor, createGiftCatalog, giftBits, giftFromBits, giftRefusal } from '../src/game/card-gifts.js';
 import { flipPilotCard, pilotSources } from '../src/game/pilot-ui.js';
-import { pilotScopes, pilotPackKinds } from '../src/game/pilot-packs.js';
+import { currentPackKey, currentTheme, debutVolumes, packWeek, pilotScopes, pilotPackKinds } from '../src/game/pilot-packs.js';
+import { waveTwoCards } from '../src/data/pilot-wave2.js';
 import { createPackRules } from '../src/game/pack-rules.js';
 import { createCatalog } from '../src/game/neptunia-catalog.js';
 import { PILOT_ARCHIVE_FORMAT, encodeArchive, decodeArchive } from '../src/game/archive-code.js';
@@ -148,10 +149,11 @@ test('both Symphonia reprints keep their card paths and load the new illustrated
   assert.equal(pilotPrint('bgm-13299'),'./assets/card-prints/bgm-13299/front.png');
 });
 
-test('five scopes offer fourteen packs and all choices draw eligible prints', () => {
+test('three entrances offer seventeen packs and all choices draw eligible prints', () => {
   const recipes=pilotPackKinds();
-  assert.deepEqual(pilotScopes.map(s=>s.name),['综合','动画','游戏','漫画','轻小说']);
-  assert.equal(Object.keys(recipes).length,14);
+  assert.deepEqual(pilotScopes.map(s=>s.name),['常驻','本期','收藏']);
+  assert.deepEqual(pilotScopes.map(s=>s.variants.length),[11,2,4]);
+  assert.equal(Object.keys(recipes).length,17);
   assert.deepEqual(pilotScopes.flatMap(s=>s.variants).sort(),Object.keys(recipes).sort());
   assert.deepEqual(rules.eligibleWeights('acgn:1'),[4250,4550,3200,950,150]);
   assert.deepEqual(rules.packTiers('acgnSSR:1'),['SSR']);
@@ -159,13 +161,58 @@ test('five scopes offer fourteen packs and all choices draw eligible prints', ()
   assert.deepEqual(rules.packTiers('acgnNovelRare:3'),['R','SR','SSR','UR']);
   assert.equal(recipes.acgnTen.size,10);
   for (const [id,recipe] of Object.entries(recipes)) {
-    const weights=rules.eligibleWeights(id);
+    const key=currentPackKey(recipe),weights=rules.eligibleWeights(key);
+    assert(rules.validPack(key));
     for(let i=0;i<100;i++) {
-      const c=rules.drawCharacter(id,weights,()=>(i+.5)/100);
+      const c=rules.drawCharacter(key,weights,()=>(i+.5)/100);
       assert(weights[rarities.indexOf(c.rarity)]>0);
       if(recipe.medium)assert(c.works.some(w=>pilotWorks.find(s=>s.id===w).medium===recipe.medium));
     }
   }
+});
+
+test('every wave-two card has exactly one serialled group and the other slots use the full issuing roster',()=>{
+  const covered=[];
+  for(const group of debutVolumes){
+    const key=currentPackKey(rules.packKind('acgnDebut'),group.edition);
+    assert(rules.validPack(key));
+    assert.equal(rules.packKind(key).name,'新卡实装');
+    const members=rules.eligibleCards(key);
+    assert.equal(members.length,200);
+    assert.deepEqual(rarities.map(r=>members.filter(c=>c.rarity===r).length),[34,52,64,38,12]);
+    covered.push(...members.map(c=>c.id));
+    assert.equal(rules.eligibleCards(key,1).length,2500);
+    assert.deepEqual(rules.eligibleWeights(key,undefined,2),rules.eligibleWeights('acgn:1'));
+  }
+  assert.deepEqual(covered.sort(),waveTwoCards.map(c=>c.id).sort());
+  for(const bad of ['acgnDebut:3','acgnDebut:3:w2K','acgnDebut:5:w2A','acgnTheme:3:missing','acgnComplete:5','acgn:1:extra'])
+    assert.equal(rules.validPack(bad),false,bad);
+});
+
+test('Beijing Monday rotates the shop while an issued theme retains its actual card list',()=>{
+  const start=Date.UTC(2026,11,6,16),week=7*86400000;
+  assert.equal(packWeek(start+week-1),0);
+  assert.equal(packWeek(start+week),1);
+  const old=currentPackKey(rules.packKind('acgnTheme'),undefined,start);
+  for(const [n,count] of [[0,586],[1,626],[2,144]]){
+    const now=start+n*week, theme=currentTheme(now);
+    const key=currentPackKey(rules.packKind('acgnTheme'),undefined,now);
+    const expected=pilotCards.filter(c=>pilotScores[c.id][theme.axis]>=theme.minimum).map(c=>c.id).sort();
+    for(const slot of [0,1,2])assert.deepEqual(rules.eligibleCards(key,slot).map(c=>c.id).sort(),expected);
+    assert.equal(expected.length,count);
+    assert(rules.validPack(old));
+    assert.equal(rules.packKind(old).name,'头脑派集合！');
+  }
+});
+
+test('completion first rolls a normal tier then prefers a missing card in that tier only',()=>{
+  const key='acgnComplete:3',weights=[0,0,1,0,0],sr=rules.eligibleCards(key).filter(c=>c.rarity==='SR');
+  const owned=new Set(sr.slice(0,-1).map(c=>c.id));
+  assert.deepEqual(rules.eligibleWeights(key),rules.eligibleWeights('acgn:1'));
+  assert.equal(rules.drawCharacter(key,weights,()=>0,0,owned),sr.at(-1));
+  assert.equal(rules.drawCharacter(key,weights,()=>0,1,owned),sr[0]);
+  owned.add(sr.at(-1).id);
+  assert.equal(rules.drawCharacter(key,weights,()=>0,0,owned),sr[0]);
 });
 
 test('previously issued work packs still use their own pool without being offered again', () => {
