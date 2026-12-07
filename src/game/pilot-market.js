@@ -1,5 +1,5 @@
 import { weighted } from './pack-rules.js';
-import { currentTheme, debutVolumes } from './pilot-packs.js';
+import { currentTheme, debutVolumes, issuedDebutVolumes } from './pilot-packs.js';
 
 export const marketTierWeights = [[60,'normal'],[24,'blue'],[12,'purple'],[4,'gold']];
 const hourMs = 3_600_000;
@@ -34,7 +34,7 @@ export function readSupplyReceipts(stock) {
   }
   const theme=stock.themeReceipt??old;
   const validDebut=Number.isSafeInteger(debut?.hour)&&typeof debut.key==='string'&&
-    debutSupply(debut.hour*hourMs,debut.key.split(':')[2]).key===debut.key;
+    issuedDebutVolumes.some(volume=>debut.key==='acgnDebut:3:'+volume.edition);
   const validTheme=Number.isSafeInteger(theme?.day)&&typeof theme.key==='string'&&
     themeSupply(theme.day*dayMs-beijingOffset)?.key===theme.key;
   return {debutReceipt:validDebut?{hour:debut.hour,key:debut.key}:null,

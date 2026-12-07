@@ -81,27 +81,27 @@ function player(now=monday){
 test('all debut groups share one claim per clock hour, including theme days',()=>{
   const save=player(),end=hourResetsAt(monday);
   const claim=(state,now,edition)=>marketReceipt(state,{source:'debut',...debutSupply(now,edition)},now,market);
-  const first=claim(save,end-1,'w2J');
-  assert.equal(first.save.packs['acgnDebut:3:w2J'],1);
+  const first=claim(save,end-1,'w3C');
+  assert.equal(first.save.packs['acgnDebut:3:w3C'],1);
   assert.deepEqual(save.packs,{'acgn:1':2});
-  assert.equal(claim(first.save,end-1,'w2B'),null);
-  assert.equal(marketReceipt(first.save,{source:'debut',...debutSupply(end-1,'w2B')},end,market),null);
-  const next=claim(first.save,end,'w2B');
-  assert.equal(next.save.packs['acgnDebut:3:w2B'],1);
-  assert.equal(claim(next.save,end-1,'w2C'),null);
+  assert.equal(claim(first.save,end-1,'w3B'),null);
+  assert.equal(marketReceipt(first.save,{source:'debut',...debutSupply(end-1,'w3B')},end,market),null);
+  const next=claim(first.save,end,'w3B');
+  assert.equal(next.save.packs['acgnDebut:3:w3B'],1);
+  assert.equal(claim(next.save,end-1,'w3A'),null);
   assert.equal(marketReceipt(save,{source:'debut',hour:debutSupply(monday).hour,key:'acgnDebut:3:w2Z'},monday,market),null);
   const midnight=exchangeResetsAt(monday);
   assert.equal(themeSupply(midnight-1),null);
   const theme=themeSupply(midnight);
-  const groups=claim(next.save,midnight,'w2C');
+  const groups=claim(next.save,midnight,'w3C');
   const bonus=marketReceipt(groups.save,{source:'theme',...theme},midnight,market);
   assert.equal(bonus.key,'acgnTheme:3:mind1');
   assert.equal(marketReceipt(bonus.save,{source:'theme',...theme},midnight+3_600_000,market),null);
   assert.equal(marketReceipt(save,{source:'theme',...theme},midnight-1,market),null);
-  assert.equal(claim(bonus.save,midnight,'w2A'),null);
+  assert.equal(claim(bonus.save,midnight,'w3A'),null);
 });
 test('stored receipts round trip and daily-only saves migrate without inventing a future hour',()=>{
-  const debut=debutSupply(monday,'w2J'),day=exchangeDay(monday),theme=themeSupply(exchangeResetsAt(monday));
+  const debut={...debutSupply(monday,'w3C'),key:'acgnDebut:3:w2J'},day=exchangeDay(monday),theme=themeSupply(exchangeResetsAt(monday));
   assert.deepEqual(readSupplyReceipts({debutReceipt:debut,themeReceipt:theme}),{debutReceipt:debut,themeReceipt:theme});
   assert.deepEqual(readSupplyReceipts({slot:'15m#'+Math.floor(monday/900000),supplyReceipt:{day,key:debut.key}}).debutReceipt,debut);
   assert.equal(readSupplyReceipts({slot:'15m#0',supplyReceipt:{day,key:debut.key}}).debutReceipt.hour,day*24-8);

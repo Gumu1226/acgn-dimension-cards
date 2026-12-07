@@ -9,8 +9,9 @@ import { pilotScores } from '../src/data/pilot-scores.js';
 import { cardFaces, composeCard } from '../src/game/card-faces.js';
 import { giftCodeFor, createGiftCatalog, giftBits, giftFromBits, giftRefusal } from '../src/game/card-gifts.js';
 import { flipPilotCard, pilotSources } from '../src/game/pilot-ui.js';
-import { currentPackKey, currentTheme, debutVolumes, packWeek, pilotScopes, pilotPackKinds } from '../src/game/pilot-packs.js';
+import { currentPackKey, currentTheme, debutVolumes, issuedDebutVolumes, packWeek, pilotScopes, pilotPackKinds } from '../src/game/pilot-packs.js';
 import { waveTwoCards } from '../src/data/pilot-wave2.js';
+import { waveThreeCards } from '../src/data/pilot-wave3.js';
 import { createPackRules } from '../src/game/pack-rules.js';
 import { createCatalog } from '../src/game/neptunia-catalog.js';
 import { PILOT_ARCHIVE_FORMAT, encodeArchive, decodeArchive } from '../src/game/archive-code.js';
@@ -52,7 +53,7 @@ test('a second tap supersedes a flip waiting for a cold image', async () => {
   assert.equal(node.attributes['aria-pressed'],'true');
 });
 
-test('the first 500 keep their identities and prints as the catalog expands to 2,500', async () => {
+test('the first 500 keep their identities and prints as the catalog expands to 3,100', async () => {
   const byId = new Map(assets.跨作品成卡.map(row => [row.卡号,row]));
   const firstWave = pilotCards.slice(0,500).map(card => {
     const row = byId.get(card.id);
@@ -60,12 +61,12 @@ test('the first 500 keep their identities and prints as the catalog expands to 2
   });
   assert.equal(createHash('sha256').update(JSON.stringify(firstWave)).digest('hex'),
     'baaa6e1003287b46ed93e5fc255fcf6ab48865a5047e11537c5796994d11f10f');
-  assert.equal(pilotCards.length,2500);
-  assert.equal(new Set(pilotCards.map(c=>c.characterId+'/'+c.formId)).size,2500);
-  assert.equal(byId.size,2500);
-  assert.equal(assets.跨作品成卡.length,2500);
-  assert.deepEqual(rarities.map(tier=>pilotCards.filter(c=>c.rarity===tier).length),[425,650,800,475,150]);
-  for(const [medium,count] of Object.entries({动画:825,漫画:575,游戏:825,轻小说:275})){
+  assert.equal(pilotCards.length,3100);
+  assert.equal(new Set(pilotCards.map(c=>c.characterId+'/'+c.formId)).size,3100);
+  assert.equal(byId.size,3100);
+  assert.equal(assets.跨作品成卡.length,3100);
+  assert.deepEqual(rarities.map(tier=>pilotCards.filter(c=>c.rarity===tier).length),[527,806,992,589,186]);
+  for(const [medium,count] of Object.entries({动画:1035,漫画:710,游戏:1035,轻小说:320})){
     assert.equal(pilotCards.filter(c=>pilotWorks.find(w=>w.id===c.works[0]).medium===medium).length,count);
   }
   assert.equal(assets.原有工艺样张.length,20);
@@ -155,7 +156,7 @@ test('three entrances offer seventeen packs and all choices draw eligible prints
   assert.deepEqual(pilotScopes.map(s=>s.variants.length),[11,2,4]);
   assert.equal(Object.keys(recipes).length,17);
   assert.deepEqual(pilotScopes.flatMap(s=>s.variants).sort(),Object.keys(recipes).sort());
-  assert.deepEqual(rules.eligibleWeights('acgn:1'),[4250,4550,3200,950,150]);
+  assert.deepEqual(rules.eligibleWeights('acgn:1'),[5270,5642,3968,1178,186]);
   assert.deepEqual(rules.packTiers('acgnSSR:1'),['SSR']);
   assert.deepEqual(rules.packTiers('acgnPremium:1'),['SSR','UR']);
   assert.deepEqual(rules.packTiers('acgnNovelRare:3'),['R','SR','SSR','UR']);
@@ -171,20 +172,26 @@ test('three entrances offer seventeen packs and all choices draw eligible prints
   }
 });
 
-test('every wave-two card has exactly one serialled group and the other slots use the full issuing roster',()=>{
-  const covered=[];
-  for(const group of debutVolumes){
+test('new and archived debut packs retain their own edition and full issuing roster',()=>{
+  const covered={w2:[],w3:[]};
+  assert.equal(debutVolumes.length,3);
+  assert.equal(issuedDebutVolumes.length,13);
+  for(const group of issuedDebutVolumes){
     const key=currentPackKey(rules.packKind('acgnDebut'),group.edition);
     assert(rules.validPack(key));
     assert.equal(rules.packKind(key).name,'新卡实装');
     const members=rules.eligibleCards(key);
     assert.equal(members.length,200);
     assert.deepEqual(rarities.map(r=>members.filter(c=>c.rarity===r).length),[34,52,64,38,12]);
-    covered.push(...members.map(c=>c.id));
-    assert.equal(rules.eligibleCards(key,1).length,2500);
-    assert.deepEqual(rules.eligibleWeights(key,undefined,2),rules.eligibleWeights('acgn:1'));
+    const season=group.edition.slice(0,2);
+    covered[season].push(...members.map(c=>c.id));
+    const issuingRoster=pilotCards.slice(0,season==='w2'?2500:3100).map(c=>c.id).sort();
+    for (const slot of [1,2]) {
+      assert.deepEqual(rules.eligibleCards(key,slot).map(c=>c.id).sort(),issuingRoster);
+    }
   }
-  assert.deepEqual(covered.sort(),waveTwoCards.map(c=>c.id).sort());
+  assert.deepEqual(covered.w2.sort(),waveTwoCards.map(c=>c.id).sort());
+  assert.deepEqual(covered.w3.sort(),waveThreeCards.map(c=>c.id).sort());
   for(const bad of ['acgnDebut:3','acgnDebut:3:w2K','acgnDebut:5:w2A','acgnTheme:3:missing','acgnComplete:5','acgn:1:extra'])
     assert.equal(rules.validPack(bad),false,bad);
 });
@@ -197,7 +204,7 @@ test('Beijing Monday rotates the shop while an issued theme retains its actual c
   for(const [n,count] of [[0,586],[1,626],[2,144]]){
     const now=start+n*week, theme=currentTheme(now);
     const key=currentPackKey(rules.packKind('acgnTheme'),undefined,now);
-    const expected=pilotCards.filter(c=>pilotScores[c.id][theme.axis]>=theme.minimum).map(c=>c.id).sort();
+    const expected=pilotCards.slice(0,2500).filter(c=>pilotScores[c.id][theme.axis]>=theme.minimum).map(c=>c.id).sort();
     for(const slot of [0,1,2])assert.deepEqual(rules.eligibleCards(key,slot).map(c=>c.id).sort(),expected);
     assert.equal(expected.length,count);
     assert(rules.validPack(old));
@@ -240,7 +247,7 @@ test('same-name cards stay distinct, one card lights up each associated work onc
   const match=catalog.searchCards(ids,new Set(),{query:'白',tier:null,sort:'name'});
   assert.deepEqual(match.filter(c=>c.name==='白').map(c=>c.bgmId).sort(),['23425','26567','8258']);
   const byWork=catalog.searchCards(ids,new Set(),{query:'309303',tier:null});
-  assert.equal(byWork.length,7);
+  assert.equal(byWork.length,10);
   assert.ok(byWork.some(card=>card.id==='bgm-10452'));
   assert.ok(byWork.every(card=>card.works.includes('309303')));
   for(const work of ['1667','309303']) assert.equal(catalog.cardsByWork.get(work).filter(c=>c.bgmId==='10452').length,1);
@@ -319,7 +326,7 @@ test('pilot saves preserve a pending sequence, legacy IDs and favorites', async 
 test('standalone pilot contains only pilot packs and cards', () => {
   const only=createPackRules(rarities.map(key=>({key})),undefined,{cards:pilotCards,works:pilotWorks,only:true});
   assert.deepEqual(Object.keys(only.PACK_KINDS).sort(),Object.keys(pilotPackKinds()).sort());
-  assert.deepEqual(only.eligibleWeights('acgn:1'),[4250,4550,3200,950,150]);
+  assert.deepEqual(only.eligibleWeights('acgn:1'),[5270,5642,3968,1178,186]);
   assert.equal(only.packKind('base:1'),only.PACK_KINDS.acgn);
   assert.equal(only.packKind('base:1').id,'acgn');
   for (const id of Object.keys(only.PACK_KINDS)) {

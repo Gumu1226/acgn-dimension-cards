@@ -101,13 +101,13 @@ try{
   await openGuide('collection');await p.locator('[data-guide-kind="acgnPremium"] [data-owned-use]').click();await modalClosed();
   assert.equal((await save()).currentPack,'acgnPremium:1');assert.equal((await save()).packs['acgnPremium:1'],1);
 
-  await p.locator('#marketButton').click();await openGuide('current');await p.locator('#pcVolume').selectOption('w2J');
+  await p.locator('#marketButton').click();await openGuide('current');await p.locator('#pcVolume').selectOption('w3C');
   await p.locator('[data-guide-kind="acgnDebut"] [data-pack-info]').last().click();
   assert.match(await p.locator('[data-pool-count]').innerText(),/200 张/);
-  await p.locator('[data-pool-slot="1"]').click();assert.match(await p.locator('[data-pool-count]').innerText(),/2500 张/);
+  await p.locator('[data-pool-slot="1"]').click();assert.match(await p.locator('[data-pool-count]').innerText(),/3100 张/);
   await p.locator('[data-pool-search]').fill('千寻');assert.match(await p.locator('.pc-pool-list').innerText(),/千寻/);
   await p.locator('#dialog [data-market-jump="debut"]').click();await modalClosed();
-  assert.equal(await p.locator('#supplyVolume').inputValue(),'w2J');assert(!(await save()).packs['acgnDebut:3:w2J']);
+  assert.equal(await p.locator('#supplyVolume').inputValue(),'w3C');assert(!(await save()).packs['acgnDebut:3:w3C']);
   const hasLocks=await p.evaluate(()=>!!navigator.locks);
   if(hasLocks){
     await p.evaluate(()=>{navigator.locks.request('acgn-first-test-v1-exchange',()=>new Promise(resolve=>{window.releaseTestClaim=resolve;}));});
@@ -115,14 +115,14 @@ try{
   }
   await bundle.click();
   if(hasLocks){
-    await p.locator('#supplyVolume').selectOption('w2B');
+    await p.locator('#supplyVolume').selectOption('w3B');
     await p.evaluate(()=>window.releaseTestClaim());
   }
-  await waitSave(()=>!!JSON.parse(localStorage.getItem('acgn-first-test-v1')).packs['acgnDebut:3:w2J']);
+  await waitSave(()=>!!JSON.parse(localStorage.getItem('acgn-first-test-v1')).packs['acgnDebut:3:w3C']);
   assert(await bundle.isDisabled());assert(await p.locator('#supplyVolume').isEnabled());
-  await p.locator('#supplyVolume').selectOption('w2B');
-  assert.equal(await bundle.getAttribute('data-supply'),'acgnDebut:3:w2B');
-  assert.match(await bundle.innerText(),/J 组/);
+  await p.locator('#supplyVolume').selectOption('w3B');
+  assert.equal(await bundle.getAttribute('data-supply'),'acgnDebut:3:w3B');
+  assert.match(await bundle.innerText(),/C 组/);
   await p.locator('[data-supply-pool]').click();assert.match(await p.locator('[data-pool-count]').innerText(),/200 张/);
   assert.match(await p.locator('.pc-pack-preview').innerText(),/B 组/);await close();
   await p.locator('[data-completion]').click();await waitSave(()=>JSON.parse(localStorage.getItem('acgn-first-test-v1')).packs['acgnComplete:3']===1);
@@ -131,12 +131,12 @@ try{
   await p.waitForFunction(()=>document.querySelector('#archiveText')?.value.startsWith('ACGN1.'));
   const roundtrip=await p.locator('#archiveText').inputValue();await close();await importSave(roundtrip);
   await p.locator('#marketButton').click();assert(await bundle.isDisabled());
-  assert.equal(await p.locator('#supplyVolume').inputValue(),'w2J');assert(await p.locator('[data-completion]').isDisabled());
+  assert.equal(await p.locator('#supplyVolume').inputValue(),'w3C');assert(await p.locator('[data-completion]').isDisabled());
   const nextHour=hourResetsAt(monday);
   await p.clock.setFixedTime(new Date(nextHour-1));assert(await bundle.isDisabled());
   await p.clock.setFixedTime(new Date(nextHour));
-  await p.locator('#supplyOffer [data-supply]:enabled').waitFor();await p.locator('#supplyVolume').selectOption('w2B');
-  await bundle.click();await waitSave(()=>JSON.parse(localStorage.getItem('acgn-first-test-v1')).packs['acgnDebut:3:w2B']===1);
+  await p.locator('#supplyOffer [data-supply]:enabled').waitFor();await p.locator('#supplyVolume').selectOption('w3B');
+  await bundle.click();await waitSave(()=>JSON.parse(localStorage.getItem('acgn-first-test-v1')).packs['acgnDebut:3:w3B']===1);
   assert(await p.locator('[data-completion]').isDisabled());
   const midnight=exchangeResetsAt(monday);
   await p.clock.setFixedTime(new Date(midnight));await p.locator('#themeOffer [data-supply]:enabled').waitFor();
@@ -146,19 +146,19 @@ try{
   await theme.click();
   await waitSave(()=>JSON.parse(localStorage.getItem('acgn-first-test-v1')).packs['acgnTheme:3:mind1']===1);
   assert(await theme.isDisabled());assert(await bundle.isEnabled());
-  s=await save();assert.equal(s.packs['acgnDebut:3:w2J'],1);
+  s=await save();assert.equal(s.packs['acgnDebut:3:w3C'],1);
   assert.deepEqual(s.favorites,expected.favorites);assert.equal(s.shards,60);
   if(!process.argv.includes('--smoke')){
     const last=monday+2*msDay;await p.clock.setFixedTime(new Date(last));
-    await p.locator('#supplyVolume').waitFor();await p.locator('#supplyVolume').selectOption('w2A');
+    await p.locator('#supplyVolume').waitFor();await p.locator('#supplyVolume').selectOption('w3A');
     const beforeRace=await save(),other=await ctx.newPage();
     await other.clock.setFixedTime(new Date(last));await other.goto(url,{waitUntil:'domcontentloaded'});await other.locator('#marketButton').click();
-    await other.locator('#supplyVolume').selectOption('w2E');
+    await other.locator('#supplyVolume').selectOption('w3C');
     await Promise.all([bundle.click(),other.locator('#supplyOffer [data-supply]').click()]);
     await waitSave(hour=>JSON.parse(localStorage.getItem('acgn-first-test-v1')).market.debutReceipt?.hour===hour,supplyHour(last));
     const final=await save(),sum=x=>Object.values(x.packs).reduce((a,b)=>a+b,0);
     assert.equal(sum(final),sum(beforeRace)+1);
-    assert(['acgnDebut:3:w2A','acgnDebut:3:w2E'].includes(final.market.debutReceipt.key));
+    assert(['acgnDebut:3:w3A','acgnDebut:3:w3C'].includes(final.market.debutReceipt.key));
     await other.close();
   }
   assert.deepEqual(errors,[]);

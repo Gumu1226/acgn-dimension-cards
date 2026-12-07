@@ -1,6 +1,7 @@
 // 冻结卡位与已登记的图稿。六维取自同卡号的 pilot-scores；收藏档位取全池主表。
 import { rosterWorks, rosterCards } from './pilot-roster.js';
 import { waveTwoWorks, waveTwoCards } from './pilot-wave2.js';
+import { waveThreeWorks, waveThreeCards } from './pilot-wave3.js';
 export const pilotWorks = [
   {
     "id": "1557",
@@ -75,7 +76,8 @@ export const pilotWorks = [
     "source": "https://bgm.tv/subject/262170"
   },
   ...rosterWorks,
-  ...waveTwoWorks
+  ...waveTwoWorks,
+  ...waveThreeWorks
 ];
 
 export const pilotCards = [
@@ -676,5 +678,6 @@ export const pilotCards = [
     "printOrigin": "首测新制"
   },
   ...rosterCards,
-  ...waveTwoCards
+  ...waveTwoCards,
+  ...waveThreeCards
 ];

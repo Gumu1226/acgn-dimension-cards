@@ -1,4 +1,5 @@
 import { debutGroups, firstWaveIds, themeEditions } from '../data/pilot-pack-editions.js';
+import { waveThreeDebutGroups } from '../data/pilot-wave3-editions.js';
 
 const media = [
   ['Anime','动画','正片开播','特别放送'], ['Manga','漫画','连载开幕','卷头彩'],
@@ -17,11 +18,17 @@ const weekMs = 7 * 86400000;
 const launchWeek = Date.UTC(2026,11,6,16); // Monday 00:00 in Beijing.
 export const packWeek = (now=Date.now()) => Math.floor((now-launchWeek)/weekMs);
 
-export const debutVolumes = debutGroups.map((ids,i)=>{
-  const letter=String.fromCharCode(65+i);
-  return {edition:'w2'+letter, volume:letter+' 组', members:new Set(ids)};
-});
-const releasePool = new Set([...firstWaveIds,...debutGroups.flat()]);
+function createDebutVolumes(groups, prefix, restMembers) {
+  return groups.map((ids, i) => {
+    const letter=String.fromCharCode(65+i);
+    return {edition:prefix+letter, volume:letter+' 组', members:new Set(ids), restMembers};
+  });
+}
+const waveTwoPool = new Set([...firstWaveIds,...debutGroups.flat()]);
+const waveThreePool = new Set([...waveTwoPool,...waveThreeDebutGroups.flat()]);
+const waveTwoVolumes = createDebutVolumes(debutGroups, 'w2', waveTwoPool);
+export const debutVolumes = createDebutVolumes(waveThreeDebutGroups, 'w3', waveThreePool);
+export const issuedDebutVolumes = [...waveTwoVolumes,...debutVolumes];
 const themes = themeEditions.map(({ids,...theme})=>({...theme,members:new Set(ids)}));
 export const currentTheme = (now=Date.now()) => themes[Math.max(0,packWeek(now))%themes.length];
 
@@ -56,7 +63,7 @@ export function pilotPackKinds() {
 
 export function issuedPilotKinds(kinds) {
   return [
-    ...debutVolumes.map(v=>({...kinds.acgnDebut,...v,restMembers:releasePool})),
+    ...issuedDebutVolumes.map(v=>({...kinds.acgnDebut,...v})),
     ...themes.map(t=>({...kinds.acgnTheme,...t})),
   ];
 }
