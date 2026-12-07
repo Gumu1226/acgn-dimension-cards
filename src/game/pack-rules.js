@@ -1,5 +1,5 @@
 import { cards, works } from '../data/edition.js';
-import { pilotPackKinds } from './pilot-packs.js';
+import { pilotPackKinds, retiredPilotPacks } from './pilot-packs.js';
 
 export function weighted(items, rng){
   let value = rng() * items.reduce((sum, item) => sum + item[0], 0);
@@ -24,11 +24,14 @@ export function createPackRules(rarities, chooseWeighted = weighted, pilot = nul
   }
   if (pilot) Object.assign(PACK_KINDS, pilotPackKinds());
 
+  const knownKinds = new Map(Object.entries(PACK_KINDS));
+  if (pilot) for (const kind of retiredPilotPacks) knownKinds.set(kind.id, kind);
   const defaultKind = pilot?.only ? PACK_KINDS.acgn : PACK_KINDS.base;
-  const packKind = key => PACK_KINDS[String(key).split(':')[0]] ?? defaultKind;
+  const packKind = key => knownKinds.get(String(key).split(':')[0]) ?? defaultKind;
+  const hasPackKind = id => knownKinds.has(id);
   const packCards = key => Number(String(key).split(':')[1]) || 1;
   const pools = new Map();
-  for (const kind of Object.values(PACK_KINDS)) {
+  for (const kind of knownKinds.values()) {
     const roster = kind.pilot ? pilot.cards : cards;
     const eligible = roster.filter(card => (!kind.work || card.works.includes(kind.work)) &&
       (!kind.formsOnly || card.formId !== 'base') &&
@@ -58,5 +61,5 @@ export function createPackRules(rarities, chooseWeighted = weighted, pilot = nul
     const pool = pools.get(packKind(key))[tier];
     return pool[Math.floor(rng() * pool.length)];
   }
-  return { BASE_CARD_WEIGHTS, PACK_KINDS, packKind, packCards, packTiers, rollCardTier, eligibleWeights, drawCharacter };
+  return { BASE_CARD_WEIGHTS, PACK_KINDS, hasPackKind, packKind, packCards, packTiers, rollCardTier, eligibleWeights, drawCharacter };
 }

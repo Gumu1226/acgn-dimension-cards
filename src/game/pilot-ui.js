@@ -185,7 +185,7 @@ export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights,
       const chances=weights.map((n,i)=>n?`<span>${colors[i]}&nbsp;${(n/total*100).toFixed(1)}%</span>`:'').filter(Boolean).join(' · ');
       return `<button class="pc-offer" type="button" data-shelf="${kind.shelf}" data-pilot-pack="${id}:${kind.size}" ${total?'':'disabled'}><strong>${kind.name}</strong><span>${kind.size} 张</span><small>${total?chances:'待制卡 · 暂无可抽卡'}</small></button>`;
     }).join('');
-    openDialog('首测选包',`<nav class="pc-scope" aria-label="七个常用选包入口">${nav}</nav><p class="pc-note">领取一包并选中。下列为无加成基础几率，主页概率窗显示本次实际几率。</p><div class="pc-offers">${options}</div>`);
+    openDialog('首测选包',`<nav class="pc-scope" aria-label="卡包分类">${nav}</nav><p class="pc-note">领取一包并选中。下列为无加成基础几率，主页概率窗显示本次实际几率。</p><div class="pc-offers">${options}</div>`);
   }
   function drawGalleryPage() {
     const term=query.trim().toLowerCase();

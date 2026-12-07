@@ -148,26 +148,43 @@ test('both Symphonia reprints keep their card paths and load the new illustrated
   assert.equal(pilotPrint('bgm-13299'),'./assets/card-prints/bgm-13299/front.png');
 });
 
-test('all pack choices draw eligible prints after expanding the seven scopes', () => {
+test('five scopes offer fourteen packs and all choices draw eligible prints', () => {
   const recipes=pilotPackKinds();
-  assert.equal(pilotScopes.length,7);
-  assert.equal(Object.keys(recipes).length,16);
+  assert.deepEqual(pilotScopes.map(s=>s.name),['综合','动画','游戏','漫画','轻小说']);
+  assert.equal(Object.keys(recipes).length,14);
+  assert.deepEqual(pilotScopes.flatMap(s=>s.variants).sort(),Object.keys(recipes).sort());
   assert.deepEqual(rules.eligibleWeights('acgn:1'),[4250,4550,3200,950,150]);
-  assert.deepEqual(rules.eligibleWeights('acgnTales:3'),[10,7,4,2,1]);
   assert.deepEqual(rules.packTiers('acgnSSR:1'),['SSR']);
   assert.deepEqual(rules.packTiers('acgnPremium:1'),['SSR','UR']);
   assert.deepEqual(rules.packTiers('acgnNovelRare:3'),['R','SR','SSR','UR']);
-  assert.deepEqual(rules.packTiers('acgnClass:3'),['N','R','SR','SSR']);
   assert.equal(recipes.acgnTen.size,10);
   for (const [id,recipe] of Object.entries(recipes)) {
     const weights=rules.eligibleWeights(id);
     for(let i=0;i<100;i++) {
       const c=rules.drawCharacter(id,weights,()=>(i+.5)/100);
       assert(weights[rarities.indexOf(c.rarity)]>0);
-      if(recipe.work)assert(c.works.includes(recipe.work));
       if(recipe.medium)assert(c.works.some(w=>pilotWorks.find(s=>s.id===w).medium===recipe.medium));
     }
   }
+});
+
+test('previously issued work packs still use their own pool without being offered again', () => {
+  for(const [id,work] of [['acgnTales','1557'],['acgnClass','48620']]) {
+    assert.equal(rules.hasPackKind(id),true);
+    assert.equal(Object.hasOwn(rules.PACK_KINDS,id),false);
+    for(const size of [3,5]) {
+      const key=id+':'+size;
+      assert.equal(rules.packKind(key).work,work);
+      assert.equal(rules.packCards(key),size);
+      const weights=rules.eligibleWeights(key);
+      for(const random of [0,.25,.5,.9,.9999]) {
+        assert.ok(rules.drawCharacter(key,weights,()=>random).works.includes(work));
+      }
+    }
+  }
+  assert.deepEqual(rules.eligibleWeights('acgnTales:3'),[10,7,4,2,1]);
+  assert.deepEqual(rules.packTiers('acgnClass:5'),['N','R','SR','SSR']);
+  assert.equal(rules.hasPackKind('unknown'),false);
 });
 
 test('same-name cards stay distinct, one card lights up each associated work once', () => {

@@ -23,11 +23,24 @@ test('six shelf and four paid offers use distinct kinds, preferring other kinds 
   const free=market.rollShelf(old,()=>0);
   assert.equal(free.length,6);
   assert.equal(new Set(free.map(key=>kindOf(key).id)).size,6);
-  assert.ok(free.slice(0,4).every(key=>!old.some(was=>kindOf(was)===kindOf(key))));
+  assert.deepEqual(free.slice(0,4).map(key=>kindOf(key).id),['acgnManga','acgnNovel','acgnAnime','acgnGame']);
   const first=market.rollExchange([],()=>0), next=market.rollExchange(first,()=>0);
   assert.equal(new Set(first).size,4);
   assert.ok(!first.includes(next[0]));
   assert.ok(first.every(key=>market.price(key)===30));
+});
+
+test('restoring an old shelf replaces only the two retired offers in their original slots',()=>{
+  const old=['acgnTales:5','acgnGame:3','acgnClass:3','acgnAnime:3','acgnStar:1','acgnSSR:1'];
+  const restored=market.restoreShelf(old);
+  assert.deepEqual(restored,['acgnManga:5','acgnGame:3','acgnNovel:3','acgnAnime:3','acgnStar:1','acgnSSR:1']);
+  assert.deepEqual(market.restoreShelf(old),restored);
+  assert.deepEqual(market.restoreShelf(restored),restored);
+  const allNormal=['acgnTales:3','acgnManga:5','acgnAnime:3','acgnClass:5','acgnGame:3','acgnNovel:5'];
+  const filled=market.restoreShelf(allNormal);
+  assert.equal(new Set(filled.map(key=>kindOf(key).id)).size,6);
+  assert.equal(tierOf(filled[0]),'blue');
+  assert.equal(tierOf(filled[3]),'blue');
 });
 
 test('only available packs with the configured size and price can be redeemed or restored',()=>{

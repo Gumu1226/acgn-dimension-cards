@@ -34,6 +34,18 @@ export function createPilotMarket(kinds, hasCards) {
   return {
     shelfSize,
     price: key => prices.get(key),
+    restoreShelf(offers) {
+      const ids = offers.map(key => key.split(':')[0]);
+      // Fill retired slots in place so a restored shelf keeps its claims and never rerolls.
+      const replacements = marketTierWeights.flatMap(([,tier]) =>
+        free.filter(kind => kind.shelf === tier && !ids.includes(kind.id)));
+      return offers.map((key, index) => {
+        if (Object.hasOwn(kinds, ids[index])) return key;
+        const kind = replacements.shift();
+        const size = kind.shelf === 'normal' ? key.split(':')[1] : kind.size;
+        return kind.id + ':' + size;
+      });
+    },
     rollShelf: (previous = [], random = Math.random) => drawStock(free,shelfSize,previous,random),
     rollExchange: (previous = [], random = Math.random) => drawStock(paid,exchangeSize,previous,random),
     readExchange(value) {

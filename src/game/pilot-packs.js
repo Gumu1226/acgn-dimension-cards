@@ -4,11 +4,15 @@ export const pilotScopes = [
   ...[['Anime','动画'], ['Game','游戏'], ['Manga','漫画'], ['Novel','轻小说']].map(([key, name]) => ({
     id: 'acgn' + key, name, medium: name, variants: ['acgn' + key, 'acgn' + key + 'Rare'],
   })),
-  { id: 'acgnTales', name: '仙乐传说', work: '1557', variants: ['acgnTales'] },
-  { id: 'acgnClass', name: '暗杀教室', work: '48620', variants: ['acgnClass'] },
 ];
 
 const perCard = [10, 7, 4, 2, 1];
+// Issued packs keep their original pools when opened from a player's save.
+export const retiredPilotPacks = [
+  ['acgnTales', '仙乐传说包', '1557'],
+  ['acgnClass', '暗杀教室包', '48620'],
+].map(([id, name, work]) => ({ id, name, work, weights: perCard, size: 3, shelf: 'normal', pilot: true }));
+
 const full = [
   ['acgn','综合普通包',0,1,'base'],
   ['acgnRare','综合稀有包',1,3,'blue'],
@@ -23,12 +27,12 @@ export function pilotPackKinds() {
   function add(id, name, firstTier, size, shelf, scope) {
     const weights = perCard.map((value, tier) =>
       tier >= firstTier && (id !== 'acgnSSR' || tier === 3) ? value : 0);
-    kinds[id] = { id, name, weights, size, shelf, pilot: true, medium: scope.medium, work: scope.work };
+    kinds[id] = { id, name, weights, size, shelf, pilot: true, medium: scope.medium };
   }
   for (const [id, name, first, size, shelf] of full) add(id, name, first, size, shelf, pilotScopes[0]);
   for (const scope of pilotScopes.slice(1)) {
     add(scope.id, scope.name + '包', 0, 3, 'normal', scope);
-    if (scope.medium) add(scope.variants[1], '稀有' + scope.name + '包', 1, 3, 'blue', scope);
+    add(scope.variants[1], '稀有' + scope.name + '包', 1, 3, 'blue', scope);
   }
   return kinds;
 }

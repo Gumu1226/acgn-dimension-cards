@@ -3448,7 +3448,7 @@ function rollBirthGroup(rng=Math.random){
   return weighted(BIRTH_GROUP_WEIGHTS,rng);
 }
 
-const {PACK_KINDS,packKind,packCards,packTiers,eligibleWeights,drawCharacter}=createPackRules(RARITIES, weighted, pilotMode ? {cards:pilotCards, works:pilotWorks, only:pilotOnly} : null);
+const {PACK_KINDS,hasPackKind,packKind,packCards,packTiers,eligibleWeights,drawCharacter}=createPackRules(RARITIES, weighted, pilotMode ? {cards:pilotCards, works:pilotWorks, only:pilotOnly} : null);
 const ORDINARY_POPULATION=TOTAL-HISTORICAL_FAME_ORDER.length;
 const HISTORICAL_LIFETIMES=HISTORICAL_ROWS.flatMap(row=>row[7]===null?[]:[Math.max(1,row[7]-row[4])]);
 
@@ -3503,7 +3503,7 @@ const validKey = key => cardsById.has(key);
 function validPackKey(key){
   if(typeof key!=='string')return false;
   const [kind,cards,extra]=key.split(':');
-  if(!owns(PACK_KINDS,kind))return false;
+  if(!hasPackKind(kind))return false;
   if(pilotOnly && !eligibleWeights(kind).some(Boolean))return false;
   return extra === undefined && ['1','3','5','10'].includes(cards);
 }
@@ -3533,13 +3533,13 @@ function normalizeSave(raw){
   const rm=raw.market,str=v=>typeof v==='string'?v.slice(0,24):'';
   const validShelf=Array.isArray(rm?.offers)&&rm.offers.length===shelfSize&&rm.offers.every(validPackKey);
   const market=rm&&typeof rm==='object'?{
-    slot:validShelf?str(rm.slot):'', offers:validShelf?rm.offers.slice():[],
+    slot:validShelf?str(rm.slot):'', offers:validShelf?(pilotMarket?.restoreShelf(rm.offers)??rm.offers.slice()):[],
     claimed:validShelf&&Array.isArray(rm.claimed)?[...new Set(rm.claimed.filter(i=>Number.isInteger(i)&&i>=0&&i<shelfSize))]:[],
     goldClaimLevel:readGoldClaimLevel(rm),baseAt:Number.isFinite(rm.baseAt)?rm.baseAt:0,
     ...(pilotMarket?{exchange:pilotMarket.readExchange(rm.exchange)}:{})
   }:null;
   const rt=raw.trophy,cnt=v=>Number.isSafeInteger(v)&&v>=0?v:0,cmap=(o,max)=>Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).filter(([k,v])=>k.length<12&&Number.isSafeInteger(v)&&v>=0&&v<max).slice(0,80));
-  const trophy=rt&&typeof rt==='object'?{seen:cmap(rt.seen,20),n:rt.n&&typeof rt.n==='object'?cmap(rt.n,1e9):null,legacy:rt.n?undefined:{market:cnt(rt.market),gifts:cnt(rt.gifts),ads:cnt(rt.ads),streak:cnt(rt.streak)},kinds:Array.isArray(rt.kinds)?rt.kinds.filter(k=>typeof k==='string'&&!!PACK_KINDS[k]).slice(0,200):[],day:typeof rt.day==='string'?rt.day.slice(0,12):''}:null;
+  const trophy=rt&&typeof rt==='object'?{seen:cmap(rt.seen,20),n:rt.n&&typeof rt.n==='object'?cmap(rt.n,1e9):null,legacy:rt.n?undefined:{market:cnt(rt.market),gifts:cnt(rt.gifts),ads:cnt(rt.ads),streak:cnt(rt.streak)},kinds:Array.isArray(rt.kinds)?rt.kinds.filter(hasPackKind).slice(0,200):[],day:typeof rt.day==='string'?rt.day.slice(0,12):''}:null;
   const level=raw.level&&Number.isSafeInteger(raw.level.lv)&&raw.level.lv>=1&&Number.isInteger(raw.level.charge)&&raw.level.charge>=0&&raw.level.charge<10?{lv:raw.level.lv,charge:raw.level.charge,tints:Array.isArray(raw.level.tints)?raw.level.tints.slice(0,raw.level.charge).map(t=>Math.max(0,Math.min(4,t|0))):[]}:{lv:1,charge:0,tints:[]};
   const freeUsed=Array.isArray(raw.freeUsed)?raw.freeUsed.filter(k=>typeof k==='string'&&k.length<20).slice(0,20):[];
   const giftDay=raw.giftDay&&typeof raw.giftDay.day==='string'&&Number.isInteger(raw.giftDay.count)?{day:raw.giftDay.day.slice(0,12),count:Math.max(0,raw.giftDay.count)}:null;
@@ -5647,7 +5647,7 @@ if(pilotMode){
     openDialog, closeDialog:()=>dialog.close(), packKind, eligibleWeights,
     binderCard:()=>screen==='result'&&resultSource==='binder'?viewed?.card:null,
     selectPack(key){
-      if(opening || grip || swapping || chestBusy || !validPackKey(key) || !eligibleWeights(key).some(Boolean))return false;
+      if(opening || grip || swapping || chestBusy || !validPackKey(key) || !owns(PACK_KINDS,packKind(key).id) || !eligibleWeights(key).some(Boolean))return false;
       if(pending && save.currentPack!==key)parkPending();
       save.packs[key]=(save.packs[key]??0)+1;
       save.currentPack=key;storeSave();syncCurrentPack(true);renderPile();counters();sfx('claim');return true;
