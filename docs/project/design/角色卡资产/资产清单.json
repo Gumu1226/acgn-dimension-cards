@@ -68501,26 +68501,26 @@
       ],
       "图版": "通常形象",
       "制作来源": "第二批2000人制卡",
-      "图稿发表": "原图首发日未载",
-      "发表依据": "https://zh.moegirl.org.cn/%E5%B8%82%E5%8E%9F%E4%BB%81%E5%A5%88",
-      "图源": "https://zh.moegirl.org.cn/%E5%B8%82%E5%8E%9F%E4%BB%81%E5%A5%88",
-      "原图链接": "https://storage.moegirl.org.cn/moegirl/commons/b/bd/THE_IDOLM%40STER_CINDERELLA_GIRLS_U149_5%E5%B7%BB_%E3%82%AA%E3%83%AA%E3%82%B8%E3%83%8A%E3%83%ABCD.jpg",
-      "署名": "作品绘制 · 廾之／单图未署名",
-      "未裁原图SHA256": "991fe718219506f5083438aa3e9f55df0f3dbc1ff8c0b4236c04667a2380e2b7",
+      "图稿发表": "2020 年 7–9 月（归档时段）",
+      "发表依据": "https://imcgcollector.blog.fc2.com/",
+      "图源": "https://imas.gamedbs.jp/cg/idol/detail/181?h=d304d26764eb5914d1606e6472105e87",
+      "原图链接": "https://imas.gamedbs.jp/cg/image_sp/card/l_noframe/d304d26764eb5914d1606e6472105e87.jpg",
+      "署名": "Bandai Namco Entertainment · 单图画师未标明",
+      "未裁原图SHA256": "35acd7e8375623cf32505e6694a126ddf8ceefea5847684444d46c45ea6c8ffe",
       "图窗裁切": [
-        66,
-        475,
-        461,
-        549
+        0,
+        0,
+        640,
+        745
       ],
-      "素材类型": "原作漫画人物图",
+      "素材类型": "官方游戏卡牌插画（无框原图）",
       "front": {
         "文件": "assets/card-prints/bgm-34662/front.png",
-        "sha256": "63ad3f901275e4f71c15c43ee52692e922c8acd31fb935e8f0e410ab1c554740"
+        "sha256": "922e96d93e8befe2c3b8902a4aa8fc398ab212ea7c1e3e91a4e05d0eb10ec234"
       },
       "back": {
         "文件": "assets/card-prints/bgm-34662/back.png",
-        "sha256": "65a6d9d796e1e91137daf13eb2974c4e1abc1eb43fb31a0d969bc0ee2e3dd685"
+        "sha256": "e5544d3ed0ab09b30370d74c3071dd17516c7607455c1c015e3dd173803589b4"
       }
     },
     {
