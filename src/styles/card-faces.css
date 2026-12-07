@@ -1,5 +1,13 @@
 /* Card template v1.4. The lower three fronts follow 双面卡模板.html.
    The two scene fronts and the dossier follow the archived 千寻与镜音铃 pair. */
+:root {
+  --print-silver: linear-gradient(130deg,#92aeb8,#e6f0ef 26%,#648c9c 47%,#d2e3e6 74%,#7397a4);
+  --print-amethyst: linear-gradient(135deg,#4d3b5e,#c6b9cf 25%,#68467b 42%,#e1d1e8 61%,#715080);
+  --print-gold: linear-gradient(128deg,#835a25 0%,#f9dea1 20%,#af833f 33%,#f7e6aa 53%,#a67537 76%,#f5dda3);
+  --print-iridescent: linear-gradient(125deg,#777498,#e1d6ed 11%,#eedcaa 22%,#a2dfd9 39%,#b5a3d4 56%,#f8e2b0 75%,#88d7cd 88%,#87799d);
+  --print-wings: polygon(0 4%,45% 34%,55% 34%,100% 4%,77% 73%,50% 100%,22% 73%);
+  --print-star: polygon(50% 0,59% 30%,81% 12%,72% 38%,100% 49%,71% 57%,83% 87%,57% 70%,50% 100%,40% 70%,16% 87%,28% 59%,0 50%,30% 39%,17% 14%,42% 29%);
+}
 .card.pilot-card, .pilot-card {
   --sans: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
   --serif: "Songti SC", "Noto Serif CJK SC", "STSong", SimSun, serif;
@@ -17,8 +25,8 @@
 .pilot-card .face-frame { position: relative; display: block; width: 100%; height: 100%; border-radius: 2.5cqw; overflow: hidden; isolation: isolate; }
 .pilot-card[data-tier="SSR"] { --foil: #d9b67a; --fillet: #bc9b60; --mat: #302c26; --panel: #332e24; --front-ink: #fff3d7; --back-tone: #76552f; --wash: #eee5d1; --rule: #c5b591; }
 .pilot-card[data-tier="UR"] { --foil: #cddbd2; --fillet: #b4bcb0; --mat: #2b333a; --panel: #233239; --front-ink: #fcf1d8; --back-tone: #45635f; --wash: #e1e9de; --rule: #aebfb0; }
-.pilot-card[data-tier="SSR"] .face { padding: 1.7cqw; background: linear-gradient(128deg,#835a25 0%,#f9dea1 20%,#af833f 33%,#f7e6aa 53%,#a67537 76%,#f5dda3); }
-.pilot-card[data-tier="UR"] .face { padding: 1.85cqw; background: linear-gradient(125deg,#777498,#e1d6ed 11%,#eedcaa 22%,#a2dfd9 39%,#b5a3d4 56%,#f8e2b0 75%,#88d7cd 88%,#87799d); }
+.pilot-card[data-tier="SSR"] .face { padding: 1.7cqw; background: var(--print-gold); }
+.pilot-card[data-tier="UR"] .face { padding: 1.85cqw; background: var(--print-iridescent); }
 .pilot-card .front .scene-frame { display: grid; grid-template-rows: minmax(0,1fr) auto; padding: 1.8cqw 1.8cqw 0; background: var(--mat); border: 1px solid var(--fillet); }
 .pilot-card .scene-window { display: block; min-height: 0; min-width: 0; position: relative; overflow: hidden; outline: 1px solid var(--fillet); }
 .pilot-card .window-art { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
@@ -33,8 +41,8 @@
 .pilot-card .grade { margin-left: auto; border-radius: 1.2cqw; min-height: 6.6cqw; padding: 1.25cqw 2.05cqw; color: #ffe0a0; background: #3c301f; border: 1px solid #d7ba7d; }
 .pilot-card[data-tier="UR"] .grade { border-color: #b7d4cf; color: #f4e9fa; background: #32434c; }
 .pilot-card .grade i, .pilot-card .back-grade i { display: inline-block; background: currentColor; flex: none; }
-.pilot-card[data-tier="SSR"] :is(.grade,.back-grade) i { width: 4cqw; height: 3.1cqw; clip-path: polygon(0 4%,45% 34%,55% 34%,100% 4%,77% 73%,50% 100%,22% 73%); }
-.pilot-card[data-tier="UR"] :is(.grade,.back-grade) i { width: 3.6cqw; height: 3.6cqw; clip-path: polygon(50% 0,59% 30%,81% 12%,72% 38%,100% 49%,71% 57%,83% 87%,57% 70%,50% 100%,40% 70%,16% 87%,28% 59%,0 50%,30% 39%,17% 14%,42% 29%); }
+.pilot-card[data-tier="SSR"] :is(.grade,.back-grade) i { width: 4cqw; height: 3.1cqw; clip-path: var(--print-wings); }
+.pilot-card[data-tier="UR"] :is(.grade,.back-grade) i { width: 3.6cqw; height: 3.6cqw; clip-path: var(--print-star); }
 .pilot-card .dossier { display: flex; flex-direction: column; border: 1px solid var(--rule); padding: 4.6cqw 4.3cqw 3.1cqw; color: #233b33; background: linear-gradient(145deg,var(--wash),#faf8ee 34%,#f8f5e9 80%,var(--wash)); }
 .pilot-card .back-header, .pilot-card .chart-heading { display: flex; align-items: center; justify-content: space-between; }
 .pilot-card .person-id { font: 600 3.05cqw/1.4 var(--sans); letter-spacing: .04em; color: var(--back-tone); }
@@ -78,7 +86,7 @@
 .pilot-card:is([data-tier="N"],[data-tier="P"]) .front-caption:before { left:7cqw;right:7cqw;top:0;border-color:#b9bdb1 }
 .pilot-card:is([data-tier="N"],[data-tier="P"]) .card-form, .pilot-card:is([data-tier="N"],[data-tier="P"]) .work-label { color:#4c584f }
 .pilot-card[data-tier="R"] { --metal:#739aab;--key:#23475a }
-.pilot-card[data-tier="R"] .face { padding:1.6cqw;background:linear-gradient(130deg,#92aeb8,#e6f0ef 26%,#648c9c 47%,#d2e3e6 74%,#7397a4) }
+.pilot-card[data-tier="R"] .face { padding:1.6cqw;background:var(--print-silver) }
 .pilot-card[data-tier="R"] .front .face-frame { background:linear-gradient(135deg,#e5ede9,#b2d2d7 54%,#e6ede4) }
 .pilot-card[data-tier="R"] .art-field { inset:7.8% 5% 23%;background:radial-gradient(ellipse at 47% 29%,#fdfbe9 4%,#dcebea 62%,#abd1da);border:1px solid #6291a0;outline:1px solid #668e9e;outline-offset:2px;border-radius:15% 15% 3px 3px }
 .pilot-card[data-tier="R"] .art-field:before { background:repeating-radial-gradient(ellipse at 65% 20%,transparent 0 14%,#658f9c32 14.1% 14.4%,transparent 14.6% 19%) }
@@ -87,7 +95,7 @@
 .pilot-card[data-tier="R"] .front-caption { color:#1c3941;background:#e1eeeb;border-top:3px double #73969d;bottom:0;padding-bottom:3.9cqw }
 .pilot-card[data-tier="R"] .card-form, .pilot-card[data-tier="R"] .work-label { color:#36565e }
 .pilot-card[data-tier="SR"] { --metal:#987aa6;--key:#4f3c60 }
-.pilot-card[data-tier="SR"] .face { padding:1.7cqw;background:linear-gradient(135deg,#4d3b5e,#c6b9cf 25%,#68467b 42%,#e1d1e8 61%,#715080) }
+.pilot-card[data-tier="SR"] .face { padding:1.7cqw;background:var(--print-amethyst) }
 .pilot-card[data-tier="SR"] .front .face-frame { background:linear-gradient(150deg,#322e4b,#856e94 60%,#34344e) }
 .pilot-card[data-tier="SR"] .art-field { inset:0 0 16%;background:transparent }
 .pilot-card[data-tier="SR"] .art-field:before { inset:8% -3% 0 0;transform:none;clip-path:polygon(0 18%,25% 0,100% 0,100% 81%,75% 100%,0 100%);background:repeating-linear-gradient(133deg,transparent 0 8%,#a7a3cf55 8.15% 8.4%,transparent 8.6% 12%),linear-gradient(135deg,#c6bbdc,#fbf6e8 49%,#a9c8d4) }
@@ -97,8 +105,8 @@
 .pilot-card[data-tier="SR"] .front-caption { padding-top:3.5cqw;background:linear-gradient(115deg,#353148,#504465 70%,#3a334d);border-top:2px solid #c8c1df;clip-path:polygon(0 0,66% 0,72% 1.7cqw,100% 1.7cqw,100% 100%,0 100%) }
 .pilot-card[data-tier="SSR"] { --metal:#ae8143;--key:#76522c }
 .pilot-card[data-tier="UR"] { --metal:#aab6ad;--key:#445866 }
-.pilot-card[data-tier="SSR"] .face { padding:1.7cqw;background:linear-gradient(128deg,#835a25 0%,#f9dea1 20%,#af833f 33%,#f7e6aa 53%,#a67537 76%,#f5dda3) }
-.pilot-card[data-tier="UR"] .face { padding:1.85cqw;border-radius:4.2cqw;background:linear-gradient(125deg,#777498,#e1d6ed 11%,#eedcaa 22%,#a2dfd9 39%,#b5a3d4 56%,#f8e2b0 75%,#88d7cd 88%,#87799d) }
+.pilot-card[data-tier="SSR"] .face { padding:1.7cqw;background:var(--print-gold) }
+.pilot-card[data-tier="UR"] .face { padding:1.85cqw;border-radius:4.2cqw;background:var(--print-iridescent) }
 .pilot-card:is([data-tier=N],[data-tier=R],[data-tier=SR]) .art-field { overflow:hidden }
 .pilot-card:is([data-tier=N],[data-tier=R],[data-tier=SR]) .window-art { position:absolute; display:block; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; pointer-events:none }
 .pilot-card:is([data-tier=N],[data-tier=R],[data-tier=SR]) .scene-window { overflow:hidden }

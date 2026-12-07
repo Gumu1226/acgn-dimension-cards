@@ -4907,10 +4907,11 @@ function renderBinder(){
     const active = favored.has(entry.id), label = active ? '取消收藏' : '收藏角色';
     const axis=binderOrder.sort, score=pilotScores[entry.id]?.[axis];
     const rating=Number.isFinite(score)?`<span class="binder-axis">${axis} ${formatAxisValue(axis,score)}</span>`:'';
+    const grade = pilotMode ? `<span class="binder-print-grade">${entry.rarity}</span>` : '';
     return `<article class="binder-card rarity-frame ${entry.rarity}">
       <button type="button" class="binder-open" data-person="${entry.id}">
         <span class="thumb nep-thumb" data-group="${entry.group}">${characterImage(entry)}</span>
-        <span class="binder-meta"><strong>${safe(entry.name)}</strong><small class="binder-facts"><span>${safe(groupNames[entry.group])} · ${entry.rarity}</span>${rating}${isGifted(entry.id)?'<span>受赠</span>':''}</small></span>
+        <span class="binder-meta"><strong>${safe(entry.name)}</strong><small class="binder-facts"><span>${safe(groupNames[entry.group])}${pilotMode?'':' · '+entry.rarity}</span>${rating}${isGifted(entry.id)?'<span>受赠</span>':''}</small>${grade}</span>
       </button>
       <button type="button" class="binder-favorite favorite" data-favorite="${entry.id}" aria-pressed="${active}" aria-label="${label}">${icon('heart')}</button>
     </article>`;
