@@ -1,6 +1,18 @@
+import printOffsets from '../data/print-offsets.js';
+
 // Hosted editions can put several WebP prints in one file. Each image keeps its own slot.
 const bundles = new Map();
 const prints = new Map();
+const transfers = new Map();
+let pageActive=true;
+if(typeof window!=='undefined'){
+  window.addEventListener('pagehide',()=>{
+    pageActive=false;
+    for(const job of transfers.values())job.controller.abort();
+    transfers.clear();
+  });
+  window.addEventListener('pageshow',()=>{pageActive=true;});
+}
 const loading = new WeakMap();
 export const isPackedPrint = path => path.startsWith('./assets/print-bundles/') ||
   /^\.\.\/release-[0-9a-f]{12}\/assets\/print-bundles\//.test(path);
@@ -17,8 +29,11 @@ function cached(map, key, limit, load) {
   return request;
 }
 
-async function readRange(file, start, end) {
+async function readRange(file, start, end, signal) {
   const controller = new AbortController();
+  const abort = () => controller.abort();
+  if (!pageActive||signal?.aborted) throw new DOMException('Aborted','AbortError');
+  signal?.addEventListener('abort',abort,{once:true});
   const timeout = setTimeout(() => controller.abort(), 10000);
   try {
     let response = await fetch(file, {headers:{Range:`bytes=${start}-${end}`}, signal:controller.signal});
@@ -32,10 +47,12 @@ async function readRange(file, start, end) {
       throw Error('卡图分段不匹配');
     }
     return {bytes, total:+range[3], whole:false};
-  } finally { clearTimeout(timeout); }
+  } finally { clearTimeout(timeout); signal?.removeEventListener('abort',abort); }
 }
 
 async function readIndex(file) {
+  const ends=printOffsets[file];
+  if (ends) return {offsets:[4*(ends.length+1),...ends],total:ends[ends.length-1],whole:null};
   // Up to 64 slots. Only retain the full buffer when the host ignores Range.
   const {bytes, total, whole} = await readRange(file, 0, 259);
   const view = new DataView(bytes);
@@ -51,30 +68,97 @@ async function readIndex(file) {
   return {offsets, total, whole:whole ? bytes : null};
 }
 
-async function readPrint(path) {
+let cachePromise, writes=0;
+function artCache(){
+  if (!globalThis.caches || !globalThis.document) return Promise.resolve(null);
+  return cachePromise??=caches.open('acgn-card-art-v1').catch(()=>null);
+}
+function cacheKey(file,slot){
+  const url=new URL(file,document.baseURI);
+  url.searchParams.set('card-slot',slot);
+  return url.href;
+}
+async function remember(cache,key,blob){
+  try {
+    await cache.put(key,new Response(blob));
+    if (writes++%12===0){
+      const keys=await cache.keys();
+      await Promise.all(keys.slice(0,Math.max(0,keys.length-120)).map(item=>cache.delete(item)));
+    }
+  } catch { /* Storage quotas and private browsing do not block opening a card. */ }
+}
+function asDataUrl(blob){
+  const reader=new FileReader();
+  const done=new Promise((resolve,reject)=>{
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=reader.onabort=()=>reject(reader.error || Error('卡图读取中断'));
+  });
+  reader.readAsDataURL(blob);
+  return done;
+}
+async function readPrint(path,signal) {
   const [file, index] = path.split('#');
+  const cache=await artCache(), key=cache&&cacheKey(file,index);
+  const saved=cache&&await cache.match(key).catch(()=>null);
+  if(!pageActive||signal?.aborted)throw new DOMException('Aborted','AbortError');
+  if(saved)return asDataUrl(await saved.blob());
   const bundle = await cached(bundles, file, 16, () => readIndex(file));
   const slot = Number(index), start = bundle.offsets[slot], end = bundle.offsets[slot+1];
   if (!index || start === undefined || end === undefined) throw Error('未知卡图位置');
   let bytes;
   if (!bundle.whole) {
-    const part = await readRange(file, start, end-1);
+    const part = await readRange(file, start, end-1,signal);
     if (part.total !== bundle.total) throw Error('卡图文件大小已变更');
     if (part.whole) bundle.whole = part.bytes;
     else bytes = part.bytes;
   }
   if (bundle.whole) bytes = new Uint8Array(bundle.whole, start, end-start);
-  const reader = new FileReader();
-  const done = new Promise((resolve, reject) => {
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = reader.onabort = () => reject(reader.error || Error('卡图读取中断'));
-  });
-  reader.readAsDataURL(new Blob([bytes], { type:'image/webp' }));
-  return done;
+  const blob=new Blob([bytes],{type:'image/webp'});
+  if(cache)void remember(cache,key,blob);
+  return asDataUrl(blob);
 }
 
-export async function resolvePrint(path) {
-  return isPackedPrint(path) ? cached(prints, path, 36, () => readPrint(path)) : path;
+export async function resolvePrint(path, signal) {
+  if(!isPackedPrint(path))return path;
+  if(signal?.aborted)throw new DOMException('Aborted','AbortError');
+  if(prints.has(path)){
+    const src=prints.get(path);
+    prints.delete(path);prints.set(path,src);
+    return src;
+  }
+  let job=transfers.get(path);
+  if(!job){
+    job={controller:new AbortController(),users:0};
+    transfers.set(path,job);
+    job.promise=readPrint(path,job.controller.signal).then(src=>{
+      prints.set(path,src);
+      if(prints.size>48)prints.delete(prints.keys().next().value);
+      return src;
+    }).finally(()=>{if(transfers.get(path)===job)transfers.delete(path);});
+  }
+  job.users++;
+  return new Promise((resolve,reject)=>{
+    let active=true;
+    const finish=(callback,value)=>{
+      if(!active)return;
+      active=false;signal?.removeEventListener('abort',abort);
+      job.users--;callback(value);
+    };
+    const abort=()=>{
+      finish(reject,new DOMException('Aborted','AbortError'));
+      if(!job.users&&transfers.get(path)===job){transfers.delete(path);job.controller.abort();}
+    };
+    signal?.addEventListener('abort',abort,{once:true});
+    job.promise.then(src=>finish(resolve,src),error=>finish(reject,error));
+  });
+}
+
+export function forgetPrint(path){
+  prints.delete(path);
+  if(!isPackedPrint(path))return;
+  const [file,slot]=path.split('#');
+  bundles.delete(file);
+  void artCache().then(cache=>cache?.delete(cacheKey(file,slot))).catch(()=>{});
 }
 
 export function printAttribute(path) {
@@ -103,17 +187,14 @@ function imageReady(image) {
   });
 }
 
-export function decodePrint(image) {
+export function decodePrint(image, signal) {
   const path = image.dataset?.packedPrint || image.dataset?.deferredPrint;
   if (!path) return imageReady(image);
   if (loading.has(image)) return loading.get(image);
-  const ready = resolvePrint(path).then(src => {
+  const ready = resolvePrint(path,signal).then(src => {
     image.src = src;
     return imageReady(image).catch(error => {
-      if (isPackedPrint(path)) {
-        prints.delete(path);
-        bundles.delete(path.split('#')[0]);
-      }
+      forgetPrint(path);
       throw error;
     });
   });

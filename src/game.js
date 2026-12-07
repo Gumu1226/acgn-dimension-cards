@@ -7,8 +7,10 @@ import { pilotScores } from './data/pilot-scores.js';
 import { scoreAxes, formatAxisValue } from './game/card-faces.js';
 import { createGiftCatalog, giftCodeFor, giftDailyLimit, giftUnlockLevel, giftRefusal, receivedToday } from './game/card-gifts.js';
 import { giftPicture, readGiftPicture } from './game/gift-picture.js';
-import { mountPilot, pilotFaces, decoratePilotCard, pilotThumbnail, turnUpStackPrint, warmOpeningPrint, loadOpeningPrint } from './game/pilot-ui.js';
+import { mountPilot, pilotFaces, decoratePilotCard, pilotThumbnail, turnUpStackPrint } from './game/pilot-ui.js';
 import { pilotPrint } from './data/pilot-art.js';
+import { cancelAlbumPage, showAlbumPage } from './game/album-prints.js';
+import { setPrintWindow, readyPrintPair, hasPrintPair, mountPrintPair } from './game/opening-prints.js';
 import { decodePrint, printAttribute } from './game/print-media.js';
 import { paintPilotCover } from './game/pilot-cover.js';
 import { currentPackKey, debutVolumes, packScopeLines } from './game/pilot-packs.js';
@@ -1664,20 +1666,6 @@ function paperTexture(strength){
 }
 function drawCardBack(canvas){
   const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,u=w/100;
-  if (pilotMode) {
-    const paper = ctx.createLinearGradient(0, 0, w, h);
-    paper.addColorStop(0, '#315759');
-    paper.addColorStop(1, '#193536');
-    ctx.fillStyle = paper;
-    ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = '#bca777';
-    for (const inset of [5, 6.4]) {
-      ctx.lineWidth = (inset === 5 ? .55 : .18) * u;
-      ctx.strokeRect(inset*u, inset*u, w-2*inset*u, h-2*inset*u);
-    }
-    paintEmblem(ctx, w/2, h/2, w*.23, '#c1b58b');
-    return;
-  }
   paintSpace(ctx,w,h,13);
   ctx.strokeStyle='rgba(225,232,255,.85)';ctx.lineWidth=1.1*u;ctx.strokeRect(5*u,5*u,w-10*u,h-10*u);
   ctx.strokeStyle='rgba(205,215,255,.35)';ctx.lineWidth=.35*u;ctx.strokeRect(7.4*u,7.4*u,w-14.8*u,h-14.8*u);
@@ -3968,7 +3956,9 @@ function dimTo(value){
   dim.style.opacity=String(value);
   if(pilotMode) document.body.toggleAttribute('data-dimmed',value > 0.25);
 }
+let packCeremonyAudio=null;
 function endCeremony(){
+  packCeremonyAudio=null;
   revealTimers.forEach(clearTimeout);revealTimers=[];ctaRow?.classList.remove('waiting');
   clearTransientFx();dimTo(0);urSplash.classList.remove('go');rays.classList.remove('go');beat.classList.remove('go');card?.classList.remove('foil','dissolve');
 }
@@ -3977,7 +3967,8 @@ const ctaRow=document.querySelector('.cta-row');
 const REVEAL_DONE=[650,1250,2600,4700,7000];
 const SSR_EFFECT_END=8400,UR_EFFECT_END=10200;
 function ceremony(person,cue=null){
-  const play=(effect,tier)=>sfx(effect,tier,cue);
+  if(!cue&&resultSource==='home'&&manualPack.length>1)packCeremonyAudio={sources:[],end:0};
+  const play=(effect,tier)=>sfx(effect,tier,cue??packCeremonyAudio);
   const tier=person.tier,colors=TIER_COLORS[tier],at=(ms,run)=>revealTimers.push(setTimeout(run,ms));
   at(REVEAL_DONE[tier],()=>{ctaRow.classList.remove('waiting');if(resultSource!=='batch'&&!revealQueue.length)checkTrophies();});
   const present=()=>{
@@ -4086,7 +4077,7 @@ function cardGrade({tier,score},key=''){
   return `<button type="button" class="rarity card-grade ${grade}" data-score-rank="${key}" aria-label="${grade} ${score}，查看卡片排名">${grade}<strong>${score}</strong></button>`;
 }
 const serial=p=>`<span class="serial">NO. ${String(p.id).padStart(11,'0')}</span>`;
-const views={home:byId('homeView'),result:byId('resultView'),binder:byId('binderView'),market:byId('marketView'),trophy:byId('trophyView')};
+const views={home:byId('homeView'),result:byId('resultView'),packSummary:byId('packSummaryView'),binder:byId('binderView'),market:byId('marketView'),trophy:byId('trophyView')};
 const stage=byId('stage'),pouch=byId('pouch'),card=byId('personCard'),cardStage=byId('cardStage'),dialog=byId('dialog'),packWrap=byId('packWrap');
 let screen='home',viewed=null,resultSource='home',binderReturn=null,opening=false,binderFilter=false,binderTier=null,binderPage=0,returnFocus=null;
 function navigationLocked(){
@@ -4173,8 +4164,51 @@ document.addEventListener('langchange', paintBinderSort);
 domI18n.html(tierFilter,RARITIES.map((rarity,tier)=>`<button type="button" class="rarity ${rarity.key}" data-tier="${tier}" aria-pressed="false">${rarity.key}</button>`).join(''));
 function keyTier(key) { return loadPerson(key).tier; }
 const savedPending=()=>save.pending?applyWish(loadPerson(save.pending.cards[0]),save.pending.wishId):null;
-let pending=savedPending(),revealQueue=[],revealTotal=1;
+let pending=savedPending(),revealQueue=[],revealTotal=1,manualPack=[];
+const skipPackButton=byId('skipPackButton'),packSummaryCards=byId('packSummaryCards');
+const packSummaryStatus=byId('packSummaryStatus'),packSummaryRetry=byId('packSummaryRetry');
+let packSummaryPrints=null;
 let progress=0,tearFrame=0;
+let warmTimer=0, tearDeadline=0, mediaTurn=0, changingCard=false, displayedPair=null;
+let futureSingles=[];
+const homePrintNote=byId('homePrintNote'), resultPrintNote=byId('resultPrintNote');
+
+function clearPrintAction(){
+  mediaTurn++;
+  changingCard=false;
+  for(const el of [homePrintNote,resultPrintNote]){
+    el.hidden=true; el.textContent='';
+  }
+  printRetry.hidden=true;
+  printRetry.onclick=null;
+}
+function notePrint(el,text){
+  el.textContent=text;
+  el.hidden=!text;
+}
+function scheduleSelectedPrint(){
+  clearTimeout(warmTimer);
+  if(!pilotMode || screen!=='home' || opening || batchOpening || document.hidden)return;
+  const key=save.currentPack;
+  warmTimer=setTimeout(()=>{
+    if(screen!=='home'||opening||batchOpening||swapping||key!==save.currentPack||!hasPack()||document.hidden||saveStorage.blocked)return;
+    createPending();
+    setPrintWindow([pending?.card]);
+  },140);
+}
+function pendingCards(record){
+  if(!record)return [];
+  return [cardsById.get(record.cards[0]),...record.rest.map(item=>cardsById.get(item.key))];
+}
+function preparePackPrints(record){
+  const cards=pendingCards(record),first=cards[0];
+  if(!first?.bgmId)return;
+  if(cards.length===1||hasPrintPair(first)){setPrintWindow(cards);return;}
+  setPrintWindow([first]);
+  readyPrintPair(first).then(()=>{
+    if(save.pending===record&&opening&&screen==='home')setPrintWindow(cards);
+  },()=>{});
+}
 const dragThreshold=6;
 let grip=null,clickBlocked=false;
 
@@ -4193,6 +4227,19 @@ function updateSharedDock(target){
 }
 function show(target){
   const previous=screen;
+  if(previous==='home'&&target!=='home'&&opening)recoverPackInput();
+  if(target!==previous){
+    clearTimeout(warmTimer);
+    if(previous==='binder')cancelAlbumPage();
+    if(previous==='packSummary'){
+      packSummaryPrints?.abort();
+      packSummaryPrints=null;
+      packSummaryCards.replaceChildren();
+    }
+    clearPrintAction();
+    if(target!=='result')displayedPair=null;
+    if(target!=='result'&&!opening)setPrintWindow([]);
+  }
   if(target!==previous&&Object.prototype.hasOwnProperty.call(tabIds,previous))tabScroll[previous]=mainViewport.scrollTop;
   if(target!==screen){clearTransientFx();if(screen==='home'){clearTrophyText();swap3d.finish?.();clearMouthFx();if(typeof cancelChestFlights==='function')cancelChestFlights();}if(screen==='result')endCeremony();}
   if(screen==='home'&&target!=='home'){
@@ -4205,7 +4252,7 @@ function show(target){
   for(const key of Object.keys(views))views[key].hidden=key!==target;
   updateSharedDock(target);
   if(target!==previous){window.scrollTo(0,0);mainViewport.scrollTop=tabScroll[target]??0;}
-  if(target==='home')wakePack();
+  if(target==='home'){wakePack();scheduleSelectedPrint();}
   kickMini();
 }
 function updateSound(){
@@ -4331,8 +4378,7 @@ const printRetry=byId('printRetry');
 function batchFrontReady(cue){
   if(!cue||cue!==batchCue||cue.visibleSince!=null||views.result.hasAttribute('data-awaiting-card'))return;
   const state=card.querySelector('.pc-front')?.dataset.printState;
-  if(state==='loading')return;
-  if(state==='error'){if(batchOpening)stopBatch();return;}
+  if(viewed?.card?.bgmId&&state!=='full')return;
   cue.visibleSince=performance.now();
   if(cue.quick){
     card.classList.add('batch-flip');
@@ -4342,13 +4388,14 @@ function batchFrontReady(cue){
   }
   scheduleBatchAdvance(cue);
 }
-// The ceremony decides when the card appears. HD artwork can arrive after that point.
+// The reveal clock starts only once the prepared print is on screen.
 function presentResultCard(cue=null){
   const front=card.querySelector('.pc-front img');
   const current=()=>screen==='result'&&(!front||card.contains(front));
   const showControls=()=>{
     if(!current())return;
     views.result.removeAttribute('data-awaiting-card');
+    if(resultSource==='home'&&!revealQueue.length&&!skipPackButton.hidden)paintPackSkip(false);
     if(front&&!batchOpening&&!dialog.open)card.focus({preventScroll:true});
     batchFrontReady(cue);
   };
@@ -4367,14 +4414,28 @@ function presentResultCard(cue=null){
     front.addEventListener('error',present,{once:true});
   }else present();
 }
-function renderPerson(p,source,animate=false,cue=null){
+function renderPerson(p,source,animate=false,cue=null,pair=null){
+  if(p.card?.bgmId&&!pair){
+    const ticket=++mediaTurn,from=screen;
+    setPrintWindow([p.card]);
+    const origin=from==='binder'?byId('binderPrintNote'):resultPrintNote;
+    notePrint(origin,'正在准备卡片…');
+    readyPrintPair(p.card).then(images=>{
+      if(ticket!==mediaTurn||screen!==from)return;
+      notePrint(origin,'');renderPerson(p,source,animate,cue,images);
+    },()=>{
+      if(ticket===mediaTurn&&screen===from)notePrint(origin,'卡图暂未载入，可再点一次重试');
+    });
+    return;
+  }
+  displayedPair=pair;
   viewed=p;resultSource=source;
   {const owner=save.pastLives?.[personKey(p)],line=byId('pastLine');line.hidden=!owner;domI18n.text(line,owner?owner+'的前世是：':'');}
   endCeremony();
   const batch=source==='batch',quick=batch&&p.tier<3;
   const reveal=animate&&!quick&&!motion.matches&&!p.gainedShards;
   const entry = p.card, character = cardsById.get(entry.characterId);
-  const openingPrint=entry.bgmId&&(source==='home'||batch);
+  const openingPrint=Boolean(pair)&&(source==='home'||batch);
   if(cue)cue.quick=Boolean(quick&&openingPrint);
   printRetry.hidden=true;printRetry.onclick=null;
   const grade=RARITIES[p.tier].key;
@@ -4390,16 +4451,9 @@ function renderPerson(p,source,animate=false,cue=null){
   byId('pilotSource').hidden=!(entry.bgmId&&source==='binder');
   byId('pilotCardNote').hidden=!entry.bgmId || batchOpening;
   if(entry.bgmId){
-    card.innerHTML=pilotFaces(entry,openingPrint);
+    card.innerHTML=pilotFaces(entry,Boolean(pair));
+    if(pair)mountPrintPair(card,pair);
     decoratePilotCard(card,entry);
-    if(openingPrint){
-      printRetry.onclick=loadOpeningPrint(card,entry,state=>{
-        printRetry.hidden=state!=='error';
-        batchFrontReady(cue);
-      });
-      if(revealQueue.length)warmOpeningPrint(revealQueue[0].card);
-      else if(batchOpening&&batchStopAfter===null&&batchPacksLeft>0&&save.currentPack===batchPack&&hasPack())createPending();
-    }
     byId('pilotDuplicate').textContent=p.gainedShards?'重复卡 · +'+p.gainedShards+' 星屑':'';
   }else{
     for(const attr of ['role','tabindex','aria-label','aria-pressed','data-side','data-name','data-tier'])card.removeAttribute(attr);
@@ -4506,51 +4560,51 @@ function tearPoint(){
 // Exact duplicates are skipped, but the same person at a different age can still appear.
 // a new player who still has no R after the second pack quietly gets +20% R per pack, until the first R or better;
 // the same for SR, +2% per pack, until the first SR or better
-function pityWeights(w){
+function pityWeights(w,state=save){
   if(!w[0])return w;
   const total=w.reduce((a,b)=>a+b,0),out=w.slice();
-  for(const [p,tier] of [[save.pity,1],[save.pitySR,2]]){
+  for(const [p,tier] of [[state.pity,1],[state.pitySR,2]]){
     if(!p||p.off||!p.boost||!w[tier])continue;
     const move=Math.min(out[0],total*p.boost);out[0]-=move;out[tier]+=move;
   }
   return out;
 }
 // Store misses as an integer. -1 permanently closes the first-UR bonus.
-function urPityWeights(weights,lv){
-  if(lv<LEVEL_REFERENCE||save.urPity<=0)return weights;
+function urPityWeights(weights,lv,state=save){
+  if(lv<LEVEL_REFERENCE||state.urPity<=0)return weights;
   const total=weights.reduce((sum,w)=>sum+w,0),ur=weights[4],other=total-ur;
   if(other<=0)return weights;
-  const move=Math.min(other,total*save.urPity/500),scale=(other-move)/other;
+  const move=Math.min(other,total*state.urPity/500),scale=(other-move)/other;
   return weights.map((weight,tier)=>tier===4?ur+move:weight*scale);
 }
 function packPityProgress(){
   return {lv:save.level.lv,charge:save.level.charge};
 }
-function advancePackPity(progress,tier){
-  if(tier===4)save.urPity=-1;
-  else if(progress.lv>=LEVEL_REFERENCE&&save.urPity>=0)save.urPity=Math.min(500,save.urPity+1);
+function advancePackPity(progress,tier,state=save){
+  if(tier===4)state.urPity=-1;
+  else if(progress.lv>=LEVEL_REFERENCE&&state.urPity>=0)state.urPity=Math.min(500,state.urPity+1);
   const charge=progress.charge+LEVEL_CHARGE[tier];
   progress.lv+=Math.floor(charge/LEVEL_CELLS);
   progress.charge=charge%LEVEL_CELLS;
 }
-function pityAfterPack(people){
+function pityAfterPack(people,state=save){
   const best=Math.max(...people.map(who=>who.tier));
   for(const [field,tier,step,cap] of [['pity',1,.2,.8],['pitySR',2,.02,.5]]){
-    const p=save[field];if(!p||p.off)continue;
-    if(best>=tier){save[field]={off:true,boost:0};continue;}
-    if(save.draws>=2)p.boost=Math.min(cap,(p.boost??0)+step);
+    const p=state[field];if(!p||p.off)continue;
+    if(best>=tier){state[field]={off:true,boost:0};continue;}
+    if(state.draws>=2)p.boost=Math.min(cap,(p.boost??0)+step);
   }
 }
-function packOdds(key, lv = save.level.lv, slot=0) {
+function packOdds(key, lv = save.level.lv, slot=0, state=save) {
   const base = eligibleWeights(key,undefined,slot);
-  let weights = pityWeights(base);
-  if (base[4] > 0) weights = urPityWeights(weights, lv);
+  let weights = pityWeights(base,state);
+  if (base[4] > 0) weights = urPityWeights(weights, lv,state);
   const allowed = eligibleWeights(key, weights, slot);
   return allowed.some(weight => weight > 0) ? allowed : base;
 }
-function drawFromPack(key, state = save.drama, lv = save.level.lv, slot=0) {
-  const owned=slot===0&&packKind(key).id==='acgnComplete'?new Set(save.keys):undefined;
-  return { person:cardPerson(drawCharacter(key,packOdds(key,lv,slot),Math.random,slot,owned)), queue:[] };
+function drawFromPack(key, lv=save.level.lv, slot=0, state=save) {
+  const owned=slot===0&&packKind(key).id==='acgnComplete'?new Set(state.keys):undefined;
+  return { person:cardPerson(drawCharacter(key,packOdds(key,lv,slot,state),Math.random,slot,owned)), queue:[] };
 }
 function collectCard(person, queue, preview = false) {
   const key = personKey(person);
@@ -4573,7 +4627,7 @@ function drawPackRest(first,queue,packKey){
     collectCard(first,queue,true);
     advancePackPity(progress,first.tier);
     for(let n=1;n<total;n++){
-      const next=drawFromPack(packKey,save.drama,progress.lv,n);
+      const next=drawFromPack(packKey,progress.lv,n);
       const who=availableWish(next.person,new Set(save.wishHistory));
       collectCard(who,next.queue,true);
       advancePackPity(progress,who.tier);
@@ -4596,6 +4650,9 @@ function createPending(){
     if(parked){
       delete save.parked[save.currentPack];
       save.pending=parked;pending=savedPending();
+    }else if(batchOpening&&futureSingles.length&&batchPack===save.currentPack){
+      save.pending=futureSingles.shift();
+      pending=savedPending();
     }else{
       const next=drawFromPack(save.currentPack);
       pending=next.person;
@@ -4604,7 +4661,36 @@ function createPending(){
     }
     storeSave();counters();
   }
-  warmOpeningPrint(pending?.card);
+}
+
+// Only an active batch may reserve more than its selected pack. Project rarity boosts,
+// ownership and level on a copy, then use those exact rolls when each pack is opened.
+function upcomingBatchCards(){
+  if(!batchOpening||batchStopAfter!==null||batchPacksLeft<1||batchPack!==save.currentPack||!hasPack())return [];
+  createPending();
+  const next=pendingCards(save.pending);
+  if(next.length!==1)return next.slice(0,3);
+  const count=Math.min(3,batchPacksLeft,save.packs[batchPack]);
+  const state={...save,keys:save.keys.slice(),pity:{...save.pity},pitySR:{...save.pitySR},
+    level:{...save.level,tints:[...(save.level.tints||[])]}};
+  let current=pending;
+  for(let i=0;i<count-1;i++){
+    const tier=current.tier;
+    if(!state.keys.includes(current.id))state.keys.push(current.id);
+    advancePackPity({lv:state.level.lv,charge:state.level.charge},tier,state);
+    state.draws++;pityAfterPack([current],state);gainExp(tier,state);
+    if(!futureSingles[i]){
+      const {person,queue}=drawFromPack(batchPack,state.level.lv,0,state);
+      futureSingles[i]={pack:batchPack,cards:[personKey(person)],queue,wishId:person.wishId,rest:[]};
+    }
+    current=loadPerson(futureSingles[i].cards[0]);
+    next.push(current.card);
+  }
+  return next;
+}
+function warmRemaining(){
+  if(!pilotMode)return;
+  setPrintWindow([...revealQueue.map(who=>who.card),...upcomingBatchCards()]);
 }
 function cancelTearFrame(){
   if(tearFrame)cancelAnimationFrame(tearFrame);
@@ -4715,12 +4801,17 @@ function autoTear(event){
   animateTear();
 }
 function animateTear(){
+  clearTimeout(warmTimer);
+  notePrint(homePrintNote,'');
+  if(pending?.card?.bgmId)preparePackPrints(save.pending);
   sfx('tear');
   opening=true;
   pouch.setAttribute('aria-busy','true');
   const from=progress;
   const started=performance.now();
   const duration=(motion.matches?240:760)*(1-from);
+  // Leave a paint frame and layout time inside the pilot's 1.23 second budget.
+  tearDeadline=started+duration+(pending?.card?.bgmId?(motion.matches?40:415):(motion.matches?45:470));
   let sparkAt=0;
   function animate(now){
     try{
@@ -4755,6 +4846,7 @@ function prepareNext(){
   if(fromBatch)clearBatchPlayback();
   endCeremony();
   revealQueue=[];
+  manualPack=[];
   renderCardStack(0);
   show('home');
   if(fromBatch){
@@ -4770,7 +4862,7 @@ function prepareNext(){
   if(!mobileRender)pouch.focus({preventScroll:true});
 }
 function recoverPackInput(){
-  stopBatch();
+  tearDeadline=0;stopBatch();
   cancelTearFrame();opening=false;clickBlocked=false;
   if(grip){try{clearGrip();}catch{grip=null;}}
   stage.classList.remove('opening');pack3d.flyStart=0;pouch.removeAttribute('aria-busy');
@@ -4790,11 +4882,12 @@ function collectPendingPack(batch=false){
   if(pilotMode)save.completionReward.played=exchangeDay(Date.now());
   collect(person,save.pending?.queue??save.drama.queue);
   if(rest)for(const card of rest){const who=applyWish(loadPerson(card.key),card.wishId);collect(who,card.queue);revealQueue.push(who);}
-  else for(let n=1;n<total;n++){const next=drawFromPack(packKey,save.drama,pityProgress.lv,n);const who=availableWish(next.person,new Set(save.wishHistory));collect(who,next.queue);revealQueue.push(who);}
+  else for(let n=1;n<total;n++){const next=drawFromPack(packKey,pityProgress.lv,n);const who=availableWish(next.person,new Set(save.wishHistory));collect(who,next.queue);revealQueue.push(who);}
   revealTotal=total;
   if(save.packs[packKey]){save.packs[packKey]--;if(!save.packs[packKey]){delete save.packs[packKey];save.currentPack=ownedPacks()[0]??BASIC_PACK;}}
   save.pending=null;
   const people=[person,...revealQueue],tiers=people.map(p=>p.tier);
+  manualPack=pilotMode&&!batch&&people.length>1?people:[];
   trophyOnPack(packKey,people);pityAfterPack(people);
   if(batch){
     batchPacksLeft--;
@@ -4803,27 +4896,45 @@ function collectPendingPack(batch=false){
   storeSave();counters();
   return person;
 }
-function finishPack(){
+async function finishPack(){
   if(opening||progress<1||!pending||!hasPack())return;
   opening=true;
   pouch.setAttribute('aria-busy','true');
-  const person=collectPendingPack(batchOpening);
-  const rect=pouch.getBoundingClientRect();
-  stage.classList.add('opening');
-  pack3d.flyStart=performance.now();wakePack();
-  const best=Math.max(person.tier,...revealQueue.map(who=>who.tier));
-  window.setTimeout(()=>{
-    stage.classList.remove('opening');
-    pack3d.flyStart=0;
+  const ticket=++mediaTurn;
+  const deadline=tearDeadline || performance.now()+(motion.matches?45:470);
+  tearDeadline=0;
+  const first=pending,record=save.pending;
+  let collected=false;
+  const slow=setTimeout(()=>{if(ticket===mediaTurn&&opening)notePrint(homePrintNote,'正在准备卡包…');},Math.max(0,deadline-performance.now()));
+  try{
+    let pair=null;
+    if(first.card?.bgmId){
+      preparePackPrints(record);
+      if(!hasPrintPair(first.card))setTear(0);
+      pair=await readyPrintPair(first.card);
+    }
+    if(ticket!==mediaTurn||screen!=='home'||save.pending!==record)return;
+    const rect=pouch.getBoundingClientRect(),best=glowTier();
+    const remaining=Math.max(0,deadline-performance.now());
+    if(remaining>32){
+      stage.classList.add('opening');pack3d.flyStart=performance.now();wakePack();
+    }
+    try{burstFx(rect,best);sfx('burst',best);}catch(e){console.warn('Pack burst interrupted',e);}
+    const person=collectPendingPack(batchOpening);
+    collected=true;
     pending=null;
-    opening=false;
-    pouch.removeAttribute('aria-busy');
-    try{setTear(0);}catch(e){console.warn('Pack reset interrupted',e);}
-    try{
-      if(batchOpening)showBatchCard(person);else renderPerson(person,'home',true);
-    }catch(e){console.warn('Card presentation interrupted',e);recoverPackInput();}
-  },motion.matches?45:470);
-  try{burstFx(rect,best);sfx('burst',best);}catch(e){console.warn('Pack burst interrupted',e);}
+    warmRemaining();
+    if(remaining>0)await new Promise(resolve=>setTimeout(resolve,Math.max(0,deadline-performance.now())));
+    if(ticket!==mediaTurn||screen!=='home')return;
+    opening=false;stage.classList.remove('opening');pack3d.flyStart=0;
+    pouch.removeAttribute('aria-busy');setTear(0);notePrint(homePrintNote,'');
+    if(batchOpening)showBatchCard(person,pair);else renderPerson(person,'home',true,null,pair);
+  }catch(error){
+    if(ticket===mediaTurn){
+      recoverPackInput();
+      notePrint(homePrintNote,collected?'本包已收入图鉴':'卡图暂未载入，点卡包重试');
+    }
+  }finally{clearTimeout(slow);}
 }
 function clearBatchPlayback(){
   const cue=batchCue;
@@ -4834,6 +4945,7 @@ function clearBatchPlayback(){
   for(const source of cue.sources){try{source.stop();}catch{}}
 }
 function stopBatch(){
+  clearPrintAction();futureSingles=[];
   clearBatchPlayback();
   batchOpening=false;
   batchPack=null;
@@ -4887,44 +4999,62 @@ function waitForBatchCue(cue){
   watchdog=setTimeout(finish,Math.max(0,(cue.end-context.currentTime)*1000)+200);
   cue.finished.then(finish);
 }
-function presentBatchCard(person){
+function presentBatchCard(person,pair){
   clearBatchPlayback();
   batchCue={sources:[],end:0,finished:null,visualFinished:false,waiting:false};
-  renderPerson(person,'batch',true,batchCue);
+  renderPerson(person,'batch',true,batchCue,pair);
 }
-function showBatchCard(person){
+function showBatchCard(person,pair){
   batchShown++;
   checkTrophies();
   batchOpening=batchStopAfter!==null||revealQueue.length>0||batchPacksLeft>0&&shownCount(batchPack)>0;
   if(!batchOpening){batchPack=null;batchButton.disabled=false;}
-  presentBatchCard(person);
+  presentBatchCard(person,pair);
+  warmRemaining();
 }
-function advanceBatch(){
+async function advanceBatch(){
   batchTimer=0;
-  if(!batchOpening||screen!=='result'||document.hidden)return;
+  if(!batchOpening||changingCard||screen!=='result'||document.hidden)return;
   if(batchStopAfter!==null&&batchShown>=batchStopAfter){
     stopBatch();
     prepareNext();
     return;
   }
-  try{
-    if(revealQueue.length){showBatchCard(revealQueue.shift());return;}
-    if(batchPacksLeft===0||save.currentPack!==batchPack||!hasPack()){stopBatch();prepareNext();return;}
+  const inPack=revealQueue.length>0;
+  if(!inPack&&(batchPacksLeft===0||save.currentPack!==batchPack||!hasPack())){stopBatch();prepareNext();return;}
+  if(!inPack){
     createPending();
     if(!pending||save.pending?.pack!==batchPack){stopBatch();return;}
-    const person=collectPendingPack(true);
-    pending=null;
-    showBatchCard(person);
-  }catch(e){
-    console.warn('Batch draw interrupted',e);
-    pending=savedPending();
-    recoverPackInput();
+    if(pending.card?.bgmId)setPrintWindow([...pendingCards(save.pending),...futureSingles.flatMap(pendingCards)]);
   }
+  const next=inPack?revealQueue[0]:pending;
+  if(batchStopAfter!==null&&next.card?.bgmId&&!hasPrintPair(next.card)){
+    stopBatch();setPrintWindow(revealQueue.map(who=>who.card));return;
+  }
+  const ticket=++mediaTurn;
+  changingCard=true;printRetry.hidden=true;notePrint(resultPrintNote,'');
+  const stillCurrent=()=>ticket===mediaTurn&&batchOpening&&screen==='result'&&!document.hidden;
+  const slow=setTimeout(()=>{if(stillCurrent())notePrint(resultPrintNote,'正在准备下一张…');},450);
+  let pair;
+  try{
+    pair=await readyPrintPair(next.card);
+  }catch(error){
+    if(stillCurrent()){
+      changingCard=false;notePrint(resultPrintNote,'下一张卡图暂未载入');
+      printRetry.hidden=false;printRetry.onclick=advanceBatch;
+    }
+    return;
+  }finally{clearTimeout(slow);}
+  if(!stillCurrent())return;
+  changingCard=false;notePrint(resultPrintNote,'');
+  const person=inPack?revealQueue.shift():collectPendingPack(true);
+  if(!inPack)pending=null;
+  showBatchCard(person,pair);
 }
 batchStopButton.addEventListener('click',()=>{
   if(!batchOpening||screen!=='result'||batchStopAfter!==null)return;
-  if(!views.result.hasAttribute('data-awaiting-card')&&card.querySelector('.pc-front')?.dataset.printState==='loading'){
-    stopBatch();prepareNext();return;
+  if(changingCard||!printRetry.hidden){
+    stopBatch();setPrintWindow(revealQueue.map(who=>who.card));return;
   }
   // During a rare-card intro the card has not appeared yet.
   batchStopAfter=batchShown+(card.classList.contains('hold')?0:1);
@@ -4942,16 +5072,36 @@ function startBatch(){
   catch(e){console.warn('Batch opening interrupted',e);recoverPackInput();}
 }
 batchButton.addEventListener('click',startBatch);
+function suspendPrints(){
+  clearTimeout(warmTimer);
+  setPrintWindow([]);
+  cancelAlbumPage();
+  packSummaryPrints?.abort();
+}
+// Navigation may already forbid new fetches before WebKit sends pagehide.
+window.addEventListener('beforeunload',suspendPrints);
+window.addEventListener('pagehide',suspendPrints);
+window.addEventListener('pageshow',event=>{
+  if(!event.persisted)return;
+  if(screen==='home')scheduleSelectedPrint();
+  else if(screen==='binder')renderBinder();
+  else if(screen==='packSummary')void loadPackSummaryPrints();
+  else if(screen==='result')warmRemaining();
+});
 document.addEventListener('visibilitychange',()=>{
+  if(screen==='home'&&document.hidden&&!opening)suspendPrints();
+  if(screen==='home'&&!document.hidden)scheduleSelectedPrint();
   if(!batchOpening||screen!=='result'||resultSource!=='batch'||!viewed)return;
-  if(document.hidden){clearBatchPlayback();endCeremony();return;}
-  presentBatchCard(viewed);
+  if(document.hidden){clearPrintAction();clearBatchPlayback();endCeremony();return;}
+  presentBatchCard(viewed,displayedPair);
 });
 function updateBinderCount(){
   domI18n.text(byId('binderCount'),`已收录 ${number(save.keys.length)} 张卡 · ${number(save.favorites.length)} 张已收藏`);
 }
 function renderBinder(){
   const list=byId('binderList');
+  if(screen==='binder'){mediaTurn++;setPrintWindow([]);}
+  cancelAlbumPage();
   const favored=new Set(save.favorites);
   byId('worksTab').setAttribute('aria-pressed', String(showWorks));
   byId('binderOrder').hidden = showWorks;
@@ -4987,18 +5137,24 @@ function renderBinder(){
     return;
   }
   const start = binderPage * BINDER_PAGE;
-  domI18n.html(list, ordered.slice(start, start+BINDER_PAGE).map(entry => {
+  const staging=pilotMode?document.createElement('div'):list;
+  domI18n.html(staging, ordered.slice(start, start+BINDER_PAGE).map(entry => {
     const active = favored.has(entry.id), label = active ? '取消收藏' : '收藏角色';
     const axis=binderOrder.sort, score=pilotScores[entry.id]?.[axis];
     const rating=Number.isFinite(score)?`<span class="binder-axis">${axis} ${formatAxisValue(axis,score)}</span>`:'';
+    const image=entry.bgmId?`<img class="pc-print-thumb" decoding="async" data-album-print="${safe(pilotPrint(entry.id,'front',entry.printRevision))}" alt="${safe(entry.name+' · '+entry.rarity+' 正面')}">`:characterImage(entry);
     return `<article class="binder-card rarity-frame ${entry.rarity}">
       <button type="button" class="binder-open" data-person="${entry.id}">
-        <span class="thumb nep-thumb" data-group="${entry.group}">${characterImage(entry)}</span>
+        <span class="thumb nep-thumb" data-group="${entry.group}">${image}</span>
         <span class="binder-meta"><strong>${safe(entry.name)}</strong><small class="binder-facts"><span>${safe(groupNames[entry.group])}${pilotMode?'':' · '+entry.rarity}</span>${rating}${isGifted(entry.id)?'<span>受赠</span>':''}</small></span>
       </button>
       <button type="button" class="binder-favorite favorite" data-favorite="${entry.id}" aria-pressed="${active}" aria-label="${label}">${icon('heart')}</button>
     </article>`;
   }).join(''));
+  if(pilotMode){
+    const next=ordered.slice(start+BINDER_PAGE,start+2*BINDER_PAGE).filter(c=>c.bgmId).map(c=>pilotPrint(c.id,'front',c.printRevision));
+    showAlbumPage(list,byId('binderPrintNote'),mainViewport,staging,next);
+  }
 }
 function renderWorkCollections(list) {
   const query = binderSearch.value.trim().toLowerCase(), owned = new Set(save.keys);
@@ -5023,7 +5179,7 @@ function openWork(id) {
   for(const button of byId('dialogBody').querySelectorAll('[data-owned-card]'))button.onclick=()=>{dialog.close();renderPerson(loadCollectedPerson(button.dataset.ownedCard),'binder');};
 }
 function showBinder(){
-  renderBinder();show('binder');
+  show('binder');renderBinder();
 }
 let dialogBack=null;
 function openDialog(title,html,back=null){
@@ -5076,7 +5232,7 @@ function abilityDetails(i,back=null){
 const cardStack=byId('cardStack');
 let cardBackArtStarted=false;
 function prepareCardBackArt(){
-  if(cardBackArtStarted)return;
+  if(pilotMode||cardBackArtStarted)return;
   cardBackArtStarted=true;
   const texture=document.createElement('canvas');
   texture.width=1440;
@@ -5122,10 +5278,27 @@ function resetCardSwipe(settle=false){
   for(const property of ['--swipe-x','--swipe-y','--swipe-angle'])card.style.removeProperty(property);
 }
 async function advanceResult(direction=-1){
-  if(!canAdvanceResult())return;
+  if(changingCard||!canAdvanceResult())return;
   if(!revealQueue.length&&resultSource!=='home'){sfx('tick');prepareNext();return;}
-  cardStage.classList.add('advancing');
+  let pair=null;
   const outgoing=viewed;
+  if(revealQueue[0]?.card?.bgmId){
+    const ticket=++mediaTurn;
+    changingCard=true;printRetry.hidden=true;
+    const slow=setTimeout(()=>{if(ticket===mediaTurn)notePrint(resultPrintNote,'正在准备下一张…');},450);
+    try{
+      pair=await readyPrintPair(revealQueue[0].card);
+      if(ticket!==mediaTurn||screen!=='result'||viewed!==outgoing)return;
+      notePrint(resultPrintNote,'');
+    }catch(error){
+      if(ticket===mediaTurn){
+        notePrint(resultPrintNote,'下一张卡图暂未载入');
+        printRetry.hidden=false;printRetry.onclick=()=>advanceResult(direction);
+      }
+      return;
+    }finally{clearTimeout(slow);if(ticket===mediaTurn)changingCard=false;}
+  }
+  cardStage.classList.add('advancing');
   let slide;
   sfx(revealQueue.length?'flip':'tick');
   try{
@@ -5143,18 +5316,70 @@ async function advanceResult(direction=-1){
     if(screen==='result'&&viewed===outgoing&&cardStage.classList.contains('advancing')){
       resetCardSwipe();
       cardStage.classList.remove('advancing');
-      if(revealQueue.length)renderPerson(revealQueue.shift(),'home',true);
+      if(revealQueue.length){renderPerson(revealQueue.shift(),'home',true,null,pair);warmRemaining();}
       else prepareNext();
     }
     slide?.cancel();
   }
 }
 byId('againButton').addEventListener('click',()=>advanceResult());
+function paintPackSkip(skipping){
+  domI18n.text(skipPackButton,skipping?'跳过':'本包结果');
+  domI18n.attribute(skipPackButton,'aria-label',skipping?'跳过并查看本包结果':'查看本包结果');
+}
+async function loadPackSummaryPrints(){
+  packSummaryPrints?.abort();
+  const job=packSummaryPrints=new AbortController();
+  const {signal}=job;
+  const images=[...packSummaryCards.querySelectorAll('img')].filter(img=>!img.classList.contains('loaded'));
+  let failed=false;
+  packSummaryRetry.hidden=true;
+  notePrint(packSummaryStatus,'正在载入卡图…');
+  async function loadNext(){
+    while(images.length&&!signal.aborted){
+      const img=images.shift();
+      try{
+        await decodePrint(img,signal);
+        if(!signal.aborted)img.classList.add('loaded');
+      }catch{failed=true;}
+    }
+  }
+  await Promise.all(Array.from({length:Math.min(4,images.length)},loadNext));
+  if(signal.aborted)return;
+  notePrint(packSummaryStatus,failed?'部分卡图暂未载入':'');
+  packSummaryRetry.hidden=!failed;
+}
+function showPackSummary(){
+  if(screen!=='result'||resultSource!=='home'||dialog.open||manualPack.length<2)return;
+  const shards=manualPack.reduce((total,p)=>total+(p.gainedShards||0),0);
+  domI18n.text(byId('packSummaryCount'),`共 ${number(manualPack.length)} 张${shards?' · 重复获得 '+number(shards)+' 星屑':''}`);
+  domI18n.html(packSummaryCards,manualPack.map(person=>{
+    const {card:entry,gainedShards}=person;
+    const art=pilotPrint(entry.id,'front',entry.printRevision);
+    return `<li class="pack-summary-item ${entry.rarity}">
+      <div class="pack-summary-print"><img data-deferred-print="${safe(art)}" alt="" decoding="async"></div>
+      <strong>${safe(person.name)}</strong>
+      <p>${entry.rarity}${gainedShards?' · 重复':''}</p>
+    </li>`;
+  }).join(''));
+  resetCardSwipe();
+  cardStage.classList.remove('advancing');
+  revealQueue=[];
+  for(const source of packCeremonyAudio?.sources??[]){try{source.stop();}catch{}}
+  sfx('nav');
+  // Keep the front requests already running for the skipped cards.
+  void loadPackSummaryPrints();
+  show('packSummary');
+  byId('packSummaryTitle').focus({preventScroll:true});
+}
+skipPackButton.addEventListener('click',showPackSummary);
+packSummaryRetry.addEventListener('click',()=>void loadPackSummaryPrints());
+byId('packSummaryDone').addEventListener('click',()=>{sfx('nav');prepareNext();});
 {
   const view=views.result;
   let gesture=null,blockClickUntil=0;
   view.addEventListener('pointerdown',e=>{
-    if(e.target.closest('.pilot-card')||!e.isPrimary||e.button!==0||!canAdvanceResult())return;
+    if(e.target.closest('.pilot-card, #skipPackButton')||!e.isPrimary||e.button!==0||!canAdvanceResult())return;
     blockClickUntil=0;
     resetCardSwipe();
     gesture={id:e.pointerId,x:e.clientX,y:e.clientY,horizontal:false};
@@ -5287,7 +5512,11 @@ setTear(progress);updateSound();counters();
 /* ---------- next / next card button ---------- */
 function updateAgain(source){
   const label=byId('againLabel'),dots=byId('againDots');
-  byId('resultBack').style.visibility=source==='home'||source==='batch'?'hidden':''; // cards from a pack move on with the button below or a swipe
+  skipPackButton.hidden=source!=='home'||manualPack.length<2;
+  if(!skipPackButton.hidden)paintPackSkip(true);
+  const back=byId('resultBack');
+  back.hidden=!skipPackButton.hidden;
+  back.style.visibility=source==='home'||source==='batch'?'hidden':''; // cards from a pack move on with the button below or a swipe
   const multiCard=(source==='home'||source==='batch')&&revealTotal>1;
   byId('againButton').classList.toggle('pack-progress',multiCard);
   const progress=byId('resultProgress');
@@ -5711,7 +5940,7 @@ function changePackArt(key,blend=false){
 function syncCurrentPack(blend=false){
   if(!save.packs[save.currentPack]){const next=ownedPacks()[0]??BASIC_PACK;if(next!==save.currentPack){save.currentPack=next;storeSave();}} // the next pack in the tray takes the empty spot
   changePackArt(save.currentPack,blend);
-  renderTray();
+  renderTray();scheduleSelectedPrint();
 }
 let swapping=false;
 function setOwnedSelection(key){
@@ -5723,6 +5952,11 @@ function setOwnedSelection(key){
   if(park){next.parked={...save.parked,[save.pending.pack]:save.pending};next.pending=null;}
   if(!storeSave(next))return false;
   if(park)pending=null;
+  if(previous!==key){
+    clearTimeout(warmTimer);
+    setPrintWindow([]);
+    notePrint(homePrintNote,'');
+  }
   return true;
 }
 tray.addEventListener('click',event=>{
@@ -5763,7 +5997,7 @@ tray.addEventListener('click',event=>{
       try{
         replacePictures();
         if(pack3d.ok&&screen==='home'&&!document.hidden)drawPack3d(performance.now());
-      }finally{swapping=false;}
+      }finally{swapping=false;scheduleSelectedPrint();}
     };
     const railBox=tray.getBoundingClientRect(),landing=landingCanvas?.getBoundingClientRect();
     const visibleLanding=landing&&(!pilotMode||(landing.left>=railBox.left-1&&landing.right<=railBox.right+1));
@@ -5772,7 +6006,7 @@ tray.addEventListener('click',event=>{
       onStart:()=>{stage.classList.add('swapping');trayCanvas.style.visibility='hidden';landingCanvas.style.visibility='hidden';replacePictures();},
       onEnd:finish,
     });
-    if(!flying){replacePictures(true);swapping=false;}
+    if(!flying){replacePictures(true);swapping=false;scheduleSelectedPrint();}
   }catch(e){
     console.warn('Pack selection interrupted',e);swap3d.finish?.();swapping=false;restoreCanvases();
     try{syncCurrentPack();}catch{}
@@ -6774,6 +7008,7 @@ function confirmArchiveImport(imported){
       return;
     }
     save=imported;
+    suspendPrints();
     location.reload();
   });
 }

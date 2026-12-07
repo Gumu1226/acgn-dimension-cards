@@ -2,211 +2,223 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { createStaticServer } from './serve.mjs';
 
-const { chromium, webkit } = createRequire(import.meta.url)('playwright');
-const server = createStaticServer();
-await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-const url = process.argv[2] || `http://127.0.0.1:${server.address().port}/?pool=pilot`;
-const browser = process.env.PLAYWRIGHT_BROWSER === 'webkit'
-  ? await webkit.launch()
-  : await chromium.launch({executablePath:process.env.CHROME_PATH});
-const save = page => page.evaluate(() => JSON.parse(localStorage.getItem('acgn-first-test-v1')));
-const frontPaths = (page, ids) => page.evaluate(async ids => {
-  const { pilotPrint } = await import(new URL('src/data/pilot-art.js', document.baseURI));
-  const { pilotCards } = await import(new URL('src/data/pilot.js', document.baseURI));
-  return ids.map(id => pilotPrint(id, 'front', pilotCards.find(card => card.id === id).printRevision));
-}, ids);
-const displayPaths = (page, id) => page.evaluate(async id => {
-  const {pilotPrint,pilotThumbnailPath}=await import(new URL('src/data/pilot-art.js',document.baseURI));
-  const {pilotCards}=await import(new URL('src/data/pilot.js',document.baseURI));
-  const rev=pilotCards.find(c=>c.id===id).printRevision;
-  return [pilotPrint(id,'front',rev),pilotThumbnailPath(id,rev),pilotPrint(id,'back',rev)]
-    .map(src=>new URL(src,document.baseURI).pathname);
-},id);
-
-async function start(key, cards, reducedMotion, sound=false) {
-  const page = await browser.newPage({viewport:{width:440,height:956},isMobile:true,hasTouch:true,reducedMotion});
-  await page.addInitScript(({key,cards,sound}) => {
-    if (localStorage.getItem('acgn-first-test-v1')) return;
-    localStorage.setItem('acgn-first-test-v1', JSON.stringify({
-      level:{lv:48,charge:3}, packs:{'acgnGame:3':2,[key]:10}, currentPack:key,
-      keys:['bgm-13299'], draws:43, shards:689, baseLimited:true, guideSeen:true, sound,
-      trophy:{seen:{cards:19,forms:19,works:19,open:19,dupes:19,fav:19,total:19},n:{},kinds:[]},
-      pending:{pack:key,cards:cards.slice(0,1),wishId:0,queue:[],
-        rest:cards.slice(1).map(key=>({key,wishId:0,queue:[]}))}
-    }));
-  }, {key,cards,sound});
-  await page.goto(url,{waitUntil:'domcontentloaded',timeout:90000});
-  await page.locator('#baseBatchButton').waitFor({state:'visible'});
-  await page.evaluate(() => {
-    const card=document.getElementById('personCard');
-    const visits=window.batchReveals=[];
-    let previous;
-    new MutationObserver(() => {
-      const front=card.querySelector('.pc-front'), face=front?.querySelector('.original-face');
-      if (document.body.dataset.screen==='result' && face && face!==previous && !card.classList.contains('hold') &&
-          ['preview','full'].includes(front.dataset.printState)) {
-        visits.push({src:face.dataset.packedPrint || face.dataset.deferredPrint || face.getAttribute('src'),tier:card.dataset.tier,at:performance.now()});
-        previous=face;
+const { chromium, webkit }=createRequire(import.meta.url)('playwright');
+const server=createStaticServer();
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const url=process.argv[2]||'http://127.0.0.1:'+server.address().port+'/?pool=pilot';
+const browser=process.env.PLAYWRIGHT_BROWSER==='webkit' ? await webkit.launch() :
+  await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--enable-unsafe-swiftshader']});
+const trio=['bgm-7254','bgm-27483','bgm-36769'];
+const rareCards=[
+  {id:trio[1],grade:'SR',intro:700},
+  {id:'bgm-17581',grade:'SSR',intro:2600,duration:8400},
+  {id:'bgm-11337',grade:'UR',intro:4000,duration:10200}
+];
+const save=page=>page.evaluate(()=>JSON.parse(localStorage.getItem('acgn-first-test-v1')));
+const gate=()=>{let open;return {wait:new Promise(resolve=>{open=resolve;}),open};};
+const artwork=url=>url.pathname.includes('/print-bundles/')||url.pathname.includes('/card-prints/');
+const isSide=(url,side)=>url.pathname.endsWith('-'+side+'.bin')||url.pathname.endsWith('/'+side+'.png')||url.pathname.endsWith('/'+side+'.webp');
+const errors=[];
+async function start({key='acgn:1',ids=[trio[0]],keys=[],motion='reduce',route,sound=false}={}){
+  const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:3,
+    isMobile:true,hasTouch:true,locale:'zh-CN',reducedMotion:motion});
+  page.on('pageerror',error=>errors.push(error.message));
+  if(route)await page.route(artwork,route);
+  await page.addInitScript(({key,ids,keys,sound})=>{
+    if(!localStorage.getItem('acgn-first-test-v1')){
+      localStorage.setItem('acgn-first-test-v1',JSON.stringify({
+        keys,level:{lv:48,charge:3},packs:{'acgnGame:3':2,[key]:10},currentPack:key,
+        guideSeen:true,baseLimited:true,draws:43,shards:689,sound,
+        trophy:{seen:{cards:19,forms:19,works:19,open:19,dupes:19,fav:19,total:19},n:{},kinds:[]},
+        pending:{pack:key,cards:ids.slice(0,1),queue:[],wishId:0,rest:ids.slice(1).map(key=>({key,queue:[],wishId:0}))}
+      }));
+    }
+    const a=window.openAudit={tap:0,cards:[]};let current;
+    addEventListener('pointerup',e=>{
+      if(e.target.closest?.('#pouch,#baseBatchButton'))a.tap=performance.now();
+    },true);
+    function frame(){
+      const node=document.querySelector('#personCard'),turn=node?.querySelector('.pc-turner');
+      if(document.body?.dataset.screen==='result'&&turn){
+        const now=performance.now(),held=node.classList.contains('hold');
+        if(turn!==current?.turn){
+          current={turn,start:now,held,shown:false};
+        }
+        if(!current.shown&&!held){
+          current.shown=true;
+          const sizes=Array.from(turn.querySelectorAll('.original-face'),i=>[i.naturalWidth,i.naturalHeight]);
+          a.cards.push({name:node.dataset.name,grade:node.dataset.tier,sizes,t:now,start:current.start,
+            held:current.held,dimmed:document.body.hasAttribute('data-dimmed'),
+            mark:document.querySelector('#urSplash').classList.contains('go')});
+        }
       }
-    }).observe(card,{subtree:true,childList:true,attributes:true});
-  });
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  },{key,ids,keys,sound});
+  await page.goto(url,{waitUntil:'domcontentloaded',timeout:90000});
+  await page.locator('#baseBatchButton').waitFor();
   return page;
 }
+async function tap(p,selector){
+  const r=await p.locator(selector).boundingBox();assert(r,selector);
+  await p.touchscreen.tap(r.x+r.width/2,r.y+r.height/2);
+}
+const pathFor=(page,id,side)=>page.evaluate(async ([id,side])=>{
+  const art=await import(new URL('src/data/pilot-art.js',document.baseURI));
+  const {pilotCards}=await import(new URL('src/data/pilot.js',document.baseURI));
+  return new URL(art.pilotPrint(id,side,pilotCards.find(c=>c.id===id)?.printRevision),document.baseURI).pathname;
+},[id,side]);
+async function waitWarm(p,id){
+  await p.evaluate(async()=>{window.testPrints=await import(new URL('src/game/opening-prints.js',document.baseURI));});
+  await p.waitForFunction(id=>window.testPrints.hasPrintPair({id})&&JSON.parse(localStorage.getItem('acgn-first-test-v1')).pending?.cards[0]===id,id,{timeout:25000});
+}
+const visits=(p,count)=>p.waitForFunction(n=>window.openAudit.cards.length>=n,count,{timeout:55000});
+const sharp=async p=>{
+  const a=await p.evaluate(()=>window.openAudit.cards);
+  for(const c of a)assert.deepEqual(c.sizes,[[1000,1400],[1000,1400]],'首帧双面 '+c.name);
+  return a;
+};
+async function flip(p){
+  await tap(p,'#personCard');
+  await p.waitForFunction(()=>document.querySelector('#personCard').dataset.side==='back');
+}
+function checkIntro(card,{grade,intro}){
+  const ms=card.t-card.start;
+  assert.equal(card.grade,grade);
+  assert(card.held&&card.dimmed,grade+' 必须先进入暗幕并隐藏卡面');
+  if(grade!=='SR')assert(card.mark,grade+' 亮相前应已显示稀有度标识');
+  assert(ms>=intro-100&&ms<intro+550,grade+' 前奏时间异常：'+Math.round(ms)+'ms');
+  return Math.round(ms);
+}
+try{
+  const front=gate(),back=gate(),requests=[];
+  const p=await start({route:async r=>{
+    const u=new URL(r.request().url());requests.push([u.pathname,r.request().headers().range]);
+    if(isSide(u,'front'))await front.wait;
+    if(isSide(u,'back'))await back.wait;
+    await r.continue();
+  }});
+  await tap(p,'#pouch');await p.waitForTimeout(1500);
+  assert.equal(await p.locator('body').getAttribute('data-screen'),'home');
+  assert.equal((await save(p)).draws,43);assert.equal((await save(p)).packs['acgn:1'],10);
+  front.open();await p.waitForTimeout(250);
+  assert.equal(await p.locator('body').getAttribute('data-screen'),'home');
+  back.open();await visits(p,1);await sharp(p);
+  assert(await p.locator('#skipPackButton').isHidden(),'单张包没有跳过按钮');
+  const beforeFlip=requests.length;await flip(p);
+  assert.equal(requests.length,beforeFlip,'翻面不应再发卡图请求');
+  assert.equal((await save(p)).draws,44);assert.equal((await save(p)).packs['acgn:1'],9);
+  assert(!requests.some(([path,r])=>path.endsWith('-thumb.bin')||r==='bytes=0-259'));
+  await p.context().close();
 
-try {
-  const first='bgm-72574';
-  const page=await start('acgn:1',[first],'no-preference');
-  let release;
-  const gate=new Promise(resolve=>{release=resolve;});
-  const [firstPath,firstThumb]=await displayPaths(page,first);
-  await page.route(url=>[firstPath,firstThumb].includes(url.pathname),async route=>{await gate;await route.continue();});
-  await page.locator('#baseBatchButton').click();
-  await page.locator('#resultView:not([data-awaiting-card]) .pc-loading-paper').waitFor({timeout:10000});
-  // Even if neither version arrives, the player sees the card's identity and no pack is skipped.
-  await page.waitForTimeout(1350);
-  assert.equal((await save(page)).draws,44);
-  assert.equal((await save(page)).packs['acgn:1'],9);
-  assert.equal(await page.evaluate(()=>window.batchReveals.length),0);
-  release();
-  await page.waitForFunction(()=>window.batchReveals.length===1);
-  assert.equal(await page.locator('#personCard .pc-turner').evaluate(n=>getComputedStyle(n).animationName),'batch-flip');
-  await page.locator('#batchStopButton').click();
-  await page.waitForFunction(()=>document.body.dataset.screen==='home',null,{timeout:25000});
-  assert.equal(await page.evaluate(()=>window.batchReveals.length),2);
-  const result=await save(page);
-  assert.equal(result.draws,45);
-  assert.equal(result.packs['acgn:1'],8);
-  assert.equal(result.packs['acgnGame:3'],2);
-  await page.context().close();
-
-  const three=['bgm-30540','bgm-26567','bgm-3498'];
-  const theme=await start('acgnAnime:3',three,'reduce');
-  await theme.locator('#baseBatchButton').click();
-  await theme.waitForFunction(()=>window.batchReveals.length===2);
-  await theme.locator('#batchStopButton').click();
-  await theme.waitForFunction(()=>document.body.dataset.screen==='home');
-  const draws=await theme.evaluate(()=>window.batchReveals);
-  assert.deepEqual(draws.map(row=>row.src),await frontPaths(theme,three));
-  const collected=await save(theme);
-  assert.equal(collected.draws,44);
-  assert.equal(collected.packs['acgnAnime:3'],9);
-  assert.ok(three.every(id=>collected.keys.includes(id)));
-  assert.deepEqual([collected.level.lv,collected.level.charge],[49,4]);
-  for (const face of await theme.locator('#personCard .original-face').all()) {
-    const corners=await face.evaluate(async image=>{
-      const path=image.dataset.packedPrint || image.dataset.deferredPrint || image.src;
-      if (!/\.bin#|\.webp(?:\?|$)/.test(path)) return null;
-      const {decodePrint}=await import(new URL('src/game/print-media.js',document.baseURI));
-      await decodePrint(image);
-      const canvas=document.createElement('canvas');
-      const w=canvas.width=image.naturalWidth, h=canvas.height=image.naturalHeight;
-      const ctx=canvas.getContext('2d');
-      ctx.drawImage(image,0,0);
-      return [[0,0],[w-1,0],[0,h-1],[w-1,h-1],[w/2,1]].map(([x,y])=>ctx.getImageData(x,y,1,1).data[3]);
-    });
-    if (corners) assert.deepEqual(corners,[0,0,0,0,255]);
-  }
-  await theme.reload();
-  assert.deepEqual((await save(theme)).packs,collected.packs);
-  await theme.context().close();
-
-  const captain='bgm-24360', single=await start('acgn:1',[captain],'no-preference');
-  const [hd,thumb,back]=await displayPaths(single,captain);
-  let unblock;
-  const slow=new Promise(resolve=>{unblock=resolve;});
-  await single.route(url=>url.pathname===hd,async route=>{await slow;await route.continue();});
-  let backs=0;single.on('request',req=>{if(new URL(req.url()).pathname===back)backs++;});
-  const tapPack=page=>page.locator('#pouch').evaluate(button=>button.click());
-  await tapPack(single);
-  const front=single.locator('#personCard .pc-front');
-  await single.locator('#resultView:not([hidden]):not([data-awaiting-card]) #againButton').waitFor({timeout:6000});
-  if(thumb!==hd)await single.locator('.pc-front[data-print-state="preview"] .pc-preview-image').waitFor({timeout:6000});
-  else assert.match(await front.innerText(),/小林艦長/);
-  assert.equal(backs,0,'开包不能用卡背争抢正面的下载');
-  await front.evaluate(el=>{window.initialFront=el;});
-  unblock();
-  await single.waitForFunction(()=>document.querySelector('#personCard .pc-front')?.dataset.printState==='full');
-  assert(await front.evaluate(el=>el===window.initialFront),'高清到达时使用原翻面层');
-  await single.locator('#personCard').click();
-  await single.waitForFunction(()=>document.querySelector('#personCard')?.dataset.side==='back');
-  assert.equal((await save(single)).draws,44);
-  await single.context().close();
-
-  const retry=await start('acgn:1',[captain],'reduce');
-  const [badHd,badThumb]=await displayPaths(retry,captain);
-  const denied=url=>[badHd,badThumb].includes(url.pathname);
-  await retry.route(denied,route=>route.abort('failed'));
-  await tapPack(retry);
-  await retry.locator('#printRetry').waitFor({timeout:6000});
-  assert.match(await retry.locator('#personCard .pc-front').innerText(),/小林艦長/);
-  const beforeRetry=await save(retry);
-  await retry.unroute(denied);
-  await retry.locator('#printRetry').click();
-  await retry.waitForFunction(()=>document.querySelector('#personCard .pc-front')?.dataset.printState==='full');
-  const afterRetry=await save(retry);
-  assert.equal(afterRetry.draws,beforeRetry.draws);
-  assert.deepEqual(afterRetry.packs,beforeRetry.packs);
-  assert.deepEqual(afterRetry.keys,beforeRetry.keys);
+  let broken=true;
+  const retry=await start({route:r=>broken?r.abort('failed'):r.continue()});
+  await tap(retry,'#pouch');await retry.waitForFunction(()=>document.querySelector('#homePrintNote').textContent.includes('重试'));
+  assert.equal((await save(retry)).draws,43);assert.equal((await save(retry)).pending.cards[0],trio[0]);
+  broken=false;await tap(retry,'#pouch');await visits(retry,1);await sharp(retry);
+  assert.equal((await save(retry)).draws,44);assert.equal((await save(retry)).packs['acgn:1'],9);
   await retry.context().close();
 
-  const interrupted=await start('acgn:1',[captain],'reduce');
-  await interrupted.route(denied,route=>route.abort('failed'));
-  await interrupted.locator('#baseBatchButton').click();
-  await interrupted.locator('#printRetry').waitFor();
-  assert(await interrupted.locator('#batchStopButton').isHidden(),'两种图都失败时应在本张结束自动连抽');
-  await interrupted.waitForTimeout(1300);
-  assert.equal((await save(interrupted)).draws,44);
-  assert.equal((await save(interrupted)).packs['acgn:1'],9);
-  await interrupted.context().close();
+  const timings=[];
+  const tenCards=[...trio,'bgm-251','bgm-670','bgm-24360','bgm-11847','bgm-73304','bgm-17581','bgm-11337'];
+  for(const [key,ids] of [['acgn:1',[trio[0]]],['acgnRare:3',trio],['acgnTen:10',tenCards]]){
+    const single=await start({key,ids,motion:'no-preference'});await waitWarm(single,ids[0]);
+    await tap(single,'#pouch');await visits(single,1);await sharp(single);
+    const ms=await single.evaluate(()=>Math.round(openAudit.cards[0].t-openAudit.tap));
+    timings.push(ms);await flip(single);assert.equal((await save(single)).draws,44);
+    await single.context().close();
+  }
+  console.log('单张、三张、十张包的普通首张预热亮相时间（毫秒）',timings);
+  assert(timings.every(t=>t>0&&t<=1230),'预热首张超出 1.23 秒');
 
-  for(const id of ['bgm-17581','bgm-11337']){
-    const rare=await start('acgn:1',[id],'no-preference');
-    await tapPack(rare);
-    await rare.waitForFunction(()=>document.body.dataset.screen==='result'&&document.querySelector('#personCard')?.classList.contains('hold'));
-    const before=await rare.evaluate(()=>{
-      const card=document.getElementById('personCard');
-      return [card.querySelector('.original-face'),card.querySelector('.pc-preview-image'),document.querySelector('.result-card-actions')]
-        .map(el=>getComputedStyle(el).visibility);
-    });
-    assert.deepEqual(before,['hidden','hidden','hidden'],'稀有卡的图片和操作须同时等到揭晓时点');
-    await rare.waitForFunction(()=>{
-      const card=document.getElementById('personCard');
-      return !card.classList.contains('hold')&&['full','preview'].includes(card.querySelector('.pc-front')?.dataset.printState);
-    },null,{timeout:18000});
-    assert.equal((await save(rare)).draws,44);
-    await rare.context().close();
+  const manualIntros=[];
+  for(const rare of rareCards){
+    const single=await start({ids:[rare.id],motion:'no-preference'});await waitWarm(single,rare.id);
+    await tap(single,'#pouch');await visits(single,1);
+    manualIntros.push(checkIntro((await sharp(single))[0],rare));
+    await flip(single);
+    await single.context().close();
+  }
+  const sequence=[...trio.slice(0,2),...rareCards.slice(1).map(r=>r.id),...tenCards.slice(2,8)];
+  const dramatic=await start({key:'acgnTen:10',ids:sequence,motion:'no-preference'});
+  await waitWarm(dramatic,sequence[0]);await tap(dramatic,'#baseBatchButton');
+  await visits(dramatic,5);
+  const dramaticCards=await sharp(dramatic);
+  assert.equal(dramaticCards[1].grade,'SR');
+  assert.equal(dramaticCards[1].held,false,'连抽 SR 应直接亮相');
+  for(const [i,rare] of rareCards.slice(1).entries()){
+    const card=dramaticCards[i+2],next=dramaticCards[i+3];
+    checkIntro(card,rare);
+    const duration=next.start-card.start;
+    assert(duration>=rare.duration-100&&duration<rare.duration+1250,rare.grade+' 演出到下一张的间隔异常');
+  }
+  for(const i of [1,2]){
+    const ms=dramaticCards[i].start-dramaticCards[i-1].t;
+    assert(ms>=1050&&ms<1450,'普通卡的连抽间隔应维持在约 1.1 秒');
+  }
+  console.log('手动 SR、SSR、UR 的前奏时间（毫秒）',manualIntros,'连抽 SSR、UR 已核对');
+  await dramatic.context().close();
+
+  const switching=await start();await waitWarm(switching,trio[0]);
+  await switching.locator('#tray [data-pack="acgnGame:3"]').click();
+  await switching.waitForFunction(()=>JSON.parse(localStorage.getItem('acgn-first-test-v1')).pending?.pack==='acgnGame:3');
+  const parked=await save(switching);assert.equal(parked.parked['acgn:1'].cards[0],trio[0]);
+  assert.equal(parked.draws,43);assert.equal(parked.packs['acgn:1'],10);
+  await switching.locator('#tray [data-pack="acgn:1"]').click();await waitWarm(switching,trio[0]);
+  assert.equal((await save(switching)).pending.cards[0],trio[0]);
+  await switching.context().close();
+
+  for(const action of ['advance','stop','skip']){
+    const three=await start({key:'acgnRare:3',ids:trio});
+    await waitWarm(three,trio[0]);
+    const block=gate(),backPath=await pathFor(three,trio[1],'back');
+    await three.route(u=>u.pathname===backPath,async r=>{await block.wait;await r.continue().catch(()=>{});});
+    await tap(three,action==='stop'?'#baseBatchButton':'#pouch');
+    await visits(three,1);
+    if(action!=='stop')await three.locator('#againButton').click();
+    await three.waitForFunction(()=>!document.querySelector('#resultPrintNote').hidden);
+    assert.equal((await sharp(three)).length,1,'慢下一张应保留上一张高清卡');
+    if(action==='stop')await three.locator('#batchStopButton').click();
+    if(action==='skip'){
+      await tap(three,'#skipPackButton');
+      await three.locator('#packSummaryTitle').waitFor();
+      assert.deepEqual(await three.locator('#packSummaryCards strong').allTextContents(),['钱形幸一','三好夏凛','早乙女礼']);
+    }
+    block.open();
+    if(action==='stop'){
+      await three.waitForTimeout(1400);assert.equal((await sharp(three)).length,1);
+      assert.equal((await save(three)).draws,44);
+    }else if(action==='skip'){
+      await three.waitForFunction(()=>[...document.querySelectorAll('#packSummaryCards img')].every(img=>img.classList.contains('loaded')));
+      await three.locator('#packSummaryDone').click();
+      assert.equal((await save(three)).draws,44,'跳过不可再次结算');
+      assert.equal((await save(three)).packs['acgnRare:3'],9);
+    }else{
+      await visits(three,2);await flip(three);await three.locator('#againButton').click();await visits(three,3);
+      assert.deepEqual((await sharp(three)).map(x=>x.name),['钱形幸一','三好夏凛','早乙女礼']);
+    }
+    await three.context().close();
   }
 
-  const fastCards=['bgm-18365','bgm-175980','bgm-36491'];
-  const paced=await start('acgnGame:3',fastCards,'no-preference',true);
-  const [pacedHd,pacedThumb]=await displayPaths(paced,fastCards[0]);
-  if(pacedHd!==pacedThumb){
-    const blocked=new Set((await Promise.all(fastCards.map(id=>displayPaths(paced,id)))).map(paths=>paths[0]));
-    let resume;const freeze=new Promise(r=>{resume=r;});
-    await paced.route(url=>blocked.has(url.pathname),async route=>{await freeze;await route.continue();});
-    try{
-      await paced.locator('#baseBatchButton').click();
-      await paced.waitForFunction(()=>window.batchReveals.length>=3,null,{timeout:12000});
-      const visits=await paced.evaluate(()=>window.batchReveals.slice(0,3));
-      assert.deepEqual(visits.map(v=>v.src),await frontPaths(paced,fastCards));
-      for(let i=1;i<visits.length;i++)assert(visits[i].at-visits[i-1].at>=1000&&visits[i].at-visits[i-1].at<2200,'普通连抽节奏跳变');
-      assert.equal((await save(paced)).draws,44);
-    }finally{resume();}
-  }
-  await paced.context().close();
+  const ten=await start({sound:true});await waitWarm(ten,trio[0]);await tap(ten,'#baseBatchButton');
+  await visits(ten,10);const a=await sharp(ten);
+  for(let i=1;i<a.length;i++)if(['N','R','SR'].includes(a[i-1].grade))assert(a[i].t-a[i-1].t>=1050);
+  assert.equal((await save(ten)).draws,53);assert.equal((await save(ten)).packs['acgn:1']??0,0);
+  assert.equal((await save(ten)).packs['acgnGame:3'],2);await flip(ten);
+  await ten.context().close();
 
-  const ten=await start('acgn:1',[first],'reduce',true);
-  await ten.locator('#baseBatchButton').click();
-  await ten.waitForFunction(()=>window.batchReveals.length===10 && !document.querySelector('.cta-row').hidden,
-    null,{timeout:45000});
-  const finished=await save(ten);
-  assert.equal(finished.draws,53);
-  assert.equal(finished.packs['acgn:1']??0,0);
-  assert.equal(finished.packs['acgnGame:3'],2);
-  await ten.locator('#personCard').click();
-  await ten.waitForFunction(()=>document.getElementById('personCard').dataset.side==='back');
-  console.log('普通包十连、慢加载、失败重试、多卡节奏、翻面、经验结算、中途停止和存档均已通过。');
+  const album=await start({keys:[...trio,'bgm-251']});
+  const missing=gate(),locked=await pathFor(album,trio[1],'front');
+  await album.route(u=>u.pathname===locked,async r=>{await missing.wait;await r.continue().catch(()=>{});});
+  await album.locator('#binderButton').click();await album.waitForTimeout(600);
+  assert.equal(await album.locator('#binderList .binder-card').count(),0);
+  missing.open();await album.waitForFunction(()=>document.querySelectorAll('#binderList .pc-print-thumb').length===4);
+  assert(await album.locator('#binderList .pc-print-thumb').evaluateAll(imgs=>imgs.every(i=>i.naturalWidth===1000)));
+  await album.locator('#binderList .binder-open').first().click();await visits(album,1);await sharp(album);await flip(album);
+  await album.context().close();
+  assert.deepEqual(errors,[]);
+  console.log('首帧高清双面、失败重试、换包、手动翻牌、连抽与停止、图鉴整屏均通过。');
 } finally {
-  await browser.close();
-  await new Promise(resolve=>server.close(resolve));
+  await browser.close();await new Promise(resolve=>server.close(resolve));
 }

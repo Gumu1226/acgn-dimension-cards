@@ -43,14 +43,11 @@ function radar(card) {
   return `<svg viewBox="0 0 300 250" role="img" aria-label="${escape(scoreSummary(card))}">${rings.join('')}${spokes.join('')}${shape}${values.join('')}</svg>`;
 }
 
-export function cardFaces(card, openingWork = '') {
+export function cardFaces(card, prepared = false) {
   const faces = ['front','back'].map((side, index) => {
     const label = index ? '卡背，'+scoreSummary(card) : card.rarity+' 正面，'+card.art.alt;
-    const path = pilotPrint(card.id,side,card.printRevision);
-    const source = openingWork && index ? `data-deferred-print="${escape(path)}"` : printAttribute(path);
-    const progressive = openingWork && !index;
-    const paper = progressive ? `<img class="pc-preview-image" draggable="false" alt=""><span class="pc-loading-paper"><small>${escape(card.rarity)}</small><strong>${escape(card.name)}</strong><span>${escape(openingWork)}</span><span class="pc-load-message" role="status">正在载入卡图</span></span>` : '';
-    return `<span class="face ready-print pc-${side}" aria-hidden="${Boolean(index)}"${progressive?' data-print-state="loading"':''}><img class="original-face" draggable="false" ${source} alt="${escape(card.name+' · '+label)}">${paper}</span>`;
+    const source = prepared ? '' : printAttribute(pilotPrint(card.id,side,card.printRevision));
+    return `<span class="face ready-print pc-${side}" aria-hidden="${Boolean(index)}"><img class="original-face" draggable="false" ${source} alt="${escape(card.name+' · '+label)}"></span>`;
   }).join('');
   return `<span class="pc-turner">${faces}</span>`;
 }

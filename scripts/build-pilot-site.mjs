@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { constants, copyFileSync, existsSync, linkSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { closeSync, constants, copyFileSync, existsSync, linkSync, mkdirSync, mkdtempSync, openSync, readFileSync, readSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -64,7 +64,7 @@ export function pilotThumbnailPath(id) { return pilotPrint(id, 'thumb'); }
     .replace(/<a class="pc-(?:launch|legacy)"[^>]*>[^<]*<\/a>/g,'');
   if (page.includes('海王星') || !page.includes('data-pilot-edition')) throw Error('独立版首页模板不匹配');
   const hash = createHash('sha256').update(page);
-  for (const [name, bytes] of files) hash.update(name).update('\0').update(bytes).update('\0');
+  const offsets = {};
   const printPaths=[];
   if (reuseFrom) {
     // Keep open tabs and cached card images on their original immutable URLs during a UI release.
@@ -81,6 +81,15 @@ export function pilotThumbnailPath(id) { return pilotPrint(id, 'thumb'); }
         if (artwork.pilotPrint(card.id,side) !== './assets/print-bundles/'+name+'#'+slot%10) throw Error('原成卡包索引不符：'+card.id);
         if (slot%10 !== 0) continue;
         const from = join(reuseFrom,'assets/print-bundles',name);
+        const count = Math.min(10, pilotCards.length-slot);
+        const header = Buffer.alloc(4*(count+1));
+        const fd = openSync(from,'r');
+        try {
+          if (readSync(fd,header,0,header.length,0)!==header.length || header.readUInt32LE(0)!==count) throw Error('成卡包头不符 '+name);
+        } finally { closeSync(fd); }
+        const ends = Array.from({length:count}, (_,i)=>header.readUInt32LE(4*(i+1)));
+        if (ends.some((n,i)=>n<=(i?ends[i-1]:header.length)) || ends.at(-1)!==statSync(from).size) throw Error('成卡包长度不符 '+name);
+        offsets['../'+printRelease+'/assets/print-bundles/'+name]=ends;
         try { linkSync(from, join(target,name)); }
         catch { copyFileSync(from, join(target,name), constants.COPYFILE_FICLONE); }
       }
@@ -100,6 +109,7 @@ export function pilotThumbnailPath(id) { return pilotPrint(id, 'thumb'); }
           header.writeUInt32LE(end, 4 + 4 * slot);
         });
         const path = 'assets/print-bundles/' + (i / 10) + '-' + side + '.bin';
+        offsets['./'+path]=images.map((_,slot)=>header.readUInt32LE(4*(slot+1)));
         const bytes = Buffer.concat([header, ...images]);
         const from = join(staging, path);
         writeFileSync(from, bytes);
@@ -115,6 +125,8 @@ export function pilotThumbnailPath(id) { return pilotPrint(id, 'thumb'); }
       printPaths.push([path,from]);
     }
   }
+  if (packPrints) files.set('src/data/print-offsets.js',Buffer.from('export default '+JSON.stringify(offsets)+';\n'));
+  for (const [name, bytes] of files) hash.update(name).update('\0').update(bytes).update('\0');
   const version = hash.digest('hex').slice(0, 12);
   const assetRoot = 'release-' + version;
   for (const [file, bytes] of files) {

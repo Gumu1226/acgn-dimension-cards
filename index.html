@@ -84,12 +84,14 @@
     </div>
     <div id="homeEmpty" class="pc-empty-bag" hidden><h2>还没有卡包</h2><button type="button" id="emptyToMarket">去市场领包</button></div>
     <p class="pilot-tear-hint" hidden>点击或向右滑动撕开卡包</p>
+    <p id="homePrintNote" class="print-status" role="status" hidden></p>
     <button type="button" class="base-batch" id="baseBatchButton" hidden>连抽</button>
     <div class="tray-wrap" id="trayWrap" hidden><div class="tray-shell"><div class="tray" id="tray" role="list" aria-label="我的卡包"></div></div></div>
   </section>
   <section class="result" id="resultView" hidden aria-label="角色卡">
     <div class="result-bar">
       <button class="back" id="resultBack"><span data-icon="back"></span><span id="resultBackLabel">返回开包</span></button>
+      <button type="button" class="pack-skip" id="skipPackButton" hidden>跳过</button>
       <button type="button" class="base-batch batch-stop" id="batchStopButton" hidden></button>
       <span class="result-progress" id="resultProgress" hidden></span>
       <div class="result-card-actions">
@@ -100,12 +102,25 @@
     </div>
     <p class="past-line" id="pastLine" hidden></p>
     <div class="card-stage" id="cardStage"><div class="pool" aria-hidden="true"><i></i><i></i><i></i></div><div class="aura" aria-hidden="true"></div><div class="card-stack" id="cardStack" aria-hidden="true"></div><article class="card" id="personCard"></article></div>
+    <p id="resultPrintNote" class="print-status" role="status" hidden></p>
     <button type="button" class="pc-print-retry" id="printRetry" hidden>重试卡图</button>
     <div id="pilotCardNote" class="pc-card-note" hidden>
       <p class="pc-flip-hint"><span>左右滑动或轻点卡片翻面</span><span class="pc-source-hint">左右滑动回到正面 · 点右上角书册查看出处</span></p>
       <span id="pilotDuplicate" role="status"></span>
     </div>
     <div class="cta-row"><button class="primary" id="againButton"><span class="lead" data-icon="star"></span><span id="againLabel">下一包</span><span class="again-dots" id="againDots" aria-hidden="true"></span><span class="arrow" data-icon="arrow"></span></button></div>
+  </section>
+  <section class="pack-summary" id="packSummaryView" hidden aria-labelledby="packSummaryTitle">
+    <header class="pack-summary-head">
+      <div>
+        <h2 id="packSummaryTitle" tabindex="-1">本包结果</h2>
+        <p id="packSummaryCount"></p>
+      </div>
+      <button type="button" id="packSummaryDone">返回开包</button>
+    </header>
+    <ol class="pack-summary-cards" id="packSummaryCards"></ol>
+    <p class="print-status" id="packSummaryStatus" role="status" hidden></p>
+    <button type="button" class="pc-print-retry" id="packSummaryRetry" hidden>重试卡图</button>
   </section>
   <section class="market" id="marketView" hidden aria-labelledby="marketTitle">
     <h2 id="marketTitle">市场</h2>
@@ -150,6 +165,7 @@
       <p id="binderMatches" role="status" hidden></p>
     </div>
     <div class="tier-filter" id="tierFilter"></div>
+    <p id="binderPrintNote" class="print-status" role="status" hidden></p>
     <div id="binderList" class="binder-list"></div>
     <nav class="pager" id="binderPager" hidden aria-label="翻页"></nav>
   </section>
