@@ -1,7 +1,7 @@
 import { pilotCards, pilotWorks } from '../data/pilot.js';
 import { pilotPrint, pilotThumbnailPath } from '../data/pilot-art.js';
 import { cardFaces, escape, scoreSummary } from './card-faces.js';
-import { currentPackKey, debutVolumes, packScopeLines, packWeek, pilotScopes } from './pilot-packs.js';
+import { currentPackKey, debutVolumes, packScopeLines, pilotScopes } from './pilot-packs.js';
 import { renderPilotWrapper } from './pilot-cover.js';
 import { decodePrint, isPackedPrint, observePrints, printAttribute } from './print-media.js';
 
@@ -172,7 +172,7 @@ export function pilotSources(card) {
     ${art.versionNote?escape(art.versionNote)+'<br>':''}${urlLink(art.dateSource,'发表记录')} · ${urlLink(art.page,'取图出处')} · ${urlLink(art.original,'完整原图')}</p><p>成卡版式 v1.4。原图 ${art.size.join(' × ')}，取景［${art.crop.join('，')}］。</p></div>`;
 }
 
-export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights, eligibleCards, packAction, selectPack, binderCard }) {
+export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights, eligibleCards, packRoutes, goToStock, currentOwned, selectOwned, binderCard }) {
   if (isPackedPrint(pilotThumbnailPath(pilotCards[0].id))) observePrints();
   const sheet=document.getElementById('dialogBody');
   let scope=pilotScopes[0], preview=0;
@@ -180,21 +180,34 @@ export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights,
   const searchKeys=pilotCards.map(c=>[c.name,c.english,c.bgmId,c.rarity,...c.works.map(id=>works.get(id)?.name)].join(' ').toLowerCase());
   let query='', page=0, matches=[];
   let volume=debutVolumes[0].edition, inspected='', poolSlot=0, poolPage=0, poolQuery='';
+  let infoBack=null;
+  const sectionHints={standard:'全池与四大媒介',current:'新卡与每周主题',collection:'高稀有与图鉴补缺'};
+  function ownedButton(row){
+    const kind=packKind(row.key),format=Number(row.key.split(':')[1]);
+    return `<button type="button" class="pc-route-owned" data-owned-use="${row.key}">去拆包 · ${kind.volume||format+' 张装'} ×${row.count}</button>`;
+  }
+  function sourceButton(source){
+    return `<button type="button" class="pc-route-link" data-market-jump="${source.type}" data-route-key="${source.key}">${escape(source.label)}</button>`;
+  }
+  function routeBlock(key,compact=false){
+    const {owned,sources,status}=packRoutes(key);
+    const buttons=compact?(owned.length?[ownedButton(owned[0])]:sources.slice(0,1).map(sourceButton)):
+      [...owned.map(ownedButton),...sources.map(sourceButton)];
+    return `<div class="pc-pack-routes"><small>${escape(status)}</small>${buttons.join('')}</div>`;
+  }
   function drawMenu(){
     const now=Date.now();
     const nav=pilotScopes.map(s=>`<button type="button" data-pilot-scope="${s.id}" aria-pressed="${s===scope}">${s.name}</button>`).join('');
     const options=scope.variants.map(id=>{
-      const key=currentPackKey(packKind(id),volume,now),kind=packKind(key),action=packAction(key,now);
-      const selector=id==='acgnDebut'?`<label class="pc-volume" for="pcVolume">新卡分组<select id="pcVolume">${debutVolumes.map(v=>`<option value="${v.edition}" ${v.edition===volume?'selected':''}>${v.volume} · ${v.members.size} 张</option>`).join('')}</select></label>`:'';
+      const key=currentPackKey(packKind(id),volume,now),kind=packKind(key);
+      const selector=id==='acgnDebut'?`<label class="pc-volume" for="pcVolume">预览分组<select id="pcVolume">${debutVolumes.map(v=>`<option value="${v.edition}" ${v.edition===volume?'selected':''}>${v.volume} · ${v.members.size} 张</option>`).join('')}</select></label>`:'';
       const lines=packScopeLines(kind);
-      return `<article class="pc-pack-offer" data-shelf="${kind.shelf}">
-        <button class="pc-cover-link" type="button" data-pack-info="${key}" aria-label="查看${kind.name}的封面、名单与概率"><canvas data-wrapper="${key}" aria-hidden="true"></canvas></button>
+      return `<article class="pc-pack-offer" data-guide-kind="${id}">
+        <button class="pc-cover-link" type="button" data-pack-info="${key}" aria-label="查看${kind.name}详情"><canvas data-wrapper="${key}" aria-hidden="true"></canvas></button>
         <div class="pc-offer-copy"><strong>${kind.name}</strong><span>${kind.size} 张 · ${lines[0]}</span>${lines.slice(1).map(line=>`<span>${line}</span>`).join('')}</div>
-        ${selector}${action.hint?'<span class="pc-offer-hint">'+escape(action.hint)+'</span>':''}<button class="pc-info-link" type="button" data-pack-info="${key}">名单与概率</button>
-        <button type="button" class="pc-pack-action" data-pilot-pack="${key}" data-action="${action.code}" ${action.code==='locked'?'disabled':''}>${action.label}</button></article>`;
+        ${selector}<button class="pc-info-link" type="button" data-pack-info="${key}">名单与概率</button>${routeBlock(key,true)}</article>`;
     }).join('');
-    const notes={standard:'选择一款领取，回到主页拆包。',current:'主题每周一北京时间 00:00 轮换。已领取的包保留当期名单。',collection:'图鉴补完计划每周限领一次。本周亲自开一包即可解锁。'};
-    openDialog('乱入企划！',`<nav class="pc-scope pc-pack-tabs" aria-label="选包入口" data-pack-week="${packWeek(now)}">${nav}</nav><p class="pc-note">${notes[scope.id]}</p><div class="pc-pack-offers">${options}</div>`);
+    openDialog('卡包一览',`<nav class="pc-scope pc-pack-tabs" aria-label="卡包分类" data-guide-slot="${Math.floor(now/900000)}">${nav}</nav><div class="pc-pack-offers pc-guide-grid">${options}</div>`);
     paintMenuCovers();
   }
   function paintMenuCovers(){
@@ -203,16 +216,16 @@ export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights,
       renderPilotWrapper(canvas,packKind(key),Number(key.split(':')[1]));
     }
   }
-  function showPackInfo(key){
-    inspected=key;poolSlot=0;poolPage=0;poolQuery='';
+  function showPackInfo(key,back=drawMenu){
+    infoBack=back;inspected=key;poolSlot=0;poolPage=0;poolQuery='';
     const kind=packKind(key),range=packScopeLines(kind);
     const slotPicker=kind.id==='acgnDebut'?'<nav class="pc-actions" aria-label="卡位范围"><button data-pool-slot="0">本组新卡</button><button data-pool-slot="1">另外两个全池位</button></nav>':'';
     const note=kind.id==='acgnComplete'?'第一张先抽档，再从同档未收录卡中选择。该档收齐后仍按原档抽取。':'以下是无加成基础概率，当前开包概率可在主页等级条查看。';
     openDialog(kind.name,`<div class="pc-pack-preview"><canvas data-wrapper="${key}" aria-hidden="true"></canvas><div><strong>${kind.size} 张 · ${kind.range}</strong><p>${range.join('。')}</p></div></div>
-      ${slotPicker}<p class="pc-pool-odds"></p><p class="pc-note">${note}</p>
+      <div class="pc-detail-sources">${routeBlock(key)}</div>${slotPicker}<p class="pc-pool-odds"></p><p class="pc-note">${note}</p>
       <input class="pc-gallery-search" data-pool-search type="search" aria-label="搜索包内角色或作品" placeholder="搜索包内角色或作品">
       <nav class="pc-actions pc-gallery-pager" aria-label="卡包名单分页"><button data-pool-prev>上一页</button><span data-pool-count aria-live="polite"></span><button data-pool-next>下一页</button></nav>
-      <ul class="pc-pool-list"></ul><button class="pc-info-link" data-pack-menu>返回选包</button>`,drawMenu);
+      <ul class="pc-pool-list"></ul>${back?'<button class="pc-info-link" data-pack-menu>返回卡包一览</button>':''}`,back);
     paintMenuCovers();drawPoolPage();
   }
   function drawPoolPage(){
@@ -234,12 +247,15 @@ export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights,
   sheet.addEventListener('input',e=>{
     if(e.target.matches('[data-pool-search]')){poolQuery=e.target.value;poolPage=0;drawPoolPage();}
   });
-  const refreshWeek=()=>{
-    const nav=sheet.querySelector('[data-pack-week]');
-    if(nav&&sheet.closest('dialog[open]')&&Number(nav.dataset.packWeek)!==packWeek())drawMenu();
-  };
-  window.setInterval(refreshWeek,60000);
-  document.addEventListener('visibilitychange',refreshWeek);
+  function refreshGuide(){
+    if(!sheet.closest('dialog[open]'))return;
+    const nav=sheet.querySelector('[data-guide-slot]');
+    if(nav&&Number(nav.dataset.guideSlot)!==Math.floor(Date.now()/900000))drawMenu();
+    const routes=sheet.querySelector('.pc-detail-sources');
+    if(routes&&inspected)routes.innerHTML=routeBlock(inspected);
+  }
+  window.setInterval(refreshGuide,60000);
+  document.addEventListener('visibilitychange',refreshGuide);
   function drawGalleryPage() {
     const term=query.trim().toLowerCase();
     matches=pilotCards.flatMap((_,i)=>searchKeys[i].includes(term)?[i]:[]);
@@ -266,30 +282,36 @@ export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights,
       <div class="pc-actions"><button data-pilot-prev>上一张</button><button data-pilot-next>下一张</button><button data-pilot-gallery>返回列表</button></div>`,gallery);
     decoratePilotCard(document.getElementById('pilotPreviewCard'),c);
   }
-  document.getElementById('pilotPacks').addEventListener('click',drawMenu);
+  const guide=document.getElementById('marketGuideLinks');
+  guide.innerHTML=pilotScopes.map(s=>`<button type="button" data-guide-entry="${s.id}"><strong>${s.name}包</strong><small>${sectionHints[s.id]}</small><span>${s.variants.length} 款 ›</span></button>`).join('');
+  guide.addEventListener('click',e=>{
+    const button=e.target.closest('[data-guide-entry]');if(!button)return;
+    scope=pilotScopes.find(s=>s.id===button.dataset.guideEntry);drawMenu();
+  });
+  document.getElementById('marketSupply').addEventListener('click',e=>{
+    const button=e.target.closest('[data-supply-pool]');
+    if(button)showPackInfo(button.dataset.supplyPool,null);
+  });
+  document.getElementById('homePackInfo').addEventListener('click',()=>{
+    const key=currentOwned();if(key)showPackInfo(key,null);
+  });
   document.getElementById('pilotGallery').addEventListener('click',gallery);
   sheet.addEventListener('input',e=>{
-    if(e.target.matches('.pc-gallery-search')){query=e.target.value;page=0;drawGalleryPage();}
+    if(e.target.matches('#pilotGallerySearch')){query=e.target.value;page=0;drawGalleryPage();}
   });
   document.getElementById('pilotSource').addEventListener('click',()=>{
     const entry=binderCard();
     if(entry)openDialog('资料与出处',pilotSources(entry));
   });
-  sheet.addEventListener('click',async e=>{
+  sheet.addEventListener('click',e=>{
     const button=e.target.closest('button');if(!button)return;
     if(button.hasAttribute('data-pilot-scope')){scope=pilotScopes.find(s=>s.id===button.dataset.pilotScope);drawMenu();sheet.querySelector('[aria-pressed="true"]')?.focus();}
-    else if(button.hasAttribute('data-pilot-pack')){
-      const stillOpen=()=>button.isConnected&&sheet.closest('dialog')?.open;
-      button.disabled=true;
-      try{
-        if(await selectPack(button.dataset.pilotPack,button.dataset.action,stillOpen))closeDialog();
-        else if(stillOpen())drawMenu();
-      }catch{
-        if(stillOpen()){drawMenu();sheet.querySelector('.pc-note').textContent='领取尚未完成，请重试。';}
-      }
+    else if(button.hasAttribute('data-owned-use')){
+      if(!selectOwned(button.dataset.ownedUse))refreshGuide();
     }
+    else if(button.hasAttribute('data-market-jump'))goToStock(button.dataset.marketJump,button.dataset.routeKey);
     else if(button.hasAttribute('data-pack-info'))showPackInfo(button.dataset.packInfo);
-    else if(button.hasAttribute('data-pack-menu'))drawMenu();
+    else if(button.hasAttribute('data-pack-menu'))infoBack?.();
     else if(button.hasAttribute('data-pool-slot')){poolSlot=Number(button.dataset.poolSlot);poolPage=0;drawPoolPage();}
     else if(button.hasAttribute('data-pool-prev')){poolPage--;drawPoolPage();}
     else if(button.hasAttribute('data-pool-next')){poolPage++;drawPoolPage();}

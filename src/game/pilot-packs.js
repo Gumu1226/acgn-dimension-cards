@@ -50,7 +50,7 @@ export function pilotPackKinds() {
   add('acgnPremium','保金冲虹',3,1,'gold');
   add('acgnDebut','新卡实装',0,3,'event');
   add('acgnTheme',themes[0].name,0,3,'event');
-  add('acgnComplete','图鉴补完计划',0,3,'weekly');
+  add('acgnComplete','图鉴补完计划',0,3,'daily');
   return kinds;
 }
 

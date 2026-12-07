@@ -37,7 +37,7 @@
       <p class="tagline" id="gameTagline">拆开卡包，收集游戏业界的角色与女神形态。</p>
       <div class="pc-entry">
         <a class="pc-launch" href="?pool=pilot">进入跨作品首测</a>
-        <div class="pc-pilot-controls"><button type="button" id="pilotPacks">选卡包</button><button type="button" id="pilotGallery">全卡预览</button><button type="button" class="pc-initial-archive" id="pilotArchive">导入存档</button><a class="pc-legacy" href="?">海王星试玩</a></div>
+        <div class="pc-pilot-controls"><button type="button" id="pilotGallery">全卡预览</button><button type="button" class="pc-initial-archive" id="pilotArchive">导入存档</button><a class="pc-legacy" href="?">海王星试玩</a></div>
       </div>
     </div>
     <div class="level-row" id="levelRow"><b class="level-num" id="levelNum"></b><button type="button" class="level-info" id="levelInfo" aria-label="抽卡几率">i</button><div class="level-bar" id="levelBar" aria-hidden="true"></div><button type="button" class="level-chest" id="levelChest" aria-label="宝箱"><svg viewBox="0 0 32 30" aria-hidden="true"><defs>
@@ -78,6 +78,11 @@
         </div>
       </div>
     </div>
+    <div id="homePackSummary" class="pc-home-pack" hidden>
+      <div><strong id="homePackName"></strong><button type="button" id="homePackInfo" aria-label="查看当前卡包说明与概率">ⓘ</button></div>
+      <p id="homePackSpec"></p>
+    </div>
+    <div id="homeEmpty" class="pc-empty-bag" hidden><h2>还没有卡包</h2><button type="button" id="emptyToMarket">去市场领包</button></div>
     <p class="pilot-tear-hint" hidden>点击或向右滑动撕开卡包</p>
     <button type="button" class="base-batch" id="baseBatchButton" hidden>连抽</button>
     <div class="tray-wrap" id="trayWrap" hidden><div class="tray-shell"><div class="tray" id="tray" role="list" aria-label="我的卡包"></div></div></div>
@@ -104,10 +109,19 @@
   </section>
   <section class="market" id="marketView" hidden aria-labelledby="marketTitle">
     <h2 id="marketTitle">市场</h2>
-    <div class="market-free" id="marketFree"></div>
+    <section class="pc-market-guide" id="marketGuide" aria-label="卡包一览" hidden><h3>卡包一览</h3><nav id="marketGuideLinks" aria-label="卡包分类"></nav></section>
+    <section class="pc-supply" id="marketSupply" aria-labelledby="supplyTitle" hidden>
+      <h3 id="supplyTitle">本期供货</h3>
+      <div class="pc-supply-list">
+        <div id="supplyOffer" class="offer free pc-reward pc-debut"></div>
+        <div id="themeOffer" class="offer free pc-reward pc-theme"></div>
+        <div id="marketDaily" class="offer free pc-reward pc-complete"></div>
+      </div>
+    </section>
+    <div class="market-free" id="marketFree" hidden></div>
     <div id="nepExchange" class="nep-exchange"></div>
-    <div class="market-bar"><p class="market-timer" id="marketTimer"></p></div>
-    <div class="market-grid" id="marketGrid"></div>
+    <div class="market-bar"><h3 class="pc-shelf-heading" hidden>免费货架</h3><p class="market-timer" id="marketTimer"></p></div>
+    <div class="market-grid" id="marketGrid"></div><p id="marketReceiptNotice" class="pc-receipt" role="status" aria-live="polite"></p>
   </section>
   <section class="market trophy" id="trophyView" hidden aria-labelledby="trophyTitle">
     <h2 id="trophyTitle">奖杯<span class="trophy-count" id="trophyCount"></span></h2>

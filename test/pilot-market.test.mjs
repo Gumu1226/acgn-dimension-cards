@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { pilotPackKinds } from '../src/game/pilot-packs.js';
-import { createPilotMarket, exchangeDay, exchangeResetsAt } from '../src/game/pilot-market.js';
+import { createPilotMarket, completionReady, debutSupply, exchangeDay, exchangeResetsAt, hourResetsAt, marketReceipt, readSupplyReceipts, recentOwned, themeSupply } from '../src/game/pilot-market.js';
 
 const kinds=pilotPackKinds();
 const market=createPilotMarket(kinds,()=>true);
@@ -69,4 +69,74 @@ test('daily stock changes at Beijing midnight exactly 24 hours apart',()=>{
   assert.equal(exchangeDay(midnight-1)+1,exchangeDay(midnight));
   assert.equal(exchangeResetsAt(midnight-1),midnight);
   assert.equal(exchangeResetsAt(midnight),midnight+86_400_000);
+});
+
+const monday=Date.UTC(2026,11,7,12);
+function player(now=monday){
+  return {packs:{'acgn:1':2},currentPack:'acgn:1',level:{lv:23},shards:150,completionReward:{played:exchangeDay(now),claimed:null},
+    market:{slot:'15m#'+Math.floor(now/900000),offers:['acgnGame:5'],claimed:[],baseAt:0,goldClaimLevel:10,
+      exchange:{day:exchangeDay(now),offers:['acgnPremium:1','acgnMangaRare:3','acgnTen:10','acgnStar:1']}}};
+}
+
+test('all debut groups share one claim per clock hour, including theme days',()=>{
+  const save=player(),end=hourResetsAt(monday);
+  const claim=(state,now,edition)=>marketReceipt(state,{source:'debut',...debutSupply(now,edition)},now,market);
+  const first=claim(save,end-1,'w2J');
+  assert.equal(first.save.packs['acgnDebut:3:w2J'],1);
+  assert.deepEqual(save.packs,{'acgn:1':2});
+  assert.equal(claim(first.save,end-1,'w2B'),null);
+  assert.equal(marketReceipt(first.save,{source:'debut',...debutSupply(end-1,'w2B')},end,market),null);
+  const next=claim(first.save,end,'w2B');
+  assert.equal(next.save.packs['acgnDebut:3:w2B'],1);
+  assert.equal(claim(next.save,end-1,'w2C'),null);
+  assert.equal(marketReceipt(save,{source:'debut',hour:debutSupply(monday).hour,key:'acgnDebut:3:w2Z'},monday,market),null);
+  const midnight=exchangeResetsAt(monday);
+  assert.equal(themeSupply(midnight-1),null);
+  const theme=themeSupply(midnight);
+  const groups=claim(next.save,midnight,'w2C');
+  const bonus=marketReceipt(groups.save,{source:'theme',...theme},midnight,market);
+  assert.equal(bonus.key,'acgnTheme:3:mind1');
+  assert.equal(marketReceipt(bonus.save,{source:'theme',...theme},midnight+3_600_000,market),null);
+  assert.equal(marketReceipt(save,{source:'theme',...theme},midnight-1,market),null);
+  assert.equal(claim(bonus.save,midnight,'w2A'),null);
+});
+test('stored receipts round trip and daily-only saves migrate without inventing a future hour',()=>{
+  const debut=debutSupply(monday,'w2J'),day=exchangeDay(monday),theme=themeSupply(exchangeResetsAt(monday));
+  assert.deepEqual(readSupplyReceipts({debutReceipt:debut,themeReceipt:theme}),{debutReceipt:debut,themeReceipt:theme});
+  assert.deepEqual(readSupplyReceipts({slot:'15m#'+Math.floor(monday/900000),supplyReceipt:{day,key:debut.key}}).debutReceipt,debut);
+  assert.equal(readSupplyReceipts({slot:'15m#0',supplyReceipt:{day,key:debut.key}}).debutReceipt.hour,day*24-8);
+  assert.deepEqual(readSupplyReceipts({supplyReceipt:theme}),{debutReceipt:null,themeReceipt:theme});
+  assert.equal(readSupplyReceipts({debutReceipt:{hour:debut.hour,key:'acgnSSR:1'}}).debutReceipt,null);
+  assert.equal(readSupplyReceipts({supplyReceipt:{day,key:'acgnPremium:1'}}).themeReceipt,null);
+});
+test('completion requires an opening on each Beijing day and cannot be claimed twice',()=>{
+  const save=player(),end=exchangeResetsAt(monday);
+  const claim=(state,now)=>marketReceipt(state,{source:'completion',day:exchangeDay(now)},now,market);
+  assert(completionReady(save.completionReward,end-1));
+  const first=claim(save,end-1);
+  assert.equal(first.key,'acgnComplete:3');assert.equal(claim(first.save,end-1),null);
+  assert.equal(claim(first.save,end),null);
+  const reopened={...first.save,completionReward:{...first.save.completionReward,played:exchangeDay(end)}};
+  assert.equal(marketReceipt(reopened,{source:'completion',day:exchangeDay(end-1)},end,market),null);
+  const second=claim(reopened,end);assert.equal(second.save.packs['acgnComplete:3'],2);
+  assert.equal(claim(second.save,end),null);
+});
+test('only listed stock or an earned reward can add inventory, with the receipt saved alongside it',()=>{
+  const save=player(),order={source:'shelf',slot:save.market.slot,index:0,key:'acgnGame:5'};
+  const claimed=marketReceipt(save,order,monday,market);assert.equal(claimed.save.packs[order.key],1);
+  assert.deepEqual(claimed.save.market.claimed,[0]);assert.equal(marketReceipt(claimed.save,order,monday,market),null);
+  assert.equal(marketReceipt(save,{...order,key:'acgnGame:3'},monday,market),null);
+  assert.equal(marketReceipt(save,order,monday+900000,market),null);
+  assert.equal(marketReceipt(save,{source:'catalogue',key:'acgnTen:10'},monday,market),null);
+  const buy={source:'exchange',day:exchangeDay(monday),key:'acgnPremium:1'};
+  const paid=marketReceipt(save,buy,monday,market);assert.equal(paid.save.shards,30);
+  assert.equal(marketReceipt(paid.save,buy,monday,market),null);
+  assert.equal(marketReceipt(save,{...buy,key:'acgnSSR:1'},monday,market),null);
+  assert.equal(marketReceipt(save,{source:'level',level:20},monday,market),null);
+  assert.equal(marketReceipt(save,{source:'base'},monday,market),null);
+});
+test('backpack order includes only owned exact editions and sizes, with most recently used first',()=>{
+  const packs={'acgnDebut:3:w2B':2,'acgnDebut:3:w2J':1,'acgnGame:5':3,'acgnGame:3':0,'acgnTales:3':1};
+  assert.deepEqual(recentOwned(packs,['acgnGame:5','acgnGame:3','acgnGame:5'],'acgnDebut:3:w2J'),
+    ['acgnDebut:3:w2J','acgnGame:5','acgnDebut:3:w2B','acgnTales:3']);
 });
