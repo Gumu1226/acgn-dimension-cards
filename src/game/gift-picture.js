@@ -1,4 +1,5 @@
 import { pilotPrint } from '../data/pilot-art.js';
+import { resolvePrint } from './print-media.js';
 import { giftBits, giftBitCount, giftFromBits } from './card-gifts.js';
 
 const paper = '#f7f4ed', ink = '#233e37', accent = '#31736b';
@@ -23,7 +24,7 @@ function drawMark(g, code, x, y, cell) {
 // The same print that the recipient will collect; only the footer carries gift data.
 export async function giftPicture(card, workName, code) {
   const image=new Image();
-  image.src=pilotPrint(card.id,'front',card.printRevision);
+  image.src=await resolvePrint(pilotPrint(card.id,'front',card.printRevision));
   await image.decode();
   const canvas=document.createElement('canvas');
   canvas.width=720;canvas.height=990;

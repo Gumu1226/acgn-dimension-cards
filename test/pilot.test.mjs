@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { pilotCards, pilotWorks } from '../src/data/pilot.js';
 import { pilotPrint } from '../src/data/pilot-art.js';
@@ -50,16 +51,25 @@ test('a second tap supersedes a flip waiting for a cold image', async () => {
   assert.equal(node.attributes['aria-pressed'],'true');
 });
 
-test('all 500 permanent card IDs point to their registered 1000 × 1400 PNG pair', () => {
-  assert.equal(new Set(pilotCards.map(c=>c.characterId+'/'+c.formId)).size,500);
-  assert.equal(new Set(assets.跨作品成卡.map(c=>c.卡号)).size,500);
-  assert.equal(assets.跨作品成卡.length,500);
-  assert.deepEqual(rarities.map(tier=>pilotCards.filter(c=>c.rarity===tier).length),[85,130,160,95,30]);
-  for(const medium of ['动画','漫画','游戏','轻小说']){
-    assert.equal(pilotCards.filter(c=>pilotWorks.find(w=>w.id===c.works[0]).medium===medium).length,125);
+test('the first 500 keep their identities and prints as the catalog expands to 2,500', async () => {
+  const byId = new Map(assets.跨作品成卡.map(row => [row.卡号,row]));
+  const firstWave = pilotCards.slice(0,500).map(card => {
+    const row = byId.get(card.id);
+    return [card.id, card.characterId, card.formId, card.works, row.front.sha256, row.back.sha256];
+  });
+  assert.equal(createHash('sha256').update(JSON.stringify(firstWave)).digest('hex'),
+    'baaa6e1003287b46ed93e5fc255fcf6ab48865a5047e11537c5796994d11f10f');
+  assert.equal(pilotCards.length,2500);
+  assert.equal(new Set(pilotCards.map(c=>c.characterId+'/'+c.formId)).size,2500);
+  assert.equal(byId.size,2500);
+  assert.equal(assets.跨作品成卡.length,2500);
+  assert.deepEqual(rarities.map(tier=>pilotCards.filter(c=>c.rarity===tier).length),[425,650,800,475,150]);
+  for(const [medium,count] of Object.entries({动画:825,漫画:575,游戏:825,轻小说:275})){
+    assert.equal(pilotCards.filter(c=>pilotWorks.find(w=>w.id===c.works[0]).medium===medium).length,count);
   }
   assert.equal(assets.原有工艺样张.length,20);
   assert.equal(assets.海王星发行卡.length,24);
+  const prints=[];
   for (const row of assets.跨作品成卡) {
     const card=pilotCards.find(c=>c.id===row.卡号);
     assert.equal(card.bgmId,row.人物主编号);
@@ -70,10 +80,15 @@ test('all 500 permanent card IDs point to their registered 1000 × 1400 PNG pair
     assert.equal(row.未裁原图SHA256,card.art.sha256);
     for (const side of ['front','back']) {
       assert.equal(row[side].文件,'assets/card-prints/'+card.id+'/'+side+'.png');
-      const bytes=fetchLocal(row[side].文件);
-      assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[1000,1400]);
-      assert.equal(createHash('sha256').update(bytes).digest('hex'),row[side].sha256);
+      prints.push(row[side]);
     }
+  }
+  for (let i=0;i<prints.length;i+=16) {
+    await Promise.all(prints.slice(i,i+16).map(async print=>{
+      const bytes=await readFile(new URL('../'+print.文件,import.meta.url));
+      assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[1000,1400],print.文件);
+      assert.equal(createHash('sha256').update(bytes).digest('hex'),print.sha256,print.文件);
+    }));
   }
   const old = assets.跨作品成卡.filter(r=>r.制作来源==='双面成卡');
   assert.deepEqual(old.map(r=>r.front.sha256),[
@@ -93,6 +108,10 @@ test('each scored dossier plots six axes in print order and exposes the same num
     const scores = pilotScores[card.id];
     const work = pilotWorks.find(entry => entry.id === card.works[0]);
     const proof = composeCard(card,work,'');
+    if (card.printWorkLabel) {
+      assert.ok(proof.includes('<span class="work-label">'+card.printWorkLabel+'</span>'));
+      assert.ok(proof.includes('<span class="observation">'+card.printWorkLabel+' · '));
+    }
     const points = proof.match(/class="score-shape" points="([^"]+)"/)[1].split(' ');
     const names = [...proof.matchAll(/class="axis-name">([^<]+)/g)].map(match => match[1]);
     const labels = [...proof.matchAll(/class="axis-value">([^<]+)/g)].map(match => match[1]);
@@ -133,7 +152,7 @@ test('all pack choices draw eligible prints after expanding the seven scopes', (
   const recipes=pilotPackKinds();
   assert.equal(pilotScopes.length,7);
   assert.equal(Object.keys(recipes).length,16);
-  assert.deepEqual(rules.eligibleWeights('acgn:1'),[850,910,640,190,30]);
+  assert.deepEqual(rules.eligibleWeights('acgn:1'),[4250,4550,3200,950,150]);
   assert.deepEqual(rules.eligibleWeights('acgnTales:3'),[10,7,4,2,1]);
   assert.deepEqual(rules.packTiers('acgnSSR:1'),['SSR']);
   assert.deepEqual(rules.packTiers('acgnPremium:1'),['SSR','UR']);
@@ -156,7 +175,10 @@ test('same-name cards stay distinct, one card lights up each associated work onc
   const ids=pilotCards.map(c=>c.id);
   const match=catalog.searchCards(ids,new Set(),{query:'白',tier:null,sort:'name'});
   assert.deepEqual(match.filter(c=>c.name==='白').map(c=>c.bgmId).sort(),['23425','26567','8258']);
-  assert.deepEqual(catalog.searchCards(ids,new Set(),{query:'309303',tier:null}).map(c=>c.id),['bgm-10452']);
+  const byWork=catalog.searchCards(ids,new Set(),{query:'309303',tier:null});
+  assert.equal(byWork.length,7);
+  assert.ok(byWork.some(card=>card.id==='bgm-10452'));
+  assert.ok(byWork.every(card=>card.works.includes('309303')));
   for(const work of ['1667','309303']) assert.equal(catalog.cardsByWork.get(work).filter(c=>c.bgmId==='10452').length,1);
 });
 
@@ -233,7 +255,7 @@ test('pilot saves preserve a pending sequence, legacy IDs and favorites', async 
 test('standalone pilot contains only pilot packs and cards', () => {
   const only=createPackRules(rarities.map(key=>({key})),undefined,{cards:pilotCards,works:pilotWorks,only:true});
   assert.deepEqual(Object.keys(only.PACK_KINDS).sort(),Object.keys(pilotPackKinds()).sort());
-  assert.deepEqual(only.eligibleWeights('acgn:1'),[850,910,640,190,30]);
+  assert.deepEqual(only.eligibleWeights('acgn:1'),[4250,4550,3200,950,150]);
   assert.equal(only.packKind('base:1'),only.PACK_KINDS.acgn);
   assert.equal(only.packKind('base:1').id,'acgn');
   for (const id of Object.keys(only.PACK_KINDS)) {

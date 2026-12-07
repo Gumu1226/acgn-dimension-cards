@@ -10,6 +10,11 @@ const browser = process.env.PLAYWRIGHT_BROWSER === 'webkit'
   ? await webkit.launch()
   : await chromium.launch({executablePath:process.env.CHROME_PATH});
 const save = page => page.evaluate(() => JSON.parse(localStorage.getItem('acgn-first-test-v1')));
+const frontPaths = (page, ids) => page.evaluate(async ids => {
+  const { pilotPrint } = await import(new URL('src/data/pilot-art.js', document.baseURI));
+  const { pilotCards } = await import(new URL('src/data/pilot.js', document.baseURI));
+  return ids.map(id => pilotPrint(id, 'front', pilotCards.find(card => card.id === id).printRevision));
+}, ids);
 
 async function start(key, cards, reducedMotion, sound=false) {
   const page = await browser.newPage({viewport:{width:440,height:956},isMobile:true,hasTouch:true,reducedMotion});
@@ -32,7 +37,7 @@ async function start(key, cards, reducedMotion, sound=false) {
     new MutationObserver(() => {
       const face=card.querySelector('.pc-front img');
       if (document.body.dataset.screen==='result' && face && face!==previous && !card.classList.contains('hold')) {
-        visits.push({src:face.getAttribute('src'),tier:card.dataset.tier});
+        visits.push({src:face.dataset.packedPrint || face.getAttribute('src'),tier:card.dataset.tier});
         previous=face;
       }
     }).observe(card,{childList:true,attributes:true});
@@ -45,7 +50,9 @@ try {
   const page=await start('acgn:1',[first],'no-preference');
   let release;
   const gate=new Promise(resolve=>{release=resolve;});
-  await page.route(/bgm-72574\/front\.(?:png|webp)/,async route=>{await gate;await route.continue();});
+  const [firstPrint]=await frontPaths(page,[first]);
+  const firstPath=await page.evaluate(src=>new URL(src,document.baseURI).pathname,firstPrint);
+  await page.route(url=>url.pathname===firstPath,async route=>{await gate;await route.continue();});
   await page.locator('#baseBatchButton').click();
   await page.locator('#personCard.hold .pc-front img').waitFor({state:'attached',timeout:10000});
   // Hold the image longer than the automatic advance delay.
@@ -72,7 +79,7 @@ try {
   await theme.locator('#batchStopButton').click();
   await theme.waitForFunction(()=>document.body.dataset.screen==='home');
   const draws=await theme.evaluate(()=>window.batchReveals);
-  assert.deepEqual(draws.map(row=>row.src.match(/(bgm-\d+)\//)[1]),three);
+  assert.deepEqual(draws.map(row=>row.src),await frontPaths(theme,three));
   const collected=await save(theme);
   assert.equal(collected.draws,44);
   assert.equal(collected.packs['acgnAnime:3'],9);
@@ -80,7 +87,7 @@ try {
   assert.deepEqual([collected.level.lv,collected.level.charge],[49,4]);
   for (const face of await theme.locator('#personCard .original-face').all()) {
     const corners=await face.evaluate(async image=>{
-      if (!/\.webp(?:\?|$)/.test(image.src)) return null;
+      if (!image.dataset.packedPrint && !/\.webp(?:\?|$)/.test(image.src)) return null;
       await image.decode();
       const canvas=document.createElement('canvas');
       const w=canvas.width=image.naturalWidth, h=canvas.height=image.naturalHeight;

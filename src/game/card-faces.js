@@ -1,5 +1,6 @@
 import { pilotPrint } from '../data/pilot-art.js';
 import { pilotScores } from '../data/pilot-scores.js';
+import { printAttribute } from './print-media.js';
 
 export const escape = value => String(value ?? '').replace(/[&<>"']/g, ch =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
@@ -45,7 +46,7 @@ function radar(card) {
 export function cardFaces(card) {
   const faces = ['front','back'].map((side, index) => {
     const label = index ? '卡背，'+scoreSummary(card) : card.rarity+' 正面，'+card.art.alt;
-    return `<span class="face ready-print pc-${side}" aria-hidden="${Boolean(index)}"><img class="original-face" draggable="false" src="${escape(pilotPrint(card.id,side,card.printRevision))}" alt="${escape(card.name+' · '+label)}"></span>`;
+    return `<span class="face ready-print pc-${side}" aria-hidden="${Boolean(index)}"><img class="original-face" draggable="false" ${printAttribute(pilotPrint(card.id,side,card.printRevision))} alt="${escape(card.name+' · '+label)}"></span>`;
   }).join('');
   return `<span class="pc-turner">${faces}</span>`;
 }
@@ -58,13 +59,14 @@ export function composeCard(card, work, cropUrl) {
   const collab = art.page.includes('project-voltage.jp');
   const badge = `<i aria-hidden="true"></i>${grade}`;
   const name = escape(card.name), long = card.name.length > 12;
-  const displayWork = sample?.workLabel ?? (collab ? '宝可梦 × 初音未来 Project VOLTAGE' : work.short);
+  const workLabel = card.printWorkLabel ?? work.short;
+  const displayWork = sample?.workLabel ?? (collab ? '宝可梦 × 初音未来 Project VOLTAGE' : workLabel);
   const edition = sample?.nameplate ?? art.edition;
   const caption = `<span class="front-caption${long?' caption-long':card.name.length>=7?' caption-medium':''}"><span class="name-line"><span class="front-name">${name}</span><span class="card-form">${escape(edition)}</span>${scene?'<span class="grade">'+badge+'</span>':''}</span><span class="work-label">${escape(displayWork)}</span></span>`;
   const url = cropUrl;
   const picture = url ? `<img class="window-art" draggable="false" src="${escape(url)}" alt="${escape(art.alt)}">` : `<span class="awaiting-art">${escape(art.title)}</span>`;
   const frame = scene ? 'scene-window' : 'art-field';
-  const observation = sample?.observation ?? [work.short,work.year,'通常形象'].filter(Boolean).join(' · ');
+  const observation = sample?.observation ?? [workLabel,work.year,'通常形象'].filter(Boolean).join(' · ');
   return `<span class="face front pc-front" aria-label="正面"><span class="face-frame ${scene?'scene-frame':''}">
     <span class="${frame}${url?'':' pending-art'}">${picture}</span>${scene?'':'<span class="front-top"><span class="grade">'+badge+'</span></span>'}${caption}</span></span>
     <span class="face back pc-back" hidden aria-label="背面"><span class="face-frame dossier">

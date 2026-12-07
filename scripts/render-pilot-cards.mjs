@@ -43,7 +43,8 @@ try {
     if (existsSync(folder) || (!backsOnly && card.printedSample)) throw Error('请从原版资产恢复已有成卡：' + card.id);
     let url = '';
     if (!backsOnly) {
-      const folder = process.env.CARD_CROP_DIR || join(projectRoot,'私人样卡',card.printOrigin === '首批500人制卡' ? '首批500人' : '首测12张','卡图');
+      const batch = { '第二批2000人制卡': '第二批2000人', '首批500人制卡': '首批500人' }[card.printOrigin] || '首测12张';
+      const folder = process.env.CARD_CROP_DIR || join(projectRoot,'私人样卡',batch,'卡图');
       const bytes = await readFile(join(folder,card.id+'.webp'));
       url = 'data:image/webp;base64,'+bytes.toString('base64');
     }

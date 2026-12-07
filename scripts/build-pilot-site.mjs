@@ -1,8 +1,10 @@
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { constants, copyFileSync, existsSync, linkSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { pilotCards } from '../src/data/pilot.js';
+import { pilotCards, pilotWorks } from '../src/data/pilot.js';
+import { pilotScores } from '../src/data/pilot-scores.js';
 import { projectRoot } from './project.mjs';
 
 // Ship just the playable pilot. Keep the combined edition and private working art out of this origin.
@@ -10,6 +12,12 @@ const output = join(projectRoot, 'outputs/站点发布');
 mkdirSync(output, { recursive: true });
 const staging = mkdtempSync(join(output, '.pilot-'));
 try {
+  const reuseOption = process.argv.indexOf('--reuse-prints');
+  const reuseFrom = reuseOption < 0 ? null : resolve(process.argv[reuseOption + 1] || '.');
+  const printRelease = reuseFrom && basename(reuseFrom);
+  if (reuseFrom && !/^release-[0-9a-f]{12}$/.test(printRelease)) {
+    throw Error('--reuse-prints 需要已有成卡包的 release-目录');
+  }
   const files = new Map();
   const include = relative => files.set(relative, readFileSync(join(projectRoot, relative)));
   const omitted = new Set(['data/neptunia.js', 'data/neptunia-art.js', 'data/edition.js']);
@@ -21,13 +29,29 @@ try {
     'export const pilotOnly = true;\nexport const cards = [], works = [], groupNames = {};\nexport const portraitUrl = () => "";\n'
   ));
   for (const name of ['archive-bold.woff', 'archive-regular.woff', 'LICENSE.txt']) include('assets/fonts/' + name);
-  const webp = process.argv.includes('--webp');
-  if (webp) {
+  const packPrints = Boolean(reuseFrom) || process.argv.includes('--pack-prints') || pilotCards.length * 3 + files.size > 2400;
+  const webp = packPrints || process.argv.includes('--webp');
+  if (webp && !reuseFrom) {
     execFileSync(process.env.PILOT_IMAGE_PYTHON || 'python3',
       [join(projectRoot, 'scripts/prepare-pilot-display.py'), join(staging, 'assets/card-prints')],
       {input:pilotCards.map(card=>[card.id,card.rarity].join('\t')).join('\n'),stdio:['pipe','inherit','inherit']});
+  }
+  if (webp) {
     const art='src/data/pilot-art.js';
-    files.set(art,Buffer.from(files.get(art).toString().replace('const hostedPrints = false;', 'const hostedPrints = true;')));
+    if (packPrints) {
+      const ids = JSON.stringify(pilotCards.map(card => card.id));
+      const bundleRoot = reuseFrom ? '../'+printRelease+'/assets/print-bundles/' : './assets/print-bundles/';
+      files.set(art,Buffer.from(`const slots = new Map(${ids}.map((id, i) => [id, i]));
+export function pilotPrint(id, side='front') {
+  const slot = slots.get(id);
+  if (slot === undefined) throw Error('未知成卡 ' + id);
+  return '${bundleRoot}' + Math.floor(slot/10) + '-' + side + '.bin#' + (slot%10);
+}
+export function pilotThumbnailPath(id) { return pilotPrint(id, 'thumb'); }
+`));
+    } else {
+      files.set(art,Buffer.from(files.get(art).toString().replace('const hostedPrints = false;', 'const hostedPrints = true;')));
+    }
   }
 
   const page = readFileSync(join(projectRoot, 'index.html'), 'utf8')
@@ -36,13 +60,54 @@ try {
     .replace('<title>海王星 · 次元图鉴</title>','<title>跨作品 · 角色收藏卡首测</title>')
     .replace('拆开卡包，按游戏作品收集海王星角色与女神形态。','收集动画、漫画、游戏和轻小说中的角色，查看双面卡与作品图鉴。')
     .replace('<span class="number">海王星</span> · 次元图鉴','<span class="number">跨作品</span> · 角色收藏卡')
-    .replace('拆开卡包，收集游戏业界的角色与女神形态。',`首批 ${pilotCards.length} 张 · 动画、漫画、游戏与轻小说`)
+    .replace('拆开卡包，收集游戏业界的角色与女神形态。',`共 ${pilotCards.length} 张 · 动画、漫画、游戏与轻小说`)
     .replace(/<a class="pc-(?:launch|legacy)"[^>]*>[^<]*<\/a>/g,'');
   if (page.includes('海王星') || !page.includes('data-pilot-edition')) throw Error('独立版首页模板不匹配');
   const hash = createHash('sha256').update(page);
   for (const [name, bytes] of files) hash.update(name).update('\0').update(bytes).update('\0');
   const printPaths=[];
-  for (const {id} of pilotCards) {
+  if (reuseFrom) {
+    // Keep open tabs and cached card images on their original immutable URLs during a UI release.
+    const previous = await import(pathToFileURL(join(reuseFrom,'src/data/pilot.js')));
+    const scores = await import(pathToFileURL(join(reuseFrom,'src/data/pilot-scores.js')));
+    const artwork = await import(pathToFileURL(join(reuseFrom,'src/data/pilot-art.js')));
+    if (JSON.stringify([previous.pilotCards,previous.pilotWorks,scores.pilotScores]) !==
+        JSON.stringify([pilotCards,pilotWorks,pilotScores])) throw Error('卡池或评分有变，请重新构建成卡包');
+    const target = join(staging,printRelease,'assets/print-bundles');
+    mkdirSync(target,{recursive:true});
+    for (const [slot,card] of pilotCards.entries()) {
+      for (const side of ['front','back','thumb']) {
+        const name = Math.floor(slot/10)+'-'+side+'.bin';
+        if (artwork.pilotPrint(card.id,side) !== './assets/print-bundles/'+name+'#'+slot%10) throw Error('原成卡包索引不符：'+card.id);
+        if (slot%10 !== 0) continue;
+        const from = join(reuseFrom,'assets/print-bundles',name);
+        try { linkSync(from, join(target,name)); }
+        catch { copyFileSync(from, join(target,name), constants.COPYFILE_FICLONE); }
+      }
+    }
+  } else if (packPrints) {
+    const directory = join(staging, 'assets/print-bundles');
+    mkdirSync(directory, { recursive: true });
+    for (let i = 0; i < pilotCards.length; i += 10) {
+      const group = pilotCards.slice(i, i + 10);
+      for (const side of ['front','back','thumb']) {
+        const images = group.map(card => readFileSync(join(staging, 'assets/card-prints', card.id, side + '.webp')));
+        const header = Buffer.alloc(4 + 4 * images.length);
+        header.writeUInt32LE(images.length);
+        let end = header.length;
+        images.forEach((bytes, slot) => {
+          end += bytes.length;
+          header.writeUInt32LE(end, 4 + 4 * slot);
+        });
+        const path = 'assets/print-bundles/' + (i / 10) + '-' + side + '.bin';
+        const bytes = Buffer.concat([header, ...images]);
+        const from = join(staging, path);
+        writeFileSync(from, bytes);
+        hash.update(path).update('\0').update(bytes).update('\0');
+        printPaths.push([path,from]);
+      }
+    }
+  } else for (const {id} of pilotCards) {
     for (const name of webp?['front.webp','back.webp','thumb.webp']:['front.png','back.png']) {
       const path=join('assets/card-prints',id,name);
       const from=join(webp?staging:projectRoot,path);
@@ -63,7 +128,7 @@ try {
     if (webp) renameSync(from,target);
     else writeFileSync(target,readFileSync(from));
   }
-  if (webp) rmSync(join(staging,'assets'),{recursive:true});
+  if (webp && !reuseFrom) rmSync(join(staging,'assets'),{recursive:true});
   // Cache a new set of modules and card images even when visitors bookmarked the old root URL.
   writeFileSync(join(staging, 'index.html'), page.replace('<head>', '<head>\n<base href="./' + assetRoot + '/">'));
   const destination = join(output, '跨作品首测-' + version);

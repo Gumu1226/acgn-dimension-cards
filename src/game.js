@@ -9,6 +9,7 @@ import { createGiftCatalog, giftCodeFor, giftDailyLimit, giftUnlockLevel, giftRe
 import { giftPicture, readGiftPicture } from './game/gift-picture.js';
 import { mountPilot, pilotFaces, decoratePilotCard, pilotThumbnail, turnUpStackPrint } from './game/pilot-ui.js';
 import { pilotPrint } from './data/pilot-art.js';
+import { decodePrint, printAttribute, resolvePrint } from './game/print-media.js';
 import { paintPilotCover } from './game/pilot-cover.js';
 import { createCatalog, cardPerson, duplicateShards, defaultSortDirection } from './game/neptunia-catalog.js';
 import { createGameAudio } from './game/audio.js';
@@ -3741,7 +3742,7 @@ async function setLang(code,save=true){
   const heading=byId('gameTitle');
   domI18n.text(heading.firstElementChild,pilotMode?'跨作品':'海王星');
   heading.lastChild.nodeValue=pilotMode?' · 角色收藏卡':' · 次元图鉴';
-  domI18n.text(byId('gameTagline'),pilotMode?`首批 ${pilotCards.length} 张 · 动画、漫画、游戏与轻小说`:'拆开卡包，收集游戏业界的角色与女神形态。');
+  domI18n.text(byId('gameTagline'),pilotMode?`共 ${pilotCards.length} 张 · 动画、漫画、游戏与轻小说`:'拆开卡包，收集游戏业界的角色与女神形态。');
   document.title=pilotMode?'跨作品 · 角色收藏卡首测':'海王星 · 次元图鉴';
   if(save)try{localStorage.setItem(LANG_KEY,code);}catch{}
   domI18n.translate(document.body);
@@ -4346,7 +4347,9 @@ function presentResultCard(cue=null){
     if(card.classList.contains('pc-next-print')&&!motion.matches)turnUpStackPrint(card,showControls);
     else{card.classList.remove('pc-next-print');showControls();}
   };
-  if(front&&!front.complete){
+  if(front?.dataset.packedPrint){
+    decodePrint(front).then(present,present);
+  }else if(front&&!front.complete){
     front.addEventListener('load',present,{once:true});
     front.addEventListener('error',present,{once:true});
   }else present();
@@ -4376,8 +4379,10 @@ function renderPerson(p,source,animate=false,cue=null){
     const next=stack&&revealQueue[0]?.card;
     if(next?.bgmId){
       const image=new Image();
-      image.src=pilotPrint(next.id,'front',next.printRevision);
-      image.decode?.().catch(()=>{});
+      resolvePrint(pilotPrint(next.id,'front',next.printRevision)).then(src=>{
+        image.src=src;
+        return image.decode?.();
+      }).catch(()=>{});
     }
     byId('pilotDuplicate').textContent=p.gainedShards?'重复卡 · +'+p.gainedShards+' 星屑':'';
   }else{
@@ -5709,7 +5714,7 @@ function redeemGift(text){
   if(issue){byId('giftMessage').textContent=issue;return;}
   giftPending=entry;
   sfx('flip');
-  openDialog('确认礼物',`<img class="gift-preview" alt="${safe(entry.name)}的卡片正面" src="${safe(pilotPrint(entry.id,'front',entry.printRevision))}"><p class="gift-card-name"><b>${safe(entry.name)}</b><br>${safe(worksById.get(entry.works[0]).short)} · ${entry.rarity}</p>
+  openDialog('确认礼物',`<img class="gift-preview" alt="${safe(entry.name)}的卡片正面" ${printAttribute(pilotPrint(entry.id,'front',entry.printRevision))}><p class="gift-card-name"><b>${safe(entry.name)}</b><br>${safe(worksById.get(entry.works[0]).short)} · ${entry.rarity}</p>
     <button type="button" class="claim gift-confirm" data-gift="confirm">确认领取</button><p class="gift-quota">${giftQuota()}</p><p class="gift-message" id="giftMessage" role="status"></p>`,openGift);
 }
 async function confirmGift(button){

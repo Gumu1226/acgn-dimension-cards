@@ -2,6 +2,7 @@ import { pilotCards, pilotWorks } from '../data/pilot.js';
 import { pilotThumbnailPath } from '../data/pilot-art.js';
 import { cardFaces, escape, scoreSummary } from './card-faces.js';
 import { pilotScopes } from './pilot-packs.js';
+import { decodePrint, isPackedPrint, observePrints, printAttribute } from './print-media.js';
 
 const works = new Map(pilotWorks.map(work => [work.id, work]));
 const colors = ['N','R','SR','SSR','UR'];
@@ -9,7 +10,7 @@ const decimal = value => Number(value).toFixed(2);
 const urlLink = (url, label) => `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>`;
 
 export function pilotThumbnail(entry) {
-  return `<img class="pc-print-thumb" src="${escape(pilotThumbnailPath(entry.id, entry.printRevision))}" alt="${escape(entry.name+' · '+entry.rarity+' 正面')}" decoding="async" loading="lazy">`;
+  return `<img class="pc-print-thumb" ${printAttribute(pilotThumbnailPath(entry.id, entry.printRevision))} alt="${escape(entry.name+' · '+entry.rarity+' 正面')}" decoding="async" loading="lazy">`;
 }
 
 export function pilotFaces(card) {
@@ -24,7 +25,7 @@ export async function flipPilotCard(node, direction=1) {
   turner.dataset.requestedSide=side;
   const image=turner.querySelector('.pc-'+side+' img');
   if(!image.complete||!image.naturalWidth){
-    try{await image.decode();}catch{if(turner.dataset.requestedSide===side)delete turner.dataset.requestedSide;return;}
+    try{await decodePrint(image);}catch{if(turner.dataset.requestedSide===side)delete turner.dataset.requestedSide;return;}
   }
   if(!node.contains(turner)||turner.dataset.requestedSide!==side)return;
   if(back&&!turner.getAnimations?.().length)turner.style.setProperty('--pc-turn-angle',direction<0?'-180deg':'180deg');
@@ -101,12 +102,13 @@ export function pilotSources(card) {
     <p>${urlLink(card.source,'取分依据')} · ${urlLink('https://bgm.tv/character/'+card.bgmId,'人物档案')} · ${urlLink(work.source,work.name)}
     ${card.otherSource?' · '+urlLink(card.otherSource,'另挂作品依据'):''}</p>
     <p>收藏评分 ${decimal(card.score)}，人物关注 ${decimal(card.attention)} ＋ 本作叙事 ${card.narrative} ＋ 形象意义 ${card.significance}。</p>
-    <p><b>角色六维</b><br>${escape(scoreSummary(card))}<br>${urlLink('https://github.com/Gumu1226/acgn-dimension-cards/blob/main/docs/project/design/首批500人/首批500人六维评分名单.csv','首批角色六维评分表')}</p>
+    <p><b>角色六维</b><br>${escape(scoreSummary(card))}<br>${urlLink('https://github.com/Gumu1226/acgn-dimension-cards/blob/main/docs/project/data/card-scores.csv','角色六维评分总表')}</p>
     <p><b>${escape(art.title)}</b><br>${escape(art.kind)} · ${escape(art.edition)}<br>${escape(art.credit)}<br>${escape(art.published)} · ${escape(art.dateNote)}<br>
     ${art.versionNote?escape(art.versionNote)+'<br>':''}${urlLink(art.dateSource,'发表记录')} · ${urlLink(art.page,'取图出处')} · ${urlLink(art.original,'完整原图')}</p><p>成卡版式 v1.4。原图 ${art.size.join(' × ')}，取景［${art.crop.join('，')}］。</p></div>`;
 }
 
 export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights, selectPack, binderCard }) {
+  if (isPackedPrint(pilotThumbnailPath(pilotCards[0].id))) observePrints();
   const sheet=document.getElementById('dialogBody');
   let scope=pilotScopes[0], preview=0;
   const pageSize=24;

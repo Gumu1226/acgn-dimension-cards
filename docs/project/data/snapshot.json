@@ -99,24 +99,39 @@
     },
     "cross_series_pilot": {
       "as_of": "2026-12-06",
-      "characters": 500,
-      "cards": 500,
-      "works": 282,
+      "characters": 2500,
+      "cards": 2500,
+      "works": 1336,
       "by_rarity": {
-        "N": 85,
-        "R": 130,
-        "SR": 160,
-        "SSR": 95,
-        "UR": 30
+        "N": 425,
+        "R": 650,
+        "SR": 800,
+        "SSR": 475,
+        "UR": 150
       },
-      "published_faces": 1000,
+      "published_faces": 5000,
       "reused_complete_pairs": 2,
       "reused_art_windows": 2,
-      "first_time_character_prints": 496,
+      "first_time_character_prints": 2496,
       "registry": "docs/project/design/角色卡资产/资产清单.json",
-      "scoring_works": 280,
-      "previously_verified_cards": 12,
-      "added_print_pairs": 488
+      "scoring_works": 1335,
+      "previously_verified_cards": 500,
+      "added_print_pairs": 2000,
+      "batches": [
+        {
+          "characters": 500,
+          "cards": 500
+        },
+        {
+          "characters": 2000,
+          "cards": 2000,
+          "substitute_art": {
+            "作品封面": 144,
+            "作品海报": 50,
+            "游戏封面": 82
+          }
+        }
+      ]
     }
   }
 }
