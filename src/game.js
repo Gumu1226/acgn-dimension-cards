@@ -7,9 +7,9 @@ import { pilotScores } from './data/pilot-scores.js';
 import { scoreAxes, formatAxisValue } from './game/card-faces.js';
 import { createGiftCatalog, giftCodeFor, giftDailyLimit, giftUnlockLevel, giftRefusal, receivedToday } from './game/card-gifts.js';
 import { giftPicture, readGiftPicture } from './game/gift-picture.js';
-import { mountPilot, pilotFaces, decoratePilotCard, pilotThumbnail, turnUpStackPrint } from './game/pilot-ui.js';
+import { mountPilot, pilotFaces, decoratePilotCard, pilotThumbnail, turnUpStackPrint, warmOpeningPrint, loadOpeningPrint } from './game/pilot-ui.js';
 import { pilotPrint } from './data/pilot-art.js';
-import { decodePrint, printAttribute, resolvePrint } from './game/print-media.js';
+import { decodePrint, printAttribute } from './game/print-media.js';
 import { paintPilotCover } from './game/pilot-cover.js';
 import { createCatalog, cardPerson, duplicateShards, defaultSortDirection } from './game/neptunia-catalog.js';
 import { createGameAudio } from './game/audio.js';
@@ -4327,7 +4327,22 @@ function characterImage(entry) {
   if(entry.bgmId)return pilotThumbnail(entry);
   return `<img src="${portraitUrl(entry.id)}" alt="${safe(entry.name)}" decoding="async">`;
 }
-// Keep the print and its controls together, including a first visit with a cold image cache.
+const printRetry=byId('printRetry');
+function batchFrontReady(cue){
+  if(!cue||cue!==batchCue||cue.visibleSince!=null||views.result.hasAttribute('data-awaiting-card'))return;
+  const state=card.querySelector('.pc-front')?.dataset.printState;
+  if(state==='loading')return;
+  if(state==='error'){if(batchOpening)stopBatch();return;}
+  cue.visibleSince=performance.now();
+  if(cue.quick){
+    card.classList.add('batch-flip');
+    batchRarityParticles(viewed.tier);
+    sfx('batchReveal',viewed.tier,cue);
+    waitForBatchCue(cue);
+  }
+  scheduleBatchAdvance(cue);
+}
+// The ceremony decides when the card appears. HD artwork can arrive after that point.
 function presentResultCard(cue=null){
   const front=card.querySelector('.pc-front img');
   const current=()=>screen==='result'&&(!front||card.contains(front));
@@ -4335,10 +4350,7 @@ function presentResultCard(cue=null){
     if(!current())return;
     views.result.removeAttribute('data-awaiting-card');
     if(front&&!batchOpening&&!dialog.open)card.focus({preventScroll:true});
-    if(cue&&cue===batchCue){
-      cue.visibleSince=performance.now();
-      scheduleBatchAdvance(cue);
-    }
+    batchFrontReady(cue);
   };
   const present=()=>{
     if(!current())return;
@@ -4347,7 +4359,8 @@ function presentResultCard(cue=null){
     if(card.classList.contains('pc-next-print')&&!motion.matches)turnUpStackPrint(card,showControls);
     else{card.classList.remove('pc-next-print');showControls();}
   };
-  if(front?.dataset.packedPrint){
+  if(front?.parentElement.hasAttribute('data-print-state'))present();
+  else if(front?.dataset.packedPrint){
     decodePrint(front).then(present,present);
   }else if(front&&!front.complete){
     front.addEventListener('load',present,{once:true});
@@ -4361,9 +4374,12 @@ function renderPerson(p,source,animate=false,cue=null){
   const batch=source==='batch',quick=batch&&p.tier<3;
   const reveal=animate&&!quick&&!motion.matches&&!p.gainedShards;
   const entry = p.card, character = cardsById.get(entry.characterId);
+  const openingPrint=entry.bgmId&&(source==='home'||batch);
+  if(cue)cue.quick=Boolean(quick&&openingPrint);
+  printRetry.hidden=true;printRetry.onclick=null;
   const grade=RARITIES[p.tier].key;
   cardStage.className='card-stage '+grade+(reveal?'':' lit')+(quick?' batch-rarity':'');
-  card.className=`card rarity-frame ${grade}${reveal||entry.bgmId?' hold':''}${quick?' batch-flip':''}`;
+  card.className=`card rarity-frame ${grade}${reveal||entry.bgmId?' hold':''}${quick&&!openingPrint?' batch-flip':''}`;
   const stack=source==='home'&&revealTotal>1;
   const turnFromStack=stack&&animate&&entry.bgmId&&!motion.matches&&revealQueue.length<revealTotal-1;
   card.classList.toggle('pc-next-print',Boolean(turnFromStack));
@@ -4374,15 +4390,15 @@ function renderPerson(p,source,animate=false,cue=null){
   byId('pilotSource').hidden=!(entry.bgmId&&source==='binder');
   byId('pilotCardNote').hidden=!entry.bgmId || batchOpening;
   if(entry.bgmId){
-    card.innerHTML=pilotFaces(entry);
+    card.innerHTML=pilotFaces(entry,openingPrint);
     decoratePilotCard(card,entry);
-    const next=stack&&revealQueue[0]?.card;
-    if(next?.bgmId){
-      const image=new Image();
-      resolvePrint(pilotPrint(next.id,'front',next.printRevision)).then(src=>{
-        image.src=src;
-        return image.decode?.();
-      }).catch(()=>{});
+    if(openingPrint){
+      printRetry.onclick=loadOpeningPrint(card,entry,state=>{
+        printRetry.hidden=state!=='error';
+        batchFrontReady(cue);
+      });
+      if(revealQueue.length)warmOpeningPrint(revealQueue[0].card);
+      else if(batchOpening&&batchStopAfter===null&&batchPacksLeft>0&&save.currentPack===batchPack&&hasPack())createPending();
     }
     byId('pilotDuplicate').textContent=p.gainedShards?'重复卡 · +'+p.gainedShards+' 星屑':'';
   }else{
@@ -4413,9 +4429,11 @@ function renderPerson(p,source,animate=false,cue=null){
   ctaRow.classList.toggle('waiting',reveal);
   if(reveal)ceremony(p,cue);
   else if(batch&&cue){
-    if(quick)batchRarityParticles(p.tier);
-    sfx('reveal',p.tier,cue);
-    waitForBatchCue(cue);
+    if(!cue.quick){
+      if(quick)batchRarityParticles(p.tier);
+      sfx('reveal',p.tier,cue);
+      waitForBatchCue(cue);
+    }
     batchVisualFinished(cue);
   }else if(quick)batchRarityParticles(p.tier);
   else if(source==='home'&&!revealQueue.length)checkTrophies();
@@ -4572,18 +4590,20 @@ function parkPending(){ // set the pre-drawn pack aside, untouched, until the pl
 }
 function createPending(){
   if(pending&&(save.pending?.pack??BASIC_PACK)!==save.currentPack)parkPending();
-  if(pending)return;
-  const parked=save.parked?.[save.currentPack];
-  if(parked){
-    delete save.parked[save.currentPack];
-    save.pending=parked;pending=savedPending();storeSave();counters();return;
+  if(!pending){
+    const parked=save.parked?.[save.currentPack];
+    if(parked){
+      delete save.parked[save.currentPack];
+      save.pending=parked;pending=savedPending();
+    }else{
+      const next=drawFromPack(save.currentPack);
+      pending=next.person;
+      save.pending={cards:[personKey(pending)],queue:next.queue,wishId:pending.wishId,pack:save.currentPack};
+      save.pending.rest=drawPackRest(pending,next.queue,save.currentPack);
+    }
+    storeSave();counters();
   }
-  let next=drawFromPack(save.currentPack);
-  pending=next.person;
-  save.pending={cards:[personKey(pending)],queue:next.queue,wishId:pending.wishId,pack:save.currentPack};
-  save.pending.rest=drawPackRest(pending,next.queue,save.currentPack);
-  storeSave();
-  counters();
+  warmOpeningPrint(pending?.card);
 }
 function cancelTearFrame(){
   if(tearFrame)cancelAnimationFrame(tearFrame);
@@ -4829,7 +4849,8 @@ function scheduleBatchAdvance(cue){
   if(batchCue!==cue||!batchOpening||document.hidden||cue.waiting||!cue.visualFinished||cue.visibleSince==null)return;
   // Even on a cold image load, give the player time to see the revealed card.
   clearTimeout(batchTimer);
-  batchTimer=setTimeout(advanceBatch,Math.max(0,520-(performance.now()-cue.visibleSince)));
+  const dwell=cue.quick?1100:520;
+  batchTimer=setTimeout(advanceBatch,Math.max(0,dwell-(performance.now()-cue.visibleSince)));
 }
 function batchVisualFinished(cue){
   if(batchCue!==cue||!batchOpening)return;
@@ -4840,7 +4861,9 @@ function waitForBatchCue(cue){
   if(batchCue!==cue||!batchOpening||!cue.finished||cue.context.state!=='running')return;
   const {context}=cue;
   cue.waiting=true;
+  let watchdog;
   const stopWatching=()=>{
+    clearTimeout(watchdog);
     context.removeEventListener('statechange',onState);
     cue.unlisten=null;
   };
@@ -4852,11 +4875,14 @@ function waitForBatchCue(cue){
   };
   cue.unlisten=stopWatching;
   context.addEventListener('statechange',onState);
-  cue.finished.then(()=>{
+  const finish=()=>{
     if(batchCue!==cue||!cue.waiting)return;
     stopWatching();cue.waiting=false;
     scheduleBatchAdvance(cue);
-  });
+  };
+  // A mobile audio interruption can swallow "ended" even after the scheduled last note.
+  watchdog=setTimeout(finish,Math.max(0,(cue.end-context.currentTime)*1000)+200);
+  cue.finished.then(finish);
 }
 function presentBatchCard(person){
   clearBatchPlayback();
@@ -4894,6 +4920,9 @@ function advanceBatch(){
 }
 batchStopButton.addEventListener('click',()=>{
   if(!batchOpening||screen!=='result'||batchStopAfter!==null)return;
+  if(!views.result.hasAttribute('data-awaiting-card')&&card.querySelector('.pc-front')?.dataset.printState==='loading'){
+    stopBatch();prepareNext();return;
+  }
   // During a rare-card intro the card has not appeared yet.
   batchStopAfter=batchShown+(card.classList.contains('hold')?0:1);
   paintBatchStop();

@@ -215,6 +215,9 @@ function playSoundEffect(kind,tier=0){
       thump(t,110,36,1.2,1);hiss(t,1.6,.14,{type:'highpass',f0:6000,f1:9500,attack:.01,wet:.8});
       for(const n of ['D5','Fs5','A5','D6','A6'])bell(NOTE[n],t,2.6,.045,.9);
       pad([NOTE.D3,NOTE.A3,NOTE.D4,NOTE.Fs4,NOTE.A4,NOTE.Cs5],t,3.2,.045);
+    }else if(kind==='batchReveal'){
+      const notes=[['A5'],['D5','A5'],['D5','Fs5','D6']][tier];
+      arp(notes,.065,.06,.34);
     }else if(kind==='reveal'){
       if(tier===0){bell(NOTE.A5,t,.32,.05,.25);hiss(t,.05,.03,{type:'highpass',f0:4000});}
       else if(tier===1){arp(['D5','Fs5','A5','D6'],.085,.08,1.1);}

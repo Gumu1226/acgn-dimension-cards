@@ -282,7 +282,9 @@ html.pilot-edition { background-color:var(--arc-paper); }
 @media (hover:hover) {
   .pilot-edition .result-bar .icon-button:hover { background:#fff9; border-color:var(--arc-line); }
 }
-#resultView[data-awaiting-card] :is(.result-card-actions,#pilotCardNote,#resultProgress,.cta-row) { visibility:hidden; }
+#resultView[data-awaiting-card] :is(.result-card-actions,#pilotCardNote,#resultProgress,.cta-row,#printRetry) { visibility:hidden; }
+.pc-print-retry { display:block; margin:8px auto 0; color:var(--arc-teal); background:transparent; border:0; text-decoration:underline; font:inherit; cursor:pointer; }
+.pc-print-retry[hidden] { display:none; }
 .pc-card-note { display:grid; justify-items:center; gap:3px; margin:11px 0 0; text-align:center; }
 .pc-flip-hint { margin:0; font-size:12px; font-weight:450; letter-spacing:.05em; color:#635b6b; text-align:center; }
 .pc-flip-hint .pc-source-hint { display:none; }

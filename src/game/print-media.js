@@ -1,59 +1,121 @@
 // Hosted editions can put several WebP prints in one file. Each image keeps its own slot.
 const bundles = new Map();
+const prints = new Map();
 const loading = new WeakMap();
 export const isPackedPrint = path => path.startsWith('./assets/print-bundles/') ||
   /^\.\.\/release-[0-9a-f]{12}\/assets\/print-bundles\//.test(path);
 
-function openBundle(path) {
-  if (bundles.has(path)) {
-    const cached = bundles.get(path);
-    bundles.delete(path);
-    bundles.set(path, cached);
-    return cached;
+function cached(map, key, limit, load) {
+  let request = map.get(key);
+  if (request) map.delete(key);
+  else {
+    request = load();
+    request.catch(() => { if (map.get(key) === request) map.delete(key); });
   }
-  const request = fetch(path).then(async response => {
-    if (!response.ok) throw Error('卡图读取失败 ' + response.status);
-    const bytes = await response.arrayBuffer();
-    const view = new DataView(bytes);
-    const count = view.getUint32(0, true);
-    if (!count || count > 64 || bytes.byteLength < 4 * (count + 1)) throw Error('卡图索引无效');
-    return { bytes, view, count };
-  });
-  bundles.set(path, request);
-  if (bundles.size > 16) bundles.delete(bundles.keys().next().value);
-  request.catch(() => { if (bundles.get(path) === request) bundles.delete(path); });
+  map.set(key, request);
+  if (map.size > limit) map.delete(map.keys().next().value);
   return request;
 }
 
-export async function resolvePrint(path) {
-  if (!isPackedPrint(path)) return path;
+async function readRange(file, start, end) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  try {
+    let response = await fetch(file, {headers:{Range:`bytes=${start}-${end}`}, signal:controller.signal});
+    if (response.status === 416) response = await fetch(file, {signal:controller.signal});
+    if (!response.ok) throw Error('卡图读取失败 ' + response.status);
+    const bytes = await response.arrayBuffer();
+    if (response.status === 200) return {bytes, total:bytes.byteLength, whole:true};
+    const range = /^bytes (\d+)-(\d+)\/(\d+)$/.exec(response.headers.get('Content-Range') || '');
+    if (response.status !== 206 || !range || +range[1] !== start ||
+        +range[2] !== Math.min(end, +range[3]-1) || bytes.byteLength !== +range[2]-start+1) {
+      throw Error('卡图分段不匹配');
+    }
+    return {bytes, total:+range[3], whole:false};
+  } finally { clearTimeout(timeout); }
+}
+
+async function readIndex(file) {
+  // Up to 64 slots. Only retain the full buffer when the host ignores Range.
+  const {bytes, total, whole} = await readRange(file, 0, 259);
+  const view = new DataView(bytes);
+  const count = view.getUint32(0, true);
+  if (!count || count > 64 || bytes.byteLength < 4*(count+1)) throw Error('卡图索引无效');
+  const offsets = [4*(count+1)];
+  for (let i=1; i<=count; i++) {
+    const end = view.getUint32(4*i, true);
+    if (end <= offsets[i-1] || end > total) throw Error('卡图内容不完整');
+    offsets.push(end);
+  }
+  if (offsets[count] !== total) throw Error('卡图索引与文件大小不符');
+  return {offsets, total, whole:whole ? bytes : null};
+}
+
+async function readPrint(path) {
   const [file, index] = path.split('#');
-  const { bytes, view, count } = await openBundle(file);
-  const slot = Number(index);
-  if (!Number.isInteger(slot) || slot < 0 || slot >= count) throw Error('未知卡图位置');
-  const start = slot ? view.getUint32(4 * slot, true) : 4 * (count + 1);
-  const end = view.getUint32(4 * (slot + 1), true);
-  if (start < 4 * (count + 1) || end <= start || end > bytes.byteLength) throw Error('卡图内容不完整');
+  const bundle = await cached(bundles, file, 16, () => readIndex(file));
+  const slot = Number(index), start = bundle.offsets[slot], end = bundle.offsets[slot+1];
+  if (!index || start === undefined || end === undefined) throw Error('未知卡图位置');
+  let bytes;
+  if (!bundle.whole) {
+    const part = await readRange(file, start, end-1);
+    if (part.total !== bundle.total) throw Error('卡图文件大小已变更');
+    if (part.whole) bundle.whole = part.bytes;
+    else bytes = part.bytes;
+  }
+  if (bundle.whole) bytes = new Uint8Array(bundle.whole, start, end-start);
   const reader = new FileReader();
   const done = new Promise((resolve, reject) => {
     reader.onload = () => resolve(reader.result);
-    reader.onerror = () => reject(reader.error);
+    reader.onerror = reader.onabort = () => reject(reader.error || Error('卡图读取中断'));
   });
-  reader.readAsDataURL(new Blob([new Uint8Array(bytes, start, end - start)], { type: 'image/webp' }));
+  reader.readAsDataURL(new Blob([bytes], { type:'image/webp' }));
   return done;
+}
+
+export async function resolvePrint(path) {
+  return isPackedPrint(path) ? cached(prints, path, 36, () => readPrint(path)) : path;
 }
 
 export function printAttribute(path) {
   return (isPackedPrint(path) ? 'data-packed-print' : 'src') + '="' + path.replaceAll('&', '&amp;').replaceAll('"', '&quot;') + '"';
 }
 
+function imageReady(image) {
+  return new Promise((resolve, reject) => {
+    const finish = error => {
+      clearTimeout(timer);
+      image.removeEventListener?.('load', loaded);
+      image.removeEventListener?.('error', failed);
+      if (error) reject(error); else resolve();
+    };
+    const loaded = () => finish();
+    const failed = () => finish(Error('卡图未能解码'));
+    const timer = setTimeout(() => image.naturalWidth ? loaded() : failed(), 10000);
+    if (typeof image.decode === 'function') {
+      image.decode().then(loaded, () => image.complete && image.naturalWidth ? loaded() : failed());
+    } else if (image.complete) {
+      if (image.naturalWidth) loaded(); else failed();
+    } else {
+      image.addEventListener('load', loaded, {once:true});
+      image.addEventListener('error', failed, {once:true});
+    }
+  });
+}
+
 export function decodePrint(image) {
-  const path = image.dataset?.packedPrint;
-  if (!path) return image.decode();
+  const path = image.dataset?.packedPrint || image.dataset?.deferredPrint;
+  if (!path) return imageReady(image);
   if (loading.has(image)) return loading.get(image);
   const ready = resolvePrint(path).then(src => {
     image.src = src;
-    return image.decode();
+    return imageReady(image).catch(error => {
+      if (isPackedPrint(path)) {
+        prints.delete(path);
+        bundles.delete(path.split('#')[0]);
+      }
+      throw error;
+    });
   });
   loading.set(image, ready);
   ready.catch(() => loading.delete(image));

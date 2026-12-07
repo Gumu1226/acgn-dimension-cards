@@ -1,5 +1,5 @@
 import { pilotCards, pilotWorks } from '../data/pilot.js';
-import { pilotThumbnailPath } from '../data/pilot-art.js';
+import { pilotPrint, pilotThumbnailPath } from '../data/pilot-art.js';
 import { cardFaces, escape, scoreSummary } from './card-faces.js';
 import { pilotScopes } from './pilot-packs.js';
 import { decodePrint, isPackedPrint, observePrints, printAttribute } from './print-media.js';
@@ -13,8 +13,71 @@ export function pilotThumbnail(entry) {
   return `<img class="pc-print-thumb" ${printAttribute(pilotThumbnailPath(entry.id, entry.printRevision))} alt="${escape(entry.name+' · '+entry.rarity+' 正面')}" decoding="async" loading="lazy">`;
 }
 
-export function pilotFaces(card) {
-  return cardFaces(card);
+export function pilotFaces(card, opening=false) {
+  return cardFaces(card, opening ? works.get(card.works[0])?.short || '角色卡' : '');
+}
+
+let nextOpeningPrint;
+export function warmOpeningPrint(card) {
+  if (!card?.bgmId) return;
+  const path = pilotThumbnailPath(card.id, card.printRevision);
+  if (nextOpeningPrint?.path === path) return;
+  const image = new Image();
+  image.dataset.deferredPrint = path;
+  const warm = {path, image, decoded:false};
+  nextOpeningPrint = warm;
+  decodePrint(image).then(()=>{ warm.decoded=true; },()=>{ if (nextOpeningPrint === warm) nextOpeningPrint = null; });
+}
+
+// The thumbnail and HD print depict the same permanent card and occupy the same flip surface.
+export function loadOpeningPrint(node, card, changed) {
+  const face = node.querySelector('.pc-front'), message = face.querySelector('.pc-load-message');
+  let full = face.querySelector('.original-face'), preview = face.querySelector('.pc-preview-image');
+  const small = pilotThumbnailPath(card.id, card.printRevision);
+  const large = pilotPrint(card.id, 'front', card.printRevision), distinct = small !== large;
+  const warm = nextOpeningPrint?.path === small ? nextOpeningPrint : null;
+  if (warm) {
+    const image = warm.image, slot = distinct ? preview : full;
+    nextOpeningPrint = null;
+    image.className = slot.className; image.alt = slot.alt; image.draggable = false;
+    slot.replaceWith(image);
+    if (distinct) preview = image; else full = image;
+  }
+  if (distinct) preview.dataset.deferredPrint = small;
+  let generation = 0;
+  function load() {
+    const attempt = ++generation;
+    const current = () => generation === attempt && node.contains(face);
+    function set(state) {
+      face.dataset.printState = state;
+      changed(state);
+    }
+    let outstanding = distinct ? 2 : 1;
+    message.textContent = '正在载入卡图';
+    set('loading');
+    function watch(img, state, path) {
+      if (attempt>1 && !isPackedPrint(path) && !/^(data|blob):/i.test(path)) {
+        const url = new URL(path,document.baseURI);
+        url.searchParams.set('retry', String(attempt));
+        img.dataset.deferredPrint = url.href;
+      }
+      if (warm?.decoded && img===warm.image) {
+        if (face.dataset.printState !== 'full') set(state);
+        return;
+      }
+      decodePrint(img).then(()=>{
+        if (current() && face.dataset.printState !== 'full') set(state);
+      },()=>{
+        if (--outstanding || !current() || face.dataset.printState !== 'loading') return;
+        message.textContent = '卡图暂时未能载入';
+        set('error');
+      });
+    }
+    if (distinct) watch(preview,'preview',small);
+    watch(full,'full',large);
+  }
+  load();
+  return load;
 }
 
 export async function flipPilotCard(node, direction=1) {
@@ -24,7 +87,8 @@ export async function flipPilotCard(node, direction=1) {
   const side=back?'back':'front';
   turner.dataset.requestedSide=side;
   const image=turner.querySelector('.pc-'+side+' img');
-  if(!image.complete||!image.naturalWidth){
+  const canShowFront=!back&&turner.querySelector('.pc-front')?.dataset?.printState;
+  if(!canShowFront&&(!image.complete||!image.naturalWidth)){
     try{await decodePrint(image);}catch{if(turner.dataset.requestedSide===side)delete turner.dataset.requestedSide;return;}
   }
   if(!node.contains(turner)||turner.dataset.requestedSide!==side)return;
