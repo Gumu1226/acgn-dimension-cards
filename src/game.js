@@ -17,7 +17,8 @@ import { currentPackKey, debutVolumes, issuedDebutVolumes, packScopeLines } from
 import { createCatalog, cardPerson, duplicateShards, defaultSortDirection } from './game/neptunia-catalog.js';
 import { createGameAudio } from './game/audio.js';
 import { LEVEL_CELLS, LEVEL_CHARGE, PILOT_BATCH_LEVEL, creditExperience, levelCost, readLevel, urPityUnlocked, validLevel } from './game/level-rules.js';
-import { createPilotTrophies, newPilotTrophies, readPilotTrophies, recordPilotExchange, recordPilotPack, trophyCategories } from './game/pilot-trophies.js';
+import { claimTrophyPacks, createPilotTrophies, migrateTrophyPacks, newPilotTrophies, pilotTrophyGrade, readPilotTrophies, recordPilotExchange, recordPilotPack, trophyCategories, trophyExperience, trophyPackRewards } from './game/pilot-trophies.js';
+import { addPilotChestRewards, readPilotChestRewards, rollChestPack, takePilotChestRewards } from './game/chest-rewards.js';
 import { firstWaveIds } from './data/pilot-pack-editions.js';
 import { pilotSeries } from './data/pilot-series.js';
 import { CHIANG_ID, BUFFETT_ID } from './game/constants.js';
@@ -3504,7 +3505,7 @@ function readUrPity(value,keys,gifted){
   const gifts=new Set(gifted);
   return keys.some(key=>!gifts.has(key)&&loadPerson(key).tier===4)?-1:0;
 }
-const freshSave=()=>({recentPacks:[],completionReward:{played:null,claimed:null},weeklyPacks:{played:null,claimed:null},shards:0,dupes:0,keys:[],favorites:[],pending:null,draws:0,sound:true,guideSeen:false,wishHistory:[],cardWishes:{},drama:{queue:[]},packs:{[BASIC_PACK]:BASE_START},baseLimited:true,chests:0,pity:{off:false,boost:0},pitySR:{off:false,boost:0},urPity:0,currentPack:BASIC_PACK,market:null,gifted:[],pastLives:{},nameOverrides:{},freeUsed:[],giftDay:null,trophy:pilotMode?{n:{},pilot:newPilotTrophies()}:null,level:{lv:1,charge:0},parked:{}});
+const freshSave=()=>({recentPacks:[],completionReward:{played:null,claimed:null},weeklyPacks:{played:null,claimed:null},shards:0,dupes:0,keys:[],favorites:[],pending:null,draws:0,sound:true,guideSeen:false,wishHistory:[],cardWishes:{},drama:{queue:[]},packs:{[BASIC_PACK]:BASE_START},baseLimited:true,chests:0,...(pilotMode?{chestRewards:[0,0,0]}:{}),pity:{off:false,boost:0},pitySR:{off:false,boost:0},urPity:0,currentPack:BASIC_PACK,market:null,gifted:[],pastLives:{},nameOverrides:{},freeUsed:[],giftDay:null,trophy:pilotMode?{n:{},pilot:newPilotTrophies()}:null,level:readLevel(null,pilotMode),parked:{}});
 function normalizeSave(raw){
   const keys=Array.isArray(raw.keys)?[...new Set(raw.keys.filter(validKey))]:[];
   const present=new Set(keys);
@@ -3555,7 +3556,9 @@ function normalizeSave(raw){
   const weeklyPacks=periodRecord(raw.weeklyPacks);
   const completionReward=periodRecord(raw.completionReward);
   const recentPacks=Array.isArray(raw.recentPacks)?[...new Set(raw.recentPacks.filter(validPackKey))]:[];
-  return {recentPacks,weeklyPacks,completionReward,keys,favorites,wishHistory,cardWishes,pending,shards:cnt(raw.shards),dupes:cnt(raw.dupes),draws:Number.isSafeInteger(raw.draws)&&raw.draws>=0?raw.draws:0,sound:raw.sound!==false,guideSeen:raw.guideSeen===true,drama,packs,currentPack,market,gifted,pastLives,nameOverrides,freeUsed,giftDay,trophy,level,parked,baseLimited:true,chests:Number.isSafeInteger(raw.chests)&&raw.chests>=0?raw.chests:0,pity:readPity(raw.pity,.8,keys),pitySR:readPity(raw.pitySR,.5,keys),urPity};
+  const chests=cnt(raw.chests);
+  const chestRewards=pilotMode?{chestRewards:readPilotChestRewards(chests,raw.chestRewards)}:{};
+  return {recentPacks,weeklyPacks,completionReward,keys,favorites,wishHistory,cardWishes,pending,shards:cnt(raw.shards),dupes:cnt(raw.dupes),draws:Number.isSafeInteger(raw.draws)&&raw.draws>=0?raw.draws:0,sound:raw.sound!==false,guideSeen:raw.guideSeen===true,drama,packs,currentPack,market,gifted,pastLives,nameOverrides,freeUsed,giftDay,trophy,level,parked,baseLimited:true,chests,...chestRewards,pity:readPity(raw.pity,.8,keys),pitySR:readPity(raw.pitySR,.5,keys),urPity};
 }
 const saveStorage=createSaveStorage(STORE,normalizeSave,freshSave,pilotMode);
 let save=saveStorage.load();
@@ -6319,7 +6322,10 @@ function renderLevel(){
 }
 // The saved level advances when the award is earned. The bar animates it afterwards.
 function gainExp(tier,state=save,xp=LEVEL_CHARGE[tier]??0){
-  state.chests=(state.chests??0)+creditExperience(state.level,xp,tier,pilotMode);
+  const before=state.level.lv;
+  const levels=creditExperience(state.level,xp,tier,pilotMode);
+  if(pilotMode&&levels)addPilotChestRewards(state,before,levels);
+  state.chests=(state.chests??0)+levels;
 }
 const chargeItem=(tier,from,name,xp=LEVEL_CHARGE[tier])=>({tier,from,xp,label:(name??EXP_NAMES[tier])+' exp+'+xp});
 function addCharge(tiers){for(const tier of tiers){gainExp(tier);chargeQueue.push(chargeItem(tier,'pack'));}}
@@ -6585,7 +6591,7 @@ function showOdds(){
 byId('levelInfo').addEventListener('click',showOdds);
 renderLevel();
 
-/* ---------- level chest: one per level, each holds one random pack ---------- */
+/* ---------- level chests ---------- */
 var levelChest=byId('levelChest'),chestBadge=byId('chestBadge'),chestSeen=null,chestBusy=false,chestUnlaunched=0;
 // the chest counts the levels the bar has shown, not the ones still flying in
 const chestShown=()=>Math.max(0,(save.chests??0)-Math.max(0,save.level.lv-levelShown.lv));
@@ -6597,17 +6603,9 @@ function renderChest(){
   if(chestSeen!==null&&n>chestSeen){levelChest.classList.remove('got');void levelChest.offsetWidth;levelChest.classList.add('got');setTimeout(()=>levelChest.classList.remove('got'),620);}
   chestSeen=n;
 }
-const CHEST_ODDS=[['base',60],['normal',20],['blue',10],['purple',5],['gold',5]];
-function chestPack(){
-  let x=Math.random()*100,cat='base';
-  for(const [c,w] of CHEST_ODDS){if((x-=w)<0){cat=c;break;}}
-  if(cat==='base')return BASIC_PACK;
-  const pool=shelfKinds(cat),kind=pool[Math.floor(Math.random()*pool.length)];
-  return kind+':'+(cat==='normal'?(Math.random()<.5?3:5):cat==='blue'?3:(PACK_KINDS[kind].size??(kind==='mega'?10:1))); // the same sizes the market shelves use
-}
 // the pack rises out of the chest, spins, and flies down to where it will wait; several can be in the air at once
 const chestFx={layer:null,flights:[],raf:0,queue:[],timer:0,nextAt:0};
-const CHEST_T=1700,CHEST_GAP=500;
+const CHEST_T=1700,CHEST_GAP=500,CHEST_PACK_GAP=160;
 const chestTier=key=>key===BASIC_PACK?0:SHELF_TIER[shelfOf(key)]??0;
 function chestLayer(){
   if(chestFx.layer===null){try{chestFx.layer=swapLayer(true)||false;}catch(e){chestFx.layer=false;}}
@@ -6689,15 +6687,17 @@ function chestLand(key,to,tier){
 }
 function setChestLock(on){chestBusy=on;document.body.classList.toggle('chest-collecting',on);if(on)levelChest.setAttribute('aria-busy','true');else levelChest.removeAttribute('aria-busy');}
 function chestIdle(){if(chestFx.flights.length||chestFx.queue.length||chestFx.timer)return;chestFx.nextAt=0;chestUnlaunched=0;if(chestBusy){setChestLock(false);renderChest();}}
-// One batch scheduler: every queued pack starts 500ms after the previous launch.
+// Keep consecutive packs from the same chest together.
 function chestSchedule(){
   if(chestFx.timer||!chestFx.queue.length)return;
   const next=chestFx.queue[0],at=Math.max(next.earliest,chestFx.nextAt),wait=at-performance.now();
   if(wait>0){chestFx.timer=setTimeout(()=>{chestFx.timer=0;chestSchedule();},Math.ceil(wait));return;}
-  chestFx.queue.shift();chestUnlaunched=Math.max(0,chestUnlaunched-1);
+  chestFx.queue.shift();
+  if(next.startsChest)chestUnlaunched=Math.max(0,chestUnlaunched-1);
   try{renderChest();chestLaunch(next.key);}
   catch(e){console.warn('Chest launch interrupted',e);cancelChestFlights();return;}
-  chestFx.nextAt=performance.now()+CHEST_GAP;chestSchedule();chestIdle();
+  chestFx.nextAt=performance.now()+(chestFx.queue[0]?.startsChest?CHEST_GAP:CHEST_PACK_GAP);
+  chestSchedule();chestIdle();
 }
 function cancelChestFlights(){
   if(!chestBusy&&!chestFx.flights.length&&!chestFx.queue.length)return;
@@ -6732,13 +6732,24 @@ function chestFly(){} // chestFly.forceP freezes every flight at one moment, for
 function openChest(){
   if(chestBusy||chestShown()<1||screen!=='home'||opening||grip||swapping||dialog.open||!levelDialog.hidden)return;
   const count=chestShown(),requestedAt=performance.now();
-  setChestLock(true);chestUnlaunched=count;
-  // Commit the full batch once, before animating, so a reload/background interruption cannot lose rewards.
-  for(let i=0;i<count;i++){
-    const key=chestPack();save.chests--;save.packs[key]=(save.packs[key]??0)+1;
-    chestIncoming[key]=(chestIncoming[key]??0)+1;chestFx.queue.push({key,earliest:requestedAt});
+  const next={...save,packs:{...save.packs},chests:save.chests-count};
+  const groups=pilotMode
+    ? takePilotChestRewards(save.chests,save.chestRewards,count)
+    : {groups:[{count,packs:1,oldOdds:true}]};
+  if(pilotMode)next.chestRewards=groups.remaining;
+  const queue=[];
+  for(const group of groups.groups){
+    for(let i=0;i<group.count;i++) for(let j=0;j<group.packs;j++){
+      const key=rollChestPack(BASIC_PACK,shelfKinds,PACK_KINDS,group.oldOdds);
+      next.packs[key]=(next.packs[key]??0)+1;
+      queue.push({key,earliest:requestedAt,startsChest:j===0});
+    }
   }
-  storeSave();
+  // Commit the full batch before starting the animation.
+  if(!storeSave(next))return;
+  setChestLock(true);chestUnlaunched=count;
+  for(const {key} of queue)chestIncoming[key]=(chestIncoming[key]??0)+1;
+  chestFx.queue=queue;
   try{renderChest();if(pack3d.packKey!==save.currentPack||!save.packs[save.currentPack])syncCurrentPack();else renderPile();chestSchedule();}
   catch(e){console.warn('Chest batch interrupted',e);cancelChestFlights();}
 }
@@ -6749,11 +6760,11 @@ renderChest();
 /* ---------- trophies: ladders of goals. Reaching a rung shows a banner; nothing to claim. ---------- */
 const TROPHY_GRADES=[['#f6f8fb','#8d98ac'],['#6aa8ff','#1d4fc0'],['#b98cff','#5a2ac0'],['#ffb347','#c96a08'],['#ffffff','#7a3fe0']]; // white, blue, purple, orange, rainbow
 var trophyReady=false;
-const trophyFirstRun=pilotMode?!save.trophy?.pilot:!save.trophy||!save.trophy.n;
+const trophyFirstRun=pilotMode?!save.trophy?.pilot?.rewardRules:!save.trophy||!save.trophy.n;
 {
   const old=save.trophy??{};
   save.trophy={seen:old.seen??{},n:old.n??old.legacy??{},kinds:old.kinds??[],day:old.day??'',
-    ...(pilotMode?{pilot:old.pilot??newPilotTrophies(old.n)}:{})};
+    ...(pilotMode?{pilot:old.pilot??newPilotTrophies(old.n,false)}:{})};
 }
 const pilotBatches=new Map([['w1',firstWaveIds]]);
 if(pilotMode)for(const group of issuedDebutVolumes){
@@ -6824,6 +6835,11 @@ function pilotAwardBanner(awards){
   const summary=awards.length===1?[first.track.name,first.track.goal(first.goal),grade]:
     [`解锁 ${awards.length} 个奖杯阶段`,
       [...new Set(awards.map(item=>item.track.name))].slice(0,3).join(' · '),grade];
+  const xp=awards.reduce((sum,award)=>sum+award.xp,0);
+  const packs=awards.reduce((sum,award)=>sum+award.packCount,0);
+  const chests=awards.reduce((sum,award)=>sum+award.chestCount,0);
+  const rewards=[xp?`${xp} 点经验`:'',chests?`${chests} 只宝箱`:'',packs?`${packs} 包入背包`:''].filter(Boolean);
+  if(rewards.length)summary[1]=rewards.join(' · ');
   return {summary};
 }
 // trophies charge the level bar too: from the banner when the player is home, otherwise from the trophy entry on the way back
@@ -6844,21 +6860,45 @@ trophyBanner.addEventListener('click',()=>{if(!opening&&(screen!=='result'||!rev
 function checkTrophies(quiet=false){
   if(!trophyReady)return null;
   if(pilotTrophies){
-    const {rows,unlocked,changed}=pilotTrophies.states(save,quiet);
+    const next={...save,trophy:{...save.trophy,pilot:{...save.trophy.pilot}}};
+    const progress=next.trophy.pilot;
+    const {rows,unlocked,changed}=pilotTrophies.states(next,quiet);
+    const legacyPacks=quiet?migrateTrophyPacks(progress):[];
+    const packs=[...legacyPacks];
+    const before=save.level.lv;
+    let xp=0,grade=0;
     if(unlocked.length){
-      const before=save.level.lv;
-      const xp=unlocked.reduce((points,award)=>points+award.xp,0);
-      const grade=Math.max(...unlocked.map(item=>pilotTrophyGrade(item.track,item.index)));
-      if(xp){
-        gainExp(grade,save,xp);
-        dockCharges.push(chargeItem(grade,'dock','奖杯',xp));
-        if(save.level.lv>before)trophyUpgradePending=true;
+      next.level={...save.level,tints:save.level.tints.slice()};
+      for(const award of unlocked){
+        const {track,index}=award;
+        const previousLevel=next.level.lv;
+        const rewardPacks=claimTrophyPacks(progress,track,index);
+        const stageGrade=pilotTrophyGrade(track,index);
+        award.xp=trophyExperience(track,index,previousLevel);
+        if(award.xp)gainExp(stageGrade,next,award.xp);
+        award.chestCount=next.level.lv-previousLevel;
+        award.packCount=rewardPacks.length;
+        packs.push(...rewardPacks);
+        xp+=award.xp;
+        grade=Math.max(grade,stageGrade);
       }
-      if(batchOpening||screen==='result'&&resultSource==='batch')pilotBatchAwards.push(...unlocked);
-      else bannerQueue.push(pilotAwardBanner(unlocked));
     }
-    if(changed||quiet){
-      storeSave();nextBanner();flushTrophyExp();
+    if(packs.length){
+      next.packs={...save.packs};
+      for(const key of packs)next.packs[key]=(next.packs[key]??0)+1;
+    }
+    if((changed||quiet)&&storeSave(next)){
+      if(xp){
+        dockCharges.push(chargeItem(grade,'dock','奖杯',xp));
+        if(next.level.lv>before)trophyUpgradePending=true;
+      }
+      if(unlocked.length){
+        if(batchOpening||screen==='result'&&resultSource==='batch')pilotBatchAwards.push(...unlocked);
+        else bannerQueue.push(pilotAwardBanner(unlocked));
+      }
+      if(legacyPacks.length)bannerQueue.push({summary:['历史奖杯补发',`${legacyPacks.length} 包已入背包`,TO]});
+      if(packs.length&&screen==='home'&&!opening&&!batchOpening)syncCurrentPack();
+      nextBanner();flushTrophyExp();
     }
     if(screen==='trophy')renderTrophies(rows);
     return rows;
@@ -6897,9 +6937,6 @@ function trophyOnPack(packKey,people,newCards=0){ // counted at the tear; banner
   const h=new Date().getHours();if(h<5)add('night');else if(h<8)add('dawn');
 }
 // ---- the trophy screen ----
-function pilotTrophyGrade(track,index){
-  return track.bonus?TX:Math.floor(Math.max(0,index)*TX/(track.steps.length-1));
-}
 function renderTrophies(states=pilotTrophies?pilotTrophies.states(save).rows:trophyStates()){
   if(pilotTrophies){renderPilotTrophyList(states);return;}
   const rows=states.slice().sort((a,b)=>a.done-b.done||b.ratio-a.ratio||b.reached-a.reached);
@@ -6926,9 +6963,14 @@ function renderPilotTrophyList(states){
   const earned=states.reduce((sum,row)=>sum+row.reached,0);
   const total=states.reduce((sum,row)=>sum+row.stages.length,0);
   domI18n.html(byId('trophyCount'),`<b>${earned}</b> / ${total} 阶段`);
+  const historyIds=new Set(save.trophy.pilot.historical);
   const content=rows.map((s,i)=>{
     const {track}=s;
+    const historical=s.stages.filter(stage=>historyIds.has(track.id+':'+stage.goal)).length;
     const pips=s.stages.map(stage=>`<i class="${stage.earned?'on':!stage.available?'locked':''}"></i>`).join('');
+    const packLabels=trophyPackRewards(track,s.level).map(key=>packKind(key).name);
+    const xp=s.done?0:trophyExperience(track,s.level,save.level.lv);
+    const rewards=[xp?`${xp} 点经验`:'',...packLabels].filter(Boolean);
     const missing=s.breakdown?.map(([key,count])=>`<li><span>${safe(key)}</span><span>${number(Math.max(0,s.target-count))} 张</span></li>`).join('');
     const details=missing&&!s.done?`<details class="trophy-breakdown" data-trophy-breakdown="${safe(track.id)}" ${expanded.has(track.id)?'open':''}>
       <summary>查看各项缺口</summary><ul>${missing}</ul></details>`:'';
@@ -6936,8 +6978,9 @@ function renderPilotTrophyList(states){
       ${cupIcon(pilotTrophyGrade(track,s.reached-1))}
       <div class="t-main">
         <div class="t-head"><b>${safe(track.name)}</b><span class="t-pips" aria-hidden="true">${pips}</span></div>
-        <p class="pilot-trophy-category">${trophyCategories[track.category]} · ${s.reached}/${s.stages.length} 阶段</p>
+        <p class="pilot-trophy-category">${trophyCategories[track.category]} · ${s.reached}/${s.stages.length} 阶段${historical?` · 历史完成 ${historical} 档`:''}</p>
         <div class="t-goal">${s.done?'全部阶段已解锁':safe(track.goal(s.target))}</div>
+        ${!s.done&&!s.blocked&&rewards.length?`<div class="pilot-trophy-reward">${safe(rewards.join(' · '))}</div>`:''}
         ${s.done?'':`<div class="t-bar" aria-hidden="true"><i style="width:${s.ratio*100}%"></i></div>`}
         <div class="pilot-trophy-links">${s.blocked?'<span>随扩池开放</span>':''}${track.axis?`<button type="button" data-trophy-axis="${track.axis}">查看${track.axis}图鉴</button>`:''}</div>
         ${details}

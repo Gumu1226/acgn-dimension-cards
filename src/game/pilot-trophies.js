@@ -1,3 +1,5 @@
+import { levelCost } from './level-rules.js';
+
 export const trophyCategories = ['卡片收藏', '作品收藏', '六维收藏', '开包', '市场', '互动', '总进度'];
 const tiers = ['N', 'R', 'SR', 'SSR', 'UR'];
 const media = ['动画', '漫画', '游戏', '轻小说'];
@@ -40,9 +42,49 @@ const stageId = (row, goal) => row.id+':'+goal;
 const stageIds = new Set(pilotTrophyTracks.flatMap(row => row.steps.map(goal => stageId(row, goal))));
 const counters = ['threeNew', 'doubleHigh', 'doubleUr', 'exchange', 'complete'];
 
-export function trophyExperience(row, index) {
+const packRewards = [
+  ['acgn:1'],
+  ['acgnRare:3'],
+  ['acgnRare:3', 'acgnStar:1'],
+  ['acgnTen:10', 'acgnSSR:1'],
+  ['acgnTen:10', 'acgnSSR:1', 'acgnPremium:1'],
+];
+
+export function pilotTrophyGrade(row, index) {
+  return row.bonus ? 4 : Math.floor(Math.max(0, index) * 4 / (row.steps.length - 1));
+}
+
+export function trophyExperience(row, index, level) {
   if (row.bonus) return 0;
-  return index === row.steps.length - 1 ? 2 : index < 2 ? 1 : 0;
+  if (index === 0) return 1;
+  if (index === 1) return 3;
+  if (index === Math.ceil(row.steps.length / 2) - 1) return levelCost(level, true);
+  if (index === row.steps.length - 1) {
+    return [level, level + 1, level + 2].reduce((sum, lv) => sum + levelCost(lv, true), 0);
+  }
+  return 0;
+}
+
+export const trophyPackRewards = (row, index) => row.bonus ? [] : packRewards[pilotTrophyGrade(row, index)];
+
+export function claimTrophyPacks(progress, track, index) {
+  const rewards = trophyPackRewards(track, index);
+  const id = stageId(track, track.steps[index]);
+  if (!rewards.length || progress.rewarded.includes(id)) return [];
+  progress.rewarded = [...progress.rewarded, id];
+  return rewards;
+}
+
+export function migrateTrophyPacks(progress) {
+  if (progress.rewardRules) return [];
+  progress.rewardRules = true;
+  progress.historical = progress.earned.slice();
+  const earned = new Set(progress.historical);
+  return pilotTrophyTracks.flatMap(track => {
+    if (track.bonus) return [];
+    const index = track.steps.findLastIndex(goal => earned.has(stageId(track, goal)));
+    return index >= 0 && pilotTrophyGrade(track, index) >= 3 ? claimTrophyPacks(progress, track, index) : [];
+  });
 }
 
 export function readPilotTrophies(raw) {
@@ -51,6 +93,9 @@ export function readPilotTrophies(raw) {
     [...new Set(rows.filter(value => typeof value === 'string' && valid(value)))].slice(0, max) : [];
   return {
     version:1,
+    rewardRules:raw.rewardRules === true,
+    historical:strings(raw.historical, value => stageIds.has(value), stageIds.size),
+    rewarded:strings(raw.rewarded, value => stageIds.has(value), stageIds.size),
     earned:strings(raw.earned, value => stageIds.has(value), stageIds.size),
     completedWorks:strings(raw.completedWorks, value => /^\d+$/.test(value), 20000),
     paidKinds:strings(raw.paidKinds, value => /^acgn[A-Za-z]+$/.test(value), 200),
@@ -59,8 +104,8 @@ export function readPilotTrophies(raw) {
   };
 }
 
-export const newPilotTrophies = legacyCounts => readPilotTrophies({
-  version:1, counts:{doubleHigh:legacyCounts?.twin},
+export const newPilotTrophies = (legacyCounts, rewardRules = true) => readPilotTrophies({
+  version:1, rewardRules, counts:{doubleHigh:legacyCounts?.twin},
 });
 
 export function recordPilotPack(progress,{kind, grades, newCards}) {
@@ -143,7 +188,7 @@ export function createPilotTrophies({cards, works, scores, seriesByWork, batches
         const id = stageId(row, goal), available = goal <= Math.max(limit, value);
         if (available && value >= goal && !earned.has(id) && update) {
           earned.add(id);
-          if (!quiet) unlocked.push({track:row, index, goal, xp:trophyExperience(row,index)});
+          if (!quiet) unlocked.push({track:row, index, goal});
         }
         return {goal, available, earned:earned.has(id)};
       });

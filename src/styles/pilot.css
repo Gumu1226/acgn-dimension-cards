@@ -885,3 +885,9 @@ body:has(dialog[open]) #cardStage[data-binder-tier] :is(.aura,.pool i) { animati
 }
 .trophy-breakdown li { display: flex; justify-content: space-between; gap: 8px; }
 .pilot-trophy-history { padding: 8px 12px; border-top: 1px solid var(--line-hairline); }
+.pilot-trophy-reward {
+  color: var(--ink-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 3px 0 5px;
+}

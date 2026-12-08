@@ -9,7 +9,8 @@ import { waveThreeDebutGroups } from '../src/data/pilot-wave3-editions.js';
 import { pilotPackKinds } from '../src/game/pilot-packs.js';
 import { createPilotMarket } from '../src/game/pilot-market.js';
 import { creditExperience, levelCost, readLevel, urPityUnlocked } from '../src/game/level-rules.js';
-import { createPilotTrophies, newPilotTrophies, pilotTrophyTracks, recordPilotExchange, recordPilotPack, trophyExperience } from '../src/game/pilot-trophies.js';
+import { claimTrophyPacks, createPilotTrophies, migrateTrophyPacks, newPilotTrophies, pilotTrophyTracks, readPilotTrophies, recordPilotExchange, recordPilotPack, trophyExperience, trophyPackRewards } from '../src/game/pilot-trophies.js';
+import { addPilotChestRewards, readPilotChestRewards, rollChestPack, takePilotChestRewards } from '../src/game/chest-rewards.js';
 import { encodeArchive, decodeArchive, PILOT_ARCHIVE_FORMAT } from '../src/game/archive-code.js';
 
 const kinds = Object.values(pilotPackKinds());
@@ -25,12 +26,21 @@ const save = ({keys=[], draws=0, favorites=[]}={}) => ({keys, draws, favorites,
   trophy:{pilot:newPilotTrophies(), n:{}, kinds:[]}});
 const row = (result, id) => result.rows.find(entry => entry.track.id === id);
 
-test('every documented award has the configured steps and the combined budget is 108 XP', () => {
+test('the documented stages, high-level XP budget and direct packs match the design', () => {
   const doc = readFileSync(new URL('../docs/project/design/奖杯与等级成长方案.md', import.meta.url), 'utf8');
   const rows = [...doc.matchAll(/^\| ([^|]+) \| ([^|]+) \| (\d+) \| ([^|]+) \|$/gm)];
   assert.equal(rows.length,28);
   assert.equal(pilotTrophyTracks.reduce((n,entry)=>n+entry.steps.length,0),162);
-  assert.equal(pilotTrophyTracks.reduce((n,entry)=>n+entry.steps.reduce((xp,_,i)=>xp+trophyExperience(entry,i),0),0),108);
+  assert.equal(pilotTrophyTracks.reduce((n,entry)=>n+entry.steps.reduce((xp,_,i)=>xp+trophyExperience(entry,i,100),0),0),5508);
+  const rewards=pilotTrophyTracks.flatMap(track=>track.steps.flatMap((_,i)=>trophyPackRewards(track,i)));
+  assert.equal(rewards.length,276);
+  assert.equal(rewards.reduce((n,key)=>n+Number(key.split(':')[1]),0),895);
+  const open=pilotTrophyTracks.find(track=>track.id==='open');
+  assert.equal(trophyExperience(open,0,337),1);
+  assert.equal(trophyExperience(open,1,337),3);
+  assert.equal(trophyExperience(open,3,337),50);
+  assert.equal(trophyExperience(open,6,98),130);
+  assert.equal(trophyExperience(open,6,337),150);
   for (const [_,category,name,count,goal] of rows) {
     const entry = pilotTrophyTracks.find(row => row.name === name);
     assert.equal(entry.steps.length,Number(count),name);
@@ -66,7 +76,10 @@ test('legacy progress is adopted quietly and ordinary trophy stages award once a
   assert.equal(row(old,'doubleHigh').reached,2);
   state.draws=25;
   const fresh=model.states(state,false);
-  assert.equal(fresh.unlocked.filter(award=>award.track.id==='open').reduce((n,a)=>n+a.xp,0),1);
+  const award=fresh.unlocked.find(x=>x.track.id==='open');
+  assert.equal(trophyExperience(award.track,award.index,12),3);
+  assert.deepEqual(claimTrophyPacks(state.trophy.pilot,award.track,award.index),['acgn:1']);
+  assert.deepEqual(claimTrophyPacks(state.trophy.pilot,award.track,award.index),[]);
   const copy=(await decodeArchive(await encodeArchive(state,PILOT_ARCHIVE_FORMAT))).save;
   assert.deepEqual(model.states(copy,false).unlocked,[]);
 });
@@ -91,6 +104,56 @@ test('pack and exchange counters record the right events, and 双虹 is excluded
   assert.deepEqual(state.trophy.pilot.paidKinds,['acgnSSR']);
   const result=model.states(state,false);
   assert.equal(row(result,'doubleUr').reached,1);
-  assert.equal(result.unlocked.find(a=>a.track.id==='doubleUr').xp,0);
+  const award=result.unlocked.find(a=>a.track.id==='doubleUr');
+  assert.equal(trophyExperience(award.track,award.index,100),0);
+  assert.deepEqual(claimTrophyPacks(state.trophy.pilot,award.track,award.index),[]);
   assert.equal(row(result,'total').value,result.unlocked.length-1);
+});
+
+
+test('historical migration awards only the highest orange or rainbow stage once per track', async () => {
+  const earned=['open:3000','open:2000','ten:30','ten:15','fav:12','doubleUr:3'];
+  const historical=readPilotTrophies({version:1,earned});
+  assert.deepEqual(migrateTrophyPacks(historical),
+    ['acgnTen:10','acgnSSR:1','acgnPremium:1','acgnTen:10','acgnSSR:1']);
+  assert.deepEqual(historical.historical,earned);
+  assert.deepEqual(historical.rewarded,['open:3000','ten:30']);
+  const code=await encodeArchive({trophy:{pilot:historical}},PILOT_ARCHIVE_FORMAT);
+  const restored=readPilotTrophies((await decodeArchive(code)).save.trophy.pilot);
+  assert.deepEqual(migrateTrophyPacks(restored),[]);
+  assert.deepEqual(restored.historical,earned);
+  const ten=pilotTrophyTracks.find(track=>track.id==='ten');
+  assert.deepEqual(claimTrophyPacks(restored,ten,4),['acgnTen:10','acgnSSR:1','acgnPremium:1']);
+});
+
+test('a multi-level award records the size when earned and spends old chests first', () => {
+  const state={chestRewards:readPilotChestRewards(2,undefined)};
+  addPilotChestRewards(state,19,2);
+  addPilotChestRewards(state,99,2);
+  assert.deepEqual(state.chestRewards,[1,2,1]);
+  assert.deepEqual(takePilotChestRewards(6,state.chestRewards,4),{
+    groups:[{count:2,packs:1,oldOdds:true},{count:1,packs:1,oldOdds:false},{count:1,packs:2,oldOdds:false}],
+    remaining:[0,1,1],
+  });
+});
+
+test('legacy purple odds are even and new purple odds are 4% and 1%', () => {
+  const packKinds=pilotPackKinds();
+  const shelf=tier=>Object.keys(packKinds).filter(id=>packKinds[id].shelf===tier);
+  function at(a,b,legacy){
+    const values=[a,b];
+    return rollChestPack('acgn:1',shelf,packKinds,legacy,()=>values.shift());
+  }
+  assert.equal(at(.935,.6,true),'acgnStar:1');
+  assert.equal(at(.935,.3,true),'acgnTen:10');
+  assert.equal(at(.935,.79,false),'acgnStar:1');
+  assert.equal(at(.935,.8,false),'acgnTen:10');
+  const observed={};
+  for(let first=0;first<100;first++)for(let second=0;second<100;second++){
+    const values=[(first+.5)/100,(second+.5)/100,.5];
+    const key=rollChestPack('acgn:1',shelf,packKinds,false,()=>values.shift());
+    observed[key]=(observed[key]??0)+1;
+  }
+  assert.equal(observed['acgnStar:1'],400);
+  assert.equal(observed['acgnTen:10'],100);
 });
