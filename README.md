@@ -18,7 +18,7 @@
 
 九份外审包均已验收。最后一轮处理 717 张，其中 691 张按证据定档，26 张由项目方授权作主观定档。另有 3 张按已发行版本暂定为 R，已计入上表。[逐作依据](docs/project/design/全池稀有度/逐作依据.csv) · [本轮收尾](docs/project/design/全池稀有度/协作/项目收尾/说明.md) · [主观定档明细](docs/project/design/全池稀有度/主观定档.csv) · [暂定 R 明细](docs/project/design/全池稀有度/项目方暂定档.csv)
 
-配角扩池另设候选名册。前三批已审 300 人，227 张基础卡通过并完成定档与六维初评，40,384 名候选仍待审。本页五档数量按上面的冻结名册统计。[配角评审与定档](docs/project/design/配角入池评审/) · [待审配角候选](docs/project/data/support-candidates.csv)
+配角扩池另设候选名册。前四批已审 400 人，305 张基础卡通过并完成定档与六维初评，40,284 名候选仍待审。本页五档数量按上面的冻结名册统计。[配角评审与定档](docs/project/design/配角入池评审/) · [待审配角候选](docs/project/data/support-candidates.csv)
 
 ## 资料与制卡
 
