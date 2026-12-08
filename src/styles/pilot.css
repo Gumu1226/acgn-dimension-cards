@@ -828,3 +828,60 @@ body:has(dialog[open]) #cardStage[data-binder-tier] :is(.aura,.pool i) { animati
 @media (min-width: 540px) {
   .pack-summary-cards:has(> :nth-child(4)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
+
+.pilot-edition .pilot-trophy-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  color: var(--ink-secondary);
+  font-size: 14px;
+}
+.pilot-edition .pilot-trophy-filter[hidden], .pilot-edition .pilot-axis-filter[hidden] { display: none; }
+.pilot-edition .pilot-trophy-filter select, .pilot-edition .pilot-axis-filter {
+  min-height: 36px;
+  padding: 5px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  color: var(--accent-teal);
+  font: inherit;
+}
+.pilot-edition .pilot-trophy-row { align-items: start; }
+.pilot-edition .pilot-trophy-row .t-head { align-items: baseline; flex-wrap: wrap; gap: 3px 8px; }
+.pilot-edition .pilot-trophy-row .t-main { min-width: 0; }
+.pilot-edition .pilot-trophy-row .t-goal { white-space: normal; line-height: 1.45; }
+.pilot-edition .pilot-trophy-row .t-pips .locked { opacity: .4; }
+.pilot-trophy-category {
+  color: var(--ink-muted);
+  font-size: 11px;
+  margin: 3px 0 4px;
+}
+.pilot-trophy-links { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 10px; }
+.pilot-trophy-links:empty { display: none; }
+.pilot-trophy-links span, .pilot-trophy-links button, .trophy-breakdown, .pilot-trophy-history {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+.pilot-trophy-links button {
+  min-height: 34px;
+  padding: 0 3px;
+  border: 0;
+  background: transparent;
+  color: var(--accent-teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.trophy-breakdown summary, .pilot-trophy-history summary {
+  padding: 6px 0;
+  color: var(--accent-teal);
+  cursor: pointer;
+}
+.trophy-breakdown ul, .pilot-trophy-history ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  line-height: 1.7;
+}
+.trophy-breakdown li { display: flex; justify-content: space-between; gap: 8px; }
+.pilot-trophy-history { padding: 8px 12px; border-top: 1px solid var(--line-hairline); }

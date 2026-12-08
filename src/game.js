@@ -13,10 +13,13 @@ import { cancelAlbumPage, showAlbumPage } from './game/album-prints.js';
 import { setPrintWindow, readyPrintPair, hasPrintPair, mountPrintPair } from './game/opening-prints.js';
 import { decodePrint, printAttribute } from './game/print-media.js';
 import { paintPilotCover } from './game/pilot-cover.js';
-import { currentPackKey, debutVolumes, packScopeLines } from './game/pilot-packs.js';
+import { currentPackKey, debutVolumes, issuedDebutVolumes, packScopeLines } from './game/pilot-packs.js';
 import { createCatalog, cardPerson, duplicateShards, defaultSortDirection } from './game/neptunia-catalog.js';
 import { createGameAudio } from './game/audio.js';
-import { LEVEL_CELLS, LEVEL_CHARGE, LEVEL_REFERENCE } from './game/level-rules.js';
+import { LEVEL_CELLS, LEVEL_CHARGE, PILOT_BATCH_LEVEL, creditExperience, levelCost, readLevel, urPityUnlocked, validLevel } from './game/level-rules.js';
+import { createPilotTrophies, newPilotTrophies, readPilotTrophies, recordPilotExchange, recordPilotPack, trophyCategories } from './game/pilot-trophies.js';
+import { firstWaveIds } from './data/pilot-pack-editions.js';
+import { pilotSeries } from './data/pilot-series.js';
 import { CHIANG_ID, BUFFETT_ID } from './game/constants.js';
 import { HISTORICAL_ROWS_ALL, RETIRED_HISTORICAL_IDS, HISTORICAL_FAME_ORDER_ALL, HISTORICAL_OCCUPATION_NAMES, HISTORICAL_OCCUPATION_CODES_ALL, HISTORICAL_OCCUPATIONS, HISTORICAL_PROFILES, HISTORICAL_TALENT_FIXES, HISTORICAL_WISH_FIXES, HISTORICAL_WISH_REPLACEMENTS, HISTORICAL_EDITORIAL_TALENTS } from './data/history.js';
 import { NL_TOK, NL_HAN, NL_LOCAL, NL_EARLY, S2T, S2T_PHRASES, S2T_NAME } from './data/names.js';
@@ -3501,7 +3504,7 @@ function readUrPity(value,keys,gifted){
   const gifts=new Set(gifted);
   return keys.some(key=>!gifts.has(key)&&loadPerson(key).tier===4)?-1:0;
 }
-const freshSave=()=>({recentPacks:[],completionReward:{played:null,claimed:null},weeklyPacks:{played:null,claimed:null},shards:0,dupes:0,keys:[],favorites:[],pending:null,draws:0,sound:true,guideSeen:false,wishHistory:[],cardWishes:{},drama:{queue:[]},packs:{[BASIC_PACK]:BASE_START},baseLimited:true,chests:0,pity:{off:false,boost:0},pitySR:{off:false,boost:0},urPity:0,currentPack:BASIC_PACK,market:null,gifted:[],pastLives:{},nameOverrides:{},freeUsed:[],giftDay:null,trophy:null,level:{lv:1,charge:0},parked:{}});
+const freshSave=()=>({recentPacks:[],completionReward:{played:null,claimed:null},weeklyPacks:{played:null,claimed:null},shards:0,dupes:0,keys:[],favorites:[],pending:null,draws:0,sound:true,guideSeen:false,wishHistory:[],cardWishes:{},drama:{queue:[]},packs:{[BASIC_PACK]:BASE_START},baseLimited:true,chests:0,pity:{off:false,boost:0},pitySR:{off:false,boost:0},urPity:0,currentPack:BASIC_PACK,market:null,gifted:[],pastLives:{},nameOverrides:{},freeUsed:[],giftDay:null,trophy:pilotMode?{n:{},pilot:newPilotTrophies()}:null,level:{lv:1,charge:0},parked:{}});
 function normalizeSave(raw){
   const keys=Array.isArray(raw.keys)?[...new Set(raw.keys.filter(validKey))]:[];
   const present=new Set(keys);
@@ -3523,8 +3526,14 @@ function normalizeSave(raw){
     ...(pilotMarket?{exchange:pilotMarket.readExchange(rm.exchange),...readSupplyReceipts(rm)}:{})
   }:null;
   const rt=raw.trophy,cnt=v=>Number.isSafeInteger(v)&&v>=0?v:0,cmap=(o,max)=>Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).filter(([k,v])=>k.length<12&&Number.isSafeInteger(v)&&v>=0&&v<max).slice(0,80));
-  const trophy=rt&&typeof rt==='object'?{seen:cmap(rt.seen,20),n:rt.n&&typeof rt.n==='object'?cmap(rt.n,1e9):null,legacy:rt.n?undefined:{market:cnt(rt.market),gifts:cnt(rt.gifts),ads:cnt(rt.ads),streak:cnt(rt.streak)},kinds:Array.isArray(rt.kinds)?rt.kinds.filter(hasPackKind).slice(0,200):[],day:typeof rt.day==='string'?rt.day.slice(0,12):''}:null;
-  const level=raw.level&&Number.isSafeInteger(raw.level.lv)&&raw.level.lv>=1&&Number.isInteger(raw.level.charge)&&raw.level.charge>=0&&raw.level.charge<10?{lv:raw.level.lv,charge:raw.level.charge,tints:Array.isArray(raw.level.tints)?raw.level.tints.slice(0,raw.level.charge).map(t=>Math.max(0,Math.min(4,t|0))):[]}:{lv:1,charge:0,tints:[]};
+  const trophy=rt&&typeof rt==='object'?{
+    seen:cmap(rt.seen,20), n:rt.n&&typeof rt.n==='object'?cmap(rt.n,1e9):null,
+    legacy:rt.n?undefined:{market:cnt(rt.market),gifts:cnt(rt.gifts),ads:cnt(rt.ads),streak:cnt(rt.streak)},
+    kinds:Array.isArray(rt.kinds)?rt.kinds.filter(hasPackKind).slice(0,200):[],
+    day:typeof rt.day==='string'?rt.day.slice(0,12):'',
+    ...(pilotMode?{pilot:readPilotTrophies(rt.pilot)}:{}),
+  }:null;
+  const level=readLevel(raw.level,pilotMode);
   const freeUsed=Array.isArray(raw.freeUsed)?raw.freeUsed.filter(k=>typeof k==='string'&&k.length<20).slice(0,20):[];
   const giftDay=raw.giftDay&&typeof raw.giftDay.day==='string'&&Number.isInteger(raw.giftDay.count)?{day:raw.giftDay.day.slice(0,12),count:Math.max(0,raw.giftDay.count)}:null;
   const pastLives=Object.fromEntries(Object.entries(raw.pastLives??{}).filter(([key,name])=>present.has(key)&&typeof name==='string').map(([key,name])=>[key,name.slice(0,20)]));
@@ -3561,7 +3570,7 @@ function storeSave(next=save){
     return false;
   }
 }
-save.level??={lv:1,charge:0};
+save.level??=readLevel(null,pilotMode);
 
 // Romanized given and family names by language, for guessing where a typed Latin-letter name comes from.
 const NAME_LANGS={
@@ -4084,7 +4093,7 @@ function navigationLocked(){
   return opening||batchOpening||chestBusy||swapping||!!grip||dialog.open||!levelDialog.hidden;
 }
 const BINDER_PAGE=20;
-const batchButton=byId('baseBatchButton'),BATCH_UNLOCK_LEVEL=20,OTHER_BATCH_MIN=10;
+const batchButton=byId('baseBatchButton'),BATCH_UNLOCK_LEVEL=pilotMode?PILOT_BATCH_LEVEL:20,OTHER_BATCH_MIN=10;
 function canBatchOpen(){
   const key=save.currentPack,count=shownCount(key);
   return key===BASIC_PACK?save.level.lv>=BATCH_UNLOCK_LEVEL&&count>0:count>=OTHER_BATCH_MIN;
@@ -4110,7 +4119,7 @@ try {
 } catch {}
 const binderDirection=()=>binderOrder.direction ?? defaultSortDirection(binderOrder.sort);
 const binderSearch=byId('binderSearch'),binderRegion=byId('binderRegion'),binderEra=byId('binderEra');
-let showWorks = false;
+let showWorks = false, trophyAxisFilter = '';
 const filterToggle = byId('binderFilterToggle');
 const wideFilters = matchMedia('(min-width: 680px)');
 let filtersExpanded = wideFilters.matches;
@@ -4293,6 +4302,7 @@ function toggleFavorite(key,button){
     }
   }else{save.favorites.splice(index,1);sfx('unfav');}
   storeSave();counters();
+  if(pilotMode&&active)checkTrophies();
   return active;
 }
 const exceededPercent=rank=>((TOTAL-rank)*100/TOTAL).toFixed(2);
@@ -4570,22 +4580,21 @@ function pityWeights(w,state=save){
   return out;
 }
 // Store misses as an integer. -1 permanently closes the first-UR bonus.
-function urPityWeights(weights,lv,state=save){
-  if(lv<LEVEL_REFERENCE||state.urPity<=0)return weights;
+function urPityWeights(weights,level,state=save){
+  if(!urPityUnlocked(level,pilotMode)||state.urPity<=0)return weights;
   const total=weights.reduce((sum,w)=>sum+w,0),ur=weights[4],other=total-ur;
   if(other<=0)return weights;
   const move=Math.min(other,total*state.urPity/500),scale=(other-move)/other;
   return weights.map((weight,tier)=>tier===4?ur+move:weight*scale);
 }
-function packPityProgress(){
-  return {lv:save.level.lv,charge:save.level.charge};
+function packPityProgress(level=save.level){
+  const {lv,charge,lifetimeExp}=level;
+  return {lv,charge,lifetimeExp};
 }
 function advancePackPity(progress,tier,state=save){
   if(tier===4)state.urPity=-1;
-  else if(progress.lv>=LEVEL_REFERENCE&&state.urPity>=0)state.urPity=Math.min(500,state.urPity+1);
-  const charge=progress.charge+LEVEL_CHARGE[tier];
-  progress.lv+=Math.floor(charge/LEVEL_CELLS);
-  progress.charge=charge%LEVEL_CELLS;
+  else if(urPityUnlocked(progress,pilotMode)&&state.urPity>=0)state.urPity=Math.min(500,state.urPity+1);
+  creditExperience(progress,LEVEL_CHARGE[tier],tier,pilotMode);
 }
 function pityAfterPack(people,state=save){
   const best=Math.max(...people.map(who=>who.tier));
@@ -4595,16 +4604,16 @@ function pityAfterPack(people,state=save){
     if(state.draws>=2)p.boost=Math.min(cap,(p.boost??0)+step);
   }
 }
-function packOdds(key, lv = save.level.lv, slot=0, state=save) {
+function packOdds(key, level = save.level, slot=0, state=save) {
   const base = eligibleWeights(key,undefined,slot);
   let weights = pityWeights(base,state);
-  if (base[4] > 0) weights = urPityWeights(weights, lv,state);
+  if (base[4] > 0) weights = urPityWeights(weights, level,state);
   const allowed = eligibleWeights(key, weights, slot);
   return allowed.some(weight => weight > 0) ? allowed : base;
 }
-function drawFromPack(key, lv=save.level.lv, slot=0, state=save) {
+function drawFromPack(key, level=save.level, slot=0, state=save) {
   const owned=slot===0&&packKind(key).id==='acgnComplete'?new Set(state.keys):undefined;
-  return { person:cardPerson(drawCharacter(key,packOdds(key,lv,slot,state),Math.random,slot,owned)), queue:[] };
+  return { person:cardPerson(drawCharacter(key,packOdds(key,level,slot,state),Math.random,slot,owned)), queue:[] };
 }
 function collectCard(person, queue, preview = false) {
   const key = personKey(person);
@@ -4627,7 +4636,7 @@ function drawPackRest(first,queue,packKey){
     collectCard(first,queue,true);
     advancePackPity(progress,first.tier);
     for(let n=1;n<total;n++){
-      const next=drawFromPack(packKey,progress.lv,n);
+      const next=drawFromPack(packKey,progress,n);
       const who=availableWish(next.person,new Set(save.wishHistory));
       collectCard(who,next.queue,true);
       advancePackPity(progress,who.tier);
@@ -4677,10 +4686,10 @@ function upcomingBatchCards(){
   for(let i=0;i<count-1;i++){
     const tier=current.tier;
     if(!state.keys.includes(current.id))state.keys.push(current.id);
-    advancePackPity({lv:state.level.lv,charge:state.level.charge},tier,state);
+    advancePackPity(packPityProgress(state.level),tier,state);
     state.draws++;pityAfterPack([current],state);gainExp(tier,state);
     if(!futureSingles[i]){
-      const {person,queue}=drawFromPack(batchPack,state.level.lv,0,state);
+      const {person,queue}=drawFromPack(batchPack,state.level,0,state);
       futureSingles[i]={pack:batchPack,cards:[personKey(person)],queue,wishId:person.wishId,rest:[]};
     }
     current=loadPerson(futureSingles[i].cards[0]);
@@ -4872,7 +4881,7 @@ function collectPendingPack(batch=false){
   let person=pending;
   revealQueue=[];
   const packKey=save.pending?.pack??save.currentPack,total=packCards(packKey);
-  const pityProgress=packPityProgress(),rest=save.pending?.rest;
+  const pityProgress=packPityProgress(),rest=save.pending?.rest,ownedBefore=save.keys.length;
   const collect=(who,queue)=>{
     collectCard(who,queue);
     advancePackPity(pityProgress,who.tier);
@@ -4882,13 +4891,13 @@ function collectPendingPack(batch=false){
   if(pilotMode)save.completionReward.played=exchangeDay(Date.now());
   collect(person,save.pending?.queue??save.drama.queue);
   if(rest)for(const card of rest){const who=applyWish(loadPerson(card.key),card.wishId);collect(who,card.queue);revealQueue.push(who);}
-  else for(let n=1;n<total;n++){const next=drawFromPack(packKey,pityProgress.lv,n);const who=availableWish(next.person,new Set(save.wishHistory));collect(who,next.queue);revealQueue.push(who);}
+  else for(let n=1;n<total;n++){const next=drawFromPack(packKey,pityProgress,n);const who=availableWish(next.person,new Set(save.wishHistory));collect(who,next.queue);revealQueue.push(who);}
   revealTotal=total;
   if(save.packs[packKey]){save.packs[packKey]--;if(!save.packs[packKey]){delete save.packs[packKey];save.currentPack=ownedPacks()[0]??BASIC_PACK;}}
   save.pending=null;
   const people=[person,...revealQueue],tiers=people.map(p=>p.tier);
   manualPack=pilotMode&&!batch&&people.length>1?people:[];
-  trophyOnPack(packKey,people);pityAfterPack(people);
+  trophyOnPack(packKey,people,save.keys.length-ownedBefore);pityAfterPack(people);
   if(batch){
     batchPacksLeft--;
     for(const tier of tiers)gainExp(tier);
@@ -5108,6 +5117,9 @@ function renderBinder(){
   updateFilterPanel();
   tierFilter.hidden = showWorks;
   binderSearch.placeholder = showWorks ? '搜索作品名称' : '搜索角色、形态或作品';
+  const axisChip=byId('trophyAxisFilter');
+  axisChip.hidden=showWorks||!trophyAxisFilter;
+  if(trophyAxisFilter)axisChip.textContent=trophyAxisFilter+' ≥ 70 ×';
   if (showWorks) {
     byId('allTab').setAttribute('aria-pressed', 'false');
     byId('favoritesTab').setAttribute('aria-pressed', 'false');
@@ -5117,11 +5129,12 @@ function renderBinder(){
     renderWorkCollections(list);
     return;
   }
-  const ordered = searchCards(save.keys, favored, {
+  const eligible=trophyAxisFilter?save.keys.filter(id=>pilotScores[id]?.[trophyAxisFilter]>=70):save.keys;
+  const ordered = searchCards(eligible, favored, {
     query: binderSearch.value, work: binderRegion.value, group: binderEra.value, tier: binderTier,
     sort: binderOrder.sort, direction: binderDirection(), favoritesOnly: binderFilter,
   });
-  const filtered=!!(binderSearch.value.trim()||binderRegion.value||binderEra.value!==''||binderTier!==null);
+  const filtered=!!(binderSearch.value.trim()||binderRegion.value||binderEra.value!==''||binderTier!==null||trophyAxisFilter);
   const matches=byId('binderMatches');matches.hidden=!filtered;
   matches.textContent=tr('匹配卡片')+'：'+number(ordered.length);
   tierFilter.classList.toggle('active',binderTier!==null);
@@ -5709,6 +5722,7 @@ async function claimPilotOrder(order,sourceButton){
     const now=Date.now();marketState(now);
     const receipt=marketReceipt(save,order,now,pilotMarket);
     if(!receipt){if(purchase&&dialog.open)dialog.close();renderMarket();marketNotice('供货或领取状态已更新，请查看当前货架。');return;}
+    if(purchase)receipt.save.trophy=recordPilotExchange(receipt.save.trophy,packKind(receipt.key).id);
     if(!storeSave(receipt.save)){marketNotice('保存失败，请重试。');return;}
     if(purchase&&dialog.open)dialog.close();
     sfx('claim');trophyBump('market');counters();syncCurrentPack();renderMarket();
@@ -6270,19 +6284,44 @@ function renderDock(){
     if(typeof fitDock==='function')requestAnimationFrame(fitDock);}
 
 }
+function barPosition(){
+  return levelShown.charge * LEVEL_CELLS / levelCost(levelShown.lv,pilotMode);
+}
+function barIndex(position=barPosition()){
+  return Math.min(LEVEL_CELLS-1,Math.max(0,Math.floor(position)));
+}
+function renderLevelCells(){
+  const position=barPosition(), needed=levelCost(levelShown.lv,pilotMode);
+  [...levelBar.children].forEach((cell,i)=>{
+    const fill=Math.min(1,Math.max(0,position-i));
+    cell.classList.toggle('on',fill>0);
+    cell.style.clipPath=fill>0&&fill<1?`inset(0 ${(1-fill)*100}% 0 0 round 3px)`:'';
+    if(cellTimers.has(cell))return;
+    cell.classList.remove('tint');
+    if(fill>0)paintCell(cell,levelShown.tints[Math.min(levelShown.charge-1,Math.floor((i+1)*needed/LEVEL_CELLS)-1)]??0);
+    else{cell.style.background='';cell.classList.remove('ur');}
+  });
+  if(pilotMode){
+    levelBar.setAttribute('aria-valuemax',needed);
+    levelBar.setAttribute('aria-valuenow',levelShown.charge);
+    levelBar.title=`经验 ${levelShown.charge} / ${needed}`;
+  }
+}
+if(pilotMode){
+  levelBar.removeAttribute('aria-hidden');
+  levelBar.setAttribute('role','progressbar');
+  levelBar.setAttribute('aria-label','升级经验');
+}
 function renderLevel(){
   renderDock();renderChest();updateBatchButton();
   if(renderLevel.lastLv!==levelShown.lv){renderLevel.lastLv=levelShown.lv;domI18n.text(levelNum,levelShown.lv+' 级');}
-  [...levelBar.children].forEach((cell,i)=>{const on=i<levelShown.charge;cell.classList.toggle('on',on);if(!cellTimers.has(cell)){cell.classList.remove('tint');if(on)paintCell(cell,levelShown.tints[i]??0);else{cell.style.background='';cell.classList.remove('ur');}}});
+  renderLevelCells();
 }
-// the save moves at once; the bar on screen catches up when the player is home
-function gainExp(tier,state=save){
-  const L=state.level;L.tints??=[];
-  const up=()=>{L.charge=0;L.lv++;L.tints=[];state.chests=(state.chests??0)+1;}; // every level drops a chest
-  for(let n=LEVEL_CHARGE[tier]??0;n>0;n--){if(L.charge>=LEVEL_CELLS)up();L.charge++;L.tints.push(tier);}
-  if(L.charge>=LEVEL_CELLS)up();
+// The saved level advances when the award is earned. The bar animates it afterwards.
+function gainExp(tier,state=save,xp=LEVEL_CHARGE[tier]??0){
+  state.chests=(state.chests??0)+creditExperience(state.level,xp,tier,pilotMode);
 }
-const chargeItem=(tier,from,name)=>({tier,from,label:(name??EXP_NAMES[tier])+' exp+'+LEVEL_CHARGE[tier]});
+const chargeItem=(tier,from,name,xp=LEVEL_CHARGE[tier])=>({tier,from,xp,label:(name??EXP_NAMES[tier])+' exp+'+xp});
 function addCharge(tiers){for(const tier of tiers){gainExp(tier);chargeQueue.push(chargeItem(tier,'pack'));}}
 function levelUpFx(){
   levelRow.classList.remove('up');void levelRow.offsetWidth;levelRow.classList.add('up');sfx('levelUp');
@@ -6292,8 +6331,8 @@ function levelUpFx(){
   const splash=byId('levelSplash');domI18n.text(splash,levelShown.lv+' 级');splash.classList.remove('go');void splash.offsetWidth;splash.classList.add('go');
 }
 function levelUnit(tier){ // one cell lights in the colour of what filled it, and turns green a second later
-  if(levelShown.charge>=LEVEL_CELLS){levelShown.charge=0;levelShown.tints=[];levelShown.lv++;[...levelBar.children].forEach(clearTint);renderLevel();levelUpFx();}
-  const cell=levelBar.children[levelShown.charge];levelShown.charge++;levelShown.tints.push(tier);
+  if(levelShown.charge>=levelCost(levelShown.lv,pilotMode)){levelShown.charge=0;levelShown.tints=[];levelShown.lv++;[...levelBar.children].forEach(clearTint);renderLevel();levelUpFx();}
+  const cell=levelBar.children[barIndex()];levelShown.charge++;levelShown.tints.push(tier);renderLevelCells();
   clearTint(cell);cell.classList.add('on','tint');paintCell(cell,tier);
   cell.classList.remove('pop');void cell.offsetWidth;cell.classList.add('pop');
   cellTimers.set(cell,setTimeout(()=>{cellTimers.delete(cell);cell.classList.remove('tint');},1000)); // the glow fades, the colour stays
@@ -6339,7 +6378,7 @@ function clearTrophyText(){
 function shownFromSave(){
   const L=save.level;let lv=L.lv,charge=L.charge,tints=(L.tints??=[]).slice();
   const pending=[...chargeQueue,...activeChargeItems,...dockCharges,...fastTrophyItems].filter(item=>!item.credited);
-  for(const item of pending.reverse())for(let n=Math.max(0,(LEVEL_CHARGE[item.tier]??0)-(item.filled??0));n>0;n--){if(charge===0){if(lv<=1)break;lv--;charge=LEVEL_CELLS;tints=Array(LEVEL_CELLS).fill(0);}charge--;tints.pop();}
+  for(const item of pending.reverse())for(let n=Math.max(0,item.xp-(item.filled??0));n>0;n--){if(charge===0){if(lv<=1)break;lv--;charge=levelCost(lv,pilotMode);tints=Array(charge).fill(0);}charge--;tints.pop();}
   levelShown.lv=lv;levelShown.charge=charge;levelShown.tints=tints;
 }
 // Trophy rewards are saved by gainExp once. Their fast visuals never block card exp.
@@ -6350,7 +6389,7 @@ function announceTrophyUpgrade(){
   // A trophy crossed a saved level boundary. Earlier earned card exp may still be in flight:
   // settle those units now as part of the same level, but let their original visuals finish.
   for(const item of [...chargeQueue,...activeChargeItems,...dockCharges,...fastTrophyItems]){
-    item.credited=true;item.filled=LEVEL_CHARGE[item.tier]??0;
+    item.credited=true;item.filled=item.xp;
   }
   clearTimeout(levelSoon);levelSoon=null;
   for(const cell of levelBar.children)clearTint(cell);
@@ -6371,7 +6410,7 @@ function flushTrophyExp(){
   if(motion.matches){const before=levelShown.lv;shownFromSave();renderLevel();if(levelShown.lv>before){levelFrom??=before;levelUpFx();levelUpDialog();}return;}
   const now=performance.now(),src=chargeSource('dock');
   for(const item of exp){
-    const units=LEVEL_CHARGE[item.tier]??0,count=Math.min(mobileRender?28:54,18+units*2),shades=EXP_SHADES[item.tier];
+    const units=item.xp,count=Math.min(mobileRender?28:54,18+units*2),shades=EXP_SHADES[item.tier];
     item.start=now;item.filled=item.credited?units:0;item.arrived=0;
     item.parts=Array.from({length:count},(_,i)=>({sx:src.x+(Math.random()-.5)*src.w*.35,sy:src.y+(Math.random()-.5)*8,leave:CHARGE_T.depart*.5*i/count,bend:(Math.random()-.5)*110,size:(1.8+Math.random()*2.4)*(item.tier>=3?1.2:1),color:shades[Math.floor(Math.random()*shades.length)],star:i%3===0,hist:[],done:false}));
     showTrophyText(item,src);
@@ -6385,8 +6424,8 @@ function flushTrophyExp(){
     }
     const time=performance.now();
     for(const item of fastTrophyItems){
-      const t=(time-item.start)/1000,units=LEVEL_CHARGE[item.tier]??0;
-      const cell=levelBar.children[Math.min(LEVEL_CELLS-1,levelShown.charge>=LEVEL_CELLS?0:levelShown.charge)].getBoundingClientRect(),tx=cell.x+cell.width/2,ty=cell.y+cell.height/2;
+      const t=(time-item.start)/1000,units=item.xp;
+      const cell=levelBar.children[barIndex(barPosition()>=LEVEL_CELLS?0:barPosition())].getBoundingClientRect(),tx=cell.x+cell.width/2,ty=cell.y+cell.height/2;
       for(const p of item.parts){
         if(p.done||t<p.leave)continue;
         const k=Math.min(1,(t-p.leave)/(CHARGE_T.fly*.5)),e=easeInOut(k),u=1-e;
@@ -6398,7 +6437,7 @@ function flushTrophyExp(){
         mote(x,y,size,p.color,Math.min(1,k*8),p.star);
       }
       const due=Math.floor(item.arrived/item.parts.length*units+1e-6);
-      while(item.filled<due){item.filled++;levelUnit(item.tier);sfx('cell',(levelShown.charge+LEVEL_CELLS-1)%LEVEL_CELLS);}
+      while(item.filled<due){item.filled++;levelUnit(item.tier);sfx('cell',barIndex(Math.ceil(barPosition())-1));}
       item.done=item.arrived>=item.parts.length;
     }
     fastTrophyItems=fastTrophyItems.filter(item=>!item.done);
@@ -6422,7 +6461,7 @@ function playCharge(){
   if(save.level.lv>levelShown.lv)blockForLevel(true); // a level-up is coming: hold the player still until its window is closed
   const T=CHARGE_T,streamAt=T.burst+T.gather+T.hold,items=[];activeChargeItems=items;let clock=0;
   const take=()=>{const gap=chargeQueue.length>=3?T.gap*.35:T.gap; // a pile of exp at once (several trophies) streams in quicker
-    while(chargeQueue.length){const item=chargeQueue.shift();items.push({...item,start:Math.max(clock,items.length?last(items).start+gap:0),parts:null,done:false,filled:item.credited?LEVEL_CHARGE[item.tier]:0,arrived:0});}};
+    while(chargeQueue.length){const item=chargeQueue.shift();items.push({...item,start:Math.max(clock,items.length?last(items).start+gap:0),parts:null,done:false,filled:item.credited?item.xp:0,arrived:0});}};
   const finish=()=>{if(epoch!==chargeEpoch)return;for(const item of items)expBubbleGone(item,true);activeChargeItems=[];chargeBusy=false;settle();if(chargeQueue.length)playCharge();else levelUpDialog();};
   let lastFrameAt=performance.now();
   try{take();}catch(error){
@@ -6435,12 +6474,12 @@ function playCharge(){
     const now=performance.now(),dt=Math.min(.1,(now-lastFrameAt)/1000);lastFrameAt=now; // real time, so a slow phone does not play it in slow motion
     clock+=dt;take();
     if(screen!=='home'){for(const item of items)expBubbleGone(item,true);activeChargeItems=[];chargeQueue=[];chargeBusy=false;settle();blockForLevel(false);return false;}
-    const tipCell=levelBar.children[Math.min(LEVEL_CELLS-1,levelShown.charge>=LEVEL_CELLS?0:levelShown.charge)].getBoundingClientRect();
+    const tipCell=levelBar.children[barIndex(barPosition()>=LEVEL_CELLS?0:barPosition())].getBoundingClientRect();
     const tx=tipCell.x+tipCell.width/2,ty=tipCell.y+tipCell.height/2; // particles home in on the live tip of the bar
     for(const item of items){
       const t=clock-item.start;if(t<0||item.done)continue;
       if(!item.parts){ // born: a burst out of the entry, and its bubble above it
-        const src=chargeSource(item.from),units=LEVEL_CHARGE[item.tier],count=Math.min(54,18+units*2),shades=EXP_SHADES[item.tier];
+        const src=chargeSource(item.from),units=item.xp,count=Math.min(54,18+units*2),shades=EXP_SHADES[item.tier];
         item.parts=Array.from({length:count},(_,i)=>{const ang=-Math.PI/2+(Math.random()-.5)*2.4;return {sx:src.x+(Math.random()-.5)*src.w*.4,sy:src.y,vx:Math.cos(ang),vy:Math.sin(ang),reach:40+Math.random()*60,
           spin:(Math.random()<.5?-1:1)*(1.2+Math.random()*1.4),phase:Math.random()*TAU,orbit:.75+Math.random()*.55,
           size:(1.8+Math.random()*2.4)*(item.tier>=3?1.2:1),color:shades[Math.floor(Math.random()*shades.length)],star:i%3===0,
@@ -6471,16 +6510,16 @@ function playCharge(){
         mote(x,y,size,p.color,alpha*(.85+.15*Math.sin(clock*10+p.phase)),p.star);
       }
       // the bar fills as the stream lands, one cell per share of the motes
-      const units=LEVEL_CHARGE[item.tier],due=Math.floor(item.arrived/item.count*units+1e-6);
-      while(item.filled<Math.min(units,due)){item.filled++;levelUnit(item.tier);sfx('cell',(levelShown.charge+LEVEL_CELLS-1)%LEVEL_CELLS);
-        const c=levelBar.children[(levelShown.charge+LEVEL_CELLS-1)%LEVEL_CELLS].getBoundingClientRect();
+      const units=item.xp,due=Math.floor(item.arrived/item.count*units+1e-6);
+      while(item.filled<Math.min(units,due)){item.filled++;levelUnit(item.tier);sfx('cell',barIndex(Math.ceil(barPosition())-1));
+        const c=levelBar.children[barIndex(Math.ceil(barPosition())-1)].getBoundingClientRect();
         emit(c.x+c.width/2,c.y+c.height/2,6,{colors:EXP_SHADES[item.tier],spread:TAU,speed:[40,140],life:[.25,.5],size:[1,2.4],gravity:40,drag:3});}
       if(item.el&&item.parts.every(p=>p.done||p.fx!==undefined))expBubbleGone(item); // the bubble fades once its last mote has left
       if(item.arrived>=item.count){while(item.filled<units){item.filled++;levelUnit(item.tier);}item.done=true;expBubbleGone(item);}
     }
     // the bar is full: the level-up and its window come at once, without waiting for the rest of the exp
-    if(levelShown.charge>=LEVEL_CELLS&&save.level.lv>levelShown.lv&&!levelSoon)levelSoon=setTimeout(()=>{
-      levelSoon=null;if(screen!=='home'||levelShown.charge<LEVEL_CELLS)return;
+    if(levelShown.charge>=levelCost(levelShown.lv,pilotMode)&&save.level.lv>levelShown.lv&&!levelSoon)levelSoon=setTimeout(()=>{
+      levelSoon=null;if(screen!=='home'||levelShown.charge<levelCost(levelShown.lv,pilotMode))return;
       levelShown.charge=0;levelShown.tints=[];levelShown.lv++;[...levelBar.children].forEach(clearTint);renderLevel();levelUpFx();
       levelFrom??=levelShown.lv-1;levelUpDialog();levelFrom=levelShown.lv;
     },250);
@@ -6537,7 +6576,7 @@ function showOdds(){
   const key=save.currentPack,kind=packKind(key);
   const slots=kind.id==='acgnDebut'?['本期 '+kind.volume+'新卡位','另外两个全池位']:['当前单张概率'];
   const odds=slots.map((label,slot)=>{
-    const weights=packOdds(key,save.level.lv,slot);
+    const weights=packOdds(key,save.level,slot);
     return `<p class="odds-sub">${safe(kind.name)} · ${label}</p><div class="odds">${RARITIES.map((r,i)=>`<div class="odds-row"><span class="rarity ${r.key}">${r.key}</span><b>${oddsPct(weights,i)}</b></div>`).join('')}</div>`;
   }).join('');
   const note=kind.id==='acgnComplete'?'第一张先抽档位，再优先从同档未收录卡中抽取。该档已集齐时按同档常规抽取。':'同一档内均匀抽取。稀有卡加成可能随进度变化。';
@@ -6710,8 +6749,22 @@ renderChest();
 /* ---------- trophies: ladders of goals. Reaching a rung shows a banner; nothing to claim. ---------- */
 const TROPHY_GRADES=[['#f6f8fb','#8d98ac'],['#6aa8ff','#1d4fc0'],['#b98cff','#5a2ac0'],['#ffb347','#c96a08'],['#ffffff','#7a3fe0']]; // white, blue, purple, orange, rainbow
 var trophyReady=false;
-const trophyFirstRun=!save.trophy||!save.trophy.n;
-{const old=save.trophy??{};save.trophy={seen:old.seen??{},n:old.n??old.legacy??{},kinds:old.kinds??[],day:old.day??''};}
+const trophyFirstRun=pilotMode?!save.trophy?.pilot:!save.trophy||!save.trophy.n;
+{
+  const old=save.trophy??{};
+  save.trophy={seen:old.seen??{},n:old.n??old.legacy??{},kinds:old.kinds??[],day:old.day??'',
+    ...(pilotMode?{pilot:old.pilot??newPilotTrophies(old.n)}:{})};
+}
+const pilotBatches=new Map([['w1',firstWaveIds]]);
+if(pilotMode)for(const group of issuedDebutVolumes){
+  pilotBatches.set(group.wave,[...(pilotBatches.get(group.wave)??[]),...group.members]);
+}
+const pilotTrophies=pilotMode?createPilotTrophies({
+  cards:pilotCards, works:pilotWorks, scores:pilotScores, seriesByWork:pilotSeries,
+  batches:[...pilotBatches.values()],
+  packKinds:Object.values(PACK_KINDS).filter(pack=>pack.pilot).map(pack=>pack.id),
+  paidKinds:Object.values(PACK_KINDS).filter(pack=>pack.pilot&&pilotMarket.price(pack.id+':'+pack.size)!==undefined).map(pack=>pack.id),
+}):null;
 const tn=key=>save.trophy.n[key]??0;
 // a rung is [goal, grade]; grade 0 white, 1 blue, 2 purple, 3 orange, 4 rainbow. Hard goals start on a higher grade.
 const TW=0,TB=1,TP=2,TO=3,TX=4;
@@ -6765,19 +6818,51 @@ const cupIcon=level=>{
 };
 // ---- banner ----
 const trophyBanner=byId('trophyBanner');let bannerQueue=[],bannerBusy=false;var dockCharges=[];
+const pilotBatchAwards=[];
+function pilotAwardBanner(awards){
+  const first=awards[0],grade=Math.max(...awards.map(item=>pilotTrophyGrade(item.track,item.index)));
+  const summary=awards.length===1?[first.track.name,first.track.goal(first.goal),grade]:
+    [`解锁 ${awards.length} 个奖杯阶段`,
+      [...new Set(awards.map(item=>item.track.name))].slice(0,3).join(' · '),grade];
+  return {summary};
+}
 // trophies charge the level bar too: from the banner when the player is home, otherwise from the trophy entry on the way back
 function dockToQueue(){flushTrophyExp();}
 function nextBanner(){
-  if(bannerBusy||!bannerQueue.length||batchOpening||screen==='result'&&resultSource==='batch')return;
-  const {track,level}=bannerQueue.shift();bannerBusy=true; // notification timing is independent of experience
-  const [name,goal]=trophyText(track,stepGoal(track,level));
-  domI18n.html(trophyBanner,`${cupIcon(stepGrade(track,level))}<span class="tb-text"><b>${name}</b><i>${goal}</i></span>`);
+  if(bannerBusy||batchOpening||screen==='result'&&resultSource==='batch')return;
+  if(pilotBatchAwards.length)bannerQueue.push(pilotAwardBanner(pilotBatchAwards.splice(0)));
+  const entry=bannerQueue.shift();
+  if(!entry)return;
+  bannerBusy=true;
+  const [name,goal,grade]=entry.summary??[
+    ...trophyText(entry.track,stepGoal(entry.track,entry.level)),stepGrade(entry.track,entry.level)];
+  domI18n.html(trophyBanner,`${cupIcon(grade)}<span class="tb-text"><b>${safe(name)}</b><i>${safe(goal)}</i></span>`);
   trophyBanner.hidden=false;void trophyBanner.offsetWidth;trophyBanner.classList.add('in');sfx('fav');
   setTimeout(()=>{trophyBanner.classList.remove('in');setTimeout(()=>{trophyBanner.hidden=true;bannerBusy=false;nextBanner();},420);},2600);
 }
 trophyBanner.addEventListener('click',()=>{if(!opening&&(screen!=='result'||!revealQueue.length))showTrophies();});
 function checkTrophies(quiet=false){
   if(!trophyReady)return null;
+  if(pilotTrophies){
+    const {rows,unlocked,changed}=pilotTrophies.states(save,quiet);
+    if(unlocked.length){
+      const before=save.level.lv;
+      const xp=unlocked.reduce((points,award)=>points+award.xp,0);
+      const grade=Math.max(...unlocked.map(item=>pilotTrophyGrade(item.track,item.index)));
+      if(xp){
+        gainExp(grade,save,xp);
+        dockCharges.push(chargeItem(grade,'dock','奖杯',xp));
+        if(save.level.lv>before)trophyUpgradePending=true;
+      }
+      if(batchOpening||screen==='result'&&resultSource==='batch')pilotBatchAwards.push(...unlocked);
+      else bannerQueue.push(pilotAwardBanner(unlocked));
+    }
+    if(changed||quiet){
+      storeSave();nextBanner();flushTrophyExp();
+    }
+    if(screen==='trophy')renderTrophies(rows);
+    return rows;
+  }
   const states=trophyStates();let changed=false;
   for(const s of states){
     const seen=save.trophy.seen[s.track.id]??0;
@@ -6796,10 +6881,11 @@ function trophyDay(){ // called when a pack is opened
   const y=new Date();y.setDate(y.getDate()-1);
   t.n.streak=t.day===dayKey(y)?tn('streak')+1:1;t.day=today;
 }
-function trophyOnPack(packKey,people){ // counted at the tear; banners wait for the last card
+function trophyOnPack(packKey,people,newCards=0){ // counted at the tear; banners wait for the last card
   const t=save.trophy;if(!t?.n)return;
   const name=String(packKey).split(':')[0],kind=packKind(packKey),n=t.n,add=k=>{n[k]=(n[k]??0)+1;};
   if(!t.kinds.includes(name))t.kinds.push(name);
+  if(pilotTrophies)recordPilotPack(t.pilot,{kind:name,grades:people.map(person=>person.tier),newCards});
   if(packCards(packKey)===10)add('ten');if(kind.shelf==='gold')add('gold');if(kind.shelf==='blue'||kind.shelf==='purple')add('blue');
   if(people.filter(p=>p.tier>=2).length>=2)add('twin');
   if(people.some(p=>p.tier>0)){add('hot');n.hotMax=Math.max(n.hotMax??0,n.hot);}
@@ -6811,7 +6897,11 @@ function trophyOnPack(packKey,people){ // counted at the tear; banners wait for 
   const h=new Date().getHours();if(h<5)add('night');else if(h<8)add('dawn');
 }
 // ---- the trophy screen ----
-function renderTrophies(states=trophyStates()){
+function pilotTrophyGrade(track,index){
+  return track.bonus?TX:Math.floor(Math.max(0,index)*TX/(track.steps.length-1));
+}
+function renderTrophies(states=pilotTrophies?pilotTrophies.states(save).rows:trophyStates()){
+  if(pilotTrophies){renderPilotTrophyList(states);return;}
   const rows=states.slice().sort((a,b)=>a.done-b.done||b.ratio-a.ratio||b.reached-a.reached);
   const got=states.reduce((n,s)=>n+s.reached,0),all=states.reduce((n,s)=>n+s.track.steps.length,0);
   domI18n.html(byId('trophyCount'),`<b>${got}</b> / ${all}`);
@@ -6820,6 +6910,56 @@ function renderTrophies(states=trophyStates()){
     const [name,goal]=trophyText(track,s.target),custom=I18N[LANG].ui.trophy[track.id]?' custom-goal':'';
     return `<div class="trophy-row${custom}${s.done?' done':''}${s.reached?'':' none'}" style="--i:${Math.min(i,14)}">${cupIcon(stepGrade(track,s.reached-1))}<div class="t-main"><div class="t-head"><b>${name}</b><span class="t-pips">${pips}</span></div><div class="t-goal">${goal}</div>${s.done?'':`<div class="t-bar"><i style="width:${Math.round(s.ratio*100)}%"></i></div>`}</div>${s.done?'':`<span class="t-num">${number(Math.min(s.value,s.target))}/${number(s.target)}</span>`}</div>`;
   }).join(''));
+}
+const trophyList=byId('trophyList'), trophyCategory=byId('trophyCategory');
+if(pilotTrophies){
+  trophyCategory.closest('label').hidden=false;
+  trophyCategories.forEach((label,id)=>trophyCategory.add(new Option(label,String(id))));
+  trophyCategory.addEventListener('change',()=>renderTrophies());
+}
+function renderPilotTrophyList(states){
+  const expanded=new Set([...trophyList.querySelectorAll('[data-trophy-breakdown][open]')].map(node=>node.dataset.trophyBreakdown));
+  const historyOpen=trophyList.querySelector('[data-trophy-history]')?.open;
+  const category=trophyCategory.value;
+  const rows=states.filter(row=>category===''||String(row.track.category)===category)
+    .sort((a,b)=>a.done-b.done||a.blocked-b.blocked||b.ratio-a.ratio||b.reached-a.reached);
+  const earned=states.reduce((sum,row)=>sum+row.reached,0);
+  const total=states.reduce((sum,row)=>sum+row.stages.length,0);
+  domI18n.html(byId('trophyCount'),`<b>${earned}</b> / ${total} 阶段`);
+  const content=rows.map((s,i)=>{
+    const {track}=s;
+    const pips=s.stages.map(stage=>`<i class="${stage.earned?'on':!stage.available?'locked':''}"></i>`).join('');
+    const missing=s.breakdown?.map(([key,count])=>`<li><span>${safe(key)}</span><span>${number(Math.max(0,s.target-count))} 张</span></li>`).join('');
+    const details=missing&&!s.done?`<details class="trophy-breakdown" data-trophy-breakdown="${safe(track.id)}" ${expanded.has(track.id)?'open':''}>
+      <summary>查看各项缺口</summary><ul>${missing}</ul></details>`:'';
+    return `<article class="trophy-row pilot-trophy-row${s.done?' done':''}${s.reached?'':' none'}" style="--i:${Math.min(i,14)}">
+      ${cupIcon(pilotTrophyGrade(track,s.reached-1))}
+      <div class="t-main">
+        <div class="t-head"><b>${safe(track.name)}</b><span class="t-pips" aria-hidden="true">${pips}</span></div>
+        <p class="pilot-trophy-category">${trophyCategories[track.category]} · ${s.reached}/${s.stages.length} 阶段</p>
+        <div class="t-goal">${s.done?'全部阶段已解锁':safe(track.goal(s.target))}</div>
+        ${s.done?'':`<div class="t-bar" aria-hidden="true"><i style="width:${s.ratio*100}%"></i></div>`}
+        <div class="pilot-trophy-links">${s.blocked?'<span>随扩池开放</span>':''}${track.axis?`<button type="button" data-trophy-axis="${track.axis}">查看${track.axis}图鉴</button>`:''}</div>
+        ${details}
+      </div>
+      ${s.done?'':`<span class="t-num">${number(Math.min(s.value,s.target))}/${number(s.target)}</span>`}
+    </article>`;
+  }).join('');
+  const history=TROPHY_TRACKS.filter(track=>save.trophy.seen[track.id]>0);
+  const prior=category===''&&history.length?`<details class="pilot-trophy-history" data-trophy-history ${historyOpen?'open':''}>
+    <summary>旧版奖杯记录</summary><ul>${history.map(track=>`<li>${safe(track.name)} · ${save.trophy.seen[track.id]} 个已解锁阶段</li>`).join('')}</ul></details>`:'';
+  domI18n.html(trophyList,content+prior);
+}
+if(pilotTrophies){
+  trophyList.addEventListener('click',event=>{
+    const axis=event.target.closest('[data-trophy-axis]')?.dataset.trophyAxis;
+    if(!scoreAxes.includes(axis))return;
+    trophyAxisFilter=axis;showWorks=false;binderFilter=false;binderTier=null;binderPage=0;
+    binderSearch.value='';binderRegion.value='';binderEra.value='';
+    binderOrder={sort:axis,direction:'desc'};paintBinderSort();
+    showBinder();mainViewport.scrollTop=0;tabScroll.binder=0;
+  });
+  byId('trophyAxisFilter').addEventListener('click',()=>{trophyAxisFilter='';binderPage=0;renderBinder();});
 }
 function showTrophies(){
   if(navigationLocked()||screen==='trophy')return;
@@ -6985,8 +7125,7 @@ async function readArchive(text){
   const {keys,packs,draws,level}=raw;
   if(!Array.isArray(keys)||!keys.every(validKey)||!packs||typeof packs!=='object'||Array.isArray(packs)||
       !Object.entries(packs).every(([key,count])=>validPackKey(key)&&Number.isSafeInteger(count)&&count>0)||
-      !Number.isSafeInteger(draws)||draws<0||!Number.isSafeInteger(level?.lv)||level.lv<1||
-      !Number.isInteger(level.charge)||level.charge<0||level.charge>=10)throw Error('Invalid save data');
+      !Number.isSafeInteger(draws)||draws<0||!validLevel(level,pilotMode))throw Error('Invalid save data');
   return normalizeSave(raw);
 }
 function confirmArchiveImport(imported){

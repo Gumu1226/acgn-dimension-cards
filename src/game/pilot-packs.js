@@ -21,7 +21,7 @@ export const packWeek = (now=Date.now()) => Math.floor((now-launchWeek)/weekMs);
 function createDebutVolumes(groups, prefix, restMembers) {
   return groups.map((ids, i) => {
     const letter=String.fromCharCode(65+i);
-    return {edition:prefix+letter, volume:letter+' 组', members:new Set(ids), restMembers};
+    return {edition:prefix+letter, wave:prefix, volume:letter+' 组', members:new Set(ids), restMembers};
   });
 }
 const waveTwoPool = new Set([...firstWaveIds,...debutGroups.flat()]);

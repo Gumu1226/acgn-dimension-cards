@@ -140,6 +140,9 @@
   </section>
   <section class="market trophy" id="trophyView" hidden aria-labelledby="trophyTitle">
     <h2 id="trophyTitle">奖杯<span class="trophy-count" id="trophyCount"></span></h2>
+    <label class="pilot-trophy-filter" hidden>奖杯分类
+      <select id="trophyCategory"><option value="">全部</option></select>
+    </label>
     <div class="trophy-list" id="trophyList"></div>
   </section>
   <section class="binder" id="binderView" hidden aria-labelledby="binderTitle">
@@ -162,6 +165,7 @@
         <select id="binderRegion" aria-label="出生地区"></select>
         <select id="binderEra" aria-label="出生时代"></select>
       </div>
+      <button type="button" class="pilot-axis-filter" id="trophyAxisFilter" hidden></button>
       <p id="binderMatches" role="status" hidden></p>
     </div>
     <div class="tier-filter" id="tierFilter"></div>
