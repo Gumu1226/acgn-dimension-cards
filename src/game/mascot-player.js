@@ -40,7 +40,7 @@ export function createClipPlayer(canvas, clips) {
     shelf.append(video);
     videos[name] = video;
   }
-  let current = null, opts = {}, raf = 0, running = false;
+  let current = null, opts = {}, raf = 0, running = false, lastTime = 0;
 
   function draw() {
     raf = 0;
@@ -49,6 +49,10 @@ export function createClipPlayer(canvas, clips) {
       current.pause();
       const hold = opts.onHold; opts.onHold = null; hold?.();
     }
+    // 循环播到头又从 0 开始时通知一下：待机穿插小动作要在这个点切，才接得上首帧
+    const t = current.currentTime;
+    if (opts.onLoop && current.loop && t + 1 < lastTime) { const loop = opts.onLoop; setTimeout(loop); }
+    lastTime = t;
     if (current.readyState >= 2) {
       const w = current.videoWidth, h = current.videoHeight >> 1;
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
@@ -73,6 +77,7 @@ export function createClipPlayer(canvas, clips) {
     if (current && current !== video) current.pause();
     current = video;
     opts = options;
+    lastTime = 0;
     video.loop = !!options.loop;
     video.onended = options.loop ? null : () => options.onEnd?.();
     if (options.from != null) { try { video.currentTime = options.from; } catch {} }
