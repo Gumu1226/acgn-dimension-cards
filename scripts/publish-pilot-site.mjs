@@ -12,7 +12,6 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, extname, join } from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { projectRoot } from './project.mjs';
 
 const API = process.env.HERENOW_BASE_URL || 'https://here.now';
@@ -71,14 +70,11 @@ const liveIndex = readLive('index.html').then(bytes => bytes.toString('utf8'));
 const liveRelease = (await liveIndex).match(/<base href="\.\/(release-[0-9a-f]{12})\/">/)?.[1];
 console.log(`线上版本 ${site.currentVersionId}，${live.size} 个文件，页面目录 ${liveRelease ?? '未知'}`);
 
-// 2. 找到线上成卡包所在的 release 目录，下载它的卡表模块供构建脚本核对卡池没变。
-async function fetchReuseRelease() {
+// 2. 下载线上页面目录的卡表、评分和成卡索引，供构建脚本核对卡池没变并原样沿用索引。
+async function fetchLiveIndex() {
   if (!liveRelease) throw Error('读不到线上 index.html 的 release 目录，请改用 --fresh');
-  const art = (await readLive(`${liveRelease}/src/data/pilot-art.js`)).toString('utf8');
-  const printRelease = art.match(/'\.\.\/(release-[0-9a-f]{12})\/assets\/print-bundles\/'/)?.[1] ?? liveRelease;
-  // 线上的成卡包目录可能只剩 .bin 文件，卡表和索引取自当前页面目录，再按成卡包目录的格式重写索引。
-  const root = join(mkdtempSync(join(tmpdir(), 'acgn-reuse-')), printRelease);
-  const queue = ['src/data/pilot.js', 'src/data/pilot-scores.js'];
+  const root = mkdtempSync(join(tmpdir(), 'acgn-live-'));
+  const queue = ['src/data/pilot.js', 'src/data/pilot-scores.js', 'src/data/pilot-art.js', 'src/data/print-offsets.js'];
   const seen = new Set();
   while (queue.length) {
     const path = queue.shift();
@@ -91,44 +87,22 @@ async function fetchReuseRelease() {
       queue.push(join(dirname(path), spec).replaceAll('\\', '/'));
     }
   }
-  const liveOffsets = JSON.parse((await readLive(`${liveRelease}/src/data/print-offsets.js`)).toString('utf8')
-    .replace(/^\s*export default\s*/, '').replace(/;\s*$/, ''));
-  const offsets = {};
-  for (const [key, ends] of Object.entries(liveOffsets)) {
-    const name = key.match(/^(?:\.\.\/release-[0-9a-f]{12}|\.)\/assets\/print-bundles\/([^/]+\.bin)$/)?.[1];
-    if (name && (key.startsWith('./') ? liveRelease : key.slice(3, 23)) === printRelease) offsets['./assets/print-bundles/' + name] = ends;
-  }
-  if (!Object.keys(offsets).length) throw Error('线上页面目录里找不到成卡包索引，请改用 --fresh');
-  const { pilotCards: liveCards } = await import(pathToFileURL(join(root, 'src/data/pilot.js')));
-  writeFileSync(join(root, 'src/data/print-offsets.js'), 'export default ' + JSON.stringify(offsets) + ';\n');
-  writeFileSync(join(root, 'src/data/pilot-art.js'), `const slots = new Map(${JSON.stringify(liveCards.map(card => card.id))}.map((id, i) => [id, i]));
-export function pilotPrint(id, side='front') {
-  return './assets/print-bundles/' + Math.floor(slots.get(id)/10) + '-' + side + '.bin#' + (slots.get(id)%10);
-}
-`);
-  console.log(`沿用 ${printRelease} 的成卡包`);
-  return { root, printRelease };
+  return root;
 }
 
 // 3. 构建。
 let siteDir = option('--dir');
-let carriedRelease = null;
 if (!siteDir) {
   const buildArgs = [join(projectRoot, 'scripts/build-pilot-site.mjs')];
-  if (fresh) buildArgs.push('--webp');
-  else {
-    const reuse = await fetchReuseRelease();
-    carriedRelease = reuse.printRelease;
-    buildArgs.push('--reuse-prints', reuse.root);
-  }
+  buildArgs.push(...(fresh ? ['--webp'] : ['--live-prints', await fetchLiveIndex()]));
   siteDir = execFileSync(process.execPath, buildArgs, { cwd: projectRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }).trim().split('\n').at(-1);
 }
 if (!existsSync(join(siteDir, 'index.html'))) throw Error('站点目录里没有 index.html：' + siteDir);
 const newRelease = readFileSync(join(siteDir, 'index.html'), 'utf8').match(/<base href="\.\/(release-[0-9a-f]{12})\/">/)?.[1];
-if (!carriedRelease && newRelease) {
-  const art = join(siteDir, newRelease, 'src/data/pilot-art.js');
-  carriedRelease = existsSync(art) && readFileSync(art, 'utf8').match(/'\.\.\/(release-[0-9a-f]{12})\//)?.[1];
-}
+// 成卡包所在的 release 目录：新版 print-offsets.js 里以 ../release-xxx/ 开头的条目。
+const offsetsFile = newRelease && join(siteDir, newRelease, 'src/data/print-offsets.js');
+const bundleReleases = offsetsFile && existsSync(offsetsFile)
+  ? [...new Set([...readFileSync(offsetsFile, 'utf8').matchAll(/"\.\.\/(release-[0-9a-f]{12})\//g)].map(m => m[1]))] : [];
 
 // 4. 组装清单：本次构建的文件 + 必须保留的线上成卡包目录 + 名额允许时保留上一版页面目录（让已打开的页面继续能加载）。
 const files = new Map();
@@ -137,13 +111,18 @@ for (const path of listFiles(siteDir)) {
   files.set(path, { path, size: statSync(full).size, contentType: contentType(path), hash: sha256(full), local: full });
 }
 const carry = prefix => [...live.values()].filter(file => file.path.startsWith(prefix + '/') && !files.has(file.path));
-const carried = carriedRelease ? carry(carriedRelease) : [];
-for (const file of carried) files.set(file.path, { ...file, carried: true });
-if (carriedRelease && !carried.length && ![...files.keys()].some(path => path.startsWith(carriedRelease + '/assets/print-bundles/'))) {
-  throw Error(`线上没有 ${carriedRelease}/assets/print-bundles，不能沿用；请改用 --fresh`);
+const carried = [];
+for (const release of bundleReleases) {
+  const bundles = carry(release).filter(file => file.path.startsWith(release + '/assets/print-bundles/'));
+  if (!bundles.length) throw Error(`线上没有 ${release}/assets/print-bundles，不能沿用；请改用 --fresh`);
+  carried.push(...bundles);
 }
+for (const file of carried) files.set(file.path, { ...file, carried: true });
+const referenced = new Set([...readFileSync(offsetsFile ?? join(siteDir, 'index.html'), 'utf8').matchAll(/"\.\.\/(release-[0-9a-f]{12}\/assets\/print-bundles\/[^"#]+)"/g)].map(m => m[1]));
+const absent = [...referenced].filter(path => !files.has(path));
+if (absent.length) throw Error(`成卡索引引用的文件线上没有：${absent.slice(0, 5).join('，')}`);
 let keptPrevious = 0;
-if (liveRelease && liveRelease !== newRelease && liveRelease !== carriedRelease) {
+if (liveRelease && liveRelease !== newRelease && !bundleReleases.includes(liveRelease)) {
   const previous = carry(liveRelease);
   if (files.size + previous.length <= FILE_LIMIT) {
     for (const file of previous) files.set(file.path, { ...file, carried: true });
@@ -152,7 +131,7 @@ if (liveRelease && liveRelease !== newRelease && liveRelease !== carriedRelease)
 }
 if (files.size > FILE_LIMIT) throw Error(`文件数 ${files.size} 超过 here.now 单站上限 ${FILE_LIMIT}`);
 const changed = [...files.values()].filter(file => live.get(file.path)?.hash !== file.hash);
-console.log(`新页面目录 ${newRelease}；共 ${files.size} 个文件，沿用成卡包 ${carried.length} 个，保留上一版 ${keptPrevious} 个，需上传约 ${changed.length} 个`);
+console.log(`新页面目录 ${newRelease}；共 ${files.size} 个文件，沿用成卡包 ${carried.length} 个（${bundleReleases.join('、') || '无'}），保留上一版 ${keptPrevious} 个，需上传约 ${changed.length} 个`);
 
 if (dryRun) {
   for (const file of changed.slice(0, 40)) console.log('  ↑ ' + file.path);
