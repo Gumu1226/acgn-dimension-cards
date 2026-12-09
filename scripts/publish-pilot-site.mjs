@@ -12,6 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, extname, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { projectRoot } from './project.mjs';
 
 const API = process.env.HERENOW_BASE_URL || 'https://here.now';
@@ -75,20 +76,36 @@ async function fetchReuseRelease() {
   if (!liveRelease) throw Error('读不到线上 index.html 的 release 目录，请改用 --fresh');
   const art = (await readLive(`${liveRelease}/src/data/pilot-art.js`)).toString('utf8');
   const printRelease = art.match(/'\.\.\/(release-[0-9a-f]{12})\/assets\/print-bundles\/'/)?.[1] ?? liveRelease;
+  // 线上的成卡包目录可能只剩 .bin 文件，卡表和索引取自当前页面目录，再按成卡包目录的格式重写索引。
   const root = join(mkdtempSync(join(tmpdir(), 'acgn-reuse-')), printRelease);
-  const queue = ['src/data/pilot.js', 'src/data/pilot-scores.js', 'src/data/pilot-art.js', 'src/data/print-offsets.js'];
+  const queue = ['src/data/pilot.js', 'src/data/pilot-scores.js'];
   const seen = new Set();
   while (queue.length) {
     const path = queue.shift();
     if (seen.has(path)) continue;
     seen.add(path);
-    const bytes = await readLive(`${printRelease}/${path}`);
+    const bytes = await readLive(`${liveRelease}/${path}`);
     mkdirSync(dirname(join(root, path)), { recursive: true });
     writeFileSync(join(root, path), bytes);
     for (const [, spec] of bytes.toString('utf8').matchAll(/(?:from|import)\s*['"](\.{1,2}\/[^'"]+)['"]/g)) {
       queue.push(join(dirname(path), spec).replaceAll('\\', '/'));
     }
   }
+  const liveOffsets = JSON.parse((await readLive(`${liveRelease}/src/data/print-offsets.js`)).toString('utf8')
+    .replace(/^\s*export default\s*/, '').replace(/;\s*$/, ''));
+  const offsets = {};
+  for (const [key, ends] of Object.entries(liveOffsets)) {
+    const name = key.match(/^(?:\.\.\/release-[0-9a-f]{12}|\.)\/assets\/print-bundles\/([^/]+\.bin)$/)?.[1];
+    if (name && (key.startsWith('./') ? liveRelease : key.slice(3, 23)) === printRelease) offsets['./assets/print-bundles/' + name] = ends;
+  }
+  if (!Object.keys(offsets).length) throw Error('线上页面目录里找不到成卡包索引，请改用 --fresh');
+  const { pilotCards: liveCards } = await import(pathToFileURL(join(root, 'src/data/pilot.js')));
+  writeFileSync(join(root, 'src/data/print-offsets.js'), 'export default ' + JSON.stringify(offsets) + ';\n');
+  writeFileSync(join(root, 'src/data/pilot-art.js'), `const slots = new Map(${JSON.stringify(liveCards.map(card => card.id))}.map((id, i) => [id, i]));
+export function pilotPrint(id, side='front') {
+  return './assets/print-bundles/' + Math.floor(slots.get(id)/10) + '-' + side + '.bin#' + (slots.get(id)%10);
+}
+`);
   console.log(`沿用 ${printRelease} 的成卡包`);
   return { root, printRelease };
 }
