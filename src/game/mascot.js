@@ -430,7 +430,38 @@ const VARIANTS = {
 };
 for (const [code, lines] of Object.entries(VARIANTS)) Object.assign(MASCOT_LINES[code], lines);
 
-const SLEEP_HOLD = 2.1, SHOW_MS = 4800, SHOUT_MS = 5600, SLEEP_AFTER = 45000, POKE_WINDOW = 2600, SULK_MS = 9000;
+// 网站加载的动作视频：素材放进 assets/mascot/tiaoge-lean-<名字>.mp4 后把名字加到这里，下面两张表里写到的就会自动进轮换
+export const MASCOT_CLIPS = ['idle', 'talk', 'point', 'surprise', 'poke', 'sleep'];
+
+// 每种台词能配哪几段动作、各占多少权重。没做的动作自动跳过；同一段不连着播；
+// 惊喜（整个人站起来）动作大，除 UR 外 45 秒内只用一次。表里没有的台词按头像表情挑：指路、惊喜，其余说话
+const CLIP_CHOICES = {
+  packUR: { surprise: 1 },
+  packSSR: { surprise: 2, cheer: 3, wink: 1, talk: 1 },
+  milestone: { surprise: 1, cheer: 2 },
+  levelUp: { surprise: 1, cheer: 1 },
+  trophy: { cheer: 2, wink: 1, talk: 1 },
+  newCard: { talk: 2, wink: 2, cheer: 1 },
+  sameWork: { talk: 2, wink: 2, nod: 1 },
+  streak: { talk: 2, wink: 1, nod: 1 },
+  dupe: { talk: 1, poke: 1, sigh: 3 },
+  empty: { point: 2, sigh: 2 },
+  marketNone: { talk: 1, sigh: 2 },
+  trophyIdle: { talk: 1, nod: 1 },
+  binderProgress: { talk: 2, wink: 1, nod: 1 },
+  tips: { talk: 2, poke: 1, wink: 1 },
+  welcome: { wave: 3, point: 1, talk: 1 },
+  welcomeNone: { wave: 3, talk: 1 },
+  morning: { wave: 2, talk: 1 },
+  noon: { wave: 1, talk: 1 },
+  evening: { wave: 2, talk: 1 },
+  night: { yawn: 2, talk: 1 },
+};
+// 待机时每隔三到六轮（15～30 秒）穿插一段不说话的小动作；一段都没做时就一直循环待机
+const IDLE_EXTRAS = ['look', 'hum', 'yawn'];
+const BIG_CLIP_MS = 45000;
+
+const SLEEP_HOLD = 2.1, SHOW_MS = 4800, SHOUT_MS = 5600, SLEEP_AFTER = 75000, POKE_WINDOW = 2600, SULK_MS = 9000;
 
 // Q 版头像：标题栏滚出屏幕时，台词改从顶部提示条冒出来，按台词换表情
 const FACE_OF = {
@@ -481,14 +512,45 @@ export function createMascot({ slots, storeKey, lang, image, faces = {}, clips =
   // ---- 动态立绘（趴姿视频做好后接入）：待机循环，其他状态播一次再回待机。没有视频时用静态图 ----
   let player = null, clipReady = false;
   const animated = () => clipReady && !still();
-  function idle() { if (animated() && active()) player.play('idle', { loop: true }); }
+  let lastClip = null, lastBig = 0, idleLoops = 0, idleNext = 3, lastExtra = null;
+  function idle() {
+    if (!animated() || !active()) return;
+    idleLoops = 0;
+    idleNext = 3 + Math.floor(Math.random() * 4);
+    player.play('idle', { loop: true, onLoop: idleTick });
+  }
+  function idleTick() {
+    if (!animated() || !active() || player.name !== 'idle') return;
+    if (++idleLoops < idleNext || current || root.classList.contains('asleep')) return;
+    let extras = IDLE_EXTRAS.filter(name => player.has(name));
+    if (extras.length > 1) extras = extras.filter(name => name !== lastExtra);
+    if (!extras.length) { idleLoops = 0; return; }
+    lastExtra = extras[Math.floor(Math.random() * extras.length)];
+    player.play(lastExtra, { onEnd: idle });
+  }
   function clip(name) {
     if (!animated() || !player.has(name)) return false;
+    lastClip = name;
+    if (name === 'surprise') lastBig = Date.now();
     root.classList.toggle('reach', name === 'point');      // 指路时手会伸到线下
     return player.play(name, { onEnd: () => { root.classList.remove('reach'); idle(); } });
   }
   // 没指定动作时按台词挑：提醒类指路，惊喜类起身，其余就是说话
   const CLIP_OF_FACE = { point: 'point', surprised: 'surprise' };
+  function chooseClip(id, extra) {
+    const table = CLIP_CHOICES[id];
+    if (!table || !player) return extra.clip ?? CLIP_OF_FACE[FACE_OF[id]] ?? 'talk';
+    let options = Object.entries(table).filter(([name]) => player.has(name));
+    if (id !== 'packUR' && Date.now() - lastBig < BIG_CLIP_MS) {
+      const calm = options.filter(([name]) => name !== 'surprise');
+      if (calm.length) options = calm;
+    }
+    if (options.length > 1) options = options.filter(([name]) => name !== lastClip);
+    if (!options.length) return extra.clip ?? 'talk';
+    let roll = Math.random() * options.reduce((sum, [, w]) => sum + w, 0);
+    for (const [name, w] of options) if ((roll -= w) < 0) return name;
+    return options[options.length - 1][0];
+  }
   function useClip() {
     root.classList.toggle('animated', animated());
     if (!player) return;
@@ -562,7 +624,7 @@ export function createMascot({ slots, storeKey, lang, image, faces = {}, clips =
       bubble.classList.add('in');
     }
     pose(kind === 'think' && !(animated() && id === 'sleep') ? 'tucked' : animated() ? 'rest' : 'up');
-    if (kind !== 'think' && !clip(extra.clip ?? CLIP_OF_FACE[FACE_OF[id]] ?? 'talk')) clip('talk');   // 缺这段动作时用说话顶替
+    if (kind !== 'think' && extra.clip !== false && !clip(chooseClip(id, extra))) clip('talk');   // 缺这段动作时用说话顶替
     if (kind !== 'think' && !animated()) hop();
     timer = setTimeout(close, kind === 'shout' ? SHOUT_MS : SHOW_MS);
     if (kind !== 'think') nudge();
@@ -584,8 +646,10 @@ export function createMascot({ slots, storeKey, lang, image, faces = {}, clips =
     if (!root.classList.contains('asleep')) { nudge(); return; }
     root.classList.remove('asleep');
     close();
-    say('wake');
-    if (animated() && player.name === 'sleep') player.resume(idle);
+    // 接着播打瞌睡的后半段（抬头、揉眼睛），不要被说话动作盖掉
+    const dozing = animated() && player.name === 'sleep';
+    say('wake', dozing ? { clip: false } : {});
+    if (dozing) { lastClip = 'sleep'; player.resume(idle); }
   }
   document.addEventListener('pointerdown', event => { if (!root.contains(event.target)) wake(); }, { passive: true });
 
