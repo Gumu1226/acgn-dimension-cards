@@ -27,7 +27,7 @@ import { NL_TOK, NL_HAN, NL_LOCAL, NL_EARLY, S2T, S2T_PHRASES, S2T_NAME } from '
 import { BIRTH_ANCHORS, FAMOUS_MERIT_BY_NAME, ATTRIBUTE_QUANTILES, LONGEVITY_IDS, REGIONAL_RESERVES } from './data/generation.js';
 import { createLanguageLoader } from './i18n/loader.js';
 import { createSaveStorage, retireNeptuniaStorage } from './game/save-storage.js';
-import { createMascot } from './game/mascot.js';
+import { createMascot, MASCOT_CLIPS } from './game/mascot.js';
 import { encodeArchive, decodeArchive, ARCHIVE_FORMAT, ARCHIVE_VERSION, PILOT_ARCHIVE_FORMAT } from './game/archive-code.js';
 
 (async()=>{
@@ -7384,7 +7384,7 @@ fitTitle();
 fitDock();
 if(pilotMode){
   mascotDrawsSeen=save.draws;
-  mascot=createMascot({slots:{home:levelRow,binder:document.querySelector('.binder-heading'),trophy:byId('trophyTitle'),market:byId('marketTitle')},storeKey:STORE+'-mascot',lang:()=>LANG,image:'./assets/mascot/tiaoge-lean.webp',faces:Object.fromEntries(['happy','surprised','wink','sleepy','point'].map(name=>[name,'./assets/mascot/tiaoge-face-'+name+'.webp'])),clips:Object.fromEntries(['idle','talk','point','surprise','poke','sleep'].map(name=>[name,'./assets/mascot/tiaoge-lean-'+name+'.mp4'])),reducedMotion:motion});
+  mascot=createMascot({slots:{home:levelRow,binder:document.querySelector('.binder-heading'),trophy:byId('trophyTitle'),market:byId('marketTitle')},storeKey:STORE+'-mascot',lang:()=>LANG,image:'./assets/mascot/tiaoge-lean.webp',faces:Object.fromEntries(['happy','surprised','wink','sleepy','point'].map(name=>[name,'./assets/mascot/tiaoge-face-'+name+'.webp'])),clips:Object.fromEntries(MASCOT_CLIPS.map(name=>[name,'./assets/mascot/tiaoge-lean-'+name+'.mp4'])),reducedMotion:motion});
   mascot.onPoke=page=>page!=='home'&&mascotPage(page,true);
   mascot.mount(screen);
   mascotHome();
