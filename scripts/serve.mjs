@@ -30,13 +30,23 @@ export function createStaticServer(root = projectRoot) {
     const stat = statSync(file);
     const etag = `W/"${stat.size}-${stat.mtimeMs}"`;
     const headers = { 'Content-Type': contentTypes[extname(file)] || 'application/octet-stream',
-      'Cache-Control': 'no-cache', ETag: etag, 'X-Content-Type-Options': 'nosniff' };
+      'Cache-Control': 'no-cache', ETag: etag, 'X-Content-Type-Options': 'nosniff', 'Accept-Ranges': 'bytes' };
     if (request.headers['if-none-match'] === etag) {
       response.writeHead(304, headers); response.end(); return;
     }
-    response.writeHead(200, { ...headers, 'Content-Length': stat.size });
+    // iPhone 的浏览器只有在服务器支持分段请求时才肯播放视频
+    const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range || '');
+    let start = 0, end = stat.size - 1;
+    if (range && (range[1] || range[2])) {
+      start = range[1] ? Number(range[1]) : Math.max(0, stat.size - Number(range[2]));
+      if (range[1] && range[2]) end = Math.min(Number(range[2]), stat.size - 1);
+      if (start >= stat.size || start > end) {
+        response.writeHead(416, { 'Content-Range': `bytes */${stat.size}` }); response.end(); return;
+      }
+      response.writeHead(206, { ...headers, 'Content-Range': `bytes ${start}-${end}/${stat.size}`, 'Content-Length': end - start + 1 });
+    } else response.writeHead(200, { ...headers, 'Content-Length': stat.size });
     if (request.method === 'HEAD') { response.end(); return; }
-    const stream = createReadStream(file);
+    const stream = createReadStream(file, { start, end });
     stream.on('error', () => response.destroy());
     stream.pipe(response);
   });
