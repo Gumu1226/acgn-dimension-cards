@@ -14,6 +14,7 @@
     "build:pilot": "node scripts/offline.mjs --pilot",
     "build:pilot-site": "node scripts/build-pilot-site.mjs",
     "test": "node --test",
-    "publish:pilot": "node scripts/publish-pilot-site.mjs"
+    "publish:pilot": "node scripts/publish-pilot-site.mjs",
+    "check:standard": "node scripts/check-site-standard.mjs"
   }
 }
