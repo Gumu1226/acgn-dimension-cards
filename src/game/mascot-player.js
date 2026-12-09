@@ -24,6 +24,11 @@ export function createClipPlayer(canvas, clips) {
   for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
 
   const videos = {};
+  // iPhone 上有时只有挂在页面里的视频才会解码出画面，所以放进一个看不见的容器
+  const shelf = document.createElement('div');
+  shelf.setAttribute('aria-hidden', 'true');
+  shelf.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';
+  document.body.append(shelf);
   for (const [name, src] of Object.entries(clips)) {
     const video = document.createElement('video');
     video.muted = true;
@@ -31,6 +36,8 @@ export function createClipPlayer(canvas, clips) {
     video.setAttribute('playsinline', '');
     video.preload = name === 'idle' ? 'auto' : 'metadata';
     video.src = src;
+    video.width = video.height = 1;
+    shelf.append(video);
     videos[name] = video;
   }
   let current = null, opts = {}, raf = 0, running = false;
