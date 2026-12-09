@@ -24,6 +24,11 @@ export function createClipPlayer(canvas, clips) {
   for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
 
   const videos = {};
+  // iPhone 上有时只有挂在页面里的视频才会解码出画面，所以放进一个看不见的容器
+  const shelf = document.createElement('div');
+  shelf.setAttribute('aria-hidden', 'true');
+  shelf.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';
+  document.body.append(shelf);
   for (const [name, src] of Object.entries(clips)) {
     const video = document.createElement('video');
     video.muted = true;
@@ -31,6 +36,8 @@ export function createClipPlayer(canvas, clips) {
     video.setAttribute('playsinline', '');
     video.preload = name === 'idle' ? 'auto' : 'metadata';
     video.src = src;
+    video.width = video.height = 1;
+    shelf.append(video);
     videos[name] = video;
   }
   let current = null, opts = {}, raf = 0, running = false;
@@ -50,6 +57,16 @@ export function createClipPlayer(canvas, clips) {
     }
     raf = requestAnimationFrame(draw);
   }
+  // 低电量模式等情况下浏览器会拒绝自动播放：记下来，等玩家第一次触碰屏幕再补播
+  let blocked = false;
+  function start(video) {
+    video.play().catch(() => {
+      if (blocked) return;
+      blocked = true;
+      const retry = () => { blocked = false; video.play().catch(() => {}); };
+      addEventListener('pointerdown', retry, { once: true, capture: true });
+    });
+  }
   function play(name, options = {}) {
     const video = videos[name];
     if (!video) return false;
@@ -59,7 +76,7 @@ export function createClipPlayer(canvas, clips) {
     video.loop = !!options.loop;
     video.onended = options.loop ? null : () => options.onEnd?.();
     if (options.from != null) { try { video.currentTime = options.from; } catch {} }
-    video.play().catch(() => {});
+    start(video);
     running = true;
     if (!raf) raf = requestAnimationFrame(draw);
     return true;
@@ -68,8 +85,13 @@ export function createClipPlayer(canvas, clips) {
   const ready = new Promise(resolve => {
     const idle = videos.idle;
     if (!idle) { resolve(false); return; }
+    // iPhone Safari 在视频开始播放前不会加载画面数据（loadeddata 不触发），所以先静音试播一下，
+    // 并且把“开始播放”也当作可用的信号；被拒绝时在玩家第一次触碰屏幕后补播
     idle.addEventListener('loadeddata', () => resolve(true), { once: true });
+    idle.addEventListener('playing', () => resolve(true), { once: true });
     idle.addEventListener('error', () => resolve(false), { once: true });
+    idle.loop = true;
+    start(idle);
   });
   return {
     ready,
@@ -82,7 +104,7 @@ export function createClipPlayer(canvas, clips) {
       if (!current) return;
       opts = { onEnd };
       current.onended = () => onEnd?.();
-      current.play().catch(() => {});
+      start(current);
       running = true;
       if (!raf) raf = requestAnimationFrame(draw);
     },
