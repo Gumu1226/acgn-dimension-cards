@@ -105,13 +105,23 @@ def check_row(kind, r):
         tier, ok, fit = r["收藏档位"], r["结论"], r["符合构图档"]
         if tier not in TIERS:
             err.append(f"收藏档位「{tier}」")
-        if ok not in ("找到合格本人图", "暂缺本人图"):
+        if ok not in ("找到合格本人图", "兜底降档图", "暂缺本人图"):
             err.append(f"结论「{ok}」")
-        elif ok == "找到合格本人图":
+        elif ok in ("找到合格本人图", "兜底降档图"):
+            encyclopedia = any(d in (r["图源页面"] + " " + r["原图直链"]).lower()
+                               for d in ("bgm.tv", "bangumi.tv", "moegirl"))
             if fit not in TIERS:
                 err.append(f"符合构图档「{fit}」")
             elif tier in ("SSR", "UR") and fit not in ("SSR", "UR"):
-                err.append(f"SSR／UR 降档用 {fit} 图")
+                # 选图标准：SSR／UR 找不到官方场景图时，可用萌娘百科或 Bangumi 任一档的图，须标「兜底降档图」
+                if not encyclopedia:
+                    err.append(f"SSR／UR 用 {fit} 图：低档图只能取自萌娘百科或 Bangumi")
+                elif ok != "兜底降档图":
+                    warn.append(f"SSR／UR 用了两站的 {fit} 图，结论应标「兜底降档图」")
+            elif ok == "兜底降档图" and tier not in ("SSR", "UR"):
+                err.append("「兜底降档图」只用于 SSR／UR 卡")
+            elif tier in ("N", "R", "SR") and ["N", "R", "SR", "SSR", "UR"].index(fit) < ["N", "R", "SR", "SSR", "UR"].index(tier) and encyclopedia:
+                warn.append(f"萌娘百科／Bangumi 的图须达本档，{tier} 卡用了 {fit} 图")
             url = r["原图直链"]
             if not url.startswith("http"):
                 err.append("缺原图直链")
