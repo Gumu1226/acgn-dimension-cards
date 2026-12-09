@@ -27,6 +27,7 @@ import { NL_TOK, NL_HAN, NL_LOCAL, NL_EARLY, S2T, S2T_PHRASES, S2T_NAME } from '
 import { BIRTH_ANCHORS, FAMOUS_MERIT_BY_NAME, ATTRIBUTE_QUANTILES, LONGEVITY_IDS, REGIONAL_RESERVES } from './data/generation.js';
 import { createLanguageLoader } from './i18n/loader.js';
 import { createSaveStorage, retireNeptuniaStorage } from './game/save-storage.js';
+import { createMascot } from './game/mascot.js';
 import { encodeArchive, decodeArchive, ARCHIVE_FORMAT, ARCHIVE_VERSION, PILOT_ARCHIVE_FORMAT } from './game/archive-code.js';
 
 (async()=>{
@@ -4091,6 +4092,7 @@ function cardGrade({tier,score},key=''){
 const serial=p=>`<span class="serial">NO. ${String(p.id).padStart(11,'0')}</span>`;
 const views={home:byId('homeView'),result:byId('resultView'),packSummary:byId('packSummaryView'),binder:byId('binderView'),market:byId('marketView'),trophy:byId('trophyView')};
 const stage=byId('stage'),pouch=byId('pouch'),card=byId('personCard'),cardStage=byId('cardStage'),dialog=byId('dialog'),packWrap=byId('packWrap');
+var mascot=null; // 看板娘白间可玛，仅首测版
 let screen='home',viewed=null,resultSource='home',binderReturn=null,opening=false,binderFilter=false,binderTier=null,binderPage=0,returnFocus=null;
 function navigationLocked(){
   return opening||batchOpening||chestBusy||swapping||!!grip||dialog.open||!levelDialog.hidden;
@@ -4266,6 +4268,8 @@ function show(target){
   if(target!==previous){window.scrollTo(0,0);mainViewport.scrollTop=tabScroll[target]??0;}
   if(target==='home'){wakePack();scheduleSelectedPrint();}
   kickMini();
+  mascot?.mount(target);
+  if(target==='home')queueMicrotask(mascotHome);else queueMicrotask(()=>mascotPage(target));
 }
 function updateSound(){
   const button=byId('soundButton');
@@ -4817,7 +4821,7 @@ function animateTear(){
   notePrint(homePrintNote,'');
   if(pending?.card?.bgmId)preparePackPrints(save.pending);
   sfx('tear');
-  opening=true;
+  opening=true;mascot?.close();
   pouch.setAttribute('aria-busy','true');
   const from=progress;
   const started=performance.now();
@@ -4858,9 +4862,11 @@ function prepareNext(){
   if(fromBatch)clearBatchPlayback();
   endCeremony();
   revealQueue=[];
+  const packed=fromBatch?null:mascotPack;mascotPack=null;
   manualPack=[];
   renderCardStack(0);
   show('home');
+  if(packed)mascotComment(packed);
   if(fromBatch){
     // Batch experience is earned per card and displayed together on returning home.
     const before=levelShown.lv;
@@ -4900,6 +4906,7 @@ function collectPendingPack(batch=false){
   save.pending=null;
   const people=[person,...revealQueue],tiers=people.map(p=>p.tier);
   manualPack=pilotMode&&!batch&&people.length>1?people:[];
+  if(!batch)mascotPack=people;
   trophyOnPack(packKey,people,save.keys.length-ownedBefore);pityAfterPack(people);
   if(batch){
     batchPacksLeft--;
@@ -4910,7 +4917,7 @@ function collectPendingPack(batch=false){
 }
 async function finishPack(){
   if(opening||progress<1||!pending||!hasPack())return;
-  opening=true;
+  opening=true;mascot?.close();
   pouch.setAttribute('aria-busy','true');
   const ticket=++mediaTurn;
   const deadline=tearDeadline || performance.now()+(motion.matches?45:470);
@@ -5621,6 +5628,7 @@ function updateMarketDot(){
   let badge=button.querySelector('.entry-badge');
   if(!badge){badge=document.createElement('i');badge.className='entry-badge';button.querySelector('.entry-icon').appendChild(badge);}
   domI18n.text(badge,free);badge.hidden=!free;button.classList.toggle('nudge',free>0);
+  return free;
 }
 setInterval(()=>{if(screen==='home')updateMarketDot();},60000);
 let marketTimer=0;
@@ -5882,6 +5890,78 @@ const shownCount=key=>Math.max(0,(save.packs[key]??0)-(chestIncoming[key]??0));
 const packCountLabel=key=>'×'+shownCount(key);
 function ownedPacks(){const keys=Object.keys(save.packs).filter(key=>save.packs[key]>0);return keys.includes(BASIC_PACK)?[BASIC_PACK,...keys.filter(k=>k!==BASIC_PACK)]:keys;}
 const hasPack=()=>save.packs[save.currentPack]>0;
+// 看板娘只在主页、不开包时开口；同一件事只提醒一次
+var mascotEmptySaid=false,mascotChestSaid=0,mascotPack=null,mascotLastWork=null,mascotGroups=[],mascotDrawsSeen=null;
+const MASCOT_MILESTONES=[10,50,100,300,500,1000,2000,5000];
+// 开完一包回到主页：按这包里最好的一张卡点评
+function mascotComment(people){
+  if(!mascot||!people?.length)return;
+  const best=people.reduce((a,b)=>b.tier>a.tier?b:a),card=best.card??{};
+  const work=worksById.get(card.works?.[0]),workName=work?.short||work?.name||'';
+  const sameWork=!!work&&work.id===mascotLastWork;
+  mascotLastWork=work?.id??null;
+  mascotGroups=[...mascotGroups,card.group].slice(-3);
+  const milestone=mascotDrawsSeen===null?null:MASCOT_MILESTONES.find(n=>mascotDrawsSeen<n&&save.draws>=n);
+  mascotDrawsSeen=save.draws;
+  if(card.rarity==='UR'){mascot.say('packUR',{kind:'shout',sfx:'sfxUR',clip:'surprise'});return;}
+  if(card.rarity==='SSR'){mascot.say('packSSR',{sfx:'sfxSSR',clip:'surprise'});return;}
+  if(milestone){mascot.say('milestone',{n:number(milestone),kind:'shout',clip:'surprise'});return;}
+  if(people.every(p=>p.gainedShards)){mascot.say('dupe');return;}
+  if(sameWork&&workName){mascot.say('sameWork',{work:workName});return;}
+  if(mascotGroups.length===3&&mascotGroups.every(g=>g&&g===mascotGroups[0])){mascot.say('streak',{group:card.group});mascotGroups=[];return;}
+  if(!best.gainedShards&&workName&&Math.random()<.45)mascot.say('newCard',{work:workName,name:best.name});
+}
+function mascotGreeting(){
+  try{if(sessionStorage.getItem(STORE+'-mascot-hello'))return false;sessionStorage.setItem(STORE+'-mascot-hello','1');}catch{return false;}
+  const h=new Date().getHours();
+  return mascot.say(h>=5&&h<10?'morning':h>=11&&h<14?'noon':h>=23||h<5?'night':'evening');
+}
+// 图鉴、奖杯、市场：进页面时说一句这一页的情况；情况没变就不重复，点她会再说一遍
+const mascotPageSaid={};
+function mascotPageLine(name){
+  if(name==='binder'){
+    const n=save.keys.length,total=pilotCards.length;
+    return n?['binderProgress',{n:number(n),left:number(Math.max(0,total-n))},'b'+n]:['binderEmpty',{},'b0'];
+  }
+  if(name==='trophy'&&pilotTrophies){
+    const near=pilotTrophies.states(save).rows.filter(r=>!r.done&&!r.blocked&&r.target>r.value).sort((a,b)=>b.ratio-a.ratio)[0];
+    return near?['trophyNear',{name:near.track.name,left:number(near.target-near.value)},'t'+near.track.id+':'+near.value]:['trophyIdle',{},'t'];
+  }
+  if(name==='market'){
+    const free=updateMarketDot();
+    return free?['marketFree',{n:number(free),clip:'point'},'m'+free]:['marketNone',{},'m0'];
+  }
+  return null;
+}
+function mascotPage(name,again=false){
+  if(!mascot||screen!==name||opening)return false;
+  const line=mascotPageLine(name);
+  if(!line)return false;
+  const [id,extra,key]=line;
+  if(!again&&mascotPageSaid[name]===key)return false;
+  if(!mascot.say(id,extra))return false;
+  mascotPageSaid[name]=key;
+  return true;
+}
+function mascotHome(){
+  if(!mascot||screen!=='home'||opening||batchOpening)return;
+  if(mascot.speaking)return;
+  let welcome=null;
+  try{welcome=sessionStorage.getItem(STORE+'-mascot-welcome');sessionStorage.removeItem(STORE+'-mascot-welcome');}catch{}
+  if(welcome!==null){
+    const n=Object.values(save.packs).reduce((sum,count)=>sum+(count>0?count:0),0);
+    mascot.say(n?'welcome':'welcomeNone',{n:number(n)});
+    try{sessionStorage.setItem(STORE+'-mascot-hello','1');}catch{}
+    mascotChestSaid=chestShown();
+    return;
+  }
+  if(!hasPack()){if(!mascotEmptySaid)mascotEmptySaid=mascot.say('empty');return;}
+  mascotEmptySaid=false;
+  if(!save.draws||mascot.introduce()||mascotGreeting())return;
+  const chests=chestShown();
+  if(chests>mascotChestSaid){if(mascot.say('chest'))mascotChestSaid=chests;}
+  else if(!chests)mascotChestSaid=0;
+}
 function renderTray(){
   const keys=pilotMode?ownedPacks():ownedPacks().filter(key=>key!==save.currentPack);
   const wanted=new Set(keys);
@@ -5930,6 +6010,7 @@ function renderPile(){
     views.home.classList.toggle('pc-bag-empty',!has);
     byId('homePackName').textContent=kind.name;
     byId('homePackSpec').textContent=packCards(key)+' 张 · '+packScopeLines(kind).join(' · ')+' · 持有 ×'+total;
+    mascotHome();
   }
   updateBatchButton();
 }
@@ -6577,6 +6658,7 @@ dialog.addEventListener('close',()=>{if(deferredLevelFrom!==null)levelUpDialog()
 levelDialog.addEventListener('click',event=>{
   if(!event.target.closest('#levelDialogOk')&&event.target.closest('#levelDialogBody'))return;
   sfx('nav');levelDialogFrom=levelDialogTo=null;levelDialog.classList.remove('in');levelDialog.hidden=true;blockForLevel(false);
+  if(mascot?.say('levelUp',{kind:'shout',sfx:'sfxLevel',clip:'surprise'}))mascotChestSaid=chestShown();
 });
 function showOdds(){
   const key=save.currentPack,kind=packKind(key);
@@ -6854,6 +6936,7 @@ function nextBanner(){
     ...trophyText(entry.track,stepGoal(entry.track,entry.level)),stepGrade(entry.track,entry.level)];
   domI18n.html(trophyBanner,`${cupIcon(grade)}<span class="tb-text"><b>${safe(name)}</b><i>${safe(goal)}</i></span>`);
   trophyBanner.hidden=false;void trophyBanner.offsetWidth;trophyBanner.classList.add('in');sfx('fav');
+  if(!opening)mascot?.say('trophy');
   setTimeout(()=>{trophyBanner.classList.remove('in');setTimeout(()=>{trophyBanner.hidden=true;bannerBusy=false;nextBanner();},420);},2600);
 }
 trophyBanner.addEventListener('click',()=>{if(!opening&&(screen!=='result'||!revealQueue.length))showTrophies();});
@@ -7070,10 +7153,16 @@ function showArchiveMenu(message=saveStorage.blocked?'无法读取此存档文�
       <button class="archive-action" type="button" data-archive-action="export">导出存档</button>
       <button class="archive-action" type="button" data-archive-action="import">导入存档</button>
       <button class="archive-action" type="button" data-archive-action="paste">粘贴存档码</button>
+      ${mascot?'<button class="archive-action" type="button" id="mascotToggle" data-i18n="manual"></button>':''}
     </div>
     <p class="save-message" id="archiveMessage" role="status"></p>
   `);
   archiveMessage(message);
+  const mascotToggle=byId('mascotToggle');
+  if(mascotToggle){
+    mascotToggle.textContent=mascot.toggleLabel();
+    mascotToggle.addEventListener('click',()=>{sfx('nav');mascot.setHidden(!mascot.hidden);mascotToggle.textContent=mascot.toggleLabel();if(!mascot.hidden)mascotHome();});
+  }
 }
 function archiveMessage(message){domI18n.text(byId('archiveMessage'),message);}
 async function showArchiveExport(){
@@ -7190,6 +7279,7 @@ function confirmArchiveImport(imported){
       return;
     }
     save=imported;
+    try{sessionStorage.setItem(STORE+'-mascot-welcome','1');}catch{}
     suspendPrints();
     location.reload();
   });
@@ -7292,6 +7382,13 @@ catch(error){
 paintLangButton();
 fitTitle();
 fitDock();
+if(pilotMode){
+  mascotDrawsSeen=save.draws;
+  mascot=createMascot({slots:{home:levelRow,binder:document.querySelector('.binder-heading'),trophy:byId('trophyTitle'),market:byId('marketTitle')},storeKey:STORE+'-mascot',lang:()=>LANG,image:'./assets/mascot/tiaoge-lean.webp',faces:Object.fromEntries(['happy','surprised','wink','sleepy','point'].map(name=>[name,'./assets/mascot/tiaoge-face-'+name+'.webp'])),clips:Object.fromEntries(['idle','talk','point','surprise','poke','sleep'].map(name=>[name,'./assets/mascot/tiaoge-lean-'+name+'.mp4'])),reducedMotion:motion});
+  mascot.onPoke=page=>page!=='home'&&mascotPage(page,true);
+  mascot.mount(screen);
+  mascotHome();
+}
 window.requestIdleCallback?.(prepareCardBackArt);
 
 })();

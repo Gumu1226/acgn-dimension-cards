@@ -29,6 +29,8 @@ try {
     'export const pilotOnly = true;\nexport const cards = [], works = [], groupNames = {};\nexport const portraitUrl = () => "";\n'
   ));
   for (const name of ['archive-bold.woff', 'archive-regular.woff', 'LICENSE.txt']) include('assets/fonts/' + name);
+  for (const name of ['lean', ...['happy', 'surprised', 'wink', 'sleepy', 'point'].map(face => 'face-' + face)]) include(`assets/mascot/tiaoge-${name}.webp`);
+  for (const clip of ['idle', 'talk', 'point', 'surprise', 'poke', 'sleep']) include(`assets/mascot/tiaoge-lean-${clip}.mp4`);
   const packPrints = Boolean(reuseFrom) || process.argv.includes('--pack-prints') || pilotCards.length * 3 + files.size > 2400;
   const webp = packPrints || process.argv.includes('--webp');
   if (webp && !reuseFrom) {
