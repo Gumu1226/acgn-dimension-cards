@@ -63,7 +63,7 @@ def normalise(row):
         hint = re.findall(r'\[(\d+),\s*(\d+),\s*(\d+),\s*(\d+)\]', row.get('校样裁切提示', ''))
         return dict(card=card, person=row['人物主编号'], name=row['角色名'], form=row['形态'], work=row['评分作品编号'],
                     rarity=row['收藏档位'], page=row['图源复核页面'] or row['回包图源页面'], original=row['图源复核直链'] or row['回包候选直链'],
-                    kind=row['图像类型核实'] or row['回包图像类型自报'], credit=row['回包作者及权利方自报'],
+                    kind=row['图像类型核实'] or row['回包图像类型自报'], credit=row.get('已核画师或发行方') or row['回包作者及权利方自报'],
                     edition=row['实际图稿版本核实'] or row['回包图稿版本自报'], hint=[int(v) for v in hint[-1]] if hint else None,
                     note=row.get('验收原因', ''))
     return dict(card=card, person=card.removeprefix('bgm-'), name=row['角色名'], form='通常形象', work='', rarity=row['收藏档位'],
@@ -116,6 +116,9 @@ def choose_crop(size, rarity, hint, faces):
         if lost > .12:
             flags.append(f'提示框被裁{lost:.0%}')
         return box, '提示框', flags
+    # 竖长全身图上，脸检测常把衣服花纹误认成脸；脸落在下半部时改取上方。
+    if faces and H > 1.4 * W and faces[0][1] + faces[0][3] / 2 > .4 * H:
+        faces = []
     if faces:
         fx, fy, fw, fh = faces[0]
         span = FACE_SPAN[rarity]
