@@ -31,8 +31,19 @@ try {
   for (const name of ['archive-bold.woff', 'archive-regular.woff', 'LICENSE.txt']) include('assets/fonts/' + name);
   for (const name of ['lean', ...['happy', 'surprised', 'wink', 'sleepy', 'point'].map(face => 'face-' + face)]) include(`assets/mascot/tiaoge-${name}.webp`);
   for (const clip of ['idle', 'talk', 'point', 'surprise', 'poke', 'sleep']) include(`assets/mascot/tiaoge-lean-${clip}.mp4`);
-  const packPrints = Boolean(reuseFrom) || process.argv.includes('--pack-prints') || pilotCards.length * 3 + files.size > 2400;
-  const webp = packPrints || process.argv.includes('--webp');
+  // --live-prints <目录>：目录里是线上页面目录的卡表、评分、pilot-art.js 和 print-offsets.js。
+  // 卡池不变时原样沿用这两份成卡索引，成卡包留在线上原目录，由发布脚本按哈希保留。
+  const liveOption = process.argv.indexOf('--live-prints');
+  const liveFrom = liveOption < 0 ? null : resolve(process.argv[liveOption + 1] || '.');
+  if (liveFrom) {
+    const previous = await import(pathToFileURL(join(liveFrom,'src/data/pilot.js')));
+    const scores = await import(pathToFileURL(join(liveFrom,'src/data/pilot-scores.js')));
+    if (JSON.stringify([previous.pilotCards,previous.pilotWorks,scores.pilotScores]) !==
+        JSON.stringify([pilotCards,pilotWorks,pilotScores])) throw Error('卡池或评分有变，请用 --webp 重新构建成卡包');
+    for (const name of ['pilot-art.js','print-offsets.js']) files.set('src/data/'+name, readFileSync(join(liveFrom,'src/data',name)));
+  }
+  const packPrints = !liveFrom && (Boolean(reuseFrom) || process.argv.includes('--pack-prints') || pilotCards.length * 3 + files.size > 2400);
+  const webp = packPrints || (!liveFrom && process.argv.includes('--webp'));
   if (webp && !reuseFrom) {
     execFileSync(process.env.PILOT_IMAGE_PYTHON || 'python3',
       [join(projectRoot, 'scripts/prepare-pilot-display.py'), join(staging, 'assets/card-prints')],
@@ -129,7 +140,7 @@ export function pilotThumbnailPath(id) { return pilotPrint(id, 'thumb'); }
         printPaths.push([path,from]);
       }
     }
-  } else for (const {id} of pilotCards) {
+  } else if (!liveFrom) for (const {id} of pilotCards) {
     for (const name of webp?['front.webp','back.webp','thumb.webp']:['front.png','back.png']) {
       const path=join('assets/card-prints',id,name);
       const from=join(webp?staging:projectRoot,path);

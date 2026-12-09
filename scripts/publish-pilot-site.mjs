@@ -70,48 +70,39 @@ const liveIndex = readLive('index.html').then(bytes => bytes.toString('utf8'));
 const liveRelease = (await liveIndex).match(/<base href="\.\/(release-[0-9a-f]{12})\/">/)?.[1];
 console.log(`线上版本 ${site.currentVersionId}，${live.size} 个文件，页面目录 ${liveRelease ?? '未知'}`);
 
-// 2. 找到线上成卡包所在的 release 目录，下载它的卡表模块供构建脚本核对卡池没变。
-async function fetchReuseRelease() {
+// 2. 下载线上页面目录的卡表、评分和成卡索引，供构建脚本核对卡池没变并原样沿用索引。
+async function fetchLiveIndex() {
   if (!liveRelease) throw Error('读不到线上 index.html 的 release 目录，请改用 --fresh');
-  const art = (await readLive(`${liveRelease}/src/data/pilot-art.js`)).toString('utf8');
-  const printRelease = art.match(/'\.\.\/(release-[0-9a-f]{12})\/assets\/print-bundles\/'/)?.[1] ?? liveRelease;
-  const root = join(mkdtempSync(join(tmpdir(), 'acgn-reuse-')), printRelease);
+  const root = mkdtempSync(join(tmpdir(), 'acgn-live-'));
   const queue = ['src/data/pilot.js', 'src/data/pilot-scores.js', 'src/data/pilot-art.js', 'src/data/print-offsets.js'];
   const seen = new Set();
   while (queue.length) {
     const path = queue.shift();
     if (seen.has(path)) continue;
     seen.add(path);
-    const bytes = await readLive(`${printRelease}/${path}`);
+    const bytes = await readLive(`${liveRelease}/${path}`);
     mkdirSync(dirname(join(root, path)), { recursive: true });
     writeFileSync(join(root, path), bytes);
     for (const [, spec] of bytes.toString('utf8').matchAll(/(?:from|import)\s*['"](\.{1,2}\/[^'"]+)['"]/g)) {
       queue.push(join(dirname(path), spec).replaceAll('\\', '/'));
     }
   }
-  console.log(`沿用 ${printRelease} 的成卡包`);
-  return { root, printRelease };
+  return root;
 }
 
 // 3. 构建。
 let siteDir = option('--dir');
-let carriedRelease = null;
 if (!siteDir) {
   const buildArgs = [join(projectRoot, 'scripts/build-pilot-site.mjs')];
-  if (fresh) buildArgs.push('--webp');
-  else {
-    const reuse = await fetchReuseRelease();
-    carriedRelease = reuse.printRelease;
-    buildArgs.push('--reuse-prints', reuse.root);
-  }
+  buildArgs.push(...(fresh ? ['--webp'] : ['--live-prints', await fetchLiveIndex()]));
   siteDir = execFileSync(process.execPath, buildArgs, { cwd: projectRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }).trim().split('\n').at(-1);
 }
 if (!existsSync(join(siteDir, 'index.html'))) throw Error('站点目录里没有 index.html：' + siteDir);
 const newRelease = readFileSync(join(siteDir, 'index.html'), 'utf8').match(/<base href="\.\/(release-[0-9a-f]{12})\/">/)?.[1];
-if (!carriedRelease && newRelease) {
-  const art = join(siteDir, newRelease, 'src/data/pilot-art.js');
-  carriedRelease = existsSync(art) && readFileSync(art, 'utf8').match(/'\.\.\/(release-[0-9a-f]{12})\//)?.[1];
-}
+// 成卡包所在的 release 目录：新版 print-offsets.js 里以 ../release-xxx/ 开头的条目。
+const offsetsFile = newRelease && join(siteDir, newRelease, 'src/data/print-offsets.js');
+const bundleReleases = offsetsFile && existsSync(offsetsFile)
+  ? [...new Set([...readFileSync(offsetsFile, 'utf8').matchAll(/"\.\.\/(release-[0-9a-f]{12})\//g)].map(m => m[1]))] : [];
 
 // 4. 组装清单：本次构建的文件 + 必须保留的线上成卡包目录 + 名额允许时保留上一版页面目录（让已打开的页面继续能加载）。
 const files = new Map();
@@ -120,13 +111,18 @@ for (const path of listFiles(siteDir)) {
   files.set(path, { path, size: statSync(full).size, contentType: contentType(path), hash: sha256(full), local: full });
 }
 const carry = prefix => [...live.values()].filter(file => file.path.startsWith(prefix + '/') && !files.has(file.path));
-const carried = carriedRelease ? carry(carriedRelease) : [];
-for (const file of carried) files.set(file.path, { ...file, carried: true });
-if (carriedRelease && !carried.length && ![...files.keys()].some(path => path.startsWith(carriedRelease + '/assets/print-bundles/'))) {
-  throw Error(`线上没有 ${carriedRelease}/assets/print-bundles，不能沿用；请改用 --fresh`);
+const carried = [];
+for (const release of bundleReleases) {
+  const bundles = carry(release).filter(file => file.path.startsWith(release + '/assets/print-bundles/'));
+  if (!bundles.length) throw Error(`线上没有 ${release}/assets/print-bundles，不能沿用；请改用 --fresh`);
+  carried.push(...bundles);
 }
+for (const file of carried) files.set(file.path, { ...file, carried: true });
+const referenced = new Set([...readFileSync(offsetsFile ?? join(siteDir, 'index.html'), 'utf8').matchAll(/"\.\.\/(release-[0-9a-f]{12}\/assets\/print-bundles\/[^"#]+)"/g)].map(m => m[1]));
+const absent = [...referenced].filter(path => !files.has(path));
+if (absent.length) throw Error(`成卡索引引用的文件线上没有：${absent.slice(0, 5).join('，')}`);
 let keptPrevious = 0;
-if (liveRelease && liveRelease !== newRelease && liveRelease !== carriedRelease) {
+if (liveRelease && liveRelease !== newRelease && !bundleReleases.includes(liveRelease)) {
   const previous = carry(liveRelease);
   if (files.size + previous.length <= FILE_LIMIT) {
     for (const file of previous) files.set(file.path, { ...file, carried: true });
@@ -135,9 +131,17 @@ if (liveRelease && liveRelease !== newRelease && liveRelease !== carriedRelease)
 }
 if (files.size > FILE_LIMIT) throw Error(`文件数 ${files.size} 超过 here.now 单站上限 ${FILE_LIMIT}`);
 const changed = [...files.values()].filter(file => live.get(file.path)?.hash !== file.hash);
-console.log(`新页面目录 ${newRelease}；共 ${files.size} 个文件，沿用成卡包 ${carried.length} 个，保留上一版 ${keptPrevious} 个，需上传约 ${changed.length} 个`);
+console.log(`新页面目录 ${newRelease}；共 ${files.size} 个文件，沿用成卡包 ${carried.length} 个（${bundleReleases.join('、') || '无'}），保留上一版 ${keptPrevious} 个，需上传约 ${changed.length} 个`);
 
 if (dryRun) {
+  if (liveRelease && newRelease && liveRelease !== newRelease) {
+    // 和线上页面目录逐个比对，便于发现线上有、仓库里没有的改动。
+    const mine = new Map([...files.values()].filter(f => f.path.startsWith(newRelease + '/')).map(f => [f.path.slice(newRelease.length + 1), f.hash]));
+    const theirs = new Map([...live.values()].filter(f => f.path.startsWith(liveRelease + '/')).map(f => [f.path.slice(liveRelease.length + 1), f.hash]));
+    const differs = [...new Set([...mine.keys(), ...theirs.keys()])].filter(path => mine.get(path) !== theirs.get(path)).sort();
+    console.log(`与线上页面目录 ${liveRelease} 相比有 ${differs.length} 个文件不同：`);
+    for (const path of differs) console.log(`  ${!theirs.has(path) ? '新增' : !mine.has(path) ? '线上独有' : '内容不同'} ${path}`);
+  }
   for (const file of changed.slice(0, 40)) console.log('  ↑ ' + file.path);
   if (changed.length > 40) console.log(`  … 另有 ${changed.length - 40} 个`);
   console.log('--dry-run：未改动线上。');
