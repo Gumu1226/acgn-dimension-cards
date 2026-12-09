@@ -13,6 +13,7 @@
     "build:offline": "node scripts/offline.mjs",
     "build:pilot": "node scripts/offline.mjs --pilot",
     "build:pilot-site": "node scripts/build-pilot-site.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "publish:pilot": "node scripts/publish-pilot-site.mjs"
   }
 }
