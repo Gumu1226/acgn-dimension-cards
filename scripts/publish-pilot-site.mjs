@@ -134,6 +134,14 @@ const changed = [...files.values()].filter(file => live.get(file.path)?.hash !==
 console.log(`新页面目录 ${newRelease}；共 ${files.size} 个文件，沿用成卡包 ${carried.length} 个（${bundleReleases.join('、') || '无'}），保留上一版 ${keptPrevious} 个，需上传约 ${changed.length} 个`);
 
 if (dryRun) {
+  if (liveRelease && newRelease && liveRelease !== newRelease) {
+    // 和线上页面目录逐个比对，便于发现线上有、仓库里没有的改动。
+    const mine = new Map([...files.values()].filter(f => f.path.startsWith(newRelease + '/')).map(f => [f.path.slice(newRelease.length + 1), f.hash]));
+    const theirs = new Map([...live.values()].filter(f => f.path.startsWith(liveRelease + '/')).map(f => [f.path.slice(liveRelease.length + 1), f.hash]));
+    const differs = [...new Set([...mine.keys(), ...theirs.keys()])].filter(path => mine.get(path) !== theirs.get(path)).sort();
+    console.log(`与线上页面目录 ${liveRelease} 相比有 ${differs.length} 个文件不同：`);
+    for (const path of differs) console.log(`  ${!theirs.has(path) ? '新增' : !mine.has(path) ? '线上独有' : '内容不同'} ${path}`);
+  }
   for (const file of changed.slice(0, 40)) console.log('  ↑ ' + file.path);
   if (changed.length > 40) console.log(`  … 另有 ${changed.length - 40} 个`);
   console.log('--dry-run：未改动线上。');
