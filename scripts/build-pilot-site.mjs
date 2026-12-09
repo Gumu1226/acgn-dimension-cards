@@ -77,6 +77,10 @@ export function pilotThumbnailPath(id) { return pilotPrint(id, 'thumb'); }
         JSON.stringify([pilotCards,pilotWorks,pilotScores])) throw Error('卡池或评分有变，请重新构建成卡包');
     const target = join(staging,printRelease,'assets/print-bundles');
     mkdirSync(target,{recursive:true});
+    // A reuse directory fetched from the live site carries only the data modules and print-offsets.js.
+    // Bundles it lacks stay on the host and the publish script carries them over by hash.
+    const offsetsFile = join(reuseFrom,'src/data/print-offsets.js');
+    const knownOffsets = existsSync(offsetsFile) ? (await import(pathToFileURL(offsetsFile))).default : {};
     for (const [slot,card] of pilotCards.entries()) {
       for (const side of ['front','back','thumb']) {
         const name = Math.floor(slot/10)+'-'+side+'.bin';
@@ -84,6 +88,12 @@ export function pilotThumbnailPath(id) { return pilotPrint(id, 'thumb'); }
         if (slot%10 !== 0) continue;
         const from = join(reuseFrom,'assets/print-bundles',name);
         const count = Math.min(10, pilotCards.length-slot);
+        if (!existsSync(from)) {
+          const ends = knownOffsets['./assets/print-bundles/'+name];
+          if (!Array.isArray(ends) || ends.length !== count) throw Error('缺少成卡包且无可用索引 '+name);
+          offsets['../'+printRelease+'/assets/print-bundles/'+name]=ends;
+          continue;
+        }
         const header = Buffer.alloc(4*(count+1));
         const fd = openSync(from,'r');
         try {

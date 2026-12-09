@@ -1,0 +1,78 @@
+# main 上与跨作品首测有关的改动合并后，自动发布到 here.now 原试玩网址。
+# 也可在 Actions 页手动运行（Claude 可用 gh api 触发 workflow_dispatch）。
+# 需要仓库 Secret：HERENOW_API_KEY（here.now 后台新建一把名为 github-actions 的密钥）。
+name: 发布跨作品首测
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - src/**
+      - assets/mascot/**
+      - assets/fonts/**
+      - scripts/build-pilot-site.mjs
+      - scripts/publish-pilot-site.mjs
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: reuse = 沿用线上成卡包（只换页面）；fresh = 卡池或评分有变，重打成卡包
+        type: choice
+        options: [reuse, fresh]
+        default: reuse
+      dry_run:
+        description: 只列出将上传的文件，不改线上
+        type: boolean
+        default: false
+
+concurrency:
+  group: publish-pilot
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      HERENOW_API_KEY: ${{ secrets.HERENOW_API_KEY }}
+      HERENOW_CLIENT: github-actions
+    steps:
+      - name: 检查密钥
+        id: key
+        run: |
+          if [ -z "$HERENOW_API_KEY" ]; then
+            echo "::warning::未设置 HERENOW_API_KEY，跳过发布"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # 沿用模式不需要 4 GB 的成卡 PNG，只取页面、脚本和看板娘素材。
+      - uses: actions/checkout@v4
+        if: steps.key.outputs.ok == 'true' && inputs.mode != 'fresh'
+        with:
+          sparse-checkout: |
+            src
+            scripts
+            assets/mascot
+            assets/fonts
+      - uses: actions/checkout@v4
+        if: steps.key.outputs.ok == 'true' && inputs.mode == 'fresh'
+
+      - uses: actions/setup-node@v4
+        if: steps.key.outputs.ok == 'true'
+        with:
+          node-version: 22
+      - name: 安装 Pillow
+        if: steps.key.outputs.ok == 'true' && inputs.mode == 'fresh'
+        run: python3 -m pip install Pillow
+
+      - name: 发布
+        if: steps.key.outputs.ok == 'true'
+        run: >
+          node scripts/publish-pilot-site.mjs
+          ${{ inputs.mode == 'fresh' && '--fresh' || '' }}
+          ${{ inputs.dry_run && '--dry-run' || '' }}
