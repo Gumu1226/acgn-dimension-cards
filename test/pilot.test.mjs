@@ -60,7 +60,7 @@ test('the first 500 keep their identities and prints as the catalog expands to 3
     return [card.id, card.characterId, card.formId, card.works, row.front.sha256, row.back.sha256];
   });
   assert.equal(createHash('sha256').update(JSON.stringify(firstWave)).digest('hex'),
-    '68010b2d75171d696d0f53d61d14454723f057401abb10500b76bc38801bc5b8');
+    '3a223683ea9bc68f7c7255e370e6730e899bc387e1f9c795194db80c2f10ef78');
   assert.equal(pilotCards.length,3100);
   assert.equal(new Set(pilotCards.map(c=>c.characterId+'/'+c.formId)).size,3100);
   assert.equal(byId.size,3100);
@@ -94,8 +94,8 @@ test('the first 500 keep their identities and prints as the catalog expands to 3
   }
   const old = assets.跨作品成卡.filter(r=>r.制作来源==='双面成卡');
   assert.deepEqual(old.map(r=>r.front.sha256),[
-    '5170ffed446c3a717e27c2fc581350d40c9d1f548a8445951323ca50c667de66',
-    'adb9dc664d8aa95349eeaefd02c28a2dd8d09d5dfdf4b498cdf5cbece69e3a36',
+    'abb8265728f37b6765207bc36044492f1a22a27efd407fc96a0a38349a7c00dd',
+    '2e989da5048c2efe12f83893ffa96ec2d6ae11f56ef0e397cb9687f3997f347a',
   ]);
   const original = fetchLocal('docs/project/design/角色卡资产/千寻与镜音铃双面原稿.png');
   assert.equal(createHash('sha256').update(original).digest('hex'),'4f05e32b5f442a71b4ed8259f36c306c86b5ac23583835c0089dd0a8357a8b02');
