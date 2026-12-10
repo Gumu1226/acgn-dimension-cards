@@ -8,6 +8,8 @@
 // 密钥：环境变量 HERENOW_API_KEY，或本机 ~/.herenow/credentials。不要把密钥写进仓库。
 // 署名：HERENOW_CLIENT=claude-code | codex | github-actions，会记在 here.now 每个版本上。
 import { createHash } from 'node:crypto';
+import http from 'node:http';
+import https from 'node:https';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
@@ -32,15 +34,41 @@ function apiKey() {
 }
 const key = apiKey();
 
+// 用 node:https 直接发请求：服务器提前回应并断开时（如清单太大），fetch 只报 EPIPE，这里能读到真正的状态码和原因。
+function send(method, path, body) {
+  const data = body && Buffer.from(JSON.stringify(body));
+  return new Promise((resolve, reject) => {
+    const request = (API.startsWith('https:') ? https : http).request(API + path, {
+      method,
+      headers: { authorization: 'Bearer ' + key, 'x-herenow-client': client, ...(data && { 'content-type': 'application/json', 'content-length': data.length }) },
+    }, response => {
+      const chunks = [];
+      response.on('data', chunk => chunks.push(chunk));
+      response.on('end', () => resolve({ status: response.statusCode, type: response.headers['content-type'] || '', bytes: Buffer.concat(chunks) }));
+      response.on('error', reject);
+    });
+    let writeError = null;
+    request.on('error', error => { writeError = error; setTimeout(() => reject(error), 3000); });
+    request.end(data);
+  });
+}
+
 async function api(method, path, body) {
   for (let attempt = 1; ; attempt++) {
-    const response = await fetch(API + path, {
-      method,
-      headers: { authorization: 'Bearer ' + key, 'x-herenow-client': client, ...(body && { 'content-type': 'application/json' }) },
-      body: body && JSON.stringify(body),
-    });
-    if (response.ok) return response.headers.get('content-type')?.includes('json') ? response.json() : Buffer.from(await response.arrayBuffer());
-    const text = await response.text();
+    let response;
+    try {
+      response = await send(method, path, body);
+    } catch (error) {
+      const size = body ? JSON.stringify(body).length : 0;
+      if (attempt < 4) {
+        console.log(`${method} ${path} 网络错误 ${error.code || error.message}（请求体 ${size} 字节），第 ${attempt} 次重试`);
+        await new Promise(r => setTimeout(r, 3000 * attempt));
+        continue;
+      }
+      throw Error(`${method} ${path} 网络错误 ${error.code || error.message}（请求体 ${size} 字节）`);
+    }
+    if (response.status >= 200 && response.status < 300) return response.type.includes('json') ? JSON.parse(response.bytes.toString('utf8')) : response.bytes;
+    const text = response.bytes.toString('utf8');
     if ((response.status >= 500 || response.status === 429) && attempt < 4) {
       await new Promise(r => setTimeout(r, 2000 * attempt));
       continue;
