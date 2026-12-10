@@ -431,7 +431,7 @@ const VARIANTS = {
 for (const [code, lines] of Object.entries(VARIANTS)) Object.assign(MASCOT_LINES[code], lines);
 
 // 网站加载的动作视频：素材放进 assets/mascot/tiaoge-lean-<名字>.mp4 后把名字加到这里，下面两张表里写到的就会自动进轮换
-export const MASCOT_CLIPS = ['idle', 'talk', 'point', 'surprise', 'poke', 'sleep'];
+export const MASCOT_CLIPS = ['idle', 'talk', 'point', 'surprise', 'poke', 'sleep', 'look', 'hum', 'wink', 'sigh', 'yawn', 'wave'];
 
 // 每种台词能配哪几段动作、各占多少权重。没做的动作自动跳过；同一段不连着播；
 // 惊喜（整个人站起来）动作大，除 UR 外 45 秒内只用一次。表里没有的台词按头像表情挑：指路、惊喜，其余说话

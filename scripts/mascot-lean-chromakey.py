@@ -6,7 +6,8 @@ import os, sys, subprocess, numpy as np
 from PIL import Image
 FF = os.environ.get('FFMPEG', 'ffmpeg')  # 可用环境变量 FFMPEG 指定 ffmpeg 路径
 ONLY = sys.argv[3].split(',') if len(sys.argv) > 3 else None
-CLIPS = {'idle': '8014', 'talk': '5939', 'point': '9295', 'surprise': '9627', 'poke': '3853', 'sleep': '4686'}
+CLIPS = {'idle': '8014', 'talk': '5939', 'point': '9295', 'surprise': '9627', 'poke': '3853', 'sleep': '4686',
+         'look': '2476', 'hum': '3383', 'wink': '9960', 'sigh': '8629', 'yawn': '2173', 'wave': '4661'}
 LINE = 724          # 横线上沿：她的手臂搭在这里，线和线下的身体都裁掉
 BOTTOM = 848        # 画布下沿：只有指路时伸到线下的手会用到
 REACH_X = 292       # 指路时线下只保留这条竖线左边（手），右边是身体
@@ -16,10 +17,22 @@ for name, vid in CLIPS.items():
     if ONLY and name not in ONLY: continue
     raw = subprocess.run([FF, '-loglevel', 'error', '-i', f'{src}/v{vid}.mp4', '-fps_mode', 'passthrough', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
     frames = np.frombuffer(raw, np.uint8).reshape(-1, 960, 960, 3)
+    # 有的片子镜头会跟着人物上下晃（横线跟着动）：按画面两侧横线的位置逐帧上下平移，把横线拉回首帧的高度
+    def line_y(f):
+        ys = [600 + int(f[600:900, x].astype(int).sum(1).argmin()) for x in (5, 30, 930, 955)]
+        return float(np.median(ys)) if max(ys) - min(ys) <= 6 else None
+    base, last, shifts = next((y for y in map(line_y, frames[:12]) if y is not None), None), 0, []
+    for f in frames:
+        y = line_y(f)
+        if base is not None and y is not None: last = int(round(y - base))
+        shifts.append(last)
+    if any(shifts): print(name, '横线偏移', min(shifts), '～', max(shifts), 'px，已逐帧拉回')
     out = f'{dst}/tiaoge-lean-{name}.mp4'
     enc = subprocess.Popen([FF, '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H * 2}', '-framerate', '24', '-i', '-',
                             '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '24', '-preset', 'slow', '-tune', 'animation', '-movflags', '+faststart', '-an', out], stdin=subprocess.PIPE)
-    for frame in frames:
+    for frame, dy in zip(frames, shifts):
+        if dy > 0: frame = np.concatenate([frame[dy:], np.repeat(frame[-1:], dy, 0)])
+        elif dy < 0: frame = np.concatenate([np.repeat(frame[:1], -dy, 0), frame[:dy]])
         a = frame[:BOTTOM].astype(np.float32)
         r, g, b = a[..., 0], a[..., 1], a[..., 2]
         alpha = 1 - np.clip((g - np.maximum(r, b) - 28) / 62, 0, 1)
