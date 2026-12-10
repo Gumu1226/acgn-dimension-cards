@@ -113,11 +113,11 @@ def check_row(kind, r):
             if fit not in TIERS:
                 err.append(f"符合构图档「{fit}」")
             elif tier in ("SSR", "UR") and fit not in ("SSR", "UR"):
-                # 选图标准：SSR／UR 找不到官方场景图时，可用萌娘百科或 Bangumi 任一档的图，须标「兜底降档图」
-                if not encyclopedia:
-                    err.append(f"SSR／UR 用 {fit} 图：低档图只能取自萌娘百科或 Bangumi")
+                # 选图标准：SSR／UR 找不到官方场景图时，可用萌娘百科、Bangumi 或官方单人角色立绘的任一档图，须标「兜底降档图」
+                if not encyclopedia and "立绘" not in r["图像类型"]:
+                    err.append(f"SSR／UR 用 {fit} 图：低档图只能取自萌娘百科、Bangumi 或官方单人角色立绘")
                 elif ok != "兜底降档图":
-                    warn.append(f"SSR／UR 用了两站的 {fit} 图，结论应标「兜底降档图」")
+                    warn.append(f"SSR／UR 用了 {fit} 档的兜底图，结论应标「兜底降档图」")
             elif ok == "兜底降档图" and tier not in ("SSR", "UR"):
                 err.append("「兜底降档图」只用于 SSR／UR 卡")
             elif tier in ("N", "R", "SR") and ["N", "R", "SR", "SSR", "UR"].index(fit) < ["N", "R", "SR", "SSR", "UR"].index(tier) and encyclopedia:
