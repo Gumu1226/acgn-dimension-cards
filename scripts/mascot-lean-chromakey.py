@@ -7,7 +7,7 @@ from PIL import Image
 FF = os.environ.get('FFMPEG', 'ffmpeg')  # 可用环境变量 FFMPEG 指定 ffmpeg 路径
 ONLY = sys.argv[3].split(',') if len(sys.argv) > 3 else None
 CLIPS = {'idle': '8014', 'talk': '5939', 'point': '9295', 'surprise': '9627', 'poke': '3853', 'sleep': '4686',
-         'look': '2476', 'hum': '3383', 'wink': '9960', 'sigh': '8629', 'yawn': '2173', 'wave': '4661'}
+         'look': '2476', 'hum': '3383', 'wink': '9960', 'sigh': '8629', 'yawn': '2173', 'wave': '4661', 'cheer': '8788'}
 LINE = 724          # 横线上沿：她的手臂搭在这里，线和线下的身体都裁掉
 BOTTOM = 848        # 画布下沿：只有指路时伸到线下的手会用到
 REACH_X = 292       # 指路时线下只保留这条竖线左边（手），右边是身体
