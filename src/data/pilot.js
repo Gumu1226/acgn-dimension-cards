@@ -270,7 +270,7 @@ export const pilotCards = [
       "dateSource": "https://www.ufotable.co.jp/tales/30th-anniversary/#news",
       "kind": "官方角色立绘"
     },
-    "printRevision": 4,
+    "printRevision": 5,
     "printOrigin": "首测新制"
   },
   {
@@ -320,7 +320,7 @@ export const pilotCards = [
       "kind": "官方角色立绘"
     },
     "otherSource": "https://www.primevideo.com/detail/0OL7RJWIN1Z8DRO793L0SVBVFQ?tr=as",
-    "printRevision": 4,
+    "printRevision": 5,
     "printOrigin": "首测新制"
   },
   {
@@ -368,7 +368,7 @@ export const pilotCards = [
       "dateNote": "沿用 v1.4 已登记的同档取景。日期取原发布方公告。",
       "kind": "动画电影剧照"
     },
-    "printRevision": 3,
+    "printRevision": 4,
     "printOrigin": "双面成卡",
     "printedSample": {
       "observation": "2001 年剧场版 · 通常形象",
@@ -424,7 +424,7 @@ export const pilotCards = [
       "dateNote": "沿用 v1.4 已登记的同档取景。日期取原发布方公告。",
       "kind": "官方联动插画"
     },
-    "printRevision": 3,
+    "printRevision": 4,
     "printOrigin": "双面成卡",
     "printedSample": {
       "observation": "《歌姬计划 F 2nd》· 通常形象",
@@ -480,7 +480,7 @@ export const pilotCards = [
       "dateNote": "沿用 v1.4 已登记的同档取景。日期取原发布方公告。",
       "kind": "官方联动插画"
     },
-    "printRevision": 3,
+    "printRevision": 4,
     "printOrigin": "已存工艺样张"
   },
   {
@@ -530,7 +530,7 @@ export const pilotCards = [
       "kind": "官方联动插画"
     },
     "otherSource": "https://raw.githubusercontent.com/Sekai-World/sekai-master-db-diff/1f5fa944ee88c61aa927996e957d2da7c69c8305/worldBlooms.json",
-    "printRevision": 3,
+    "printRevision": 4,
     "printOrigin": "已存工艺样张"
   },
   {
@@ -578,7 +578,7 @@ export const pilotCards = [
       "dateSource": "https://www.ghibli.jp/info/013344/",
       "kind": "动画电影剧照"
     },
-    "printRevision": 3,
+    "printRevision": 4,
     "printOrigin": "首测新制"
   },
   {
@@ -626,7 +626,7 @@ export const pilotCards = [
       "dateSource": "https://www.kadokawa.co.jp/topics/7627/",
       "kind": "原作周年插画"
     },
-    "printRevision": 3,
+    "printRevision": 4,
     "printOrigin": "首测新制"
   },
   {
