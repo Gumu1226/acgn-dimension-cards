@@ -206,7 +206,7 @@ const html = readFileSync(join(projectRoot, 'index.html'), 'utf8');
 const css = ['game', 'archive', 'neptunia', 'pilot', 'card-faces'].map(n => readFileSync(join(projectRoot, 'src/styles', n + '.css'), 'utf8')).join('\n');
 const viewport = html.match(/<meta name="viewport" content="([^"]+)"/)?.[1] || '';
 if (want('M4')) record('M4', '必过', '用了 safe-area 就声明 viewport-fit=cover', !/env\(safe-area/.test(css) || /viewport-fit=cover/.test(viewport), viewport.includes('viewport-fit') ? '已声明' : '未声明', '已声明', '未声明时 iOS 的 env(safe-area-inset-*) 恒为 0');
-if (want('G2')) record('G2', '目标', '允许双指缩放', !/user-scalable=no|maximum-scale=1\b/.test(viewport), viewport, '不含 user-scalable=no');
+if (want('G2')) record('G2', '必过', '允许双指缩放', !/user-scalable=no|maximum-scale=1\b/.test(viewport), viewport, '不含 user-scalable=no');
 const colors = new Set((css.match(/#[0-9a-fA-F]{3,8}\b/g) || []).map(c => c.toLowerCase()));
 if (want('D2')) record('D2', '目标', 'CSS 里直接写的色值种数', colors.size <= LIMIT.cssColors, colors.size + ' 种', '≤ ' + LIMIT.cssColors + ' 种', '其余改用 CSS 变量');
 if (want('F3')) {
@@ -216,13 +216,36 @@ if (want('F3')) {
   record('F3', '目标', `看板娘每个场合 ≥ ${LIMIT.mascotLines} 句`, thin.length === 0, thin.length + ' 个场合不足', '0 个', thin.join('、'));
 }
 if (want('H1')) {
-  const exposed = !/id="langButton"[^>]*hidden|hidden[^>]*id="langButton"/.test(html) || /langButton'\)\.hidden\s*=\s*false/.test(readFileSync(join(projectRoot, 'src/game.js'), 'utf8'));
-  let han = 0;
-  if (exposed) {
-    const p = await newPage({ locale: 'en-US' }); await p.goto(BASE, { waitUntil: 'networkidle' }); await settle(p);
-    han = (await measureScreen(p)).han; await p.context().close();
+  // 项目方 2026-12-10 定：首测开放简体、繁体、英文、日文四种。卡上的人名和作品名按 Bangumi 原名显示时不算漏译。
+  const OPEN = ['zh-Hant', 'en', 'ja'];
+  // 繁体页面里仍是简体写法的常用字（启发式，够抓整句没转换的情况）
+  const SIMPLIFIED = /[张图鉴开卡级场档说这个们对时为会发从后进过还没让给样么问题现经点与币领兑换货杯组设关闭页录览补满读间]/;
+  const collect = async lang => {
+    const p = await newPage();
+    if (lang) await p.addInitScript(l => localStorage.setItem('acgn-first-test-lang', l), lang);
+    await p.goto(BASE, { waitUntil: 'networkidle' }); await settle(p);
+    const shown = await p.evaluate(() => ({ lang: document.documentElement.lang, button: !!document.getElementById('langButton')?.offsetParent }));
+    const texts = [];
+    for (const button of [null, '#marketButton', '#trophyButton', '#binderButton']) {
+      if (button) { await p.evaluate(b => document.querySelector(b)?.click(), button); await settle(p); }
+      texts.push(...(await p.evaluate(() => {
+        const out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n; (n = w.nextNode());) { const e = n.parentElement, t = n.textContent.trim();
+          if (t && e?.offsetParent && !e.closest('#personCard,.pc-name,.pc-work,[data-name],[aria-hidden=true]')) out.push(t); }
+        return out; })));
+    }
+    await p.context().close();
+    return { ...shown, texts };
+  };
+  const zh = new Set((await collect(null)).texts.filter(t => /[\u4e00-\u9fff]/.test(t)));
+  const bad = [];
+  for (const lang of OPEN) {
+    const got = await collect(lang);
+    if (!got.lang.startsWith(lang.slice(0, 2)) || (lang === 'zh-Hant' && got.lang !== 'zh-Hant')) { bad.push(`${lang}：未生效`); continue; }
+    const missed = [...new Set(got.texts.filter(t => zh.has(t) && (lang !== 'zh-Hant' || SIMPLIFIED.test(t))))];
+    if (missed.length) bad.push(`${lang} ${missed.length} 处（${missed.slice(0, 4).join('、')}）`);
   }
-  record('H1', '必过', '开放的外语界面无漏译中文', han === 0, exposed ? han + ' 处' : '未开放外语（只做简体中文）', '0 处');
+  record('H1', '必过', '简繁英日四种语言可切换且无漏译', bad.length === 0, bad.join('；') || '0 处', '0 处');
 }
 
 await browser.close();
