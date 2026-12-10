@@ -133,7 +133,8 @@ def choose_crop(size, rarity, hint, faces):
             flags.append('多张脸')
         return box, '脸检测', flags
     flags.append('无脸无框')
-    h = H if rarity in ('SSR', 'UR') else min(H, W / a)
+    # 宽图取全高；竖长图框高受宽度限制，要贴着顶部取，不能按全高居中。
+    h = min(H, W / a)
     return fit_box(W / 2, h / 2, h, a, W, H), '上方居中', flags
 
 
