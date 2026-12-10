@@ -74,40 +74,52 @@ def overlay(base, col, amt):
     return base + (o - base) * amt[..., None]
 
 
+_G = {}
+
+
+def _init(work):
+    A = os.path.join(work, 'assets')
+    yy, xx = np.mgrid[0:H, 0:W].astype(float)
+    _G.update(work=work, masks={t: frame_masks(t, f'{A}/{t}框.png') for t in ('SSR', 'UR')},
+              tile={'SSR': tiled(f'{A}/SSR纹理遮罩.png', 425), 'UR': tiled(f'{A}/UR星屑遮罩.png', 550)},
+              glare=np.clip(1 - np.hypot(xx / W - 0.18, yy / H - 0.12) / 0.75, 0, 1) ** 2, rb=rainbow())
+
+
+def one(c):
+    work, tile, glare = _G['work'], _G['tile'], _G['glare']
+    gold = np.array([0.95, 0.78, 0.45])
+    out = os.path.join(work, '成卡', c['id'])
+    if os.path.exists(f'{out}/front.png'):
+        return 0
+    os.makedirs(out, exist_ok=True)
+    im = np.array(Image.open(os.path.join(work, 'plain', c['id'] + '.png')).convert('RGBA')).astype(float) / 255
+    rgb, sil = im[..., :3], im[..., 3]
+    foil, n, etch = _G['masks'][c['rarity']]
+    if c['rarity'] == 'SSR':
+        rgb = dodge(rgb, np.broadcast_to(gold, rgb.shape) * (0.6 + 0.4 * glare[..., None]), foil * 0.35)
+        rgb = rgb + (gold - rgb) * (tile['SSR'] * sil * 0.16)[..., None]
+        rgb = overlay(rgb, np.ones(3) * 0.5 + 0.5 * (etch[..., None] > .5), etch * 0.25)
+    else:
+        rb = _G['rb']
+        rgb = dodge(rgb, rb, foil * 0.4)
+        rgb = dodge(rgb, rb, ur_tex(rgb, sil) * 0.75 * 0.22)
+        rgb = dodge(rgb, np.ones_like(rgb), tile['UR'] * sil * 0.22)
+    # 浮雕：光在左上，左／上棱亮，右／下棱暗
+    rgb = overlay(rgb, np.ones_like(rgb), (n['L'] + n['U']) * 0.5 * 0.6)
+    rgb = rgb * (1 - ((n['R'] + n['D']) * 0.5 * 0.35)[..., None])
+    rgb = overlay(rgb, np.ones_like(rgb), glare * sil * 0.18)
+    res = np.dstack([np.clip(rgb, 0, 1), sil])
+    Image.fromarray((res * 255).round().astype(np.uint8)).save(f'{out}/front.png', optimize=True)
+    return 1
+
+
 def main(work):
+    from multiprocessing import Pool
     work = os.path.abspath(work)
     cards = json.load(open(os.path.join(work, 'sample.json')))
-    A = os.path.join(work, 'assets')
-    cache = {t: frame_masks(t, f'{A}/{t}框.png') for t in ('SSR', 'UR')}
-    tile = {'SSR': tiled(f'{A}/SSR纹理遮罩.png', 425), 'UR': tiled(f'{A}/UR星屑遮罩.png', 550)}
-    yy, xx = np.mgrid[0:H, 0:W].astype(float)
-    glare = np.clip(1 - np.hypot(xx / W - 0.18, yy / H - 0.12) / 0.75, 0, 1) ** 2
-    gold = np.array([0.95, 0.78, 0.45])
-    made = 0
-    for c in cards:
-        out = os.path.join(work, '成卡', c['id'])
-        if os.path.exists(f'{out}/front.png'):
-            continue
-        os.makedirs(out, exist_ok=True)
-        im = np.array(Image.open(os.path.join(work, 'plain', c['id'] + '.png')).convert('RGBA')).astype(float) / 255
-        rgb, sil = im[..., :3], im[..., 3]
-        foil, n, etch = cache[c['rarity']]
-        if c['rarity'] == 'SSR':
-            rgb = dodge(rgb, np.broadcast_to(gold, rgb.shape) * (0.6 + 0.4 * glare[..., None]), foil * 0.35)
-            rgb = rgb + (gold - rgb) * (tile['SSR'] * sil * 0.16)[..., None]
-            rgb = overlay(rgb, np.ones(3) * 0.5 + 0.5 * (etch[..., None] > .5), etch * 0.25)
-        else:
-            rb = rainbow()
-            rgb = dodge(rgb, rb, foil * 0.4)
-            rgb = dodge(rgb, rb, ur_tex(rgb, sil) * 0.75 * 0.22)
-            rgb = dodge(rgb, np.ones_like(rgb), tile['UR'] * sil * 0.22)
-        # 浮雕：光在左上，左／上棱亮，右／下棱暗
-        rgb = overlay(rgb, np.ones_like(rgb), (n['L'] + n['U']) * 0.5 * 0.6)
-        rgb = rgb * (1 - ((n['R'] + n['D']) * 0.5 * 0.35)[..., None])
-        rgb = overlay(rgb, np.ones_like(rgb), glare * sil * 0.18)
-        res = np.dstack([np.clip(rgb, 0, 1), sil])
-        Image.fromarray((res * 255).round().astype(np.uint8)).save(f'{out}/front.png', optimize=True)
-        made += 1
+    todo = [c for c in cards if not os.path.exists(os.path.join(work, '成卡', c['id'], 'front.png'))]
+    with Pool(os.cpu_count(), _init, (work,)) as pool:
+        made = sum(pool.imap_unordered(one, todo))
     print(f'叠工艺层 {made} 张，共 {len(cards)} 张')
 
 
