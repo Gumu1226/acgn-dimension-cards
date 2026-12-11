@@ -15,33 +15,35 @@
 
 ## 协作与发布
 
-Claude 和 Codex 都会改这个仓库。两边按同一套规则留痕，互相能看到对方做了什么。
+Claude、Codex 和 Grok 都可能改这个仓库。各方按同一套规则留痕，互相能看到对方做了什么。
 
-- **开工先读日志。** 先 `git pull`，再看[当前进度](docs/project/当前进度.md)和[操作日志](docs/project/操作日志.md)最上面几条。有对方未合并的分支或未完成的待办，先接上或说明。
-- **每次推送或发布都记一条。** 在日志最上面加一条：日期、操作者（Claude／Codex／项目方）、改动、提交、发布版本和待办。日志与相关改动放在同一个提交或同一个 PR 里。
-- **提交署名。** 每个提交的说明末尾加一行 `Agent: Claude` 或 `Agent: Codex`。查看谁改了什么：`git log --format='%h %ad %(trailers:key=Agent,valueonly,separator=) %s' --date=short`。
-- **分支。** Claude 用 `claude/` 开头的分支，Codex 用 `codex/` 开头的分支，经 PR 合并到 main。直接推 main 前须经项目方同意。
+- **开工先读日志。** 先 `git pull`，再看[当前进度](docs/project/当前进度.md)和[操作日志](docs/project/操作日志.md)最上面几条。有别人未合并的分支或未完成的待办，先接上或说明。
+- **每次推送或发布都记一条。** 在日志最上面加一条：日期、操作者（Claude／Codex／Grok／项目方）、改动、提交、发布版本和待办。日志与相关改动放在同一个提交或同一个 PR 里。
+- **提交署名。** 每个提交的说明末尾加一行 `Agent: Claude`、`Agent: Codex` 或 `Agent: Grok`。项目方代为提交 Grok 的产出时也写 `Agent: Grok`。查看谁改了什么：`git log --format='%h %ad %(trailers:key=Agent,valueonly,separator=) %s' --date=short`。
+- **分支。** Claude 用 `claude/`、Codex 用 `codex/`、Grok 用 `grok/` 开头的分支，经 PR 合并到 main。直接推 main 前须经项目方同意。
 - **发布原试玩网址。** 跨作品首测发布在 here.now 站 `unbound-sketch-yeg9`，统一用 `npm run publish:pilot`。默认沿用线上成卡包，只换页面与脚本；卡池、评分或成卡有变时加 `--fresh`（需本机 PNG 和 Pillow）；先看效果加 `--dry-run`。密钥取自环境变量 `HERENOW_API_KEY` 或 `~/.herenow/credentials`，绝不写入仓库。运行前设 `HERENOW_CLIENT=claude-code` 或 `HERENOW_CLIENT=codex`，here.now 后台会记下每个版本由谁发布。脚本会带上当前线上版本号提交，若对方刚发布过会报 409 而不会覆盖，此时先拉取最新代码再发布。
 - **自动发布。** main 上 `src/`、`index.html`、看板娘素材或发布脚本有变化时，GitHub Actions 的“发布跨作品首测”会自动执行上面的命令。在没有 here.now 网络的环境（如 Claude 云端）里，合并到 main 或在 Actions 页手动运行即可发布；卡池有变时手动运行并选 `fresh`。发布完成后把 Actions 摘要里的版本号补进日志。
 - **GitHub Pages。** 海王星发行版由 main 根目录直接提供，推送到 main 即更新，无需另外发布。
 
 ## 多 AI 分工与交接
 
-项目方同时用四个 AI。只有 Claude 和 Codex 能读写本仓库；Gemini 和 Grok 每次都是新会话，没有项目记忆，只能拿到项目方贴过去的文字并回传文字。项目方在任何一边聊定的事，另一边都看不到，所以**仓库是唯一的共同记忆**。
+项目方同时用四个 AI。**2026-12-11 起，Claude、Codex、Grok 三个按额度轮转，谁有额度谁接着干，任何一个都可能做任何事**（查资料、找图、评分、写代码、改网站、写文档、审别人的结果），不再按固定分工派活。Gemini 主要找图和创意讨论（[找图提示词](docs/prompts/gemini-找图.md)、[背景卡](docs/prompts/gemini-创意讨论.md)），它的结论经项目方贴回后才算数。
 
-| 谁 | 主要做 | 不做 |
+各家对话互相看不到，项目方在任何一边聊定的事，另一边都不知道，所以**仓库是唯一的共同记忆**。Grok 第一次接手或新开对话时，项目方先把 [Grok 交接](docs/project/Grok交接.md) 整段贴过去。
+
+| 谁 | 擅长（参考，不是限制） | 能否直接改仓库 |
 |---|---|---|
-| Codex | 主力工程：抽卡、图鉴、存档等功能，数据管线、脚本、构建与发布；按[任务单](docs/project/任务单/)执行 | 自行改卡池、评分口径或已发布卡号 |
-| Claude | 写任务单，审 PR，图片与界面终审，抽查 Gemini／Grok 回包，维护当前进度与日志；小改动也可直接做 | 大段工程实现（额度有限，交给 Codex） |
-| Gemini | 找图（[找图提示词](docs/prompts/gemini-找图.md)），创意讨论（[背景卡](docs/prompts/gemini-创意讨论.md)） | 直接定稿；它的结论经项目方贴回后才算数 |
-| Grok | 低风险批量初稿：配角初筛、五项初稿、在 X 追官方首发图（[提示词包](docs/prompts/README.md)） | 定档或入池；结果一律经抽查 |
+| Codex | 大段工程实现：功能、数据管线、脚本、构建与发布 | 能 |
+| Claude | 任务单、审 PR、图片与界面终审、维护当前进度与日志 | 能 |
+| Grok | 在 X 追官方首发图、批量初稿；其余工作同样可接 | 视所用环境而定；不能时回传文字、CSV 或代码，由项目方或其他 AI 入库并署 `Agent: Grok` |
+| Gemini | 找图、创意讨论 | 不能，只回文字和 CSV |
 
-以上分工是项目方 2026-12-09 的草案，按实际使用再调。
+不论谁做，都不自行改卡池、评分口径或已发布卡号，这些由项目方拍板。
 
-- **开工。** `git pull`，读[当前进度](docs/project/当前进度.md)、日志最上面几条、[任务单](docs/project/任务单/)里状态为“待做”或“进行中”的单子。看到对方未合并的分支先接上或说明。Claude Code 里可用 `/handoff` 一步做完（`.claude/skills/handoff/`）。
+- **开工。** `git pull`，读[当前进度](docs/project/当前进度.md)、日志最上面几条、[任务单](docs/project/任务单/)里状态为“待做”或“进行中”的单子。看到别人未合并的分支先接上或说明。Claude Code 里可用 `/handoff` 一步做完（`.claude/skills/handoff/`）。
 - **收工。** 改写当前进度页（线上版本、进行中、待办、只在对话里定了的事），在日志顶部加一条，和改动放在同一个 PR。没推送代码但项目方定了事，也要更新当前进度。
-- **项目方在别处定的事。** 项目方说“我在 Codex／Gemini 那边定了……”时，当场写进当前进度的「只在对话里定了」一节，落实成规则或代码后删掉。
-- **交给 Codex。** Claude 按[任务单模板](docs/project/任务单/模板.md)写单子，提交到 `docs/project/任务单/`，项目方只需对 Codex 说“做任务单 xxx”。Codex 做完把单子状态改成已完成并写上 PR。
-- **交给 Gemini／Grok。** 用 `python3 scripts/ai-pack.py make` 生成自带背景、规则和回传格式的整份提示词，项目方整段复制过去；回包用 `ai-pack.py check` 查格式，再按上方外审规则抽查后入库。提示词和格式说明在 [docs/prompts](docs/prompts/README.md)。
+- **项目方在别处定的事。** 项目方说“我在 Codex／Grok／Gemini 那边定了……”时，当场写进当前进度的「只在对话里定了」一节，落实成规则或代码后删掉。
+- **写任务单。** 交给别的 AI 做的工程活按[任务单模板](docs/project/任务单/模板.md)写单子，提交到 `docs/project/任务单/`，项目方只需对接手的 AI 说“做任务单 xxx”。做完的一方把单子状态改成已完成并写上 PR。
+- **交给网页 AI（Gemini，或不能改仓库时的 Grok）。** 用 `python3 scripts/ai-pack.py make` 生成自带背景、规则和回传格式的整份提示词，项目方整段复制过去；回包用 `ai-pack.py check` 查格式，再按上方外审规则抽查后入库。提示词和格式说明在 [docs/prompts](docs/prompts/README.md)。
 - **标明推测。** 写进仓库的结论，凡是没核实的都标“推测”或“待核”。
 
