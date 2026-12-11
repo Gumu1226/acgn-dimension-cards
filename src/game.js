@@ -2,8 +2,9 @@ import { portraitUrl, pilotOnly, cards as legacyCards, works as legacyWorks, gro
 import { createPackRules, weighted } from './game/pack-rules.js';
 import { createPilotMarket, completionReady, debutSupply, exchangeDay, exchangeResetsAt, hourResetsAt, marketReceipt, marketTierWeights, readSupplyReceipts, recentOwned, supplyHour, themeSupply } from './game/pilot-market.js';
 import { createDomTranslator } from './i18n/dom.js';
-import { pilotCards, pilotWorks } from './data/pilot.js';
-import { pilotScores } from './data/pilot-scores.js';
+import { pilotCards, pilotWorks } from './data/pilot-draw.js';
+import { pilotScores } from './data/pilot-score-store.js';
+import { loadPilotRoster } from './game/pilot-roster-load.js';
 import { scoreAxes, formatAxisValue } from './game/card-faces.js';
 import { createGiftCatalog, giftCodeFor, giftDailyLimit, giftUnlockLevel, giftRefusal, receivedToday } from './game/card-gifts.js';
 import { giftPicture, readGiftPicture } from './game/gift-picture.js';
@@ -7390,5 +7391,13 @@ if(pilotMode){
   mascotHome();
 }
 window.requestIdleCallback?.(prepareCardBackArt);
+if(pilotMode){
+  const kick=()=>loadPilotRoster().then(count=>{
+    if(screen==='binder')renderBinder();
+    console.info('后台名单已到',count);
+  }).catch(error=>console.warn('后台名单没有下完',error));
+  if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>requestAnimationFrame(kick));
+  else setTimeout(kick,0);
+}
 
 })();

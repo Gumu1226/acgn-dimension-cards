@@ -1,4 +1,4 @@
-import { pilotCards, pilotWorks } from '../data/pilot.js';
+import { pilotCards, pilotWorks } from '../data/pilot-draw.js';
 import { pilotPrint, pilotThumbnailPath } from '../data/pilot-art.js';
 import { cardFaces, escape, scoreSummary } from './card-faces.js';
 import { currentPackKey, debutVolumes, packScopeLines, pilotScopes } from './pilot-packs.js';
@@ -97,6 +97,9 @@ export function bindPilotFlips(container) {
 }
 
 export function pilotSources(card) {
+  if (!card.art || card.score == null) {
+    return `<div class="pc-sources"><p><b>${escape(card.name)}</b></p><p>详细资料还在后台下载，稍后再打开这一页。</p></div>`;
+  }
   const art=card.art;
   const work=works.get(card.works[0]);
   return `<div class="pc-sources"><p><b>${escape(card.name)} · 通常形象</b><br>${escape(card.location)}</p>

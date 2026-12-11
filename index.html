@@ -192,6 +192,16 @@
   <div class="dialog-body" id="dialogBody"></div>
 </dialog>
 
+<script>
+(() => {
+  const pilot = new URLSearchParams(location.search).get('pool') === 'pilot' || document.documentElement.hasAttribute('data-pilot-edition');
+  if (!pilot) return;
+  document.documentElement.classList.add('pilot-edition');
+  document.title = '跨作品 · 角色收藏卡首测';
+  const title = document.getElementById('gameTitle');
+  if (title) title.innerHTML = '<span class="number">跨作品</span> · 角色收藏卡';
+})();
+</script>
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>

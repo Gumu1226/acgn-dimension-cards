@@ -52,6 +52,9 @@ try {
     const temp = await mkdtemp(join(root,'.print-'));
     try {
       await page.evaluate(async ({card,work,url}) => {
+        const { installPilotScores } = await import('/src/data/pilot-score-store.js');
+        const { pilotScores } = await import('/src/data/pilot-scores.js');
+        installPilotScores(pilotScores);
         const { composeCard } = await import('/src/game/card-faces.js');
         const node = document.querySelector('#print');
         node.dataset.tier = card.rarity;

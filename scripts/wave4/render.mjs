@@ -30,8 +30,8 @@ try {
     const bytes = await readFile(join(out, '卡图', card.id + '.webp'));
     const url = 'data:image/webp;base64,' + bytes.toString('base64');
     await page.evaluate(async ({ card, work, url, scores }) => {
-      const { pilotScores } = await import('/src/data/pilot-scores.js');
-      pilotScores[card.id] = scores;
+      const { installPilotScores } = await import('/src/data/pilot-score-store.js');
+      installPilotScores({ [card.id]: scores });
       const { composeCard } = await import('/src/game/card-faces.js');
       const node = document.querySelector('#print');
       node.dataset.tier = card.rarity;
