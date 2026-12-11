@@ -76,7 +76,7 @@ npm run publish:pilot                              # 发布试玩站（见第六
 - **本地只有一份仓库：** 我 Mac 上的本地仓库只有 `~/code/acgn-dimension-cards` 一份，所有 AI 在我 Mac 上干活都共用它，不要另外克隆副本。动手前先 `git status`，看到别人没提交的改动先问我，不要覆盖。
 - **分支：** Claude 用 `claude/` 开头，Codex 用 `codex/` 开头，你用 `grok/` 开头。都经 PR 合并到 main，直接推 main 要我同意。
 - **提交署名：** 每个提交说明末尾加一行 `Agent: Claude`、`Agent: Codex` 或 `Agent: Grok`。
-- **操作日志：** 每次推送或发布，在 `docs/project/操作日志.md` 最上面加一条：日期、操作者、改动、提交、发布版本、待办。和改动放在同一个 PR。
+- **操作日志：** `docs/project/操作日志.md` 也是我 Mac 本地的改动日志。不只推送和发布，在本地仓库里的改动（包括没提交的）、仓库外的本地文件改动（私人样卡、找图 outputs、即梦创作目录等）也都要在最上面加一条：日期时间、操作者、改动、位置、是否已推送、发布版本、待办。不能改仓库时，在回复末尾按这个格式写好一条，我帮你贴进去。
 - **收工：** 改写 `docs/project/当前进度.md`（线上版本、进行中、待办、只在对话里定了的事）。我在任何一个 AI 那边定的事，下一个能改仓库的 AI 负责写进去。**仓库是三个 AI 唯一的共同记忆。**
 - **发布试玩站：** main 上 `src/`、`index.html`、看板娘素材或发布脚本有变化时，GitHub Actions「发布跨作品首测」自动发布到 here.now。卡池或成卡有变时手动运行并选 `fresh`。本机发布用 `npm run publish:pilot`，密钥只从环境变量 `HERENOW_API_KEY` 或 `~/.herenow/credentials` 读，**绝不写进仓库**。海王星版由 main 根目录经 GitHub Pages 提供，推 main 即更新。
 - **PR 合并：** 测试和数据校验通过后可以自己合并，合并后告诉我。大改动或删除类改动先问我。
