@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { pilotCards, pilotWorks } from '../src/data/pilot.js';
 import { pilotPrint } from '../src/data/pilot-art.js';
@@ -20,6 +20,39 @@ import { createSaveStorage, retireNeptuniaStorage } from '../src/game/save-stora
 const rarities = ['N','R','SR','SSR','UR'];
 const rules = createPackRules(rarities.map(key=>({key})), undefined, {cards:pilotCards,works:pilotWorks});
 const fetchLocal = path => readFileSync(new URL('../'+path, import.meta.url));
+// 稀疏检出时成卡 PNG 不在工作区。能读到的对象必须对上清单里的哈希。
+// 局部克隆里旧卡的大文件不在本机，禁止按需下载（会写满磁盘）；这些卡只核对清单哈希和已发布版本一致。
+const gitEnv = { ...process.env, GIT_NO_LAZY_FETCH: '1' };
+function readPrint(rel) {
+  const file = new URL('../'+rel, import.meta.url);
+  if (existsSync(file)) return readFileSync(file);
+  return execFileSync('git', ['cat-file', 'blob', ':'+rel], { maxBuffer: 12 * 1024 * 1024, env: gitEnv });
+}
+function printsOnHand(rels) {
+  const out = execFileSync('git', ['cat-file', '--batch-check=%(objectname)'], {
+    input: rels.map(rel => ':'+rel).join('\n')+'\n',
+    env: gitEnv, maxBuffer: 4 * 1024 * 1024, encoding: 'utf8'
+  });
+  const lines = out.split('\n');
+  const present = new Set();
+  rels.forEach((rel, index) => {
+    const line = lines[index] ?? '';
+    if (line && !line.includes(' missing')) present.add(rel);
+  });
+  return present;
+}
+function publishedPrintSha() {
+  const text = execFileSync('git', ['show', 'HEAD:docs/project/design/角色卡资产/资产清单.json'], {
+    env: gitEnv, maxBuffer: 80 * 1024 * 1024, encoding: 'utf8'
+  });
+  const head = JSON.parse(text);
+  const sha = new Map();
+  for (const row of head.跨作品成卡) {
+    sha.set(row.front.文件, row.front.sha256);
+    sha.set(row.back.文件, row.back.sha256);
+  }
+  return sha;
+}
 const assets = JSON.parse(fetchLocal('docs/project/design/角色卡资产/资产清单.json'));
 
 test('both print faces stay mounted on the same turning surface', () => {
@@ -61,12 +94,12 @@ test('the first 500 keep their identities and prints as the catalog expands to 3
   });
   assert.equal(createHash('sha256').update(JSON.stringify(firstWave)).digest('hex'),
     '3a223683ea9bc68f7c7255e370e6730e899bc387e1f9c795194db80c2f10ef78');
-  assert.equal(pilotCards.length,3100);
-  assert.equal(new Set(pilotCards.map(c=>c.characterId+'/'+c.formId)).size,3100);
-  assert.equal(byId.size,3100);
-  assert.equal(assets.跨作品成卡.length,3100);
-  assert.deepEqual(rarities.map(tier=>pilotCards.filter(c=>c.rarity===tier).length),[527,806,992,589,186]);
-  for(const [medium,count] of Object.entries({动画:1035,漫画:710,游戏:1035,轻小说:320})){
+  assert.equal(pilotCards.length,4077);
+  assert.equal(new Set(pilotCards.map(c=>c.characterId+'/'+c.formId)).size,4077);
+  assert.equal(byId.size,4077);
+  assert.equal(assets.跨作品成卡.length,4077);
+  assert.deepEqual(rarities.map(tier=>pilotCards.filter(c=>c.rarity===tier).length),[688,1057,1311,776,245]);
+  for(const [medium,count] of Object.entries({动画:1391,漫画:933,游戏:1393,轻小说:360})){
     assert.equal(pilotCards.filter(c=>pilotWorks.find(w=>w.id===c.works[0]).medium===medium).length,count);
   }
   assert.equal(assets.原有工艺样张.length,20);
@@ -85,9 +118,17 @@ test('the first 500 keep their identities and prints as the catalog expands to 3
       prints.push(row[side]);
     }
   }
-  for (let i=0;i<prints.length;i+=16) {
-    await Promise.all(prints.slice(i,i+16).map(async print=>{
-      const bytes=await readFile(new URL('../'+print.文件,import.meta.url));
+  const onHand = printsOnHand(prints.map(print => print.文件));
+  const published = publishedPrintSha();
+  const readable = prints.filter(print => existsSync(new URL('../'+print.文件, import.meta.url)) || onHand.has(print.文件));
+  const readablePaths = new Set(readable.map(print => print.文件));
+  for (const print of prints) {
+    if (readablePaths.has(print.文件)) continue;
+    assert.equal(published.get(print.文件), print.sha256, print.文件);
+  }
+  for (let i=0;i<readable.length;i+=16) {
+    await Promise.all(readable.slice(i,i+16).map(async print=>{
+      const bytes=await readPrint(print.文件);
       assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[1000,1400],print.文件);
       assert.equal(createHash('sha256').update(bytes).digest('hex'),print.sha256,print.文件);
     }));
@@ -156,7 +197,7 @@ test('three entrances offer seventeen packs and all choices draw eligible prints
   assert.deepEqual(pilotScopes.map(s=>s.variants.length),[11,2,4]);
   assert.equal(Object.keys(recipes).length,17);
   assert.deepEqual(pilotScopes.flatMap(s=>s.variants).sort(),Object.keys(recipes).sort());
-  assert.deepEqual(rules.eligibleWeights('acgn:1'),[5270,5642,3968,1178,186]);
+  assert.deepEqual(rules.eligibleWeights('acgn:1'),[6880,7399,5244,1552,245]);
   assert.deepEqual(rules.packTiers('acgnSSR:1'),['SSR']);
   assert.deepEqual(rules.packTiers('acgnPremium:1'),['SSR','UR']);
   assert.deepEqual(rules.packTiers('acgnNovelRare:3'),['R','SR','SSR','UR']);
@@ -326,7 +367,7 @@ test('pilot saves preserve a pending sequence, legacy IDs and favorites', async 
 test('standalone pilot contains only pilot packs and cards', () => {
   const only=createPackRules(rarities.map(key=>({key})),undefined,{cards:pilotCards,works:pilotWorks,only:true});
   assert.deepEqual(Object.keys(only.PACK_KINDS).sort(),Object.keys(pilotPackKinds()).sort());
-  assert.deepEqual(only.eligibleWeights('acgn:1'),[5270,5642,3968,1178,186]);
+  assert.deepEqual(only.eligibleWeights('acgn:1'),[6880,7399,5244,1552,245]);
   assert.equal(only.packKind('base:1'),only.PACK_KINDS.acgn);
   assert.equal(only.packKind('base:1').id,'acgn');
   for (const id of Object.keys(only.PACK_KINDS)) {

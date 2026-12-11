@@ -2,6 +2,7 @@
 import { rosterWorks, rosterCards } from './pilot-roster.js';
 import { waveTwoWorks, waveTwoCards } from './pilot-wave2.js';
 import { waveThreeWorks, waveThreeCards } from './pilot-wave3.js';
+import { waveFourWorks, waveFourCards } from './pilot-wave4.js';
 export const pilotWorks = [
   {
     "id": "1557",
@@ -77,7 +78,8 @@ export const pilotWorks = [
   },
   ...rosterWorks,
   ...waveTwoWorks,
-  ...waveThreeWorks
+  ...waveThreeWorks,
+  ...waveFourWorks
 ];
 
 export const pilotCards = [
@@ -679,5 +681,6 @@ export const pilotCards = [
   },
   ...rosterCards,
   ...waveTwoCards,
-  ...waveThreeCards
+  ...waveThreeCards,
+  ...waveFourCards
 ];
