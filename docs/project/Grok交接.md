@@ -73,6 +73,7 @@ npm run publish:pilot                              # 发布试玩站（见第六
 
 ## 六、发布与协作约定（改仓库时必须遵守）
 
+- **本地只有一份仓库：** 我 Mac 上的本地仓库只有 `~/code/acgn-dimension-cards` 一份，所有 AI 在我 Mac 上干活都共用它，不要另外克隆副本。动手前先 `git status`，看到别人没提交的改动先问我，不要覆盖。
 - **分支：** Claude 用 `claude/` 开头，Codex 用 `codex/` 开头，你用 `grok/` 开头。都经 PR 合并到 main，直接推 main 要我同意。
 - **提交署名：** 每个提交说明末尾加一行 `Agent: Claude`、`Agent: Codex` 或 `Agent: Grok`。
 - **操作日志：** 每次推送或发布，在 `docs/project/操作日志.md` 最上面加一条：日期、操作者、改动、提交、发布版本、待办。和改动放在同一个 PR。

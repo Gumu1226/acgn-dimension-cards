@@ -17,6 +17,7 @@
 
 Claude、Codex 和 Grok 都可能改这个仓库。各方按同一套规则留痕，互相能看到对方做了什么。
 
+- **Mac 上只留一份本地仓库。** 项目方 Mac 上的本地仓库只有 `~/code/acgn-dimension-cards` 一份，Claude、Codex、Grok 等所有 AI 在 Mac 上干活都共用它，不要另外克隆副本（2026-12-11）。动手前先 `git status` 看有没有别人没提交的改动，有就先问项目方或接上，不要覆盖。云端临时环境里的克隆不算，做完即弃。
 - **开工先读日志。** 先 `git pull`，再看[当前进度](docs/project/当前进度.md)和[操作日志](docs/project/操作日志.md)最上面几条。有别人未合并的分支或未完成的待办，先接上或说明。
 - **每次推送或发布都记一条。** 在日志最上面加一条：日期、操作者（Claude／Codex／Grok／项目方）、改动、提交、发布版本和待办。日志与相关改动放在同一个提交或同一个 PR 里。
 - **提交署名。** 每个提交的说明末尾加一行 `Agent: Claude`、`Agent: Codex` 或 `Agent: Grok`。项目方代为提交 Grok 的产出时也写 `Agent: Grok`。查看谁改了什么：`git log --format='%h %ad %(trailers:key=Agent,valueonly,separator=) %s' --date=short`。
