@@ -1,5 +1,5 @@
 import { pilotPrint } from '../data/pilot-art.js';
-import { pilotScores } from '../data/pilot-scores.js';
+import { pilotScores } from '../data/pilot-score-store.js';
 import { printAttribute } from './print-media.js';
 
 export const escape = value => String(value ?? '').replace(/[&<>"']/g, ch =>
@@ -14,6 +14,7 @@ export function formatAxisValue(axis, value) {
 
 export function scoreSummary(card) {
   const scores = pilotScores[card.id];
+  if (!scores) return '六维还在下载';
   return scoreAxes.map(axis => axis + ' ' + formatAxisValue(axis, scores[axis])).join('，');
 }
 
@@ -44,8 +45,9 @@ function radar(card) {
 }
 
 export function cardFaces(card, prepared = false) {
+  const summary = pilotScores[card.id] ? scoreSummary(card) : '';
   const faces = ['front','back'].map((side, index) => {
-    const label = index ? '卡背，'+scoreSummary(card) : card.rarity+' 正面，'+card.art.alt;
+    const label = index ? (summary ? '卡背，'+summary : '卡背') : card.rarity+' 正面'+(card.art?.alt ? '，'+card.art.alt : '');
     const source = prepared ? '' : printAttribute(pilotPrint(card.id,side,card.printRevision));
     return `<span class="face ready-print pc-${side}" aria-hidden="${Boolean(index)}"><img class="original-face" draggable="false" ${source} alt="${escape(card.name+' · '+label)}"></span>`;
   }).join('');
