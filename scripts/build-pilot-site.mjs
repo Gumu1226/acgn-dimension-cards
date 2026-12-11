@@ -67,15 +67,23 @@ export function pilotThumbnailPath(id) { return pilotPrint(id, 'thumb'); }
     }
   }
 
+  const cardCountLabel = pilotCards.length.toLocaleString('en-US');
+  const shareDescription = `${cardCountLabel} 张双面角色收藏卡，涵盖动画、漫画、游戏与轻小说。`;
+  const shareMeta = [
+    '<meta property="og:title" content="跨作品 角色收藏卡首测">',
+    `<meta property="og:description" content="${shareDescription}">`,
+    '<meta property="og:type" content="website">',
+    `<meta name="twitter:description" content="${shareDescription}">`,
+  ].join('\n');
   const page = readFileSync(join(projectRoot, 'index.html'), 'utf8')
     .replace('content="#f4f1f8"', 'content="#f4efe4"')
     .replace('<html lang="zh-CN" class="tab-layout">','<html lang="zh-CN" class="tab-layout pilot-edition" data-pilot-edition>')
-    .replace('<title>海王星 · 次元图鉴</title>','<title>跨作品 · 角色收藏卡首测</title>')
+    .replace('<title>海王星 · 次元图鉴</title>',`<title>跨作品 · 角色收藏卡首测</title>\n${shareMeta}`)
     .replace('拆开卡包，按游戏作品收集海王星角色与女神形态。','收集动画、漫画、游戏和轻小说中的角色，查看双面卡与作品图鉴。')
     .replace('<span class="number">海王星</span> · 次元图鉴','<span class="number">跨作品</span> · 角色收藏卡')
     .replace('拆开卡包，收集游戏业界的角色与女神形态。',`共 ${pilotCards.length} 张 · 动画、漫画、游戏与轻小说`)
     .replace(/<a class="pc-(?:launch|legacy)"[^>]*>[^<]*<\/a>/g,'');
-  if (page.includes('海王星') || !page.includes('data-pilot-edition')) throw Error('独立版首页模板不匹配');
+  if (page.includes('海王星') || !page.includes('data-pilot-edition') || !page.includes(shareDescription)) throw Error('独立版首页模板不匹配');
   const hash = createHash('sha256').update(page);
   const offsets = {};
   const printPaths=[];
