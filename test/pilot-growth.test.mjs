@@ -85,7 +85,7 @@ test('legacy progress is adopted quietly and ordinary trophy stages award once a
 });
 
 test('unfinished collection stages use shipped supply and completed works survive catalogue expansion', () => {
-  assert.equal(row(model.states(save({keys:pilotCards.map(card=>card.id)}),true),'axis-幸运').target,20);
+  assert.equal(row(model.states(save({keys:pilotCards.map(card=>card.id)}),true),'axis-幸运').target,40);
   const cards=[0,1,2,3].map(i=>({id:'bgm-test-'+i, works:['123'],rarity:'N'}));
   const old=createPilotTrophies({...options,cards:cards.slice(0,3),works:[{id:'123',medium:'动画'}]});
   const state=save({keys:cards.slice(0,3).map(card=>card.id)});
