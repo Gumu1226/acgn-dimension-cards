@@ -14,11 +14,14 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, extname, join } from 'node:path';
+import { pilotCards } from '../src/data/pilot.js';
 import { projectRoot } from './project.mjs';
 
 const API = process.env.HERENOW_BASE_URL || 'https://here.now';
 const SLUG = process.env.HERENOW_SLUG || 'unbound-sketch-yeg9';
 const FILE_LIMIT = 2500;
+const SHARE_TITLE = '跨作品 角色收藏卡首测';
+const shareDescription = () => `${pilotCards.length.toLocaleString('en-US')} 张双面角色收藏卡，涵盖动画、漫画、游戏与轻小说。`;
 const args = process.argv.slice(2);
 const flag = name => args.includes(name);
 const option = name => { const i = args.indexOf(name); return i < 0 ? null : args[i + 1]; };
@@ -205,9 +208,17 @@ await Promise.all(Array.from({ length: 8 }, worker));
 console.log(`上传 ${total} 个，服务器端沿用 ${staged.upload.skipped?.length ?? 0} 个`);
 const result = await api('POST', `/api/v1/publish/${SLUG}/finalize`, { versionId: staged.upload.versionId });
 for (const warning of result.warnings ?? []) console.warn('here.now 提示：' + JSON.stringify(warning));
+// 分享预览文案存在 here.now 的 viewer 元数据里，平台注入 og:description；与卡池张数一并同步。
+const description = shareDescription();
+await api('PATCH', `/api/v1/publish/${SLUG}/metadata`, {
+  displayName: SHARE_TITLE,
+  displayDescription: description,
+  viewer: { title: SHARE_TITLE, description },
+});
+console.log(`已同步分享预览：${description}`);
 const version = result.currentVersionId ?? staged.upload.versionId;
 const commit = (() => { try { return execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: projectRoot, encoding: 'utf8' }).trim(); } catch { return '未知'; } })();
 const line = `here.now 版本 \`${version}\` · 页面目录 \`${newRelease}\` · 基于提交 \`${commit}\` · ${files.size} 个文件 · 发布者 ${client}`;
 console.log('已上线 https://' + SLUG + '.here.now/');
 console.log('日志用：' + line);
-if (process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMARY, '### 已发布跨作品首测\n\n' + line + '\n', { flag: 'a' });
+if (process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMARY, '### 已发布跨作品首测\n\n' + line + `\n\n分享预览：${description}\n`, { flag: 'a' });
