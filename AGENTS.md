@@ -19,7 +19,7 @@ Claude、Codex 和 Grok 都可能改这个仓库。各方按同一套规则留�
 
 - **Mac 上只留一份本地仓库。** 项目方 Mac 上的本地仓库只有 `~/code/acgn-dimension-cards` 一份，Claude、Codex、Grok 等所有 AI 在 Mac 上干活都共用它，不要另外克隆副本（2026-12-11）。动手前先 `git status` 看有没有别人没提交的改动，有就先问项目方或接上，不要覆盖。云端临时环境里的克隆不算，做完即弃。
 - **开工先读日志。** 先 `git pull`，再看[当前进度](docs/project/当前进度.md)和[操作日志](docs/project/操作日志.md)最上面几条。有别人未合并的分支或未完成的待办，先接上或说明。
-- **每次推送或发布都记一条。** 在日志最上面加一条：日期、操作者（Claude／Codex／Grok／项目方）、改动、提交、发布版本和待办。日志与相关改动放在同一个提交或同一个 PR 里。
+- **每次改动都记一条。** [操作日志](docs/project/操作日志.md)同时是 Mac 本地的改动记录：推送、发布，本地仓库里还没提交的改动，以及仓库外的本地文件改动（私人样卡、找图 `outputs/`、即梦创作目录等），做完都在最上面加一条：日期时间、操作者（Claude／Codex／Grok／项目方）、改动、位置、推送状态、发布版本和待办。不另设第二份日志。没提交的条目随下一次提交进 PR。
 - **提交署名。** 每个提交的说明末尾加一行 `Agent: Claude`、`Agent: Codex` 或 `Agent: Grok`。项目方代为提交 Grok 的产出时也写 `Agent: Grok`。查看谁改了什么：`git log --format='%h %ad %(trailers:key=Agent,valueonly,separator=) %s' --date=short`。
 - **分支。** Claude 用 `claude/`、Codex 用 `codex/`、Grok 用 `grok/` 开头的分支，经 PR 合并到 main。直接推 main 前须经项目方同意。
 - **发布原试玩网址。** 跨作品首测发布在 here.now 站 `unbound-sketch-yeg9`，统一用 `npm run publish:pilot`。默认沿用线上成卡包，只换页面与脚本；卡池、评分或成卡有变时加 `--fresh`（需本机 PNG 和 Pillow）；先看效果加 `--dry-run`。密钥取自环境变量 `HERENOW_API_KEY` 或 `~/.herenow/credentials`，绝不写入仓库。运行前设 `HERENOW_CLIENT=claude-code` 或 `HERENOW_CLIENT=codex`，here.now 后台会记下每个版本由谁发布。脚本会带上当前线上版本号提交，若对方刚发布过会报 409 而不会覆盖，此时先拉取最新代码再发布。
