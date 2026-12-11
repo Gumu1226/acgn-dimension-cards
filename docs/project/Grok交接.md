@@ -11,7 +11,7 @@
 一个 **ACGN 角色收藏卡游戏**（网页小游戏）。玩家开卡包、收集图鉴、交换赠卡。
 
 - **仓库（公开）：** https://github.com/Gumu1226/acgn-dimension-cards
-- **跨作品试玩站（主力）：** https://unbound-sketch-yeg9.here.now/ ，现有 3,100 张双面卡可开。
+- **跨作品试玩站（主力）：** https://unbound-sketch-yeg9.here.now/ ，现有 4,077 张双面卡可开（版本 `01M9HYKSX207Q69R2A50XX4WXB`，页面目录 `release-2a75e8592f15`）。
 - **海王星试玩（早期系列试玩）：** https://gumu1226.github.io/acgn-dimension-cards/ ，18 位角色 24 张卡。
 - 玩法改编自社区作品《1000 亿分之一》，图鉴参考《次元万象 · Bangumi 角色收藏》。
 - 我是项目方，用中文交流。
