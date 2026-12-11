@@ -15,6 +15,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { homedir, tmpdir } from 'node:os';
 import { dirname, extname, join } from 'node:path';
 import { pilotCards } from '../src/data/pilot.js';
+import { resolvePrintRelease } from './bind-print-release.mjs';
 import { projectRoot } from './project.mjs';
 
 const API = process.env.HERENOW_BASE_URL || 'https://here.now';
@@ -121,19 +122,38 @@ async function fetchLiveIndex() {
   return root;
 }
 
-// 3. 构建。
+// 3. 构建。增量发页时先定位线上仍有 print-bundles 的 release，再改写索引路径。
 let siteDir = option('--dir');
 if (!siteDir) {
   const buildArgs = [join(projectRoot, 'scripts/build-pilot-site.mjs')];
-  buildArgs.push(...(fresh ? ['--webp'] : ['--live-prints', await fetchLiveIndex()]));
+  if (fresh) buildArgs.push('--webp');
+  else {
+    const liveRoot = await fetchLiveIndex();
+    const artText = readFileSync(join(liveRoot, 'src/data/pilot-art.js'), 'utf8');
+    const printRelease = resolvePrintRelease({
+      livePaths: [...live.keys()],
+      liveRelease,
+      artText,
+    });
+    console.log(`沿用成卡包目录 ${printRelease}`);
+    buildArgs.push('--live-prints', liveRoot, '--print-release', printRelease);
+  }
   siteDir = execFileSync(process.execPath, buildArgs, { cwd: projectRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }).trim().split('\n').at(-1);
 }
 if (!existsSync(join(siteDir, 'index.html'))) throw Error('站点目录里没有 index.html：' + siteDir);
 const newRelease = readFileSync(join(siteDir, 'index.html'), 'utf8').match(/<base href="\.\/(release-[0-9a-f]{12})\/">/)?.[1];
 // 成卡包所在的 release 目录：新版 print-offsets.js 里以 ../release-xxx/ 开头的条目。
 const offsetsFile = newRelease && join(siteDir, newRelease, 'src/data/print-offsets.js');
-const bundleReleases = offsetsFile && existsSync(offsetsFile)
-  ? [...new Set([...readFileSync(offsetsFile, 'utf8').matchAll(/"\.\.\/(release-[0-9a-f]{12})\//g)].map(m => m[1]))] : [];
+const offsetsText = offsetsFile && existsSync(offsetsFile) ? readFileSync(offsetsFile, 'utf8') : '';
+const artText = newRelease && existsSync(join(siteDir, newRelease, 'src/data/pilot-art.js'))
+  ? readFileSync(join(siteDir, newRelease, 'src/data/pilot-art.js'), 'utf8') : '';
+const bundleReleases = [...new Set([...offsetsText.matchAll(/"\.\.\/(release-[0-9a-f]{12})\//g)].map(m => m[1]))];
+if (!fresh && offsetsText.includes('"./assets/print-bundles/')) {
+  throw Error('增量发布后成卡索引仍是 ./assets/print-bundles/，会在新页面目录 404；请检查 --print-release 绑定');
+}
+if (!fresh && !bundleReleases.length) {
+  throw Error('增量发布后成卡索引没有 ../release-xxx/assets/print-bundles/，无法沿用线上成卡包');
+}
 
 // 4. 组装清单：本次构建的文件 + 必须保留的线上成卡包目录 + 名额允许时保留上一版页面目录（让已打开的页面继续能加载）。
 const files = new Map();
@@ -149,9 +169,14 @@ for (const release of bundleReleases) {
   carried.push(...bundles);
 }
 for (const file of carried) files.set(file.path, { ...file, carried: true });
-const referenced = new Set([...readFileSync(offsetsFile ?? join(siteDir, 'index.html'), 'utf8').matchAll(/"\.\.\/(release-[0-9a-f]{12}\/assets\/print-bundles\/[^"#]+)"/g)].map(m => m[1]));
+const referenced = new Set([...offsetsText.matchAll(/"\.\.\/(release-[0-9a-f]{12}\/assets\/print-bundles\/[^"#]+)"/g)].map(m => m[1]));
 const absent = [...referenced].filter(path => !files.has(path));
 if (absent.length) throw Error(`成卡索引引用的文件线上没有：${absent.slice(0, 5).join('，')}`);
+for (const release of bundleReleases) {
+  if (!artText.includes('../' + release + '/assets/print-bundles/')) {
+    throw Error(`pilot-art.js 未指向成卡包目录 ${release}`);
+  }
+}
 let keptPrevious = 0;
 if (liveRelease && liveRelease !== newRelease && !bundleReleases.includes(liveRelease)) {
   const previous = carry(liveRelease);

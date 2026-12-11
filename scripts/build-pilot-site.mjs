@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { pilotCards, pilotWorks } from '../src/data/pilot.js';
 import { pilotScores } from '../src/data/pilot-scores.js';
+import { bindPrintReleasePaths } from './bind-print-release.mjs';
 import { projectRoot } from './project.mjs';
 
 // Ship just the playable pilot. Keep the combined edition and private working art out of this origin.
@@ -31,16 +32,26 @@ try {
   for (const name of ['archive-bold.woff', 'archive-regular.woff', 'LICENSE.txt']) include('assets/fonts/' + name);
   for (const name of ['lean', ...['happy', 'surprised', 'wink', 'sleepy', 'point'].map(face => 'face-' + face)]) include(`assets/mascot/tiaoge-${name}.webp`);
   for (const clip of ['idle', 'talk', 'point', 'surprise', 'poke', 'sleep']) include(`assets/mascot/tiaoge-lean-${clip}.mp4`);
-  // --live-prints <目录>：目录里是线上页面目录的卡表、评分、pilot-art.js 和 print-offsets.js。
-  // 卡池不变时原样沿用这两份成卡索引，成卡包留在线上原目录，由发布脚本按哈希保留。
+  // --live-prints <目录>：线上页面目录的卡表、评分、pilot-art.js 和 print-offsets.js。
+  // --print-release release-xxx：成卡包实际所在的线上目录。增量发页必须带上，
+  // 把 ./assets/print-bundles/ 改写成 ../release-xxx/assets/print-bundles/，否则新页面会 404。
   const liveOption = process.argv.indexOf('--live-prints');
   const liveFrom = liveOption < 0 ? null : resolve(process.argv[liveOption + 1] || '.');
+  const printReleaseOption = process.argv.indexOf('--print-release');
+  const bindRelease = printReleaseOption < 0 ? null : process.argv[printReleaseOption + 1];
   if (liveFrom) {
     const previous = await import(pathToFileURL(join(liveFrom,'src/data/pilot.js')));
     const scores = await import(pathToFileURL(join(liveFrom,'src/data/pilot-scores.js')));
     if (JSON.stringify([previous.pilotCards,previous.pilotWorks,scores.pilotScores]) !==
         JSON.stringify([pilotCards,pilotWorks,pilotScores])) throw Error('卡池或评分有变，请用 --webp 重新构建成卡包');
-    for (const name of ['pilot-art.js','print-offsets.js']) files.set('src/data/'+name, readFileSync(join(liveFrom,'src/data',name)));
+    if (!bindRelease) throw Error('沿用线上成卡包时必须提供 --print-release release-xxx');
+    for (const name of ['pilot-art.js','print-offsets.js']) {
+      const text = bindPrintReleasePaths(readFileSync(join(liveFrom,'src/data',name), 'utf8'), bindRelease);
+      if (!text.includes('../' + bindRelease + '/assets/print-bundles/')) {
+        throw Error(name + ' 未绑定到成卡包目录 ' + bindRelease);
+      }
+      files.set('src/data/'+name, Buffer.from(text));
+    }
   }
   const packPrints = !liveFrom && (Boolean(reuseFrom) || process.argv.includes('--pack-prints') || pilotCards.length * 3 + files.size > 2400);
   const webp = packPrints || (!liveFrom && process.argv.includes('--webp'));
