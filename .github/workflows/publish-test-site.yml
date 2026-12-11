@@ -1,0 +1,139 @@
+# 手动把试验发到单独的 here.now 测试站。
+# 不监听 push。合并进 main 也不会自动发布，正式站工作流「发布跨作品首测」不走这里。
+# 密钥只用仓库 Secret HERENOW_API_KEY。禁止把名字设成正式站 unbound-sketch-yeg9。
+#
+# 第一次：操作选「复制正式站」，名字留空。摘要里会出现新网址。
+# 之后：操作选「更新测试站」，名字填那个新名字，分支选要试的代码。
+name: 发布测试站
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 第一次选「复制正式站」，名字留空。之后选「更新测试站」，名字填摘要里的那一串。
+        type: choice
+        required: true
+        default: 复制正式站
+        options:
+          - 复制正式站
+          - 更新测试站
+      slug:
+        description: 只在「更新测试站」时填 here.now 名字，例如 warm-lake-f3k9。不要填网址，不要填 unbound-sketch-yeg9。
+        type: string
+        required: false
+      mode:
+        description: 只在「更新测试站」时有用。reuse 沿用测试站上的成卡包；fresh 用仓库里的成卡 PNG 重打。
+        type: choice
+        required: true
+        default: reuse
+        options:
+          - reuse
+          - fresh
+
+concurrency:
+  group: publish-test-site
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      HERENOW_API_KEY: ${{ secrets.HERENOW_API_KEY }}
+      HERENOW_CLIENT: github-actions-test
+    steps:
+      - name: 检查密钥
+        run: |
+          set -euo pipefail
+          if [ -z "$HERENOW_API_KEY" ]; then
+            echo "仓库 Secret HERENOW_API_KEY 是空的，没有发布。"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: |
+            src
+            scripts
+            assets/mascot
+            assets/fonts
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 发布到测试站
+        env:
+          TEST_ACTION: ${{ inputs.action }}
+          TEST_SLUG: ${{ inputs.slug }}
+          TEST_MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          node scripts/pilot-test-slug.mjs --gate >/tmp/gate.json
+
+          if [ "$TEST_ACTION" = "复制正式站" ]; then
+            node scripts/duplicate-pilot-site.mjs --duplicate
+            exit 0
+          fi
+          if [ "$TEST_ACTION" != "更新测试站" ]; then
+            echo "未知操作。"
+            exit 1
+          fi
+
+          SLUG=$(node scripts/pilot-test-slug.mjs --check)
+          if [ -z "$SLUG" ] || [ "$SLUG" = "unbound-sketch-yeg9" ]; then
+            echo "拒绝：不能发到正式站。"
+            exit 1
+          fi
+          export HERENOW_SLUG="$SLUG"
+          case "$TEST_MODE" in
+            reuse|fresh) ;;
+            *) echo "未知发布方式。"; exit 1 ;;
+          esac
+
+          publish_cmd() {
+            if [ -z "${HERENOW_SLUG:-}" ] || [ "$HERENOW_SLUG" = "unbound-sketch-yeg9" ]; then
+              echo "拒绝：HERENOW_SLUG 指向正式站或为空。"
+              exit 1
+            fi
+            if [ "$1" = "fresh" ]; then
+              node scripts/publish-pilot-site.mjs --fresh
+            else
+              node scripts/publish-pilot-site.mjs
+            fi
+          }
+
+          ensure_fresh_tree() {
+            echo "展开完整工作树并安装 Pillow，改走 fresh…"
+            git sparse-checkout disable
+            git checkout -f HEAD
+            python3 -m pip install Pillow
+          }
+
+          if [ "$TEST_MODE" = "fresh" ]; then
+            ensure_fresh_tree
+            publish_cmd fresh
+          else
+            set +e
+            publish_cmd reuse > /tmp/publish-reuse.log 2>&1
+            code=$?
+            set -e
+            cat /tmp/publish-reuse.log
+            if [ "$code" -ne 0 ]; then
+              if grep -q '卡池或评分有变' /tmp/publish-reuse.log; then
+                echo "::warning::沿用模式检测到卡池或评分有变，同一次 job 自动改走 fresh"
+                ensure_fresh_tree
+                publish_cmd fresh
+              else
+                exit "$code"
+              fi
+            fi
+          fi
+
+          node scripts/duplicate-pilot-site.mjs --label "$SLUG"
+          echo "已更新测试站 https://${SLUG}.here.now/ 。正式站没有作为发布目标。"
