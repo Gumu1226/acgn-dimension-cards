@@ -24,6 +24,7 @@ Claude、Codex 和 Grok 都可能改这个仓库。各方按同一套规则留�
 - **分支。** Claude 用 `claude/`、Codex 用 `codex/`、Grok 用 `grok/` 开头的分支，经 PR 合并到 main。直接推 main 前须经项目方同意。
 - **发布原试玩网址。** 跨作品首测发布在 here.now 站 `unbound-sketch-yeg9`，统一用 `npm run publish:pilot`。默认沿用线上成卡包，只换页面与脚本；卡池、评分或成卡有变时加 `--fresh`（需本机 PNG 和 Pillow）；先看效果加 `--dry-run`。密钥取自环境变量 `HERENOW_API_KEY` 或 `~/.herenow/credentials`，绝不写入仓库。运行前设 `HERENOW_CLIENT=claude-code` 或 `HERENOW_CLIENT=codex`，here.now 后台会记下每个版本由谁发布。脚本会带上当前线上版本号提交，若对方刚发布过会报 409 而不会覆盖，此时先拉取最新代码再发布。
 - **自动发布。** main 上 `src/`、`index.html`、看板娘素材、成卡 PNG 或发布脚本有变化时，GitHub Actions 的“发布跨作品首测”会自动执行上面的命令。push 时若变更触及 `src/data/pilot*.js` 或 `assets/card-prints/`，**自动按 fresh 重打成卡包**；否则沿用线上成卡包（增量）。沿用若仍检测到卡池／评分有变，同一次 job 内自动改走 fresh，**不必再手动 Run workflow**。`workflow_dispatch` 仍保留，仅供排障或 dry-run。发布完成后把 Actions 摘要里的版本号补进日志。
+- **测试站。** 试验改动不要跑 `npm run publish:pilot`（不设 `HERENOW_SLUG` 就会打正式站 `unbound-sketch-yeg9`），也不要为了试页面合进 main。用 Actions「发布测试站」（`.github/workflows/publish-test-site.yml`），密钥只用仓库 Secret `HERENOW_API_KEY`。第一次选「复制正式站」、名字留空，摘要里得到一个新 here.now 名字；之后选「更新测试站」并填这个名字，只发当前所选分支。工作流拒绝正式站名字，也没有 push 触发。GitHub 要等这个文件在 main 上才显示 Run workflow 按钮。
 - **智能体若仍要显式触发（可选，非主路径）。** Cursor 云端 GitHub App 令牌即便 Actions=Read and write，对 `workflow_dispatch` 仍可能 403。若需要智能体主动点一次发布，请用 durable 手段之一：把带 `actions:write` 的 classic／fine-grained PAT 存为 Cursor secret 供云端用；或在本机已 `gh auth`、能跑 `gh workflow run` 的 self-hosted worker。主路径仍是上面的仓库自动 fresh，不依赖这些。
 - **GitHub Pages。** 海王星发行版由 main 根目录直接提供，推送到 main 即更新，无需另外发布。
 
