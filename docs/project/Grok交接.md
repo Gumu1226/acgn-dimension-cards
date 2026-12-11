@@ -78,7 +78,7 @@ npm run publish:pilot                              # 发布试玩站（见第六
 - **提交署名：** 每个提交说明末尾加一行 `Agent: Claude`、`Agent: Codex` 或 `Agent: Grok`。
 - **操作日志：** `docs/project/操作日志.md` 也是我 Mac 本地的改动日志。不只推送和发布，在本地仓库里的改动（包括没提交的）、仓库外的本地文件改动（私人样卡、找图 outputs、即梦创作目录等）也都要在最上面加一条：日期时间、操作者、改动、位置、是否已推送、发布版本、待办。不能改仓库时，在回复末尾按这个格式写好一条，我帮你贴进去。
 - **收工：** 改写 `docs/project/当前进度.md`（线上版本、进行中、待办、只在对话里定了的事）。我在任何一个 AI 那边定的事，下一个能改仓库的 AI 负责写进去。**仓库是三个 AI 唯一的共同记忆。**
-- **发布试玩站：** main 上 `src/`、`index.html`、看板娘素材或发布脚本有变化时，GitHub Actions「发布跨作品首测」自动发布到 here.now。卡池或成卡有变时手动运行并选 `fresh`。本机发布用 `npm run publish:pilot`，密钥只从环境变量 `HERENOW_API_KEY` 或 `~/.herenow/credentials` 读，**绝不写进仓库**。海王星版由 main 根目录经 GitHub Pages 提供，推 main 即更新。
+- **发布试玩站：** main 上 `src/`、`index.html`、看板娘素材、成卡 PNG 或发布脚本有变化时，GitHub Actions「发布跨作品首测」自动发布到 here.now。卡池／评分／成卡 PNG 有变时 **push 会自动 fresh**，不必再手动 Run workflow；其余改动走沿用。本机发布用 `npm run publish:pilot`，密钥只从环境变量 `HERENOW_API_KEY` 或 `~/.herenow/credentials` 读，**绝不写进仓库**。海王星版由 main 根目录经 GitHub Pages 提供，推 main 即更新。
 - **PR 合并：** 测试和数据校验通过后可以自己合并，合并后告诉我。大改动或删除类改动先问我。
 - **标明推测：** 写进仓库的结论，没核实的标「推测」或「待核」。
 - **不重复做：** 开工前看当前进度和日志最上面几条，看到别人没合并的分支或进行中的事，先接上或说明，不要另起一套。
