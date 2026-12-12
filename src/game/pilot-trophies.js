@@ -11,6 +11,16 @@ const axes = {
   幸运: [1, 3, 5, 10, 20, 40],
   魅力: [5, 20, 50, 100, 250, 500],
 };
+const axisNames = Object.keys(axes);
+
+export function trophyScoreMask(scores) {
+  let mask = 0;
+  for (const [i, axis] of axisNames.entries()) {
+    if (!Number.isFinite(scores?.[axis])) throw Error('缺少奖杯评分：' + axis);
+    if (scores[axis] >= 70) mask |= 1 << i;
+  }
+  return mask;
+}
 const track = (id, name, category, steps, goal, options = {}) => ({id, name, category, steps, goal, ...options});
 
 export const pilotTrophyTracks = [
@@ -121,7 +131,7 @@ export function recordPilotExchange(trophy, kind) {
     paidKinds:[...new Set([...progress.paidKinds, kind])]}};
 }
 
-export function createPilotTrophies({cards, works, scores, seriesByWork, batches, packKinds, paidKinds}) {
+export function createPilotTrophies({cards, works, scores, seriesByWork, batches, trophyWaves, packKinds, paidKinds}) {
   const cardIds = new Set(cards.map(card => card.id));
   const workMedia = new Map(works.map(work => [work.id, work.medium]));
   const worksToCards = new Map();
@@ -130,7 +140,20 @@ export function createPilotTrophies({cards, works, scores, seriesByWork, batches
     worksToCards.get(id).push(card.id);
   }
   const completable = [...worksToCards].filter(([, members]) => members.length >= 3);
-  const batchId = new Map(batches.flatMap((ids, i) => ids.map(id => [id, i])));
+  // 首次旧档迁移发生在后台下载之前。批次和奖杯门槛必须同时就绪。
+  const batchId = new Map(), scoreMasks = new Map();
+  if (trophyWaves) {
+    let offset = 0;
+    for (const [batch, masks] of trophyWaves.entries()) for (const mask of masks) {
+      const {id} = cards[offset++];
+      batchId.set(id, batch);
+      scoreMasks.set(id, mask);
+    }
+    if (offset !== cards.length) throw Error('奖杯索引与抽卡表张数不一致');
+  } else {
+    for (const [batch, ids] of batches.entries()) for (const id of ids) batchId.set(id, batch);
+    for (const card of cards) if (scores[card.id]) scoreMasks.set(card.id, trophyScoreMask(scores[card.id]));
+  }
   const knownPacks = new Set(packKinds), availablePaid = new Set(paidKinds);
   function collection(owned) {
     const tierCount = new Map(tiers.map(key => [key, 0]));
@@ -145,8 +168,9 @@ export function createPilotTrophies({cards, works, scores, seriesByWork, batches
       if (mediaCount.has(medium)) mediaCount.set(medium, mediaCount.get(medium)+1);
       const batch = batchId.get(card.id);
       if (batch !== undefined) batchCount.set(batch, (batchCount.get(batch) ?? 0)+1);
-      for (const [axis, hits] of axesCount) {
-        if (scores[card.id]?.[axis] >= 70) axesCount.set(axis, hits+1);
+      const mask = scoreMasks.get(card.id);
+      for (const [i, axis] of axisNames.entries()) {
+        if (mask & (1 << i)) axesCount.set(axis, axesCount.get(axis)+1);
       }
     }
     const visited = [...worksToCards].filter(([, members]) => members.some(id => owned.has(id))).map(([id]) => id);
@@ -210,5 +234,9 @@ export function createPilotTrophies({cards, works, scores, seriesByWork, batches
     }
     return {rows, unlocked, changed:update && changed};
   }
-  return {states};
+  function matchesAxis(id, axis) {
+    const i = axisNames.indexOf(axis);
+    return i >= 0 && Boolean(scoreMasks.get(id) & (1 << i));
+  }
+  return {states, matchesAxis};
 }

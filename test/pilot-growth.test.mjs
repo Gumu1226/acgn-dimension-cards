@@ -6,6 +6,9 @@ import { pilotScores } from '../src/data/pilot-scores.js';
 import { pilotSeries } from '../src/data/pilot-series.js';
 import { firstWaveIds, debutGroups } from '../src/data/pilot-pack-editions.js';
 import { waveThreeDebutGroups } from '../src/data/pilot-wave3-editions.js';
+import { waveFourCards } from '../src/data/pilot-wave4.js';
+import { trophyWaves } from '../src/data/trophy-index.js';
+import { pilotCards as drawCards, pilotWorks as drawWorks } from '../src/data/pilot-draw.js';
 import { pilotPackKinds } from '../src/game/pilot-packs.js';
 import { createPilotMarket } from '../src/game/pilot-market.js';
 import { creditExperience, levelCost, readLevel, urPityUnlocked } from '../src/game/level-rules.js';
@@ -25,6 +28,59 @@ const model = createPilotTrophies(options);
 const save = ({keys=[], draws=0, favorites=[]}={}) => ({keys, draws, favorites,
   trophy:{pilot:newPilotTrophies(), n:{}, kinds:[]}});
 const row = (result, id) => result.rows.find(entry => entry.track.id === id);
+
+// 与首次进站相同，先只有抽卡表，后台的评分尚未到达。
+const startup = createPilotTrophies({...options, cards:drawCards, works:drawWorks, scores:{}, trophyWaves});
+
+test('奖杯索引按发行批次逐卡匹配全量名单和六项 70 分门槛', () => {
+  const batches = [...options.batches, waveFourCards.map(c=>c.id)];
+  assert.equal(trophyWaves.length,batches.length);
+  let start = 0;
+  for (const [i,masks] of trophyWaves.entries()) {
+    const cards=drawCards.slice(start,start+masks.length);
+    assert.deepEqual(new Set(cards.map(card=>card.id)),new Set(batches[i]));
+    for (const [slot,card] of cards.entries()) {
+      for (const [axisIndex,axis] of ['战力','智略','共情','人气','幸运','魅力'].entries()) {
+        assert.equal(Boolean(masks[slot] & (1<<axisIndex)),pilotScores[card.id][axis]>=70,card.id+axis);
+        assert.equal(startup.matchesAxis(card.id,axis),pilotScores[card.id][axis]>=70,card.id+axis);
+      }
+    }
+    start+=masks.length;
+  }
+  assert.equal(start,drawCards.length);
+});
+
+test('第四批按永久卡号独立计算，旧进度补齐后重载不重复奖励', async () => {
+  const fourth = waveFourCards.map(c => c.id);
+  const state = save({keys:fourth.slice(0,10)});
+  model.states(state,true); // 老版已记入其他奖杯，漏了第四批。
+  const result = startup.states(state,false);
+  assert.equal(row(result,'edition').value,10);
+  const awards = result.unlocked.filter(a=>a.track.id==='edition');
+  assert.deepEqual(awards.map(a=>a.goal),[10]);
+  assert.deepEqual(claimTrophyPacks(state.trophy.pilot,awards[0].track,0),['acgn:1']);
+  const copy=(await decodeArchive(await encodeArchive(state,PILOT_ARCHIVE_FORMAT))).save;
+  assert.deepEqual(startup.states(copy,false).unlocked,[]);
+  assert.deepEqual(claimTrophyPacks(copy.trophy.pilot,awards[0].track,0),[]);
+  assert.equal(row(startup.states(save({keys:fourth})),'edition').value,977);
+  const mixed=save({keys:[...fourth.slice(0,6),...firstWaveIds.slice(0,7)]});
+  assert.equal(row(startup.states(mixed),'edition').value,7);
+});
+
+test('未下载评分时，六维上限、奖励和总进度与全量一致，历史迁移只结算一次', () => {
+  const reference=createPilotTrophies({...options,batches:[...options.batches,waveFourCards.map(c=>c.id)]});
+  for (const keys of [[], firstWaveIds, drawCards.map(c=>c.id)]) {
+    const current=save({keys}), expected=save({keys});
+    current.trophy.pilot=newPilotTrophies({},false);
+    expected.trophy.pilot=newPilotTrophies({},false);
+    const summary=r=>r.rows.map(s=>[s.track.id,s.value,s.blocked,s.stages]);
+    assert.deepEqual(summary(startup.states(current,true)),summary(reference.states(expected,true)));
+    assert.deepEqual(migrateTrophyPacks(current.trophy.pilot),migrateTrophyPacks(expected.trophy.pilot));
+    assert.deepEqual(current.trophy.pilot,expected.trophy.pilot);
+    assert.deepEqual(migrateTrophyPacks(current.trophy.pilot),[]);
+    assert.deepEqual(reference.states(current,false).unlocked,[]);
+  }
+});
 
 test('the documented stages, high-level XP budget and direct packs match the design', () => {
   const doc = readFileSync(new URL('../docs/project/design/奖杯与等级成长方案.md', import.meta.url), 'utf8');

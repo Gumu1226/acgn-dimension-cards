@@ -96,9 +96,12 @@ export function bindPilotFlips(container) {
   });
 }
 
-export function pilotSources(card) {
+export function pilotSources(card, failed=false) {
   if (!card.art || card.score == null) {
-    return `<div class="pc-sources"><p><b>${escape(card.name)}</b></p><p>详细资料还在后台下载，稍后再打开这一页。</p></div>`;
+    const status=failed
+      ? '<button type="button" class="pc-print-retry" data-retry-roster>角色资料暂未载入，点此重试</button>'
+      : '<p>正在载入详细资料…</p>';
+    return `<div class="pc-sources" data-waiting-source="${escape(card.id)}"><p><b>${escape(card.name)}</b></p>${status}</div>`;
   }
   const art=card.art;
   const work=works.get(card.works[0]);
@@ -240,7 +243,7 @@ export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights,
   });
   document.getElementById('pilotSource').addEventListener('click',()=>{
     const entry=binderCard();
-    if(entry)openDialog('资料与出处',pilotSources(entry));
+    if(entry)openDialog('资料与出处',pilotSources(entry,!document.getElementById('rosterRetry').hidden));
   });
   sheet.addEventListener('click',e=>{
     const button=e.target.closest('button');if(!button)return;
