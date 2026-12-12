@@ -12,7 +12,7 @@
 
 - **仓库（公开）：** https://github.com/Gumu1226/acgn-dimension-cards
 - **跨作品试玩站（主力）：** https://unbound-sketch-yeg9.here.now/ ，现有 4,077 张双面卡可开（版本 `01M9MYCYAEG0VSRQ6HJHE656K9`，页面目录 `release-9117b23ff108`）。
-- **海王星试玩（早期系列试玩）：** https://gumu1226.github.io/acgn-dimension-cards/ ，18 位角色 24 张卡。
+- 早期海王星测试已归档。GitHub Pages 保留[归档说明](https://gumu1226.github.io/acgn-dimension-cards/)和[原站跨作品旧档入口](https://gumu1226.github.io/acgn-dimension-cards/?pool=pilot)，不再作为发行站。
 - 玩法改编自社区作品《1000 亿分之一》，图鉴参考《次元万象 · Bangumi 角色收藏》。
 - 我是项目方，用中文交流。
 
@@ -78,7 +78,7 @@ npm run publish:pilot                              # 发布试玩站（见第六
 - **提交署名：** 每个提交说明末尾加一行 `Agent: Claude`、`Agent: Codex` 或 `Agent: Grok`。
 - **操作日志：** `docs/project/操作日志.md` 也是我 Mac 本地的改动日志。不只推送和发布，在本地仓库里的改动（包括没提交的）、仓库外的本地文件改动（私人样卡、找图 outputs、即梦创作目录等）也都要在最上面加一条：日期时间、操作者、改动、位置、是否已推送、发布版本、待办。不能改仓库时，在回复末尾按这个格式写好一条，我帮你贴进去。
 - **收工：** 改写 `docs/project/当前进度.md`（线上版本、进行中、待办、只在对话里定了的事）。我在任何一个 AI 那边定的事，下一个能改仓库的 AI 负责写进去。**仓库是三个 AI 唯一的共同记忆。**
-- **发布试玩站：** main 上 `src/`、`index.html`、看板娘素材、成卡 PNG 或发布脚本有变化时，GitHub Actions「发布跨作品首测」自动发布到 here.now。卡池／评分／成卡 PNG 有变时 **push 会自动 fresh**，不必再手动 Run workflow；其余改动走沿用。本机发布用 `npm run publish:pilot`，密钥只从环境变量 `HERENOW_API_KEY` 或 `~/.herenow/credentials` 读，**绝不写进仓库**。海王星版由 main 根目录经 GitHub Pages 提供，推 main 即更新。
+- **发布试玩站：** main 上 `src/`、`index.html`、看板娘素材、成卡 PNG 或发布脚本有变化时，GitHub Actions「发布跨作品首测」自动发布到 here.now。卡池／评分／成卡 PNG 有变时 **push 会自动 fresh**，不必再手动 Run workflow；其余改动走沿用。本机发布用 `npm run publish:pilot`，密钥只从环境变量 `HERENOW_API_KEY` 或 `~/.herenow/credentials` 读，**绝不写进仓库**。Pages 默认展示归档说明，兼容入口保留原站存档。
 - **PR 合并：** 测试和数据校验通过后可以自己合并，合并后告诉我。大改动或删除类改动先问我。
 - **标明推测：** 写进仓库的结论，没核实的标「推测」或「待核」。
 - **不重复做：** 开工前看当前进度和日志最上面几条，看到别人没合并的分支或进行中的事，先接上或说明，不要另起一套。
@@ -95,7 +95,7 @@ npm run publish:pilot                              # 发布试玩站（见第六
 ## 八、现在的状态（2026-12-12）
 
 - **线上：** 试玩站 **4,077 张可开**（here.now `01M9MYCYAEG0VSRQ6HJHE656K9` / `release-9117b23ff108`），旧卡 SSR 589＋UR 186 已是新卡面，看板娘 13 段动作已接入。卡池／成卡变更合入 main 会自动 fresh，不必再手动 Run workflow。
-- **第一阶段已完成。** #40 修复可玛动作缺失、第四批收录、六维奖杯及图鉴筛选、后台名单断网恢复。测试站 PR #35 保持打开，不合并或关闭。项目方确认后再推进新任务。
+- **第一阶段已完成。** #40 修复可玛动作缺失、第四批收录、六维奖杯及图鉴筛选、后台名单断网恢复。弱网与启动问题已列入后续性能优化阶段，尚未开工。测试站 PR #35 保持打开，不合并或关闭。项目方确认后再推进新任务。
 
 ## 九、待办（按先后）
 

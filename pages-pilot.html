@@ -1,0 +1,15 @@
+---
+permalink: /pilot.html
+layout: none
+---
+{% comment %}强制跨作品界面，保留 Pages 的存档逻辑。不要改为会清理旧数据的 pilotOnly。{% endcomment %}
+{% capture source %}{% include_relative index.html %}{% endcapture %}
+{{ source
+  | replace_first: '<html lang="zh-CN" class="tab-layout">', '<html lang="zh-CN" class="tab-layout pilot-edition" data-pilot-edition>'
+  | replace_first: '海王星 · 次元图鉴', '跨作品 · 角色收藏卡首测'
+  | replace_first: '<span class="number">海王星</span> · 次元图鉴', '<span class="number">跨作品</span> · 角色收藏卡'
+  | replace_first: '拆开卡包，按游戏作品收集海王星角色与女神形态。', '跨作品角色收藏卡 · 本站存档'
+  | replace_first: '拆开卡包，收集游戏业界的角色与女神形态。', '收集动画、漫画、游戏和轻小说中的角色。'
+  | replace_first: '<a class="pc-launch" href="?pool=pilot">进入跨作品首测</a>', ''
+  | replace_first: '<a class="pc-legacy" href="?">海王星试玩</a>', ''
+}}

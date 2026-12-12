@@ -1,6 +1,8 @@
-# GitHub Pages 从 main 根目录构建海王星站。
+# GitHub Pages 由 pages-archive.html 和 pages-pilot.html 生成归档页和旧档入口。
 # 跨作品成卡仍由仓库保留，试玩站独立打包。恢复 .nojekyll 会绕过这些排除项。
 exclude:
+  # 共享首页仅供模板引用、本地和 here.now 构建，不能原样发布到 Pages。
+  - index.html
   - assets/card-prints
   # 根目录 pages-*.js 从源码生成这两个模块，保留原访问路径。
   - src/data/pilot-art.js

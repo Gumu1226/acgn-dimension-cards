@@ -1,0 +1,66 @@
+---
+permalink: /index.html
+layout: none
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ec">
+  <title>海王星测试站已归档 · 次元图鉴</title>
+  <link rel="icon" href="data:,">
+  <script>
+    // 仅延续旧的跨作品书签，保留同一来源、参数和锚点。
+    if (new URLSearchParams(location.search).get('pool') === 'pilot') {
+      location.replace('./pilot.html' + location.search + location.hash);
+    }
+  </script>
+  <style>
+    body {
+      margin: 0;
+      background: #f5f3ec;
+      color: #203f37;
+      font: 1rem/1.75 system-ui, sans-serif;
+    }
+    main {
+      max-width: 33rem;
+      margin: clamp(1rem, 10vh, 7rem) auto;
+      padding: clamp(1.25rem, 5vw, 2.75rem);
+      border-top: .3rem solid #245949;
+      background: #fffefa;
+      box-shadow: 0 .5rem 2rem #223d3410;
+    }
+    header { color: #805727; font-weight: 650; letter-spacing: .12em; }
+    h1 { margin: .55em 0; font: 700 clamp(1.45rem, 5vw, 2rem)/1.4 serif; }
+    h2 { margin: 0; font-size: 1.15rem; }
+    section { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #dbd9cc; }
+    a {
+      display: inline-block;
+      padding: .65rem 1.15rem;
+      border: 1px solid #205446;
+      border-radius: .5rem;
+      color: #205446;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .primary { color: white; background: #205446; }
+    a:hover { text-decoration: underline; text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid #a55b19; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>次元图鉴 · ACGN</header>
+    <h1>海王星测试站已归档</h1>
+    <p>早期海王星测试已结束。现在可以到跨作品试玩站收集动画、漫画、游戏和轻小说中的角色。</p>
+    <a class="primary" href="https://unbound-sketch-yeg9.here.now/">前往跨作品试玩站</a>
+    <section>
+      <h2>以前在本站玩过跨作品版？</h2>
+      <p>存档不会自动跨站同步。建议用原来的设备和浏览器在本站继续游玩，先在「存档」中选择「导出存档」备份。</p>
+      <a href="./pilot.html">打开本站跨作品版，查看旧存档</a>
+      <p>试玩站只接受 ACGN1 跨作品存档。含旧版专属卡牌或卡包的存档可能无法导入。海王星测试存档无法导入。导入会覆盖试玩站的进度，请先备份两边的存档。</p>
+    </section>
+  </main>
+</body>
+</html>

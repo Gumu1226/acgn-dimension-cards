@@ -18,6 +18,7 @@
 Claude、Codex 和 Grok 都可能改这个仓库。各方按同一套规则留痕，互相能看到对方做了什么。
 
 - **Mac 上只留一份本地仓库。** 项目方 Mac 上的本地仓库只有 `~/code/acgn-dimension-cards` 一份，Claude、Codex、Grok 等所有 AI 在 Mac 上干活都共用它，不要另外克隆副本（2026-12-11）。允许并行只读，同一时间只允许一个代理写入。动手前先 `git status` 看有没有别人没提交的改动，有就先问项目方或接上，不要覆盖。云端临时环境里的克隆不算，做完即弃。
+- **Codex 总协调。** 简单任务自行完成。对能独立交付的工作，由总协调决定分工，指定子代理负责具体成果，如完成某项实现及测试、撰写可执行的任务单或独立验收并复测。调查和评审可以并行，写入共用仓库时明确交接，上一位交回后下一位再动手。总协调负责整合、处理分歧和汇报验证结果。
 - **开工先读日志。** 先 `git pull`，再看[当前进度](docs/project/当前进度.md)和[操作日志](docs/project/操作日志.md)最上面几条。有别人未合并的分支或未完成的待办，先接上或说明。
 - **每次改动都记一条。** [操作日志](docs/project/操作日志.md)同时是 Mac 本地的改动记录：推送、发布，本地仓库里还没提交的改动，以及仓库外的本地文件改动（私人样卡、找图 `outputs/`、即梦创作目录等），做完都在最上面加一条：日期时间、操作者（Claude／Codex／Grok／项目方）、改动、位置、推送状态、发布版本和待办。不另设第二份日志。没提交的条目随下一次提交进 PR。
 - **提交署名。** 每个提交的说明末尾加一行 `Agent: Claude`、`Agent: Codex` 或 `Agent: Grok`。项目方代为提交 Grok 的产出时也写 `Agent: Grok`。查看谁改了什么：`git log --format='%h %ad %(trailers:key=Agent,valueonly,separator=) %s' --date=short`。
@@ -25,7 +26,7 @@ Claude、Codex 和 Grok 都可能改这个仓库。各方按同一套规则留�
 - **发布原试玩网址。** 跨作品首测发布在 here.now 站 `unbound-sketch-yeg9`，统一用 `npm run publish:pilot`。默认沿用线上成卡包，只换页面与脚本；卡池、评分或成卡有变时加 `--fresh`（需本机 PNG 和 Pillow）；先看效果加 `--dry-run`。密钥取自环境变量 `HERENOW_API_KEY` 或 `~/.herenow/credentials`，绝不写入仓库。运行前设 `HERENOW_CLIENT=claude-code` 或 `HERENOW_CLIENT=codex`，here.now 后台会记下每个版本由谁发布。脚本会带上当前线上版本号提交，若对方刚发布过会报 409 而不会覆盖，此时先拉取最新代码再发布。
 - **自动发布。** main 上 `src/`、`index.html`、看板娘素材、成卡 PNG 或发布脚本有变化时，GitHub Actions 的“发布跨作品首测”会自动执行上面的命令。push 时若变更触及 `src/data/pilot*.js` 或 `assets/card-prints/`，**自动按 fresh 重打成卡包**；否则沿用线上成卡包（增量）。沿用若仍检测到卡池／评分有变，同一次 job 内自动改走 fresh，**不必再手动 Run workflow**。`workflow_dispatch` 仍保留，仅供排障或 dry-run。发布完成后把 Actions 摘要里的版本号补进日志。
 - **智能体若仍要显式触发（可选，非主路径）。** Cursor 云端 GitHub App 令牌即便 Actions=Read and write，对 `workflow_dispatch` 仍可能 403。若需要智能体主动点一次发布，请用 durable 手段之一：把带 `actions:write` 的 classic／fine-grained PAT 存为 Cursor secret 供云端用；或在本机已 `gh auth`、能跑 `gh workflow run` 的 self-hosted worker。主路径仍是上面的仓库自动 fresh，不依赖这些。
-- **GitHub Pages。** 海王星发行版由 main 根目录自动构建。保留 `assets/neptunia/` 和字体，用根目录 `_config.yml` 排除跨作品成卡 `assets/card-prints/`、资料和开发工具。不要恢复 `.nojekyll`，否则会跳过排除规则。跨作品成卡保留在 Git，首测主站走 here.now。Pages 站内 `?pool=pilot` 沿用原地址与存档。根目录 `pages-pilot-art.js` 和 `pages-gift-picture.js` 是 Jekyll 模板，从源码生成两个同路径模块，按发布提交读取仓库原图并允许分享图导出。修改对应源码后运行 `node --test test/pages.test.mjs`，并在 Pages 验收两个入口。
+- **GitHub Pages 只作归档和旧存档兼容。** 海王星早期测试已结束，不再作为发行站或日常验收目标。新玩家进入[跨作品试玩站](https://unbound-sketch-yeg9.here.now/)。Pages 用 `pages-archive.html` 生成归档说明，用 `pages-pilot.html` 为原来的 `?pool=pilot` 书签提供同源跨作品入口。保留 `pilotOnly=false` 和旧卡资源，避免清理旧档或丢掉混合进度。保留 `_config.yml` 对原始首页与 `assets/card-prints/` 的排除，勿恢复 `.nojekyll`。两个 `pages-*.js` 模板按部署提交读取成卡并支持导出分享图。涉及归档入口或旧档兼容时运行 `node --test test/pages.test.mjs`，再验归档页、旧书签和原存档。
 
 ## 多 AI 分工与交接
 

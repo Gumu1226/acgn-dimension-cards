@@ -33,9 +33,9 @@
 
 ## 海王星试玩
 
-《海王星 · 次元图鉴》是本项目已上线的系列试玩。玩家可以抽取 **18 位角色的 24 张卡**，在 **3 部游戏**的图鉴中查看收藏进度。发行卡号、稀有度与跨作品重评结果可分别查阅。[在线试玩](https://gumu1226.github.io/acgn-dimension-cards/) · [已发行卡表](src/data/neptunia.js) · [新旧档对照](docs/project/design/稀有度判例.csv) · [素材出处](docs/neptunia-card-materials.csv)
+《海王星 · 次元图鉴》是早期小规模测试，已于 2026-12-12 归档。原型包含 18 位角色、24 张卡和 3 部游戏的图鉴。[已发行卡表](src/data/neptunia.js) · [新旧档对照](docs/project/design/稀有度判例.csv) · [素材出处](docs/neptunia-card-materials.csv)
 
-进度保存在当前浏览器。换设备或浏览器前，在「存档 → 导出存档」复制存档码。在新设备打开试玩后，可以用主页的「导入存档」恢复进度。
+现在请前往[跨作品试玩站](https://unbound-sketch-yeg9.here.now/)。以前在 GitHub Pages 玩过跨作品版的玩家，可用原设备和浏览器[打开旧档](https://gumu1226.github.io/acgn-dimension-cards/?pool=pilot)。两站进度不会自动同步。请先分别备份。试玩站只接受兼容的 ACGN1 存档，导入会覆盖当前进度。海王星 NEP1 存档或含旧版专属卡片、卡包的混合存档请保留原件。
 
 试玩的抽卡玩法改编自神户小德（双双最乖）创作的《1000 亿分之一》及其社区维护版，作品图鉴参考了《次元万象 · Bangumi 角色收藏》。[上游社区源码](https://github.com/qiyongzheng/100bcards) · [改版说明](docs/neptunia-theme-study.md)
 
@@ -47,4 +47,4 @@
 
 离线首测版运行 `node scripts/offline.mjs --pilot --webp`，在 `私人样卡/首批500人/跨作品首测.html` 打开。两条命令的 `--webp` 选项使用 Python 3 和 Pillow，可通过 `PILOT_IMAGE_PYTHON` 选择解释器。
 
-[GitHub Pages](https://gumu1226.github.io/acgn-dimension-cards/) 从 `main` 根目录发布海王星试玩。`_config.yml` 将跨作品成卡排除在 Pages 包外。跨作品请用 [here.now](https://unbound-sketch-yeg9.here.now/)。其他静态托管可使用 `npm run build` 生成的 `dist/`，单文件试玩可用 `npm run build:offline` 生成 `dist/neptunia-offline.html`。
+[GitHub Pages](https://gumu1226.github.io/acgn-dimension-cards/) 默认显示归档说明。Pages 专用模板保留原站的跨作品存档入口。海王星的历史代码、素材及离线构建仍可用于本地回查。
