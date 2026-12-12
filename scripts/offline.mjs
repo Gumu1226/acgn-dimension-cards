@@ -32,7 +32,9 @@ for (const file of readdirSync(join(projectRoot, 'src'), { recursive: true }).fi
   }
   imports[moduleName(path)] = dataUrl(code, 'text/javascript;charset=utf-8');
 }
-let page = read('index.html').replace(/<link rel="stylesheet" href="\.\/([^"]+)">/g, (_, path) => {
+// 单文件版用 import map 内嵌脚本，不能发出相对网络请求。
+let page = read('index.html').replace(/<link rel="modulepreload"[^>]*>\s*/g, '')
+  .replace(/<link rel="stylesheet" href="\.\/([^"]+)">/g, (_, path) => {
   const css = read(path).replace(/url\('([^']+\.woff)'\)/g, (_, relative) =>
     'url(' + asset(join(dirname(path), relative), 'font/woff') + ')');
   return '<style>\n' + css + '\n</style>';

@@ -10,6 +10,7 @@ import { projectRoot } from '../scripts/project.mjs';
 import { pilotCards } from '../src/data/pilot.js';
 import { printModule } from '../scripts/bind-print-release.mjs';
 import { checkPilotBuild } from '../scripts/check-pilot-release.mjs';
+import { fontFolder, fontFolderIn, fontPaths } from '../scripts/pilot-fonts.mjs';
 import { assertCurrentMain, publishMode, verifyPublishedSite, workflowPlan } from '../scripts/pilot-publish-plan.mjs';
 
 const workflow = readFileSync(join(projectRoot, '.github/workflows/publish-pilot.yml'), 'utf8');
@@ -194,7 +195,19 @@ test('真实构建核对全部成卡包，拦住缺动作、缺名单脚本和�
   }
   const check = () => checkPilotBuild({siteDir,files});
   const page = check();
+  const fonts = fontFolderIn(readFileSync(join(siteDir,'index.html'),'utf8'));
+  const read = name => readFileSync(join(projectRoot,name));
+  assert.equal(fonts, fontFolder(read));
+  const style = readFileSync(join(siteDir,page,'src/styles/game.css'),'utf8');
+  for (const path of fontPaths) {
+    const url = fonts + '/' + path.split('/').pop();
+    if (path.endsWith('.woff')) assert.ok(style.includes("url('../../../" + url + "')"));
+    assert.deepEqual(readFileSync(join(siteDir,url)),read(path));
+    assert.ok(!files.has(page+'/'+path));
+    assert.notEqual(fontFolder(name => name === path ? Buffer.from('changed') : read(name)), fonts);
+  }
   for (const key of [page+'/assets/mascot/tiaoge-lean-wink.mp4',page+'/src/game/pilot-roster-worker.js',
+    fonts+'/archive-bold.woff',fonts+'/archive-regular.woff',fonts+'/LICENSE.txt',
     release+'/assets/print-bundles/'+last+'-front.bin']) {
     const file = files.get(key);
     assert.ok(file,key);

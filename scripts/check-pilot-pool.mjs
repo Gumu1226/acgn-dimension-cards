@@ -8,6 +8,9 @@ import { pilotCards as cards, pilotWorks as works } from '../src/data/pilot.js';
 import { pilotCards as drawCards, pilotWorks as drawWorks } from '../src/data/pilot-draw.js';
 import { pilotSeries as series } from '../src/data/pilot-series.js';
 import { pilotScores as scores } from '../src/data/pilot-scores.js';
+import { workIndex } from '../src/data/work-index.js';
+import { detailReaders } from '../src/game/pilot-roster-parts.js';
+import { detailGroups } from '../src/game/pilot-roster-load.js';
 import { trophyWaves } from '../src/data/trophy-index.js';
 import { firstWaveIds, debutGroups, themeEditions } from '../src/data/pilot-pack-editions.js';
 import { waveThreeDebutGroups } from '../src/data/pilot-wave3-editions.js';
@@ -59,6 +62,18 @@ function reference(name, generator) {
 }
 
 export async function loadPilotPool() {
+  // 检查浏览器实际按需加载的分表及检索字段，避免生成物落后于全量名单。
+  same('作品检索表数量', workIndex.length, works.length);
+  for (const [i, work] of works.entries()) {
+    same('作品检索表 ' + work.id, { ...drawWorks[i], ...workIndex[i] }, work);
+  }
+  let total = 0;
+  for (const [part, readPart] of detailReaders.entries()) {
+    const rows = await readPart();
+    same('资料分表 ' + part + ' 数量', rows.length, detailGroups[part].size);
+    for (const row of rows) same('资料分表 ' + part + ' ' + row.id, row, cards[total++]);
+  }
+  same('资料分表总数', total, cards.length);
   // A new wave can be present on disk but missing from pilot.js or the trophy generator.
   const directory = new URL('../src/data/', import.meta.url);
   const numbers = readdirSync(directory).flatMap(file => {

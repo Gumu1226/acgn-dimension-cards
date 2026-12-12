@@ -18,6 +18,7 @@ import { parseArgs } from 'node:util';
 import { pilotCards } from '../src/data/pilot.js';
 import { resolvePrintRelease } from './bind-print-release.mjs';
 import { checkPilotBuild, checkPilotLive } from './check-pilot-release.mjs';
+import { fontFolderIn } from './pilot-fonts.mjs';
 import { checkPilotPool, loadPilotPool } from './check-pilot-pool.mjs';
 import { assertCurrentMain, verifyPublishedSite, workflowPlan } from './pilot-publish-plan.mjs';
 import { projectRoot } from './project.mjs';
@@ -210,6 +211,9 @@ for (const release of bundleReleases) {
 let keptPrevious = 0;
 if (liveRelease && liveRelease !== newRelease && !bundleReleases.includes(liveRelease)) {
   const previous = carry(liveRelease);
+  // 老页面可能尚未请求字体。只随上一版保留其字体，未变的地址已在本次清单里。
+  const previousFonts = fontFolderIn(await liveIndex);
+  if (previousFonts) previous.push(...carry(previousFonts));
   if (files.size + previous.length <= FILE_LIMIT) {
     for (const file of previous) files.set(file.path, { ...file, carried: true });
     keptPrevious = previous.length;

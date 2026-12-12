@@ -7,6 +7,7 @@ import { parseArgs } from 'node:util';
 import { setTimeout as delay } from 'node:timers/promises';
 import { projectRoot } from './project.mjs';
 import { printModule } from './bind-print-release.mjs';
+import { bindFonts, fontFolder, fontFolderIn, fontPaths } from './pilot-fonts.mjs';
 import { pilotCards } from '../src/data/pilot.js';
 import { trophyWaves } from '../src/data/trophy-index.js';
 import { MASCOT_CLIPS } from '../src/game/mascot.js';
@@ -44,7 +45,7 @@ export function checkPilotSource() {
 function requiredAssets() {
   const faces = ['lean','face-happy','face-surprised','face-wink','face-sleepy','face-point'];
   return [...videos, ...faces.map(name => 'assets/mascot/tiaoge-' + name + '.webp'),
-    'assets/fonts/archive-regular.woff','assets/fonts/archive-bold.woff','assets/fonts/LICENSE.txt'];
+    ...fontPaths];
 }
 
 export function checkPilotIndex(html, expected) {
@@ -107,9 +108,12 @@ export function checkBundle(path, ends, file) {
 }
 
 export function checkPilotBuild({siteDir,files}) {
-  const release = checkPilotIndex(readFileSync(join(siteDir,'index.html'),'utf8'));
+  const html = readFileSync(join(siteDir,'index.html'),'utf8');
+  const release = checkPilotIndex(html);
+  const fonts = fontFolder(source);
+  requireValid(fontFolderIn(html) === fonts, '字体版本目录与仓库不符');
   const read = path => {
-    const file = files.get(release + '/' + path);
+    const file = files.get(fontPaths.includes(path) ? fonts + '/' + posix.basename(path) : release + '/' + path);
     requireValid(file?.local && file.size > 0, '发布清单缺少 ' + path);
     return readFileSync(file.local);
   };
@@ -117,7 +121,8 @@ export function checkPilotBuild({siteDir,files}) {
   const modules = readdirSync(join(projectRoot,'src'), {recursive:true}).map(name => name.replaceAll('\\','/'))
     .filter(name => /\.(js|css)$/.test(name) && !generated.has(name)).map(name => 'src/' + name);
   for (const path of [...modules,...requiredAssets()]) {
-    requireValid(read(path).equals(source(path)), '构建文件与仓库不符 ' + path);
+    const expected = path === 'src/styles/game.css' ? bindFonts(source(path), fonts) : source(path);
+    requireValid(read(path).equals(expected), '构建文件与仓库不符 ' + path);
   }
   requireValid(read('src/data/edition.js').toString().includes('export const pilotOnly = true;'), '缺少独立首测版本标志');
   const {offsets} = checkPrintIndex(read('src/data/pilot-art.js').toString(),read('src/data/print-offsets.js').toString());
@@ -161,12 +166,21 @@ async function request(url, verify, range) {
 export async function checkPilotLive({url,expectRelease}) {
   const base = new URL(url);
   if (expectRelease && !releasePattern.test(expectRelease)) throw Error('无效版本目录 ' + expectRelease);
-  const release = await request(base, bytes => checkPilotIndex(bytes.toString(),expectRelease));
+  const {release,fonts} = await request(base, bytes => ({
+    release:checkPilotIndex(bytes.toString(),expectRelease), fonts:fontFolderIn(bytes.toString()),
+  }));
   const root = new URL('./' + release + '/',base);
   const text = path => request(new URL(path,root),bytes=>bytes.toString());
   const {root:prefix,offsets} = checkPrintIndex(await text('src/data/pilot-art.js'),await text('src/data/print-offsets.js'));
   const tasks = ['src/main.js','src/game.js','src/data/pilot-draw.js','src/data/trophy-index.js','src/game/pilot-roster-worker.js']
     .map(path => () => request(new URL(path,root), bytes => requireValid(bytes.equals(source(path)), '线上内容与提交不符')));
+  if (fonts) {
+    requireValid(fonts === fontFolder(source), '线上字体目录与提交不符');
+    tasks.push(() => request(new URL('src/styles/game.css',root), bytes =>
+      requireValid(bytes.equals(bindFonts(source('src/styles/game.css'),fonts)), '线上字体引用或样式不符')));
+    for (const path of fontPaths) tasks.push(() => request(new URL(fonts + '/' + posix.basename(path),base),
+      bytes => requireValid(bytes.equals(source(path)), '线上字体或许可不符 ' + path)));
+  }
   for (const path of videos) {
     const file = source(path);
     tasks.push(() => request(new URL(path,root), (bytes,res) => {

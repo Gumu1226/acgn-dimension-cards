@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="./src/styles/neptunia.css">
 <link rel="stylesheet" href="./src/styles/pilot.css">
 <link rel="stylesheet" href="./src/styles/card-faces.css">
+<link rel="modulepreload" href="./src/data/pilot-draw.js">
+<link rel="modulepreload" href="./src/data/work-index.js">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -193,6 +195,11 @@
   <div class="dialog-body" id="dialogBody"></div>
 </dialog>
 
+<dialog id="startupRecovery" aria-labelledby="startupTitle" aria-describedby="startupMessage">
+  <h2 id="startupTitle">游戏尚未启动</h2>
+  <p id="startupMessage" role="status"></p>
+  <button type="button" id="startupRetry" class="claim" style="width:100%">重新载入</button>
+</dialog>
 <script>
 (() => {
   const pilot = new URLSearchParams(location.search).get('pool') === 'pilot' || document.documentElement.hasAttribute('data-pilot-edition');
@@ -201,6 +208,54 @@
   document.title = '跨作品 · 角色收藏卡首测';
   const title = document.getElementById('gameTitle');
   if (title) title.innerHTML = '<span class="number">跨作品</span> · 角色收藏卡';
+  if (location.protocol !== 'https:' && location.protocol !== 'http:') return;
+  if (new URLSearchParams(location.search).get('perf') === '1') {
+    const pending = [];
+    window.__acgnPerf = kind => pending.push([kind, performance.now()]);
+    // WebKit 的内联动态导入可能从网址根目录解析，独立站必须跟随本页的版本目录。
+    void import(new URL('./src/game/pilot-perf.js', document.baseURI).href)
+      .then(m => m.startPilotPerf(pending)).catch(() => { delete window.__acgnPerf; });
+  }
+
+  // 静态依赖失败时 main.js 不会执行，恢复入口必须先于模块安装。
+  const panel = document.getElementById('startupRecovery');
+  const message = document.getElementById('startupMessage');
+  const retry = document.getElementById('startupRetry');
+  const watch = new AbortController();
+  const options = { signal: watch.signal };
+  const slow = setTimeout(() => show('加载时间较长。可以继续等待，或重新载入。'), 15000);
+  function show(text) {
+    clearTimeout(slow);
+    retry.disabled = navigator.onLine === false;
+    message.textContent = retry.disabled ? '网络已断开，连接后可重新载入。' : text;
+    if (!panel.open) panel.showModal();
+  }
+  function failed() {
+    show('游戏加载失败，请检查网络后重新载入。');
+    window.__acgnPerf?.('startup-error');
+  }
+  window.addEventListener('error', event => {
+    if (event.target instanceof HTMLScriptElement && event.target.type === 'module') failed();
+    else if (event.filename?.startsWith(new URL('./src/', document.baseURI).href)) failed();
+  }, { ...options, capture:true });
+  window.addEventListener('acgn:startup-error', failed, options);
+  window.addEventListener('offline', failed, options);
+  window.addEventListener('online', () => {
+    if (panel.open) show('网络已连接，可以重新载入。');
+  }, options);
+  window.addEventListener('acgn:ready', () => {
+    watch.abort();
+    clearTimeout(slow);
+    panel.close();
+  }, options);
+  panel.addEventListener('cancel', event => event.preventDefault(), options);
+  retry.addEventListener('click', () => {
+    if (retry.disabled || navigator.onLine === false) return;
+    // 重新载入当前网址以清除失败模块的缓存，不在同一页面重复初始化。
+    retry.disabled = true;
+    location.reload();
+  }, options);
+  if (navigator.onLine === false) failed();
 })();
 </script>
 <script type="module" src="./src/main.js"></script>

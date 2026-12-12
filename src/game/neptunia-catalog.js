@@ -11,7 +11,12 @@ export function cardPerson(card) {
 export function createCatalog(cards, works, groupNames, scores = {}) {
   const cardsById = new Map(cards.map(card => [card.id, card]));
   const worksById = new Map(works.map(work => [work.id, work]));
-  const cardsByWork = new Map(works.map(work => [work.id, cards.filter(card => card.works.includes(work.id))]));
+  // 只遍历一次卡表。跨作卡按原顺序进入各组，同一作品在一张卡上最多记一次。
+  const cardsByWork = new Map(works.map(work => [work.id, []]));
+  for (const card of cards) {
+    const ids = card.works;
+    for (const id of ids.length > 1 ? new Set(ids) : ids) cardsByWork.get(id)?.push(card);
+  }
   const relatedWorks = card => card.works.map(id => worksById.get(id));
 
   function searchCards(keys, favorites, { query, work, group, tier, sort, direction = defaultSortDirection(sort), favoritesOnly }) {

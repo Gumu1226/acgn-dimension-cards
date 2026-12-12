@@ -14,6 +14,15 @@ if(typeof window!=='undefined'){
   window.addEventListener('pageshow',()=>{pageActive=true;});
 }
 const loading = new WeakMap();
+const aborted = () => new DOMException('卡图加载已取消','AbortError');
+
+// 仅 ?perf=1 时保留最近 100 次分段、缓存和解码记录，不收集网址、卡号或存档。
+function trace(stage, started, result, status) {
+  if (!globalThis.__acgnPerf) return;
+  const records = globalThis.__acgnPrintTrace ??= [];
+  records.push({stage,ms:Math.round(performance.now()-started),result,status});
+  if (records.length > 100) records.shift();
+}
 export const isPackedPrint = path => path.startsWith('./assets/print-bundles/') ||
   /^\.\.\/release-[0-9a-f]{12}\/assets\/print-bundles\//.test(path);
 
@@ -31,22 +40,37 @@ function cached(map, key, limit, load) {
 
 async function readRange(file, start, end, signal) {
   const controller = new AbortController();
+  const started = performance.now();
+  let timedOut = false, status;
   const abort = () => controller.abort();
   if (!pageActive||signal?.aborted) throw new DOMException('Aborted','AbortError');
   signal?.addEventListener('abort',abort,{once:true});
-  const timeout = setTimeout(() => controller.abort(), 10000);
+  const timeout = setTimeout(() => { timedOut=true; controller.abort(); }, 10000);
   try {
     let response = await fetch(file, {headers:{Range:`bytes=${start}-${end}`}, signal:controller.signal});
-    if (response.status === 416) response = await fetch(file, {signal:controller.signal});
+    if (response.status === 416) {
+      trace('download',started,'fallback',416);
+      response = await fetch(file, {signal:controller.signal});
+    }
+    status = response.status;
     if (!response.ok) throw Error('卡图读取失败 ' + response.status);
     const bytes = await response.arrayBuffer();
-    if (response.status === 200) return {bytes, total:bytes.byteLength, whole:true};
+    if (controller.signal.aborted) throw aborted();
+    if (response.status === 200) {
+      trace('download',started,'whole',status);
+      return {bytes,total:bytes.byteLength,whole:true};
+    }
     const range = /^bytes (\d+)-(\d+)\/(\d+)$/.exec(response.headers.get('Content-Range') || '');
     if (response.status !== 206 || !range || +range[1] !== start ||
         +range[2] !== Math.min(end, +range[3]-1) || bytes.byteLength !== +range[2]-start+1) {
       throw Error('卡图分段不匹配');
     }
+    trace('download',started,'range',status);
     return {bytes, total:+range[3], whole:false};
+  } catch (error) {
+    const reason = timedOut ? new DOMException('卡图下载超时','TimeoutError') : signal?.aborted ? aborted() : error;
+    trace('download',started,reason.name,status);
+    throw reason;
   } finally { clearTimeout(timeout); signal?.removeEventListener('abort',abort); }
 }
 
@@ -98,16 +122,22 @@ function asDataUrl(blob){
 }
 async function readPrint(path,signal) {
   const [file, index] = path.split('#');
+  const started=performance.now();
   const cache=await artCache(), key=cache&&cacheKey(file,index);
   const saved=cache&&await cache.match(key).catch(()=>null);
   if(!pageActive||signal?.aborted)throw new DOMException('Aborted','AbortError');
-  if(saved)return asDataUrl(await saved.blob());
+  if(saved){
+    trace('cache',started,'storage');
+    return asDataUrl(await saved.blob());
+  }
   const bundle = await cached(bundles, file, 16, () => readIndex(file));
+  if(signal.aborted)throw aborted();
   const slot = Number(index), start = bundle.offsets[slot], end = bundle.offsets[slot+1];
   if (!index || start === undefined || end === undefined) throw Error('未知卡图位置');
   let bytes;
   if (!bundle.whole) {
     const part = await readRange(file, start, end-1,signal);
+    if(signal.aborted)throw aborted();
     if (part.total !== bundle.total) throw Error('卡图文件大小已变更');
     if (part.whole) bundle.whole = part.bytes;
     else bytes = part.bytes;
@@ -119,9 +149,10 @@ async function readPrint(path,signal) {
 }
 
 export async function resolvePrint(path, signal) {
+  if(signal?.aborted)throw aborted();
   if(!isPackedPrint(path))return path;
-  if(signal?.aborted)throw new DOMException('Aborted','AbortError');
   if(prints.has(path)){
+    trace('cache',performance.now(),'memory');
     const src=prints.get(path);
     prints.delete(path);prints.set(path,src);
     return src;
@@ -131,11 +162,13 @@ export async function resolvePrint(path, signal) {
     job={controller:new AbortController(),users:0};
     transfers.set(path,job);
     job.promise=readPrint(path,job.controller.signal).then(src=>{
+      if(job.controller.signal.aborted)throw aborted();
       prints.set(path,src);
       if(prints.size>48)prints.delete(prints.keys().next().value);
       return src;
     }).finally(()=>{if(transfers.get(path)===job)transfers.delete(path);});
   }
+  if(job.users)trace('cache',performance.now(),'shared');
   job.users++;
   return new Promise((resolve,reject)=>{
     let active=true;
@@ -165,36 +198,55 @@ export function printAttribute(path) {
   return (isPackedPrint(path) ? 'data-packed-print' : 'src') + '="' + path.replaceAll('&', '&amp;').replaceAll('"', '&quot;') + '"';
 }
 
-function imageReady(image) {
-  return new Promise((resolve, reject) => {
+function imageReady(image,signal,full) {
+  return new Promise((resolve,reject) => {
+    const started = performance.now();
+    let finished = false;
     const finish = error => {
+      if (finished) return;
+      finished = true;
       clearTimeout(timer);
-      image.removeEventListener?.('load', loaded);
-      image.removeEventListener?.('error', failed);
+      signal?.removeEventListener('abort',cancel);
+      image.removeEventListener?.('load',loaded);
+      image.removeEventListener?.('error',failed);
+      trace('decode',started,error?.name ?? 'ready');
       if (error) reject(error); else resolve();
     };
-    const loaded = () => finish();
-    const failed = () => finish(Error('卡图未能解码'));
-    const timer = setTimeout(() => image.naturalWidth ? loaded() : failed(), 10000);
+    const cancel = () => finish(aborted());
+    const failed = () => finish(new DOMException('卡图未能解码','EncodingError'));
+    const loaded = () => {
+      if (!image.complete || !image.naturalWidth || !image.naturalHeight) return failed();
+      if (full && (image.naturalWidth !== 1000 || image.naturalHeight !== 1400)) {
+        return finish(new DOMException('高清卡图尺寸异常','EncodingError'));
+      }
+      finish();
+    };
+    // 读到图片头时已有 naturalWidth，不能据此判断完整解码成功。
+    const timer = setTimeout(() => finish(new DOMException('卡图解码超时','TimeoutError')),10000);
+    if (signal?.aborted) return cancel();
+    signal?.addEventListener('abort',cancel,{once:true});
     if (typeof image.decode === 'function') {
-      image.decode().then(loaded, () => image.complete && image.naturalWidth ? loaded() : failed());
+      try { image.decode().then(loaded,failed); } catch { failed(); }
     } else if (image.complete) {
-      if (image.naturalWidth) loaded(); else failed();
+      loaded();
     } else {
-      image.addEventListener('load', loaded, {once:true});
-      image.addEventListener('error', failed, {once:true});
+      image.addEventListener('load',loaded,{once:true});
+      image.addEventListener('error',failed,{once:true});
     }
   });
 }
 
-export function decodePrint(image, signal) {
+export function decodePrint(image, signal, full=false) {
   const path = image.dataset?.packedPrint || image.dataset?.deferredPrint;
-  if (!path) return imageReady(image);
+  if (!path) return imageReady(image,signal,full);
   if (loading.has(image)) return loading.get(image);
   const ready = resolvePrint(path,signal).then(src => {
+    if (signal?.aborted) throw aborted();
     image.src = src;
-    return imageReady(image).catch(error => {
-      forgetPrint(path);
+    return imageReady(image,signal,full).catch(error => {
+      if (error.name === 'EncodingError') forgetPrint(path);
+      // WebKit 会沿用同一节点上一次失败的 src，重试前先清掉失败状态。
+      if (error.name !== 'AbortError') image.removeAttribute?.('src');
       throw error;
     });
   });

@@ -485,7 +485,7 @@ export function createMascot({ slots, storeKey, lang, image, faces = {}, clips =
   root.dataset.i18n = 'manual';
   root.dataset.pose = 'rest';
   root.hidden = true;
-  root.innerHTML = `<div class="mascot-clip"><button type="button" class="mascot-figure"><span class="mascot-body"><img alt="" src="${image}" width="165" height="122" decoding="async" draggable="false"></span></button></div><p class="mascot-bubble" role="status" aria-live="polite" hidden><b class="mascot-sfx" aria-hidden="true" hidden></b><span></span></p>`;
+  root.innerHTML = `<div class="mascot-clip"><button type="button" class="mascot-figure"><span class="mascot-body"><img alt="" width="165" height="122" decoding="async" draggable="false"></span></button></div><p class="mascot-bubble" role="status" aria-live="polite" hidden><b class="mascot-sfx" aria-hidden="true" hidden></b><span></span></p>`;
   const bubble = root.querySelector('.mascot-bubble'), bubbleText = bubble.querySelector('span'), sfx = root.querySelector('.mascot-sfx');
   const figure = root.querySelector('.mascot-figure'), img = figure.querySelector('img'), bodyEl = figure.querySelector('.mascot-body');
   const toast = document.createElement('div');
@@ -510,11 +510,12 @@ export function createMascot({ slots, storeKey, lang, image, faces = {}, clips =
   label();
 
   // ---- 动态立绘（趴姿视频做好后接入）：待机循环，其他状态播一次再回待机。没有视频时用静态图 ----
-  let player = null, clipReady = false;
-  const animated = () => clipReady && !still();
+  let player = null;
+  const visible = () => active() && !prefs.hidden && !document.hidden && !document.body.classList.contains('fresh');
+  const animated = () => visible() && !still() && root.classList.contains('animated');
   let lastInput = Date.now(), lastClip = null, lastBig = 0, idleLoops = 0, idleNext = 3, lastExtra = null;
   function idle() {
-    if (!animated() || !active()) return;
+    if (!visible() || still() || !player) return;
     idleLoops = 0;
     idleNext = 3 + Math.floor(Math.random() * 4);
     player.play('idle', { loop: true, onLoop: idleTick });
@@ -551,24 +552,37 @@ export function createMascot({ slots, storeKey, lang, image, faces = {}, clips =
     for (const [name, w] of options) if ((roll -= w) < 0) return name;
     return options[options.length - 1][0];
   }
+  function stopClip() {
+    player?.stop();
+    root.classList.remove('animated', 'reach');
+  }
   function useClip() {
-    root.classList.toggle('animated', animated());
-    if (!player) return;
-    if (animated() && active()) idle(); else player.stop();
-  }
-  if (clips.idle && !still()) {
-    const canvas = document.createElement('canvas');
-    canvas.className = 'mascot-video';
-    player = createClipPlayer(canvas, clips);
-    if (player) {
+    if (!visible()) { stopClip(); return; }
+    if (!img.hasAttribute('src')) img.src = image;
+    if (!clips.idle || still()) { stopClip(); return; }
+    if (!player) {
+      const canvas = document.createElement('canvas');
+      canvas.className = 'mascot-video';
+      player = createClipPlayer(canvas, clips, ready => root.classList.toggle('animated', ready));
+      if (!player) return;
       img.after(canvas);
-      player.ready.then(ok => { clipReady = ok; useClip(); });
     }
+    if (root.classList.contains('asleep') && player.has('sleep')) player.play('sleep', { holdAt: SLEEP_HOLD });
+    else idle();
   }
-  reducedMotion.addEventListener?.('change', () => {
-    if (!still() && !player && clips.idle) location.reload();
-    else useClip();
-  });
+  reducedMotion.addEventListener?.('change', useClip);
+  document.addEventListener('visibilitychange', useClip);
+  window.addEventListener('pagehide', stopClip);
+  window.addEventListener('pageshow', event => { if (event.persisted) useClip(); });
+  // 首包之前整行由 body.fresh 隐藏，首次解除后再创建播放器，不轮询或请求隐藏素材。
+  if (document.body.classList.contains('fresh')) {
+    const observer = new MutationObserver(() => {
+      if (document.body.classList.contains('fresh')) return;
+      observer.disconnect();
+      useClip();
+    });
+    observer.observe(document.body, { attributes:true, attributeFilter:['class'] });
+  }
 
   function pose(name) { root.dataset.pose = name; }
   function hop() { if (!still()) { bodyEl.classList.remove('hop'); void bodyEl.offsetWidth; bodyEl.classList.add('hop'); } }
@@ -594,7 +608,7 @@ export function createMascot({ slots, storeKey, lang, image, faces = {}, clips =
     if (Date.now() >= sulkUntil && !root.classList.contains('asleep')) pose('rest');
   }
   function say(id, extra = {}) {
-    if (prefs.hidden || !active() || Date.now() < sulkUntil) return false;
+    if (!visible() || Date.now() < sulkUntil) return false;
     clearTimeout(timer);
     const kind = extra.kind ?? 'say';
     if (kind !== 'think') root.classList.remove('asleep');
@@ -718,6 +732,7 @@ export function createMascot({ slots, storeKey, lang, image, faces = {}, clips =
       persist();
       if (value) close();
       paint();
+      useClip();
     },
     toggleLabel() { return pick(prefs.hidden ? 'show' : 'hide'); },
     // 第一次露面先自我介绍，之后不再重复

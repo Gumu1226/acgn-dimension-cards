@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { createStaticServer } from './serve.mjs';
+import { pilotTrophyTracks, trophyPackRewards } from '../src/game/pilot-trophies.js';
 
 const { chromium, webkit }=createRequire(import.meta.url)('playwright');
 const server=createStaticServer();
@@ -201,11 +202,37 @@ try{
     await three.context().close();
   }
 
-  const ten=await start({sound:true});await waitWarm(ten,trio[0]);await tap(ten,'#baseBatchButton');
+  const ten=await start({sound:true});await waitWarm(ten,trio[0]);
+  const before=await save(ten);
+  assert.equal(before.packs['acgn:1'],10);
+  await tap(ten,'#baseBatchButton');
   await visits(ten,10);const a=await sharp(ten);
+  assert.equal(a.length,10);
   for(let i=1;i<a.length;i++)if(['N','R','SR'].includes(a[i-1].grade))assert(a[i].t-a[i-1].t>=1050);
-  assert.equal((await save(ten)).draws,53);assert.equal((await save(ten)).packs['acgn:1']??0,0);
-  assert.equal((await save(ten)).packs['acgnGame:3'],2);await flip(ten);
+  // 十连只消耗起始的十包。期间解锁的奖杯会发包，按新达成的阶段独立复算每种库存。
+  const after=await save(ten);
+  assert.equal(after.draws,53);
+  assert.equal(after.draws-before.draws,10);
+  const expected={...before.packs}, progress=after.trophy.pilot, prior=before.trophy.pilot;
+  delete expected['acgn:1'];
+  const rewarded=[...prior.rewarded];
+  for(const id of progress.earned.filter(id=>!prior.earned.includes(id))){
+    const track=pilotTrophyTracks.find(row=>id.startsWith(row.id+':'));
+    assert.ok(track,'未知奖杯 '+id);
+    const index=track.steps.findIndex(goal=>id===track.id+':'+goal);
+    assert.ok(index>=0,'未知奖杯阶段 '+id);
+    const prizes=trophyPackRewards(track,index);
+    if(prizes.length)rewarded.push(id);
+    for(const key of prizes)expected[key]=(expected[key]??0)+1;
+  }
+  assert.deepEqual([...progress.rewarded].sort(),rewarded.sort(),'奖杯发包记录应与本次达成的阶段一致');
+  assert.deepEqual(after.packs,expected,'十连净消耗与奖杯发包应逐项相抵');
+  assert.equal(after.packs['acgnGame:3'],2);
+  assert.ok(await ten.locator('#batchStopButton').isHidden(),'不可自动拆掉新获赠的卡包');
+  await flip(ten);
+  const flipped=await save(ten);
+  assert.equal(flipped.draws,after.draws);
+  assert.deepEqual(flipped.packs,expected);
   await ten.context().close();
 
   const album=await start({keys:[...trio,'bgm-251']});
