@@ -40,8 +40,8 @@ test('下载失败后重新请求，并发只加载一次，整表核对完才�
   await assert.rejects(blocked, /offline/);
   const retried = load();
   assert.equal(load(), retried);
-  assert.equal(await retried, 4077);
-  assert.equal(await load(), 4077);
+  assert.equal(await retried, roster.pilotCards.length);
+  assert.equal(await load(), roster.pilotCards.length);
   assert.deepEqual(calls, [false, true]);
   assert.equal(pilotCards[0], first);
   assert.equal(pilotWorks[0], work);

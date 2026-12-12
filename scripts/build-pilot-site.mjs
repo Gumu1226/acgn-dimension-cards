@@ -6,11 +6,11 @@ import { execFileSync } from 'node:child_process';
 import { pilotCards, pilotWorks } from '../src/data/pilot.js';
 import { pilotScores } from '../src/data/pilot-scores.js';
 import { MASCOT_CLIPS } from '../src/game/mascot.js';
-import { bindPrintReleasePaths } from './bind-print-release.mjs';
+import { bindPrintReleasePaths, printModule } from './bind-print-release.mjs';
 import { projectRoot } from './project.mjs';
 
 // Ship just the playable pilot. Keep the combined edition and private working art out of this origin.
-const output = join(projectRoot, 'outputs/站点发布');
+const output = process.env.PILOT_BUILD_OUTPUT || join(projectRoot, 'outputs/站点发布');
 mkdirSync(output, { recursive: true });
 const staging = mkdtempSync(join(output, '.pilot-'));
 try {
@@ -41,10 +41,15 @@ try {
   const printReleaseOption = process.argv.indexOf('--print-release');
   const bindRelease = printReleaseOption < 0 ? null : process.argv[printReleaseOption + 1];
   if (liveFrom) {
-    const previous = await import(pathToFileURL(join(liveFrom,'src/data/pilot.js')));
-    const scores = await import(pathToFileURL(join(liveFrom,'src/data/pilot-scores.js')));
-    if (JSON.stringify([previous.pilotCards,previous.pilotWorks,scores.pilotScores]) !==
-        JSON.stringify([pilotCards,pilotWorks,pilotScores])) throw Error('卡池或评分有变，请用 --webp 重新构建成卡包');
+    // 只读线上卡表，按本地源码追踪依赖。不要在发布进程执行从网站下载的 JS。
+    const inputs = new Set(['src/data/pilot.js', 'src/data/pilot-scores.js']);
+    for (const name of inputs) {
+      const bytes = files.get(name);
+      if (!bytes || !readFileSync(join(liveFrom,name)).equals(bytes)) throw Error('卡池或评分有变，请用 --webp 重新构建成卡包');
+      for (const [, spec] of bytes.toString('utf8').matchAll(/(?:from|import)\s*['"](\.{1,2}\/[^'"]+)['"]/g)) {
+        inputs.add(join(dirname(name),spec).replaceAll('\\','/'));
+      }
+    }
     if (!bindRelease) throw Error('沿用线上成卡包时必须提供 --print-release release-xxx');
     for (const name of ['pilot-art.js','print-offsets.js']) {
       const text = bindPrintReleasePaths(readFileSync(join(liveFrom,'src/data',name), 'utf8'), bindRelease);
@@ -64,16 +69,9 @@ try {
   if (webp) {
     const art='src/data/pilot-art.js';
     if (packPrints) {
-      const ids = JSON.stringify(pilotCards.map(card => card.id));
+      const ids = pilotCards.map(card => card.id);
       const bundleRoot = reuseFrom ? '../'+printRelease+'/assets/print-bundles/' : './assets/print-bundles/';
-      files.set(art,Buffer.from(`const slots = new Map(${ids}.map((id, i) => [id, i]));
-export function pilotPrint(id, side='front') {
-  const slot = slots.get(id);
-  if (slot === undefined) throw Error('未知成卡 ' + id);
-  return '${bundleRoot}' + Math.floor(slot/10) + '-' + side + '.bin#' + (slot%10);
-}
-export function pilotThumbnailPath(id) { return pilotPrint(id, 'thumb'); }
-`));
+      files.set(art,Buffer.from(printModule(ids, bundleRoot)));
     } else {
       files.set(art,Buffer.from(files.get(art).toString().replace('const hostedPrints = false;', 'const hostedPrints = true;')));
     }

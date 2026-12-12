@@ -43,6 +43,8 @@
 
 在仓库根目录运行 `python3 scripts/check-project-data.py --rarity-pool --rarity-workers` 可复算卡位与各档数量。试玩需要 Node.js 22 或更高版本。运行 `npm run dev` 后打开 <http://127.0.0.1:5173/>，用 `npm test` 检查抽取、图鉴和存档。
 
+扩池或改动发布流程时，另跑 `npm run check:pilot` 和 `npm run check:pilot-browser`。环境准备、自动发布范围、稀疏检出与正式站只读验收见[发布与扩池检查](docs/project/发布与扩池检查.md)。
+
 跨作品首测在原 here.now 网址独立发布。用 `npm run publish:pilot` 构建并发布到 `unbound-sketch-yeg9`，main 上相关改动合并后也会由 GitHub Actions 自动发布。卡池或评分有变时加 `--fresh`，用 `node scripts/build-pilot-site.mjs --webp` 重新生成带版本目录、缩略图和双面图的成卡包。该站只装入首测卡表、卡包和成卡，浏览器打开新版时清理原海王星存档，使用 ACGN1 导入导出。
 
 离线首测版运行 `node scripts/offline.mjs --pilot --webp`，在 `私人样卡/首批500人/跨作品首测.html` 打开。两条命令的 `--webp` 选项使用 Python 3 和 Pillow，可通过 `PILOT_IMAGE_PYTHON` 选择解释器。

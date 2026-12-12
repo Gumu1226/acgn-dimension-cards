@@ -10,12 +10,16 @@
 import { createHash } from 'node:crypto';
 import http from 'node:http';
 import https from 'node:https';
-import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
-import { dirname, extname, join } from 'node:path';
+import { dirname, extname, join, resolve } from 'node:path';
+import { parseArgs } from 'node:util';
 import { pilotCards } from '../src/data/pilot.js';
 import { resolvePrintRelease } from './bind-print-release.mjs';
+import { checkPilotBuild, checkPilotLive } from './check-pilot-release.mjs';
+import { checkPilotPool, loadPilotPool } from './check-pilot-pool.mjs';
+import { assertCurrentMain, verifyPublishedSite, workflowPlan } from './pilot-publish-plan.mjs';
 import { projectRoot } from './project.mjs';
 
 const API = process.env.HERENOW_BASE_URL || 'https://here.now';
@@ -23,17 +27,29 @@ const SLUG = process.env.HERENOW_SLUG || 'unbound-sketch-yeg9';
 const FILE_LIMIT = 2500;
 const SHARE_TITLE = '跨作品 角色收藏卡首测';
 const shareDescription = () => `${pilotCards.length.toLocaleString('en-US')} 张双面角色收藏卡，涵盖动画、漫画、游戏与轻小说。`;
-const args = process.argv.slice(2);
-const flag = name => args.includes(name);
-const option = name => { const i = args.indexOf(name); return i < 0 ? null : args[i + 1]; };
-const dryRun = flag('--dry-run');
-const fresh = flag('--fresh');
+const { values } = parseArgs({ options: {
+  'dry-run': { type: 'boolean', default: false }, fresh: { type: 'boolean', default: false }, dir: { type: 'string' },
+} });
+const { 'dry-run': dryRun, fresh } = values;
+if (values.dir === '') throw Error('--dir 需要有效的站点目录');
 const client = (process.env.HERENOW_CLIENT || 'unknown') + '/acgn-publish';
 
+const actions = process.env.GITHUB_ACTIONS === 'true';
+const suppliedKey = process.env.HERENOW_API_KEY?.trim();
+delete process.env.HERENOW_API_KEY; // git 和构建子进程无需发布密钥。
+if (actions) {
+  const plan = workflowPlan();
+  if (!['reuse', 'fresh'].includes(plan.mode) || (plan.mode === 'fresh' && !fresh) || plan.dryRun !== dryRun) {
+    throw Error('当前工作流不允许此发布操作');
+  }
+}
+
 function apiKey() {
-  if (process.env.HERENOW_API_KEY) return process.env.HERENOW_API_KEY.trim();
+  if (suppliedKey) return suppliedKey;
+  if (actions) throw Error('仓库未设置有效的 HERENOW_API_KEY，未发布');
   const file = join(homedir(), '.herenow/credentials');
-  if (existsSync(file)) return readFileSync(file, 'utf8').trim();
+  const stored = existsSync(file) && readFileSync(file, 'utf8').trim();
+  if (stored) return stored;
   throw Error('没有 here.now 密钥：设置 HERENOW_API_KEY，或写入 ~/.herenow/credentials');
 }
 const key = apiKey();
@@ -96,49 +112,63 @@ const listFiles = root => readdirSync(root, { recursive: true, withFileTypes: tr
   .sort();
 
 // 1. 读线上版本：当前版本号和完整文件清单（含 SHA-256），据此只传有变化的文件。
-const site = await api('GET', `/api/v1/publish/${SLUG}`);
-const live = new Map(site.manifest.map(file => [file.path, file]));
+const readSite = () => api('GET', `/api/v1/publish/${SLUG}`);
+const site = await readSite();
+if (!site.currentVersionId) throw Error('无法获取线上基准版本，已中止发布');
+const live = new Map(site.manifest.map(file => [file.path, { ...file, size: Number(file.size) }]));
 const liveIndex = readLive('index.html').then(bytes => bytes.toString('utf8'));
 const liveRelease = (await liveIndex).match(/<base href="\.\/(release-[0-9a-f]{12})\/">/)?.[1];
 console.log(`线上版本 ${site.currentVersionId}，${live.size} 个文件，页面目录 ${liveRelease ?? '未知'}`);
 
 // 2. 下载线上页面目录的卡表、评分和成卡索引，供构建脚本核对卡池没变并原样沿用索引。
-async function fetchLiveIndex() {
+async function fetchLiveIndex(root) {
   if (!liveRelease) throw Error('读不到线上 index.html 的 release 目录，请改用 --fresh');
-  const root = mkdtempSync(join(tmpdir(), 'acgn-live-'));
   const queue = ['src/data/pilot.js', 'src/data/pilot-scores.js', 'src/data/pilot-art.js', 'src/data/print-offsets.js'];
   const seen = new Set();
   while (queue.length) {
     const path = queue.shift();
+    if (!/^src\/data\/[a-zA-Z0-9._-]+\.js$/.test(path)) throw Error('异常的卡表引用 ' + path);
     if (seen.has(path)) continue;
     seen.add(path);
     const bytes = await readLive(`${liveRelease}/${path}`);
     mkdirSync(dirname(join(root, path)), { recursive: true });
     writeFileSync(join(root, path), bytes);
-    for (const [, spec] of bytes.toString('utf8').matchAll(/(?:from|import)\s*['"](\.{1,2}\/[^'"]+)['"]/g)) {
+    if (path === 'src/data/pilot-art.js' || path === 'src/data/print-offsets.js') continue;
+    const source = readFileSync(join(projectRoot,path),'utf8');
+    for (const [, spec] of source.matchAll(/(?:from|import)\s*['"](\.{1,2}\/[^'"]+)['"]/g)) {
       queue.push(join(dirname(path), spec).replaceAll('\\', '/'));
     }
   }
-  return root;
 }
 
 // 3. 构建。增量发页时先定位线上仍有 print-bundles 的 release，再改写索引路径。
-let siteDir = option('--dir');
+let siteDir = values.dir && resolve(values.dir);
 if (!siteDir) {
   const buildArgs = [join(projectRoot, 'scripts/build-pilot-site.mjs')];
-  if (fresh) buildArgs.push('--webp');
-  else {
-    const liveRoot = await fetchLiveIndex();
-    const artText = readFileSync(join(liveRoot, 'src/data/pilot-art.js'), 'utf8');
-    const printRelease = resolvePrintRelease({
-      livePaths: [...live.keys()],
-      liveRelease,
-      artText,
-    });
-    console.log(`沿用成卡包目录 ${printRelease}`);
-    buildArgs.push('--live-prints', liveRoot, '--print-release', printRelease);
+  const liveRoot = fresh ? null : mkdtempSync(join(tmpdir(), 'acgn-live-'));
+  let build;
+  try {
+    if (fresh) buildArgs.push('--webp');
+    else {
+      await fetchLiveIndex(liveRoot);
+      const artText = readFileSync(join(liveRoot, 'src/data/pilot-art.js'), 'utf8');
+      const printRelease = resolvePrintRelease({ livePaths: [...live.keys()], liveRelease, artText });
+      console.log(`沿用成卡包目录 ${printRelease}`);
+      buildArgs.push('--live-prints', liveRoot, '--print-release', printRelease);
+    }
+    build = spawnSync(process.execPath, buildArgs, { cwd: projectRoot, encoding: 'utf8' });
+  } finally {
+    if (liveRoot) rmSync(liveRoot, { recursive: true, force: true });
   }
-  siteDir = execFileSync(process.execPath, buildArgs, { cwd: projectRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }).trim().split('\n').at(-1);
+  if (build.error) throw build.error;
+  if (build.stderr) process.stderr.write(build.stderr);
+  if (build.status !== 0) {
+    // 只有构建脚本明确报卡池差异时才通知工作流改走 fresh。其他失败不得绕过。
+    if (!fresh && /^Error: 卡池或评分有变，请用 --webp 重新构建成卡包$/m.test(build.stderr)) process.exit(78);
+    throw Error('构建跨作品首测失败');
+  }
+  siteDir = build.stdout.trimEnd().split('\n').at(-1);
+  if (!siteDir || !siteDir.startsWith(join(projectRoot, 'outputs/站点发布/跨作品首测-'))) throw Error('构建脚本未返回有效的站点目录');
 }
 if (!existsSync(join(siteDir, 'index.html'))) throw Error('站点目录里没有 index.html：' + siteDir);
 const newRelease = readFileSync(join(siteDir, 'index.html'), 'utf8').match(/<base href="\.\/(release-[0-9a-f]{12})\/">/)?.[1];
@@ -186,6 +216,8 @@ if (liveRelease && liveRelease !== newRelease && !bundleReleases.includes(liveRe
   }
 }
 if (files.size > FILE_LIMIT) throw Error(`文件数 ${files.size} 超过 here.now 单站上限 ${FILE_LIMIT}`);
+checkPilotBuild({ siteDir, files });
+if (!actions) console.log(checkPilotPool(await loadPilotPool()));
 const changed = [...files.values()].filter(file => live.get(file.path)?.hash !== file.hash);
 console.log(`新页面目录 ${newRelease}；共 ${files.size} 个文件，沿用成卡包 ${carried.length} 个（${bundleReleases.join('、') || '无'}），保留上一版 ${keptPrevious} 个，需上传约 ${changed.length} 个`);
 
@@ -206,7 +238,10 @@ if (dryRun) {
 
 // 5. 提交新版本（带 baseVersionId，若别人刚发布过会得到 409 而不是互相覆盖），上传，生效。
 const manifest = [...files.values()].map(({ path, size, contentType, hash }) => ({ path, size, contentType, hash }));
+if (actions) assertCurrentMain(process.env.GITHUB_SHA);
 const staged = await api('PUT', `/api/v1/publish/${SLUG}`, { files: manifest, baseVersionId: site.currentVersionId });
+const version = staged.upload.versionId;
+if (typeof version !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(version)) throw Error('here.now 未返回有效的待发布版本号');
 const uploads = staged.upload.uploads;
 const lacking = uploads.filter(upload => !files.get(upload.path)?.local);
 if (lacking.length) throw Error('服务器要求上传本地没有的文件：' + lacking.slice(0, 5).map(u => u.path).join('，'));
@@ -231,7 +266,11 @@ async function worker() {
 const total = uploads.length;
 await Promise.all(Array.from({ length: 8 }, worker));
 console.log(`上传 ${total} 个，服务器端沿用 ${staged.upload.skipped?.length ?? 0} 个`);
-const result = await api('POST', `/api/v1/publish/${SLUG}/finalize`, { versionId: staged.upload.versionId });
+if (actions) assertCurrentMain(process.env.GITHUB_SHA);
+if ((await readSite()).currentVersionId !== site.currentVersionId) throw Error('上传期间线上版本发生变化，中止切换');
+const result = await api('POST', `/api/v1/publish/${SLUG}/finalize`, { versionId: version });
+if (result.currentVersionId && result.currentVersionId !== version) throw Error('here.now 返回的生效版本与待发布版本不一致');
+await verifyPublishedSite(readSite, site.currentVersionId, version, manifest);
 for (const warning of result.warnings ?? []) console.warn('here.now 提示：' + JSON.stringify(warning));
 // 分享预览文案存在 here.now 的 viewer 元数据里，平台注入 og:description；与卡池张数一并同步。
 const description = shareDescription();
@@ -241,9 +280,12 @@ await api('PATCH', `/api/v1/publish/${SLUG}/metadata`, {
   viewer: { title: SHARE_TITLE, description },
 });
 console.log(`已同步分享预览：${description}`);
-const version = result.currentVersionId ?? staged.upload.versionId;
-const commit = (() => { try { return execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: projectRoot, encoding: 'utf8' }).trim(); } catch { return '未知'; } })();
+const url = `https://${SLUG}.here.now/`;
+// Actions 在后续独立步骤执行无密钥的公网与浏览器验收，并将页面目录锁定到本次发布。
+if (actions) appendFileSync(process.env.GITHUB_OUTPUT, `release=${newRelease}\nversion=${version}\n`);
+else await checkPilotLive({ url, expectRelease: newRelease });
+const commit = (() => { try { return execFileSync('git', ['rev-parse', 'HEAD'], { cwd: projectRoot, encoding: 'utf8' }).trim(); } catch { return '未知'; } })();
 const line = `here.now 版本 \`${version}\` · 页面目录 \`${newRelease}\` · 基于提交 \`${commit}\` · ${files.size} 个文件 · 发布者 ${client}`;
-console.log('已上线 https://' + SLUG + '.here.now/');
+console.log('已上线 ' + url);
 console.log('日志用：' + line);
 if (process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMARY, '### 已发布跨作品首测\n\n' + line + `\n\n分享预览：${description}\n`, { flag: 'a' });
