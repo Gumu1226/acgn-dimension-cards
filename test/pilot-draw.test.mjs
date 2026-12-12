@@ -39,8 +39,10 @@ test('首页不静态引入全量名单，开包仍等这一张的图', () => {
   const banned = /from\s+['"][^'"]*pilot(?:-roster|-wave\d|-scores)?\.js['"]/;
   for (const file of entryFiles) assert.doesNotMatch(source(file), banned, file);
   const game = source('src/game.js');
-  assert.match(source('src/game/pilot-roster-load.js'), /import\('\.\.\/data\/pilot\.js'\)/);
-  assert.match(source('src/game/pilot-roster-load.js'), /Object\.assign\(card, full\)/);
+  const parts = source('src/game/pilot-roster-parts.js');
+  assert.doesNotMatch(parts, banned);
+  assert.match(parts, /import\('\.\.\/data\/pilot-wave4\.js'\)/);
+  assert.match(game, /loadPilotDetails/);
   assert.match(game, /loadPilotRoster/);
   assert.match(game, /await readyPrintPair/);
   assert.doesNotMatch(game, /hideNameplate|print-nameplate|peekPrintPair/);

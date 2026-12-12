@@ -1,4 +1,5 @@
 import { pilotCards, pilotWorks } from '../data/pilot-draw.js';
+import { pilotScores } from '../data/pilot-score-store.js';
 import { pilotPrint, pilotThumbnailPath } from '../data/pilot-art.js';
 import { cardFaces, escape, scoreSummary } from './card-faces.js';
 import { currentPackKey, debutVolumes, packScopeLines, pilotScopes } from './pilot-packs.js';
@@ -97,7 +98,7 @@ export function bindPilotFlips(container) {
 }
 
 export function pilotSources(card, failed=false) {
-  if (!card.art || card.score == null) {
+  if (!card.art || card.score == null || !pilotScores[card.id]) {
     const status=failed
       ? '<button type="button" class="pc-print-retry" data-retry-roster>角色资料暂未载入，点此重试</button>'
       : '<p>正在载入详细资料…</p>';
@@ -114,7 +115,7 @@ export function pilotSources(card, failed=false) {
     ${art.versionNote?escape(art.versionNote)+'<br>':''}${urlLink(art.dateSource,'发表记录')} · ${urlLink(art.page,'取图出处')} · ${urlLink(art.original,'完整原图')}</p><p>成卡版式 v1.4。原图 ${art.size.join(' × ')}，取景［${art.crop.join('，')}］。</p></div>`;
 }
 
-export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights, eligibleCards, packRoutes, goToStock, currentOwned, selectOwned, binderCard }) {
+export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights, eligibleCards, packRoutes, goToStock, currentOwned, selectOwned }) {
   if (isPackedPrint(pilotThumbnailPath(pilotCards[0].id))) observePrints();
   const sheet=document.getElementById('dialogBody');
   let scope=pilotScopes[0], preview=0;
@@ -240,10 +241,6 @@ export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights,
   document.getElementById('pilotGallery').addEventListener('click',gallery);
   sheet.addEventListener('input',e=>{
     if(e.target.matches('#pilotGallerySearch')){query=e.target.value;page=0;drawGalleryPage();}
-  });
-  document.getElementById('pilotSource').addEventListener('click',()=>{
-    const entry=binderCard();
-    if(entry)openDialog('资料与出处',pilotSources(entry,!document.getElementById('rosterRetry').hidden));
   });
   sheet.addEventListener('click',e=>{
     const button=e.target.closest('button');if(!button)return;

@@ -46,7 +46,7 @@ export function checkRelease(root, base, entry, expected) {
   return release;
 }
 
-function localServer() {
+export function localServer() {
   const files = new Map();
   for (const side of ['front','back']) {
     const name = 'assets/card-prints/' + card.id + '/' + side + '.png';

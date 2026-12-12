@@ -2,12 +2,27 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { cards, works } from '../src/data/neptunia.js';
-import { cardsById, cardsByWork, searchCards } from '../src/game/neptunia-catalog.js';
+import { cardsById, cardsByWork, createCatalog, searchCards } from '../src/game/neptunia-catalog.js';
 import { createPackRules } from '../src/game/pack-rules.js';
 import { ARCHIVE_FORMAT, encodeArchive, decodeArchive } from '../src/game/archive-code.js';
 
 const rarities = ['N','R','SR','SSR','UR'].map(key => ({key}));
 const rules = createPackRules(rarities);
+
+test('作品索引只访问每张卡的作品列表一次，并保持空作品、跨作和旧档顺序', () => {
+  const works = ['w2','empty','w1','w3'].map(id => ({id}));
+  let reads = 0;
+  const make = (id, entries) => ({ id, get works() { reads++; return entries; } });
+  const cards = [make('a',['w1','w2','w1']),make('b',['w2','unknown']),make('c',['w1','w3'])];
+  const { cardsByWork:index } = createCatalog(cards,works,{});
+  assert.equal(reads,cards.length);
+  assert.deepEqual([...index.keys()],works.map(w => w.id));
+  for (const work of works) {
+    const expected = cards.filter(card => card.works.includes(work.id));
+    assert.deepEqual(index.get(work.id), expected);
+    expected.forEach((card,i) => assert.equal(index.get(work.id)[i],card));
+  }
+});
 
 test('every form and work resolves to an existing card, work and local WebP', async () => {
   assert.equal(cardsById.size, cards.length);

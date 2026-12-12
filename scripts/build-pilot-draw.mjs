@@ -3,6 +3,7 @@ import { writeFileSync } from 'node:fs';
 import { pilotCards, pilotWorks } from '../src/data/pilot.js';
 import { pilotScores } from '../src/data/pilot-scores.js';
 import { firstWaveIds } from '../src/data/pilot-pack-editions.js';
+import { rosterCards } from '../src/data/pilot-roster.js';
 import { waveTwoCards } from '../src/data/pilot-wave2.js';
 import { waveThreeCards } from '../src/data/pilot-wave3.js';
 import { waveFourCards } from '../src/data/pilot-wave4.js';
@@ -30,6 +31,16 @@ const masks = waves.map(ids => {
   });
 });
 if (offset !== pilotCards.length) throw Error('有未登记发行批次的卡');
+// pilot.js 的开头几张样卡没有独立分表。单独摘出，避免打开任一张就连带加载所有批次。
+const initialCount = pilotCards.indexOf(rosterCards[0]);
+if (initialCount <= 0 || initialCount + rosterCards.length !== firstWaveIds.length) throw Error('首批资料分表不一致');
+const generated = '// 由 scripts/build-pilot-draw.mjs 从完整名单生成。\n';
+writeFileSync(new URL('initial-cards.js', file),
+  generated + 'export const initialCards = ' + JSON.stringify(pilotCards.slice(0, initialCount)) + ';\n');
+const works = pilotWorks.map(work => pick(work, ['id', 'english', 'year', 'source']));
+writeFileSync(new URL('work-index.js', file), generated +
+  'export const initialCount = ' + initialCount + ';\n' +
+  'export const workIndex = ' + JSON.stringify(works) + ';\n');
 writeFileSync(file, body);
 writeFileSync(new URL('trophy-index.js', file),
   '// 由 scripts/build-pilot-draw.mjs 生成。每批一行，顺序同抽卡表，每张卡仅保留六项达标标志。\n' +

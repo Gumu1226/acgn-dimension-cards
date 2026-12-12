@@ -34,11 +34,14 @@ function pictures(entry) {
       const image = new Image();
       image.decoding = 'async';
       image.src = src;
-      try { await decodePrint(image); }
-      catch (error) { forgetPrint(entry.paths[i]); throw error; }
+      try { await decodePrint(image,entry.controller.signal,true); }
+      catch (error) {
+        if (error.name === 'EncodingError') forgetPrint(entry.paths[i]);
+        throw error;
+      }
       return image;
     })));
-    entry.images.then(pair=>{entry.pair=pair;},()=>{entry.failed=true;});
+    entry.images.then(pair=>{entry.pair=pair;},()=>{entry.failed=true;entry.controller.abort();});
   }
   return entry.images;
 }

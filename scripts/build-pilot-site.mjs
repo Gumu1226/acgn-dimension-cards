@@ -8,6 +8,7 @@ import { pilotScores } from '../src/data/pilot-scores.js';
 import { MASCOT_CLIPS } from '../src/game/mascot.js';
 import { bindPrintReleasePaths, printModule } from './bind-print-release.mjs';
 import { projectRoot } from './project.mjs';
+import { bindFonts, fontFolder, fontPaths } from './pilot-fonts.mjs';
 
 // Ship just the playable pilot. Keep the combined edition and private working art out of this origin.
 const output = process.env.PILOT_BUILD_OUTPUT || join(projectRoot, 'outputs/站点发布');
@@ -30,7 +31,9 @@ try {
   files.set('src/data/edition.js', Buffer.from(
     'export const pilotOnly = true;\nexport const cards = [], works = [], groupNames = {};\nexport const portraitUrl = () => "";\n'
   ));
-  for (const name of ['archive-bold.woff', 'archive-regular.woff', 'LICENSE.txt']) include('assets/fonts/' + name);
+  for (const path of fontPaths) include(path);
+  const fonts = fontFolder(path => files.get(path));
+  files.set('src/styles/game.css', bindFonts(files.get('src/styles/game.css'), fonts));
   for (const name of ['lean', ...['happy', 'surprised', 'wink', 'sleepy', 'point'].map(face => 'face-' + face)]) include(`assets/mascot/tiaoge-${name}.webp`);
   for (const clip of MASCOT_CLIPS) include(`assets/mascot/tiaoge-lean-${clip}.mp4`);
   // --live-prints <目录>：线上页面目录的卡表、评分、pilot-art.js 和 print-offsets.js。
@@ -88,6 +91,7 @@ try {
   const page = readFileSync(join(projectRoot, 'index.html'), 'utf8')
     .replace('content="#f4f1f8"', 'content="#f4efe4"')
     .replace('<html lang="zh-CN" class="tab-layout">','<html lang="zh-CN" class="tab-layout pilot-edition" data-pilot-edition>')
+    .replace('<html ', '<html data-fonts="' + fonts + '" ')
     .replace('<title>海王星 · 次元图鉴</title>',`<title>跨作品 · 角色收藏卡首测</title>\n${shareMeta}`)
     .replace('拆开卡包，按游戏作品收集海王星角色与女神形态。','收集动画、漫画、游戏和轻小说中的角色，查看双面卡与作品图鉴。')
     .replace('<span class="number">海王星</span> · 次元图鉴','<span class="number">跨作品</span> · 角色收藏卡')
@@ -171,7 +175,7 @@ try {
   const version = hash.digest('hex').slice(0, 12);
   const assetRoot = 'release-' + version;
   for (const [file, bytes] of files) {
-    const target = join(staging, assetRoot, file);
+    const target = fontPaths.includes(file) ? join(staging, fonts, basename(file)) : join(staging, assetRoot, file);
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, bytes);
   }

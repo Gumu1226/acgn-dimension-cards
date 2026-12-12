@@ -77,12 +77,14 @@ test('a second tap supersedes a flip waiting for a cold image', async () => {
   const face=()=>({attributes:{},setAttribute(name,value){this.attributes[name]=value;}});
   const front=face(), back=face();
   const children={'.pc-front':front,'.pc-back':back,
-    '.pc-front img':{complete:true,naturalWidth:1000},'.pc-back img':{complete:false,decode:()=>ready}};
+    '.pc-front img':{complete:true,naturalWidth:1000,naturalHeight:1400},
+    '.pc-back img':{complete:false,decode:()=>ready}};
   const turner={dataset:{},querySelector:s=>children[s],getAnimations:()=>[],style:{setProperty(){}}};
   const node={...face(),dataset:{side:'front',name:'样卡'},classList:{contains:()=>false},
     querySelector:()=>turner,contains:t=>t===turner};
   const first=flipPilotCard(node);
   await flipPilotCard(node);
+  Object.assign(children['.pc-back img'],{complete:true,naturalWidth:1000,naturalHeight:1400});
   decoded();await first;
   assert.equal(node.dataset.side,'front');
   assert.equal(front.attributes['aria-hidden'],'false');

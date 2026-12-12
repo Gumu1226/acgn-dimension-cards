@@ -5,7 +5,7 @@ const FRAGMENT = `precision mediump float;uniform sampler2D t;varying vec2 uv;
 void main(){vec3 c=texture2D(t,vec2(uv.x,uv.y*.5)).rgb;float a=texture2D(t,vec2(uv.x,.5+uv.y*.5)).r;
 a=clamp((a-.04)/.92,0.,1.);gl_FragColor=vec4(c*a,a);}`;
 
-export function createClipPlayer(canvas, clips) {
+export function createClipPlayer(canvas, clips, onFrame = () => {}) {
   const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
   if (!gl) return null;
   const shader = (type, source) => { const s = gl.createShader(type); gl.shaderSource(s, source); gl.compileShader(s); return s; };
@@ -23,100 +23,107 @@ export function createClipPlayer(canvas, clips) {
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
   for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
 
-  const videos = {};
-  // iPhone 上有时只有挂在页面里的视频才会解码出画面，所以放进一个看不见的容器
+  // iPhone 上需挂入页面才能可靠解码。素材清单只描述可用动作，第一次播放时才设置 src。
+  const videos = new Map();
   const shelf = document.createElement('div');
   shelf.setAttribute('aria-hidden', 'true');
   shelf.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';
   document.body.append(shelf);
-  for (const [name, src] of Object.entries(clips)) {
+  const has = name => Object.prototype.hasOwnProperty.call(clips, name) && Boolean(clips[name]);
+  function acquire(name) {
+    if (videos.has(name)) return videos.get(name);
     const video = document.createElement('video');
     video.muted = true;
     video.playsInline = true;
     video.setAttribute('playsinline', '');
-    video.preload = name === 'idle' ? 'auto' : 'metadata';
-    video.src = src;
     video.width = video.height = 1;
     shelf.append(video);
-    videos[name] = video;
+    video.src = clips[name];
+    videos.set(name, video);
+    return video;
   }
-  let current = null, opts = {}, raf = 0, running = false, lastTime = 0;
 
-  function draw() {
-    raf = 0;
-    if (!running || !current) return;
-    if (opts.holdAt != null && current.currentTime >= opts.holdAt && !current.paused) {
-      current.pause();
-      const hold = opts.onHold; opts.onHold = null; hold?.();
+  // 切动作时保留画布上最后一帧。旧播放的异步结果、手势重试不能重新唤醒已停止的视频。
+  let current = null, raf = 0, retry = null;
+  function stop() {
+    cancelAnimationFrame(raf);
+    if (retry) window.removeEventListener('pointerdown', retry, true);
+    retry = null;
+    if (!current) return;
+    const {video, name} = current;
+    current = null;
+    video.onended = video.onerror = null;
+    video.pause();
+    if (video.error || video.readyState < 2) {
+      videos.delete(name);
+      video.removeAttribute('src');
+      video.load();
+      video.remove();
     }
-    // 循环播到头又从 0 开始时通知一下：待机穿插小动作要在这个点切，才接得上首帧
-    const t = current.currentTime;
-    if (opts.onLoop && current.loop && t + 1 < lastTime) { const loop = opts.onLoop; setTimeout(loop); }
-    lastTime = t;
-    if (current.readyState >= 2) {
-      const w = current.videoWidth, h = current.videoHeight >> 1;
-      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, current);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    }
-    raf = requestAnimationFrame(draw);
   }
-  // 低电量模式等情况下浏览器会拒绝自动播放：记下来，等玩家第一次触碰屏幕再补播
-  let blocked = false;
-  function start(video) {
-    video.play().catch(() => {
-      if (blocked) return;
-      blocked = true;
-      const retry = () => { blocked = false; video.play().catch(() => {}); };
-      addEventListener('pointerdown', retry, { once: true, capture: true });
-    });
-  }
+
   function play(name, options = {}) {
-    const video = videos[name];
-    if (!video) return false;
-    if (current && current !== video) current.pause();
-    current = video;
-    opts = options;
-    lastTime = 0;
-    video.loop = !!options.loop;
-    video.onended = options.loop ? null : () => options.onEnd?.();
+    if (!has(name)) return false;
+    stop();
+    const video = acquire(name);
+    const turn = {video, name};
+    current = turn;
+    video.loop = Boolean(options.loop);
     if (options.from != null) { try { video.currentTime = options.from; } catch {} }
-    start(video);
-    running = true;
-    if (!raf) raf = requestAnimationFrame(draw);
+    let lastTime = 0, first = true;
+    function fail() {
+      if (current !== turn) return;
+      stop();
+      onFrame(false);
+      options.onEnd?.();
+    }
+    video.onerror = fail;
+    video.onended = () => { if (current === turn) options.onEnd?.(); };
+    function draw() {
+      if (current !== turn) return;
+      const t = video.currentTime;
+      // 等待可用画面后再取代原静帧，低电量模式下只收到 loadeddata 不算成功。
+      if (video.readyState >= 2 && video.videoWidth && video.videoHeight && !video.paused) {
+        const w = video.videoWidth, h = video.videoHeight >> 1;
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        if (first) { first = false; onFrame(true); }
+        if (options.holdAt != null && t >= options.holdAt) {
+          video.pause();
+          options.onHold?.();
+          return;
+        }
+        if (options.onLoop && video.loop && t + 1 < lastTime) {
+          setTimeout(() => { if (current === turn) options.onLoop(); });
+        }
+        lastTime = t;
+      }
+      raf = requestAnimationFrame(draw);
+    }
+    async function start() {
+      if (current !== turn) return;
+      try {
+        await video.play();
+        if (current === turn) raf = requestAnimationFrame(draw);
+      } catch (error) {
+        if (current !== turn) return;
+        if (error.name !== 'NotAllowedError') { fail(); return; }
+        onFrame(false);
+        retry = start;
+        window.addEventListener('pointerdown', retry, {once:true, capture:true});
+      }
+    }
+    void start();
     return true;
   }
 
-  const ready = new Promise(resolve => {
-    const idle = videos.idle;
-    if (!idle) { resolve(false); return; }
-    // iPhone Safari 在视频开始播放前不会加载画面数据（loadeddata 不触发），所以先静音试播一下，
-    // 并且把“开始播放”也当作可用的信号；被拒绝时在玩家第一次触碰屏幕后补播
-    idle.addEventListener('loadeddata', () => resolve(true), { once: true });
-    idle.addEventListener('playing', () => resolve(true), { once: true });
-    idle.addEventListener('error', () => resolve(false), { once: true });
-    idle.loop = true;
-    start(idle);
-  });
   return {
-    ready,
-    play,
-    has: name => !!videos[name],
-    get name() { return Object.keys(videos).find(key => videos[key] === current) ?? null; },
-    get time() { return current?.currentTime ?? 0; },
-    // 从暂停的位置继续往下播（打瞌睡醒来）
-    resume(onEnd) {
-      if (!current) return;
-      opts = { onEnd };
-      current.onended = () => onEnd?.();
-      start(current);
-      running = true;
-      if (!raf) raf = requestAnimationFrame(draw);
-    },
-    stop() {
-      running = false;
-      current?.pause();
-      cancelAnimationFrame(raf); raf = 0;
-    },
+    play, has,
+    get name() { return current?.name ?? null; },
+    get time() { return current?.video.currentTime ?? 0; },
+    // 重用同一个 video，从打瞌睡的暂停位置继续。
+    resume(onEnd) { if (current) play(current.name, { onEnd }); },
+    stop,
   };
 }
