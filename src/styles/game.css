@@ -80,7 +80,7 @@ h1 .number{background:linear-gradient(100deg,#b98e4c 0%,#f6e6bd 38%,#dcbd84 62%,
 @keyframes float{0%,100%{transform:translateY(6px)}50%{transform:translateY(-8px)}}
 @keyframes shadow{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(.84);opacity:.5}}
 #pack3d{position:absolute;left:-35%;top:-22%;width:170%;height:144%;pointer-events:none;filter:drop-shadow(0 20px 22px #000b)}
-.pouch{display:block;width:100%;height:100%;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.pouch{display:block;width:100%;height:100%;position:relative;touch-action:pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
 .pouch.dragging{cursor:grabbing}
 .pack-wrap.gripped,.pack-wrap.torn{animation-play-state:paused}
 .pouch>span,.pouch>i{position:absolute;inset:0;display:block;pointer-events:none}
@@ -129,7 +129,7 @@ h1 .number{background:linear-gradient(100deg,#b98e4c 0%,#f6e6bd 38%,#dcbd84 62%,
 .rarity-frame.SR{--slab:linear-gradient(160deg,#f3e9ff,#d3bef8);--edge:#8f68d6;--edge2:#643fb0}
 .rarity-frame.SSR{--slab:linear-gradient(150deg,#fff6cf,#f9dc7c 58%,#f3bd55);--edge:#cf9224;--edge2:#9c680f}
 .rarity-frame.UR{--slab:linear-gradient(135deg,#ffd9ea,#fff3c9 30%,#d5f7e6 55%,#d6e4ff 78%,#ecd9ff);--edge:#b79be8;--edge2:#8a6ad0}
-.card{--rx:0deg;--ry:0deg;--muted:#221b25a6;--card-font-scale:1;container-type:inline-size;width:100%;aspect-ratio:1/2;position:relative;perspective:1000px;touch-action:pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.card{--rx:0deg;--ry:0deg;--muted:#221b25a6;--card-font-scale:1;container-type:inline-size;width:100%;aspect-ratio:1/2;position:relative;perspective:1000px;touch-action:pan-y pinch-zoom;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .card-body{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(0deg) rotateY(0deg);animation:sway 9s ease-in-out infinite}
 .card.tilting .card-body{animation:none;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .08s linear}
 .card.rest .card-body{animation:none;transition:transform .45s var(--ease),--mx .45s;--mx:130%}
@@ -682,7 +682,7 @@ input.gift-input{height:46px;text-transform:none}
 .tray-shell:before{content:"";position:absolute;inset:0;border-radius:22px;
   background:linear-gradient(180deg,#e6dfd2,#f2ede4 55%,#ece5d8);
   box-shadow:inset 0 6px 10px -4px #6b5a4466,inset 0 -2px 3px #ffffffcc,inset 0 0 0 1px #d4c8b2,0 1px 0 #ffffff;transform:perspective(700px) rotateX(16deg);transform-origin:50% 100%}
-.tray{position:relative;max-width:100%;min-width:0;background:none;box-shadow:none;transform:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x}
+.tray{position:relative;max-width:100%;min-width:0;background:none;box-shadow:none;transform:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pinch-zoom}
 .tray-wrap{perspective:none}
 
 .dialog-body .share-sub{margin:-6px 0 12px;text-align:center;font-size:12px;color:#7a7080}
@@ -1021,7 +1021,7 @@ body.fresh .lang-button{visibility:visible}
 .save-actions{display:grid;gap:8px;margin-top:12px}
 .save-actions .archive-action{min-height:44px}
 .save-actions [hidden]{display:none}
-.archive-text{margin-top:10px;min-height:65px;max-height:22vh;font-family:monospace;touch-action:pan-y}.archive-action:active{transform:scale(.98)}
+.archive-text{margin-top:10px;min-height:65px;max-height:22vh;font-family:monospace;touch-action:pan-y pinch-zoom}.archive-action:active{transform:scale(.98)}
 @media(max-width:360px){.home-foot .foot-left{gap:4px}.lang-button{max-width:104px;overflow:hidden}.lang-button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 
 html:not(:lang(zh)):not(:lang(zh-Hant)):not(:lang(ja)):not(:lang(ko)) .entry{letter-spacing:.01em;gap:5px;padding:0 6px;min-width:0}
@@ -1093,14 +1093,14 @@ html:lang(ar) .life dd,html:lang(ar) .origin,html:lang(ar) .wish,html:lang(ar) p
 @keyframes chest-halo{from{opacity:.35}to{opacity:.9}}
 @keyframes chest-wobble{0%,60%,100%{transform:rotate(0) translateY(0)}66%{transform:rotate(-8deg) translateY(-1px)}72%{transform:rotate(7deg) translateY(-1px)}78%{transform:rotate(-4deg)}84%{transform:rotate(2deg)}}
 /* Game-only touch handling: retain real scrolling and all custom pointer gestures. */
-html,body{overscroll-behavior:none;touch-action:pan-x pan-y;overflow-x:hidden}
-#frame{touch-action:pan-x pan-y}
-#tray{touch-action:pan-x;overscroll-behavior-x:contain}
+html,body{overscroll-behavior:none;touch-action:manipulation;overflow-x:hidden}
+#frame{touch-action:manipulation}
+#tray{touch-action:pan-x pinch-zoom;overscroll-behavior-x:contain}
 
 #tray{user-select:none;-webkit-user-select:none}
 #tray.is-dragging,#tray.is-dragging *{cursor:grabbing}
-#dialog{touch-action:pan-y;overscroll-behavior:contain}
-#resultView{touch-action:pan-y}
+#dialog{touch-action:pan-y pinch-zoom;overscroll-behavior:contain}
+#resultView{touch-action:pan-y pinch-zoom}
 #resultView .card-stage.with-stack .card{width:91%;margin-left:1%;margin-right:auto}
 .card-stage.with-stack{padding-bottom:var(--stack-space)}
 .card-stack{
@@ -1130,7 +1130,8 @@ html,body{overscroll-behavior:none;touch-action:pan-x pan-y;overflow-x:hidden}
 #personCard.swipe-reset{transition:transform 180ms cubic-bezier(.18,.78,.28,1)}
 .card-stage.advancing #personCard{pointer-events:none}
 @media(prefers-reduced-motion:reduce){.stack-sheet,#personCard.swipe-reset{transition:none}}
-.pouch{touch-action:none}
+/* While magnified, dragging pans the page instead of tearing or turning. */
+html.page-zoomed :is(#resultView,#dialog,#tray,.pouch,.card,.pilot-card,.archive-text){touch-action:manipulation}
 @media (pointer:coarse){.gift-input{font-size:16px}}
 
 /* Performance: temporary FX layers are never interactive or retained as visible compositing surfaces. */
@@ -1144,6 +1145,8 @@ html.tab-layout,html.tab-layout body{height:100%;overflow:hidden;overscroll-beha
 html.tab-layout #frame{height:100vh;height:100dvh;min-height:0;overflow:hidden}
 html.tab-layout #frame>main{flex:1 1 0;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 html.tab-layout #frame>main::-webkit-scrollbar{display:none}
+/* Let the visual viewport pan past the edge of an inner scroller when enlarged. */
+html.page-zoomed :is(body,#frame>main,#dialog,#dialogBody,#tray){overscroll-behavior:auto}
 html.tab-layout #homeView{flex:1 0 auto;min-height:100%}
 html.tab-layout #frame>main>section:not(#homeView){flex-shrink:0;padding-top:12px;animation:none}
 .shared-dock{flex:none;position:relative;z-index:6;width:100%;max-width:420px;margin:0 auto;touch-action:manipulation;padding-top:2px}
