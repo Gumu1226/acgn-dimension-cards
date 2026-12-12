@@ -4,7 +4,7 @@
 
 ## 跨作品首测与角色卡资产
 
-原试玩网址现有 3,100 张双面角色卡。第三批新增 600 张，首批 500 张和第二批 2,000 张可继续抽取。原有卡号、卡包和 ACGN1 玩家存档继续使用。图鉴支持按六维数值升降序排列。自抽卡可生成礼物码和分享图，玩家达到 3 级后每天可领取 3 张好友赠卡。3,100 张卡背均已按各自评分版本印上定稿六维图。荻野千寻 UR 和镜音铃 SSR 沿用原版正面。每个卡号都有一对可直接查看的 1000 × 1400 成卡 PNG。五档工艺沿用 v1.4，未裁原图保存在本机。[第三批名单与图源](docs/project/design/第三批600人/) · [进入跨作品首测](https://unbound-sketch-yeg9.here.now/) · [查看全部成卡与标准](docs/project/design/角色卡资产/README.md) · [卡包与功能验收](docs/project/design/跨作品首测与功能验收.md)
+原试玩网址现有 4,077 张双面角色卡，含前三批 3,100 张和第四批 977 张。第四批剩余 23 张暂缓。原有卡号、卡包和 ACGN1 玩家存档继续使用。图鉴支持按六维数值升降序排列。自抽卡可生成礼物码和分享图，玩家达到 3 级后每天可领取 3 张好友赠卡。每个卡号都有一对可直接查看的 1000 × 1400 成卡 PNG。五档工艺沿用 v1.4，未裁原图保存在本机。[第三批名单与图源](docs/project/design/第三批600人/) · [第四批记录](docs/project/design/第四批1000人/) · [进入跨作品首测](https://unbound-sketch-yeg9.here.now/) · [查看全部成卡与标准](docs/project/design/角色卡资产/README.md) · [卡包与功能验收](docs/project/design/跨作品首测与功能验收.md)
 
 主页的卡包栏可横滑切换所有已有卡包。市场的「卡包一览」按常驻、本期和收藏展示 17 款卡包。「本期供货」直接展示新卡实装、当周主题和图鉴补完计划。卡包可从当期供货、免费货架或星屑兑换获得。[查看 17 款包面](docs/project/design/乱入企划卡包封面.webp)
 
@@ -47,4 +47,4 @@
 
 离线首测版运行 `node scripts/offline.mjs --pilot --webp`，在 `私人样卡/首批500人/跨作品首测.html` 打开。两条命令的 `--webp` 选项使用 Python 3 和 Pillow，可通过 `PILOT_IMAGE_PYTHON` 选择解释器。
 
-GitHub Pages 从 `main` 分支根目录发布海王星试玩。其他静态托管可使用 `npm run build` 生成的 `dist/`，单文件试玩可用 `npm run build:offline` 生成 `dist/neptunia-offline.html`。
+[GitHub Pages](https://gumu1226.github.io/acgn-dimension-cards/) 从 `main` 根目录发布海王星试玩。`_config.yml` 将跨作品成卡排除在 Pages 包外。跨作品请用 [here.now](https://unbound-sketch-yeg9.here.now/)。其他静态托管可使用 `npm run build` 生成的 `dist/`，单文件试玩可用 `npm run build:offline` 生成 `dist/neptunia-offline.html`。
