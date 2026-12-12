@@ -2,6 +2,9 @@
 # 跨作品成卡仍由仓库保留，试玩站独立打包。恢复 .nojekyll 会绕过这些排除项。
 exclude:
   - assets/card-prints
+  # 根目录 pages-*.js 从源码生成这两个模块，保留原访问路径。
+  - src/data/pilot-art.js
+  - src/game/gift-picture.js
   - docs
   - scripts
   - test

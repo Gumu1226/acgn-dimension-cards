@@ -25,7 +25,7 @@ Claude、Codex 和 Grok 都可能改这个仓库。各方按同一套规则留�
 - **发布原试玩网址。** 跨作品首测发布在 here.now 站 `unbound-sketch-yeg9`，统一用 `npm run publish:pilot`。默认沿用线上成卡包，只换页面与脚本；卡池、评分或成卡有变时加 `--fresh`（需本机 PNG 和 Pillow）；先看效果加 `--dry-run`。密钥取自环境变量 `HERENOW_API_KEY` 或 `~/.herenow/credentials`，绝不写入仓库。运行前设 `HERENOW_CLIENT=claude-code` 或 `HERENOW_CLIENT=codex`，here.now 后台会记下每个版本由谁发布。脚本会带上当前线上版本号提交，若对方刚发布过会报 409 而不会覆盖，此时先拉取最新代码再发布。
 - **自动发布。** main 上 `src/`、`index.html`、看板娘素材、成卡 PNG 或发布脚本有变化时，GitHub Actions 的“发布跨作品首测”会自动执行上面的命令。push 时若变更触及 `src/data/pilot*.js` 或 `assets/card-prints/`，**自动按 fresh 重打成卡包**；否则沿用线上成卡包（增量）。沿用若仍检测到卡池／评分有变，同一次 job 内自动改走 fresh，**不必再手动 Run workflow**。`workflow_dispatch` 仍保留，仅供排障或 dry-run。发布完成后把 Actions 摘要里的版本号补进日志。
 - **智能体若仍要显式触发（可选，非主路径）。** Cursor 云端 GitHub App 令牌即便 Actions=Read and write，对 `workflow_dispatch` 仍可能 403。若需要智能体主动点一次发布，请用 durable 手段之一：把带 `actions:write` 的 classic／fine-grained PAT 存为 Cursor secret 供云端用；或在本机已 `gh auth`、能跑 `gh workflow run` 的 self-hosted worker。主路径仍是上面的仓库自动 fresh，不依赖这些。
-- **GitHub Pages。** 海王星发行版由 main 根目录自动构建。保留 `assets/neptunia/` 和字体，用根目录 `_config.yml` 排除跨作品成卡 `assets/card-prints/`、资料和开发工具。不要恢复 `.nojekyll`，否则会跳过排除规则。跨作品成卡保留在 Git，首测走 here.now。
+- **GitHub Pages。** 海王星发行版由 main 根目录自动构建。保留 `assets/neptunia/` 和字体，用根目录 `_config.yml` 排除跨作品成卡 `assets/card-prints/`、资料和开发工具。不要恢复 `.nojekyll`，否则会跳过排除规则。跨作品成卡保留在 Git，首测主站走 here.now。Pages 站内 `?pool=pilot` 沿用原地址与存档。根目录 `pages-pilot-art.js` 和 `pages-gift-picture.js` 是 Jekyll 模板，从源码生成两个同路径模块，按发布提交读取仓库原图并允许分享图导出。修改对应源码后运行 `node --test test/pages.test.mjs`，并在 Pages 验收两个入口。
 
 ## 多 AI 分工与交接
 
