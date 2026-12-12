@@ -1,14 +1,10 @@
-# main 上与跨作品首测有关的改动合并后，自动发布到 here.now 原试玩网址。
-# 也可在 Actions 页手动运行（可选；卡池变更已不再依赖手动 workflow_dispatch）。
-# 需要仓库 Secret：HERENOW_API_KEY（here.now 后台新建一把名为 github-actions 的密钥）。
-#
-# 模式：
-# - push：若本次变更触及卡池／评分／成卡 PNG，自动 fresh；否则沿用线上成卡包（增量）。
-# - 沿用若仍报「卡池或评分有变」，同一次 job 内自动改走 fresh，不要求人工 Run workflow。
-# - workflow_dispatch：仍可显式选 reuse / fresh，供排障或 dry-run。
+# PR 只跑本地预检。main 上仅有流程、检查脚本或数据文档变动时只读验收现网。
+# 真正发布需要仓库 Secret HERENOW_API_KEY。发布步骤以外不传递密钥。
 name: 发布跨作品首测
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
     paths:
@@ -17,24 +13,27 @@ on:
       - assets/mascot/**
       - assets/fonts/**
       - assets/card-prints/**
-      - scripts/build-pilot-site.mjs
-      - scripts/publish-pilot-site.mjs
-      - scripts/prepare-pilot-display.py
+      - scripts/**
+      - test/**
+      - package*.json
+      - docs/project/data/**
+      - docs/project/design/角色卡资产/资产清单.json
+      - docs/project/design/配角入池评审/**
       - .github/workflows/publish-pilot.yml
   workflow_dispatch:
     inputs:
       mode:
-        description: reuse = 沿用线上成卡包（只换页面）；fresh = 卡池或评分有变，重打成卡包
+        description: reuse 沿用成卡包，fresh 重打成卡包
         type: choice
         options: [reuse, fresh]
         default: reuse
       dry_run:
-        description: 只列出将上传的文件，不改线上
+        description: 只构建、校验和比对清单，不改线上
         type: boolean
         default: false
 
 concurrency:
-  group: publish-pilot
+  group: ${{ github.event_name == 'pull_request' && format('pilot-pr-{0}', github.event.pull_request.number) || 'publish-pilot' }}
   cancel-in-progress: false
 
 permissions:
@@ -43,139 +42,95 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    env:
-      HERENOW_API_KEY: ${{ secrets.HERENOW_API_KEY }}
-      HERENOW_CLIENT: github-actions
+    timeout-minutes: 90
     steps:
-      - name: 检查密钥
-        id: key
-        run: |
-          if [ -z "$HERENOW_API_KEY" ]; then
-            echo "::warning::未设置 HERENOW_API_KEY，跳过发布"
-            echo "ok=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "ok=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      # 先稀疏检出（不含成卡 PNG），用于判定模式；fresh 时再展开。
+      # 稀疏检出只取浏览器预抽用的一对成卡。保留单测、扩池复算和全池复核所需文档。
       - uses: actions/checkout@v4
-        if: steps.key.outputs.ok == 'true'
         with:
+          persist-credentials: false
           fetch-depth: 0
-          filter: blob:none
           sparse-checkout: |
+            .github/workflows
             src
             scripts
+            test
+            docs
             assets/mascot
             assets/fonts
-
-      - name: 判定发布模式
-        id: mode
-        if: steps.key.outputs.ok == 'true'
-        run: |
-          set -euo pipefail
-          DRY=false
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            MODE="${{ inputs.mode }}"
-            DRY="${{ inputs.dry_run }}"
-          else
-            BEFORE="${{ github.event.before }}"
-            SHA="${{ github.sha }}"
-            if [ -z "${BEFORE}" ] || [[ "${BEFORE}" =~ ^0+$ ]]; then
-              echo "无有效 before（首推或 force），按 fresh"
-              MODE=fresh
-            else
-              if ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
-                git fetch --no-tags origin "${BEFORE}" || true
-              fi
-              if git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
-                CHANGED="$(git diff --name-only "${BEFORE}" "${SHA}")"
-              else
-                echo "::warning::拿不到 ${BEFORE}，回退比较 HEAD~1"
-                CHANGED="$(git diff --name-only HEAD~1 HEAD)"
-              fi
-              echo "本次变更路径："
-              printf '%s\n' "${CHANGED}"
-              # 卡表、分片、评分、成卡索引、成卡 PNG → fresh；其余仍沿用。
-              if printf '%s\n' "${CHANGED}" | grep -E -q '^(src/data/pilot([.-].*)?\.js|assets/card-prints/)'; then
-                MODE=fresh
-              else
-                MODE=reuse
-              fi
-            fi
-          fi
-          echo "mode=${MODE}" >> "$GITHUB_OUTPUT"
-          echo "dry_run=${DRY}" >> "$GITHUB_OUTPUT"
-          echo "判定：mode=${MODE} dry_run=${DRY}"
-
-      - name: 展开成卡 PNG（fresh）
-        id: prints
-        if: steps.key.outputs.ok == 'true' && steps.mode.outputs.mode == 'fresh'
-        run: |
-          set -euo pipefail
-          git sparse-checkout disable
-          git checkout -f HEAD
-          echo "ready=true" >> "$GITHUB_OUTPUT"
+            assets/neptunia
+            assets/card-prints/bgm-7254
 
       - uses: actions/setup-node@v4
-        if: steps.key.outputs.ok == 'true'
         with:
           node-version: 22
 
-      - name: 安装 Pillow
-        if: steps.key.outputs.ok == 'true' && steps.mode.outputs.mode == 'fresh'
-        run: python3 -m pip install Pillow
+      - name: 判定检查或发布模式
+        id: plan
+        run: node scripts/pilot-publish-plan.mjs
 
-      - name: 发布
-        if: steps.key.outputs.ok == 'true'
+      - name: 按锁文件安装测试依赖
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: 单元测试
         env:
-          PUBLISH_MODE: ${{ steps.mode.outputs.mode }}
-          PUBLISH_DRY_RUN: ${{ steps.mode.outputs.dry_run }}
-          PRINTS_READY: ${{ steps.prints.outputs.ready }}
+          GIT_NO_LAZY_FETCH: '1'
+        run: npm test
+
+      - name: 复算全池数据
+        run: python3 -B scripts/check-project-data.py --rarity-pool
+
+      - name: 核对扩池与站点构建
+        run: npm run check:pilot
+
+      - name: 安装 Chromium
+        run: npx --no-install playwright install --with-deps chromium
+
+      - name: 本地浏览器回归
+        run: node scripts/check-pilot-browser.mjs
+
+      - name: 沿用线上成卡包
+        id: reuse
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.plan.outputs.mode == 'reuse'
+        env:
+          HERENOW_CLIENT: github-actions
+          HERENOW_API_KEY: ${{ secrets.HERENOW_API_KEY }}
         run: |
-          set -euo pipefail
-
-          publish_cmd() {
-            local mode="$1"
-            if [ "${mode}" = "fresh" ] && [ "${PUBLISH_DRY_RUN}" = "true" ]; then
-              node scripts/publish-pilot-site.mjs --fresh --dry-run
-            elif [ "${mode}" = "fresh" ]; then
-              node scripts/publish-pilot-site.mjs --fresh
-            elif [ "${PUBLISH_DRY_RUN}" = "true" ]; then
-              node scripts/publish-pilot-site.mjs --dry-run
-            else
-              node scripts/publish-pilot-site.mjs
-            fi
-          }
-
-          ensure_fresh_tree() {
-            if [ "${PRINTS_READY}" = "true" ]; then
-              return 0
-            fi
-            echo "展开完整工作树并安装 Pillow，改走 fresh…"
-            git sparse-checkout disable
-            git checkout -f HEAD
-            python3 -m pip install Pillow
-          }
-
-          if [ "${PUBLISH_MODE}" = "fresh" ]; then
-            publish_cmd fresh
-            exit 0
+          code=0
+          node scripts/publish-pilot-site.mjs ${{ inputs.dry_run && '--dry-run' || '' }} || code=$?
+          if [[ "$code" == 78 ]]; then
+            echo "::notice::卡池或评分有变，改走 fresh"
+            echo "fallback=true" >> "$GITHUB_OUTPUT"
+          else
+            exit "$code"
           fi
 
-          set +e
-          publish_cmd reuse > /tmp/publish-reuse.log 2>&1
-          code=$?
-          set -e
-          cat /tmp/publish-reuse.log
-          if [ "${code}" -eq 0 ]; then
-            exit 0
+      - name: 展开成卡 PNG 并安装 Pillow
+        id: prints
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && (steps.plan.outputs.mode == 'fresh' || steps.reuse.outputs.fallback == 'true')
+        run: |
+          git sparse-checkout add assets/card-prints
+          # 完整检出后逐个复核 PNG 内容，避免将稀疏预检的清单比对当作字节校验。
+          node --test test/pilot.test.mjs
+          python3 -m pip install Pillow
+
+      - name: 重打成卡包
+        id: fresh
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.prints.outcome == 'success'
+        env:
+          HERENOW_CLIENT: github-actions
+          HERENOW_API_KEY: ${{ secrets.HERENOW_API_KEY }}
+        run: node scripts/publish-pilot-site.mjs --fresh ${{ inputs.dry_run && '--dry-run' || '' }}
+
+      - name: 公网资源与浏览器验收
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !inputs.dry_run
+        env:
+          MODE: ${{ steps.plan.outputs.mode }}
+          RELEASE: ${{ steps.fresh.outputs.release || steps.reuse.outputs.release }}
+        run: |
+          args=(--url https://unbound-sketch-yeg9.here.now/)
+          if [[ "$MODE" != verify ]]; then
+            [[ "$RELEASE" =~ ^release-[a-f0-9]{12}$ ]] || { echo "::error::发布命令未返回有效页面目录"; exit 1; }
+            args+=(--expect-release "$RELEASE")
           fi
-          if grep -q '卡池或评分有变' /tmp/publish-reuse.log; then
-            echo "::warning::沿用模式检测到卡池或评分有变，同一次 job 自动改走 fresh（无需手动 Run workflow）"
-            ensure_fresh_tree
-            publish_cmd fresh
-            exit 0
-          fi
-          exit "${code}"
+          node scripts/check-pilot-release.mjs "${args[@]}"
+          node scripts/check-pilot-browser.mjs "${args[@]}"

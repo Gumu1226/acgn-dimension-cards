@@ -14,7 +14,12 @@
     "build:pilot": "node scripts/offline.mjs --pilot",
     "build:pilot-site": "node scripts/build-pilot-site.mjs",
     "test": "node --test",
+    "check:pilot": "node scripts/check-pilot-pool.mjs && node scripts/check-pilot-release.mjs",
+    "check:pilot-browser": "node scripts/check-pilot-browser.mjs",
     "publish:pilot": "node scripts/publish-pilot-site.mjs",
     "check:standard": "node scripts/check-site-standard.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
   }
 }

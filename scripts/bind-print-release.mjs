@@ -28,3 +28,15 @@ export function resolvePrintRelease({ livePaths, liveRelease, artText }) {
   if (!onLive.length) throw Error('线上没有 print-bundles，请改用 --fresh');
   throw Error(`线上成卡包分在多个目录（${onLive.join('、')}），且 pilot-art 未指向唯一目录；请改用 --fresh 或修好索引`);
 }
+
+// 构建与验收使用同一份成卡寻址模块。
+export function printModule(ids, bundleRoot) {
+  return `const slots = new Map(${JSON.stringify(ids)}.map((id, i) => [id, i]));
+export function pilotPrint(id, side='front') {
+  const slot = slots.get(id);
+  if (slot === undefined) throw Error('未知成卡 ' + id);
+  return '${bundleRoot}' + Math.floor(slot/10) + '-' + side + '.bin#' + (slot%10);
+}
+export function pilotThumbnailPath(id) { return pilotPrint(id, 'thumb'); }
+`;
+}

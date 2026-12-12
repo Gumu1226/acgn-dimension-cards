@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { loadPilotPool } from '../scripts/check-pilot-pool.mjs';
 import { pilotCards, pilotWorks } from '../src/data/pilot.js';
 import { pilotScores } from '../src/data/pilot-scores.js';
 import { pilotSeries } from '../src/data/pilot-series.js';
@@ -24,7 +25,9 @@ const options = {
   packKinds:kinds.map(kind => kind.id),
   paidKinds:kinds.filter(kind => market.price(kind.id+':'+kind.size)!==undefined).map(kind => kind.id),
 };
+// 保留旧版只认前三批的模型来重现迁移。现行对照按发行名单发现各批，不从奖杯索引反推。
 const model = createPilotTrophies(options);
+const { waves: batches } = await loadPilotPool();
 const save = ({keys=[], draws=0, favorites=[]}={}) => ({keys, draws, favorites,
   trophy:{pilot:newPilotTrophies(), n:{}, kinds:[]}});
 const row = (result, id) => result.rows.find(entry => entry.track.id === id);
@@ -33,7 +36,9 @@ const row = (result, id) => result.rows.find(entry => entry.track.id === id);
 const startup = createPilotTrophies({...options, cards:drawCards, works:drawWorks, scores:{}, trophyWaves});
 
 test('奖杯索引按发行批次逐卡匹配全量名单和六项 70 分门槛', () => {
-  const batches = [...options.batches, waveFourCards.map(c=>c.id)];
+  const historical = [...options.batches, waveFourCards.map(c=>c.id)];
+  assert.deepEqual(historical.map(wave=>wave.length), [500,2000,600,977]);
+  for (const [i,wave] of historical.entries()) assert.deepEqual(new Set(batches[i]),new Set(wave));
   assert.equal(trophyWaves.length,batches.length);
   let start = 0;
   for (const [i,masks] of trophyWaves.entries()) {
@@ -62,14 +67,14 @@ test('第四批按永久卡号独立计算，旧进度补齐后重载不重复�
   const copy=(await decodeArchive(await encodeArchive(state,PILOT_ARCHIVE_FORMAT))).save;
   assert.deepEqual(startup.states(copy,false).unlocked,[]);
   assert.deepEqual(claimTrophyPacks(copy.trophy.pilot,awards[0].track,0),[]);
-  assert.equal(row(startup.states(save({keys:fourth})),'edition').value,977);
+  assert.equal(row(startup.states(save({keys:fourth})),'edition').value,fourth.length);
   const mixed=save({keys:[...fourth.slice(0,6),...firstWaveIds.slice(0,7)]});
   assert.equal(row(startup.states(mixed),'edition').value,7);
 });
 
 test('未下载评分时，六维上限、奖励和总进度与全量一致，历史迁移只结算一次', () => {
-  const reference=createPilotTrophies({...options,batches:[...options.batches,waveFourCards.map(c=>c.id)]});
-  for (const keys of [[], firstWaveIds, drawCards.map(c=>c.id)]) {
+  const reference=createPilotTrophies({...options,batches});
+  for (const keys of [[], ...batches, drawCards.map(c=>c.id)]) {
     const current=save({keys}), expected=save({keys});
     current.trophy.pilot=newPilotTrophies({},false);
     expected.trophy.pilot=newPilotTrophies({},false);

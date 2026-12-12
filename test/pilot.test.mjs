@@ -21,9 +21,13 @@ import { createSaveStorage, retireNeptuniaStorage } from '../src/game/save-stora
 
 const rarities = ['N','R','SR','SSR','UR'];
 const rules = createPackRules(rarities.map(key=>({key})), undefined, {cards:pilotCards,works:pilotWorks});
+// 只对前四批锁定历史分布。实时池每档的权重随人数增加，单卡权重不变。
+const firstFour = pilotCards.slice(0,4077);
+const countsByTier = cards => rarities.map(tier=>cards.filter(c=>c.rarity===tier).length);
+const randomWeights = cards => countsByTier(cards).map((count,i)=>count*[10,7,4,2,1][i]);
 const fetchLocal = path => readFileSync(new URL('../'+path, import.meta.url));
 // 稀疏检出时成卡 PNG 不在工作区。能读到的对象必须对上清单里的哈希。
-// 局部克隆里旧卡的大文件不在本机，禁止按需下载（会写满磁盘）；这些卡只核对清单哈希和已发布版本一致。
+// 局部克隆里旧卡的大文件不在本机，禁止按需下载（会写满磁盘）；这些卡只核对工作区与 HEAD 的清单，不能当作字节已验。
 const gitEnv = { ...process.env, GIT_NO_LAZY_FETCH: '1' };
 function readPrint(rel) {
   const file = new URL('../'+rel, import.meta.url);
@@ -88,7 +92,7 @@ test('a second tap supersedes a flip waiting for a cold image', async () => {
   assert.equal(node.attributes['aria-pressed'],'true');
 });
 
-test('the first 500 keep their identities and prints as the catalog expands to 3,100', async () => {
+test('前四批发行快照固定，后续卡号、人物形态和成卡清单随全池核对', () => {
   const byId = new Map(assets.跨作品成卡.map(row => [row.卡号,row]));
   const firstWave = pilotCards.slice(0,500).map(card => {
     const row = byId.get(card.id);
@@ -96,16 +100,21 @@ test('the first 500 keep their identities and prints as the catalog expands to 3
   });
   assert.equal(createHash('sha256').update(JSON.stringify(firstWave)).digest('hex'),
     '3a223683ea9bc68f7c7255e370e6730e899bc387e1f9c795194db80c2f10ef78');
-  assert.equal(pilotCards.length,4077);
-  assert.equal(new Set(pilotCards.map(c=>c.characterId+'/'+c.formId)).size,4077);
-  assert.equal(byId.size,4077);
-  assert.equal(assets.跨作品成卡.length,4077);
-  assert.deepEqual(rarities.map(tier=>pilotCards.filter(c=>c.rarity===tier).length),[688,1057,1311,776,245]);
+  assert.equal(firstFour.length,4077);
+  assert.equal(new Set(pilotCards.map(c=>c.id)).size,pilotCards.length);
+  assert.equal(new Set(pilotCards.map(c=>c.characterId+'/'+c.formId)).size,pilotCards.length);
+  assert.equal(byId.size,pilotCards.length);
+  assert.equal(assets.跨作品成卡.length,pilotCards.length);
+  assert.deepEqual(countsByTier(firstFour),[688,1057,1311,776,245]);
+  assert.deepEqual(randomWeights(firstFour),[6880,7399,5244,1552,245]);
   for(const [medium,count] of Object.entries({动画:1391,漫画:933,游戏:1393,轻小说:360})){
-    assert.equal(pilotCards.filter(c=>pilotWorks.find(w=>w.id===c.works[0]).medium===medium).length,count);
+    assert.equal(firstFour.filter(c=>pilotWorks.find(w=>w.id===c.works[0]).medium===medium).length,count);
   }
   assert.equal(assets.原有工艺样张.length,20);
   assert.equal(assets.海王星发行卡.length,24);
+});
+
+test('PNG 成卡尺寸、哈希和原稿与登记一致', async t => {
   const prints=[];
   for (const row of assets.跨作品成卡) {
     const card=pilotCards.find(c=>c.id===row.卡号);
@@ -135,6 +144,7 @@ test('the first 500 keep their identities and prints as the catalog expands to 3
       assert.equal(createHash('sha256').update(bytes).digest('hex'),print.sha256,print.文件);
     }));
   }
+  t.diagnostic('PNG 尺寸与哈希核验 ' + readable.length + ' 个，稀疏检出仅核对 HEAD 清单 ' + (prints.length-readable.length) + ' 个');
   const old = assets.跨作品成卡.filter(r=>r.制作来源==='双面成卡');
   assert.deepEqual(old.map(r=>r.front.sha256),[
     'abb8265728f37b6765207bc36044492f1a22a27efd407fc96a0a38349a7c00dd',
@@ -199,7 +209,7 @@ test('three entrances offer seventeen packs and all choices draw eligible prints
   assert.deepEqual(pilotScopes.map(s=>s.variants.length),[11,2,4]);
   assert.equal(Object.keys(recipes).length,17);
   assert.deepEqual(pilotScopes.flatMap(s=>s.variants).sort(),Object.keys(recipes).sort());
-  assert.deepEqual(rules.eligibleWeights('acgn:1'),[6880,7399,5244,1552,245]);
+  assert.deepEqual(rules.eligibleWeights('acgn:1'),randomWeights(pilotCards));
   assert.deepEqual(rules.packTiers('acgnSSR:1'),['SSR']);
   assert.deepEqual(rules.packTiers('acgnPremium:1'),['SSR','UR']);
   assert.deepEqual(rules.packTiers('acgnNovelRare:3'),['R','SR','SSR','UR']);
@@ -267,6 +277,7 @@ test('completion first rolls a normal tier then prefers a missing card in that t
 
 test('previously issued work packs still use their own pool without being offered again', () => {
   for(const [id,work] of [['acgnTales','1557'],['acgnClass','48620']]) {
+    const cards = pilotCards.filter(c=>c.works.includes(work));
     assert.equal(rules.hasPackKind(id),true);
     assert.equal(Object.hasOwn(rules.PACK_KINDS,id),false);
     for(const size of [3,5]) {
@@ -274,13 +285,16 @@ test('previously issued work packs still use their own pool without being offere
       assert.equal(rules.packKind(key).work,work);
       assert.equal(rules.packCards(key),size);
       const weights=rules.eligibleWeights(key);
+      assert.deepEqual(weights,randomWeights(cards));
+      assert.deepEqual(rules.packTiers(key),rarities.filter(tier=>cards.some(c=>c.rarity===tier)));
       for(const random of [0,.25,.5,.9,.9999]) {
         assert.ok(rules.drawCharacter(key,weights,()=>random).works.includes(work));
       }
     }
   }
-  assert.deepEqual(rules.eligibleWeights('acgnTales:3'),[10,7,4,2,1]);
-  assert.deepEqual(rules.packTiers('acgnClass:5'),['N','R','SR','SSR']);
+  const historical=createPackRules(rarities.map(key=>({key})), undefined, {cards:firstFour,works:pilotWorks});
+  assert.deepEqual(historical.eligibleWeights('acgnTales:3'),[10,7,4,2,1]);
+  assert.deepEqual(historical.packTiers('acgnClass:5'),['N','R','SR','SSR']);
   assert.equal(rules.hasPackKind('unknown'),false);
 });
 
@@ -288,12 +302,16 @@ test('same-name cards stay distinct, one card lights up each associated work onc
   const catalog=createCatalog(pilotCards,pilotWorks,{});
   const ids=pilotCards.map(c=>c.id);
   const match=catalog.searchCards(ids,new Set(),{query:'白',tier:null,sort:'name'});
-  assert.deepEqual(match.filter(c=>c.name==='白').map(c=>c.bgmId).sort(),['23425','26567','8258']);
+  const namesakes = cards => cards.filter(c=>c.name==='白').map(c=>c.bgmId).sort();
+  assert.deepEqual(namesakes(firstFour),['23425','26567','8258']);
+  assert.deepEqual(namesakes(match),namesakes(pilotCards));
   const byWork=catalog.searchCards(ids,new Set(),{query:'309303',tier:null});
-  assert.equal(byWork.length,10);
+  const workIds = cards => cards.filter(c=>c.works.includes('309303')).map(c=>c.id).sort();
+  assert.equal(workIds(firstFour).length,10);
+  assert.deepEqual(byWork.map(c=>c.id).sort(),workIds(pilotCards));
   assert.ok(byWork.some(card=>card.id==='bgm-10452'));
   assert.ok(byWork.every(card=>card.works.includes('309303')));
-  for(const work of ['1667','309303']) assert.equal(catalog.cardsByWork.get(work).filter(c=>c.bgmId==='10452').length,1);
+  for(const work of ['1667','309303']) assert.equal(catalog.cardsByWork.get(work).filter(c=>c.id==='bgm-10452').length,1);
 });
 
 test('binder sorts on printed values in either direction before pagination and puts unscored cards last', () => {
@@ -369,7 +387,7 @@ test('pilot saves preserve a pending sequence, legacy IDs and favorites', async 
 test('standalone pilot contains only pilot packs and cards', () => {
   const only=createPackRules(rarities.map(key=>({key})),undefined,{cards:pilotCards,works:pilotWorks,only:true});
   assert.deepEqual(Object.keys(only.PACK_KINDS).sort(),Object.keys(pilotPackKinds()).sort());
-  assert.deepEqual(only.eligibleWeights('acgn:1'),[6880,7399,5244,1552,245]);
+  assert.deepEqual(only.eligibleWeights('acgn:1'),randomWeights(pilotCards));
   assert.equal(only.packKind('base:1'),only.PACK_KINDS.acgn);
   assert.equal(only.packKind('base:1').id,'acgn');
   for (const id of Object.keys(only.PACK_KINDS)) {

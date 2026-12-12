@@ -11,7 +11,7 @@ const source = path => readFileSync(join(root, path), 'utf8');
 
 test('抽卡小表与全量名单同一顺序、同一卡号和稀有度', () => {
   assert.equal(drawCards.length, pilotCards.length);
-  assert.equal(drawCards.length, 4077);
+  assert.ok(drawCards.length > 0);
   assert.equal(drawWorks.length, pilotWorks.length);
   for (let i = 0; i < pilotWorks.length; i++) assert.equal(drawWorks[i].id, pilotWorks[i].id);
   for (let i = 0; i < pilotCards.length; i++) {
@@ -22,6 +22,7 @@ test('抽卡小表与全量名单同一顺序、同一卡号和稀有度', () =>
     assert.equal(draw.bgmId, full.bgmId);
     assert.equal(draw.slot, full.slot);
     assert.equal(draw.name, full.name);
+    assert.equal(draw.english, full.english);
     assert.equal(draw.group, full.group);
     assert.equal(draw.rarity, full.rarity);
     assert.deepEqual(draw.works, full.works);
