@@ -1,6 +1,7 @@
 import { gameReady } from './game.js';
-import { initDialogGestures } from './game/dialog-gestures.js';
+import { initDialogGestures, initTouchGestures } from './game/dialog-gestures.js';
 
+initTouchGestures();
 initDialogGestures();
 gameReady.then(() => {
   window.dispatchEvent(new Event('acgn:ready'));

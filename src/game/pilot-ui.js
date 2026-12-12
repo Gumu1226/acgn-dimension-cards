@@ -1,3 +1,4 @@
+import { zoomedTouch } from './dialog-gestures.js';
 import { pilotCards, pilotWorks } from '../data/pilot-draw.js';
 import { pilotScores } from '../data/pilot-score-store.js';
 import { pilotPrint, pilotThumbnailPath } from '../data/pilot-art.js';
@@ -73,9 +74,10 @@ export function bindPilotFlips(container) {
   container.addEventListener('pointerdown',event=>{
     const node=event.target.closest('.pilot-card');
     if(!node||!event.isPrimary||event.button!==0)return;
+    swipeClick=false;
+    if(zoomedTouch(event))return;
     down={node,id:event.pointerId,x:event.clientX,y:event.clientY};
     node.setPointerCapture(event.pointerId);
-    swipeClick=false;
   });
   container.addEventListener('pointerup',event=>{
     if(down?.id!==event.pointerId)return;
@@ -84,7 +86,10 @@ export function bindPilotFlips(container) {
     swipeClick=Math.max(dx,dy)>12;
     if(dx>40 && dx>dy*1.2)flipPilotCard(node,Math.sign(event.clientX-x));
   });
-  container.addEventListener('pointercancel',event=>{if(down?.id===event.pointerId)down=null;});
+  document.addEventListener('acgn:cancel-gesture',()=>{down=null;});
+  for(const type of ['pointercancel','lostpointercapture']){
+    container.addEventListener(type,event=>{if(down?.id===event.pointerId)down=null;});
+  }
   container.addEventListener('click',event=>{
     const node=event.target.closest('.pilot-card');
     if(node && (!event.detail||!swipeClick))flipPilotCard(node);

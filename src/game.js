@@ -1,4 +1,5 @@
 import { portraitUrl, pilotOnly, cards as legacyCards, works as legacyWorks, groupNames as legacyGroups } from './data/edition.js';
+import { zoomedTouch } from './game/dialog-gestures.js';
 import { createPackRules, weighted } from './game/pack-rules.js';
 import { createPilotMarket, completionReady, debutSupply, exchangeDay, exchangeResetsAt, hourResetsAt, marketReceipt, marketTierWeights, readSupplyReceipts, recentOwned, supplyHour, themeSupply } from './game/pilot-market.js';
 import { createDomTranslator } from './i18n/dom.js';
@@ -1194,7 +1195,8 @@ void main(){
 // Bounded rendering caches and mobile GPU budget; no changes to card or reward generation.
 const mobileRender=matchMedia('(pointer:coarse)').matches||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const limitedRender=mobileRender&&(olderEngine||(navigator.deviceMemory>0&&navigator.deviceMemory<=4));
-const renderDpr=()=>Math.min(devicePixelRatio||1,mobileRender?1.25:2,Math.sqrt((mobileRender?1100000:3500000)/Math.max(1,innerWidth*innerHeight)));
+const renderDpr=(width=innerWidth,height=innerHeight,limit=mobileRender?1.25:2)=>
+  Math.min(devicePixelRatio||1,limit,Math.sqrt((mobileRender?1100000:3500000)/Math.max(1,width*height)));
 function cachePut(map,key,value,limit,dispose){if(map.has(key))map.delete(key);map.set(key,value);while(map.size>limit){const k=map.keys().next().value;const old=map.get(k);map.delete(k);if(dispose)dispose(old);}return value;}
 function cacheGet(map,key){if(!map.has(key))return undefined;const v=map.get(key);map.delete(key);map.set(key,v);return v;}
 const pack3d={packKey:'base:1',ok:false,gl:null,face:0,spin:1,fly:0,flyStart:0,glow:[.5,.55,.8],last:0,raf:0,count:0};
@@ -1287,8 +1289,10 @@ function showPackFallback(){
 function hidePackFallback(){if(pack3d.fallback){pack3d.fallback.remove();pack3d.fallback=null;}byId('pack3d').style.visibility='';}
 function sizePack3d(){
   if(!pack3d.ok)return;
-  const c=pack3d.canvas,dpr=renderDpr();
-  const w=Math.round(c.clientWidth*dpr),h=Math.round(c.clientHeight*dpr);
+  const c=pack3d.canvas,width=c.clientWidth,height=c.clientHeight;
+  // 单独按首测主卡包的画布面积分配像素。切包和全屏特效沿用原有倍率。
+  const dpr=pilotMode&&mobileRender?renderDpr(width,height,2):renderDpr();
+  const w=Math.round(width*dpr),h=Math.round(height*dpr);
   if(w&&h&&(c.width!==w||c.height!==h)){c.width=w;c.height=h;}
 }
 function drawPack3d(now){
@@ -2855,8 +2859,9 @@ function beginGrip(event){
   if(opening||swapping||dialog.open||screen!=='home'||grip||event.button!==0||!event.isPrimary)return;
   if(!hasPack())return; // nothing left to open
   if(chestBusy&&shownCount(save.currentPack)<1)cancelChestFlights();
-  cancelTearFrame();
   clickBlocked=false;
+  if(zoomedTouch(event))return; // Native pan or the button's usual click.
+  cancelTearFrame();
   dismissGuide();
   const control=event.currentTarget;
   const width=control.getBoundingClientRect().width;
@@ -3519,8 +3524,12 @@ byId('packSummaryDone').addEventListener('click',()=>{sfx('nav');prepareNext();}
 {
   const view=views.result;
   let gesture=null,blockClickUntil=0;
+  document.addEventListener('acgn:cancel-gesture',()=>{
+    if(grip){clickBlocked=true;clearGrip();springBack();}
+    if(gesture){gesture=null;resetCardSwipe();}
+  });
   view.addEventListener('pointerdown',e=>{
-    if(e.target.closest('.pilot-card, #skipPackButton')||!e.isPrimary||e.button!==0||!canAdvanceResult())return;
+    if(e.target.closest('.pilot-card, #skipPackButton')||!e.isPrimary||e.button!==0||!canAdvanceResult()||zoomedTouch(e))return;
     blockClickUntil=0;
     resetCardSwipe();
     gesture={id:e.pointerId,x:e.clientX,y:e.clientY,horizontal:false};
@@ -5272,12 +5281,6 @@ document.addEventListener('keydown',event=>{if(event.key==='Tab')document.body.c
   document.addEventListener('click',e=>{
     if(e.isTrusted&&lastTap&&performance.now()-lastTap.at<750&&e.target.closest?.(selector)===lastTap.b){lastTap=null;if(e.cancelable)e.preventDefault();e.stopImmediatePropagation();}
   },{capture:true});
-}
-/* Game-only gesture guard: native single-finger taps/scroll remain untouched. */
-{
-  const stopDefault=e=>{if(e.cancelable)e.preventDefault();};
-  for(const event of ['gesturestart','gesturechange','gestureend'])document.addEventListener(event,stopDefault,{capture:true,passive:false});
-  for(const event of ['touchstart','touchmove'])document.addEventListener(event,e=>{if(e.touches.length>1)stopDefault(e);},{capture:true,passive:false});
 }
 
 /* ---------- the language button and switching ---------- */
