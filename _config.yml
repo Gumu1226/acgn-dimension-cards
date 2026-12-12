@@ -1,0 +1,17 @@
+# GitHub Pages 从 main 根目录构建海王星站。
+# 跨作品成卡仍由仓库保留，试玩站独立打包。恢复 .nojekyll 会绕过这些排除项。
+exclude:
+  - assets/card-prints
+  - docs
+  - scripts
+  - test
+  - AGENTS.md
+  - CLAUDE.md
+  - README.md
+  - package.json
+  - node_modules
+  - vendor
+  - dist
+  - outputs
+  - 私人样卡
+  - ACGN-角色卡设计讨论稿.zip
