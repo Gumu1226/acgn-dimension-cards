@@ -1,6 +1,6 @@
 # ACGN 角色收藏项目总览
 
-收录数据冻结于 2026-12-05，本期定档于 2026-12-06 完成。动画、漫画、游戏、轻小说共收录 **13,824 部作品**，规划 **13,457 个卡位**。其中 **13,426 张已定档并完成六维五档初评**，另有 **31 张暂缓**。跨作品首测已接入首批 500 张。《海王星 · 次元图鉴》是已上线的系列试玩，收录 18 位角色、24 张卡和 3 部作品的图鉴。[六维总表 CSV](data/card-scores.csv) · [六维总表 Excel](data/card-scores.xlsx) · [打开现有游戏](https://gumu1226.github.io/acgn-dimension-cards/) · [查看最新角色核查表](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx)
+收录数据冻结于 2026-12-05，本期定档于 2026-12-06 完成。动画、漫画、游戏、轻小说共收录 **13,824 部作品**，规划 **13,457 个卡位**。其中 **13,426 张已定档并完成六维五档初评**，另有 **31 张暂缓**。跨作品试玩站已有 4,077 张可开。《海王星 · 次元图鉴》早期测试已归档。[六维总表 CSV](data/card-scores.csv) · [六维总表 Excel](data/card-scores.xlsx) · [进入跨作品试玩站](https://unbound-sketch-yeg9.here.now/) · [查看最新角色核查表](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx)
 
 本版新增收藏稀有度和卡包试行规则、六维评分资料、私人用图顺序与五档双面模板。制卡数据、判例和复算命令集中在[制卡交接入口](design/README.md)。
 
@@ -78,11 +78,11 @@
 
 ## 六、现有网站与跨作品版实施方案
 
-**已上线的海王星版。** 代码从神户小德（双双最乖）原作《1000 亿分之一》的社区维护版提交 `107785b` 改编，已用固定卡号替代按历史人物和月龄生成的卡片。24 张卡由 18 位角色和另列的 6 张女神形态构成。《VII》《Re★Verse》《Sisters vs Sisters》分别可集齐 20、22、13 张，合计 55 条归属。作品之间共用卡片，所以个人图鉴上限为 24 张。[在线游戏](https://gumu1226.github.io/acgn-dimension-cards/) · [维护仓库](https://github.com/Gumu1226/acgn-dimension-cards) · [现版卡表](../../src/data/neptunia.js)
+**海王星测试版已归档。** 代码从神户小德（双双最乖）原作《1000 亿分之一》的社区维护版提交 `107785b` 改编，已用固定卡号替代按历史人物和月龄生成的卡片。24 张卡由 18 位角色和另列的 6 张女神形态构成。《VII》《Re★Verse》《Sisters vs Sisters》分别可集齐 20、22、13 张，合计 55 条归属。作品之间共用卡片，所以个人图鉴上限为 24 张。[归档说明](https://gumu1226.github.io/acgn-dimension-cards/) · [维护仓库](https://github.com/Gumu1226/acgn-dimension-cards) · [现版卡表](../../src/data/neptunia.js)
 
-**跨作品首测主站。** 原 here.now 网址现直接打开 12 张卡、8 部作品的独立首测。开包和图鉴使用同一对正反面 PNG，进度按浏览器保存，可导出 ACGN1。老设备访问新版时清理海王星主存档、备份和损坏副本。GitHub Pages 保留发行版回归入口。[进入跨作品首测](https://unbound-sketch-yeg9.here.now/) · [站点构建和资产说明](../../README.md)
+**跨作品首测主站。** [here.now 试玩站](https://unbound-sketch-yeg9.here.now/) 使用 4,077 张跨作品卡，进度按浏览器保存，可导出 ACGN1。[Pages 旧入口](https://gumu1226.github.io/acgn-dimension-cards/?pool=pilot) 仅供原站玩家访问跨作品存档。两站进度独立，详见[存档说明](../../README.md#海王星试玩)。
 
-**接下来按下表改造。** 已有版本保留了撕包、逐张揭晓、市场、星屑、作品图鉴和存档。扩充时以海王星 24 张卡做回归对照，先建立通用目录，再定首批跨作品卡表，最后验证并发布到现有网址。
+**早期改造方案。** 已有版本保留了撕包、逐张揭晓、市场、星屑、作品图鉴和存档。扩充时以海王星 24 张卡做回归对照，先建立通用目录，再定首批跨作品卡表，最后验证并发布到现有网址。
 
 | 改造位置 | 已讨论的处理方式 |
 |---|---|
@@ -115,7 +115,7 @@
 | 某个形态能不能抽、挂在哪部作品 | [萌娘百科补充版核查表](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/character-forms.xlsx) | 先看“已核形态”和“作品证据”，需要比对来源时看“形态逐项对照”或“资料分歧与范围”。 |
 | 查逐人出处或继续批量整理 | [逐人来源与形态交叉验证证据包](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/evidence-csv.zip) | 14 份 CSV，可按人物编号连接“已选人物”“已选人物出演记录”“已核形态与作品”等表。 |
 | 了解《次元万象》原先怎么选 | [参考站作品表](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/bangumi-reference-works.xlsx) · [源码与设计调研](../../docs/neptunia-theme-study.md) | 2026-12-01 的参考站采用排名前 1,000、至少 201 人评分，报告 1,883 个候选。成品是 1,436 个作品集、3,076 张卡、5,406 条关联。在这份快照中，5,406 条已发布关联都能对应到 Bangumi 的本作主角标记。 |
-| 开发、试玩或部署现有海王星版 | [维护版源码说明](../../README.md) · [可离线打开的完整版](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/neptunia-offline.html) · [静态发布包](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/neptunia-web.zip) | 资料包附维护仓库提交 `8ba0a25` 的源码、测试及 24 张 WebP 素材。可按说明运行、构建和导出离线版。[上游社区源码](https://github.com/qiyongzheng/100bcards) |
+| 回查海王星测试原型 | [维护版源码说明](../../README.md) · [可离线打开的完整版](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/neptunia-offline.html) · [静态发布包](https://github.com/Gumu1226/acgn-dimension-cards/raw/refs/tags/project-data-2026-12-05/archives/2026-12-05/neptunia-web.zip) | 资料包附维护仓库提交 `8ba0a25` 的源码、测试及 24 张 WebP 素材。可按说明运行、构建和导出离线版。[上游社区源码](https://github.com/qiyongzheng/100bcards) |
 
 《次元万象》对外说明按“同一角色同一时期”制卡。该快照里，《龙珠》的孙悟空只有通常时期的一张 SR 卡，工藤新一和江户川柯南则各有卡号。1,110 张卡共同归属多部作品，参考站用 14 种固定卡包组织抽取。[次元万象](https://canaangame1.ok.kimi.link/) · [公开数据与玩法调研](../../docs/neptunia-theme-study.md)
 
