@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { pilotCards, pilotWorks } from '../src/data/pilot.js';
 import { pilotScores } from '../src/data/pilot-scores.js';
+import { MASCOT_CLIPS } from '../src/game/mascot.js';
 import { bindPrintReleasePaths } from './bind-print-release.mjs';
 import { projectRoot } from './project.mjs';
 
@@ -31,7 +32,7 @@ try {
   ));
   for (const name of ['archive-bold.woff', 'archive-regular.woff', 'LICENSE.txt']) include('assets/fonts/' + name);
   for (const name of ['lean', ...['happy', 'surprised', 'wink', 'sleepy', 'point'].map(face => 'face-' + face)]) include(`assets/mascot/tiaoge-${name}.webp`);
-  for (const clip of ['idle', 'talk', 'point', 'surprise', 'poke', 'sleep']) include(`assets/mascot/tiaoge-lean-${clip}.mp4`);
+  for (const clip of MASCOT_CLIPS) include(`assets/mascot/tiaoge-lean-${clip}.mp4`);
   // --live-prints <目录>：线上页面目录的卡表、评分、pilot-art.js 和 print-offsets.js。
   // --print-release release-xxx：成卡包实际所在的线上目录。增量发页必须带上，
   // 把 ./assets/print-bundles/ 改写成 ../release-xxx/assets/print-bundles/，否则新页面会 404。

@@ -8,19 +8,19 @@ import { loadPilotRoster } from './game/pilot-roster-load.js';
 import { scoreAxes, formatAxisValue } from './game/card-faces.js';
 import { createGiftCatalog, giftCodeFor, giftDailyLimit, giftUnlockLevel, giftRefusal, receivedToday } from './game/card-gifts.js';
 import { giftPicture, readGiftPicture } from './game/gift-picture.js';
-import { mountPilot, pilotFaces, decoratePilotCard, pilotThumbnail, turnUpStackPrint } from './game/pilot-ui.js';
+import { mountPilot, pilotFaces, pilotSources, decoratePilotCard, pilotThumbnail, turnUpStackPrint } from './game/pilot-ui.js';
 import { pilotPrint } from './data/pilot-art.js';
 import { cancelAlbumPage, showAlbumPage } from './game/album-prints.js';
 import { setPrintWindow, readyPrintPair, hasPrintPair, mountPrintPair } from './game/opening-prints.js';
 import { decodePrint, printAttribute } from './game/print-media.js';
 import { paintPilotCover } from './game/pilot-cover.js';
-import { currentPackKey, debutVolumes, issuedDebutVolumes, packScopeLines } from './game/pilot-packs.js';
+import { currentPackKey, debutVolumes, packScopeLines } from './game/pilot-packs.js';
 import { createCatalog, cardPerson, duplicateShards, defaultSortDirection } from './game/neptunia-catalog.js';
 import { createGameAudio } from './game/audio.js';
 import { LEVEL_CELLS, LEVEL_CHARGE, PILOT_BATCH_LEVEL, creditExperience, levelCost, readLevel, urPityUnlocked, validLevel } from './game/level-rules.js';
 import { claimTrophyPacks, createPilotTrophies, migrateTrophyPacks, newPilotTrophies, pilotTrophyGrade, readPilotTrophies, recordPilotExchange, recordPilotPack, trophyCategories, trophyExperience, trophyPackRewards } from './game/pilot-trophies.js';
 import { addPilotChestRewards, readPilotChestRewards, rollChestPack, takePilotChestRewards } from './game/chest-rewards.js';
-import { firstWaveIds } from './data/pilot-pack-editions.js';
+import { trophyWaves } from './data/trophy-index.js';
 import { pilotSeries } from './data/pilot-series.js';
 import { CHIANG_ID, BUFFETT_ID } from './game/constants.js';
 import { HISTORICAL_ROWS_ALL, RETIRED_HISTORICAL_IDS, HISTORICAL_FAME_ORDER_ALL, HISTORICAL_OCCUPATION_NAMES, HISTORICAL_OCCUPATION_CODES_ALL, HISTORICAL_OCCUPATIONS, HISTORICAL_PROFILES, HISTORICAL_TALENT_FIXES, HISTORICAL_WISH_FIXES, HISTORICAL_WISH_REPLACEMENTS, HISTORICAL_EDITORIAL_TALENTS } from './data/history.js';
@@ -5140,7 +5140,7 @@ function renderBinder(){
     renderWorkCollections(list);
     return;
   }
-  const eligible=trophyAxisFilter?save.keys.filter(id=>pilotScores[id]?.[trophyAxisFilter]>=70):save.keys;
+  const eligible=trophyAxisFilter?save.keys.filter(id=>pilotTrophies.matchesAxis(id,trophyAxisFilter)):save.keys;
   const ordered = searchCards(eligible, favored, {
     query: binderSearch.value, work: binderRegion.value, group: binderEra.value, tier: binderTier,
     sort: binderOrder.sort, direction: binderDirection(), favoritesOnly: binderFilter,
@@ -6849,13 +6849,8 @@ const trophyFirstRun=pilotMode?!save.trophy?.pilot?.rewardRules:!save.trophy||!s
   save.trophy={seen:old.seen??{},n:old.n??old.legacy??{},kinds:old.kinds??[],day:old.day??'',
     ...(pilotMode?{pilot:old.pilot??newPilotTrophies(old.n,false)}:{})};
 }
-const pilotBatches=new Map([['w1',firstWaveIds]]);
-if(pilotMode)for(const group of issuedDebutVolumes){
-  pilotBatches.set(group.wave,[...(pilotBatches.get(group.wave)??[]),...group.members]);
-}
 const pilotTrophies=pilotMode?createPilotTrophies({
-  cards:pilotCards, works:pilotWorks, scores:pilotScores, seriesByWork:pilotSeries,
-  batches:[...pilotBatches.values()],
+  cards:pilotCards, works:pilotWorks, trophyWaves, seriesByWork:pilotSeries,
   packKinds:Object.values(PACK_KINDS).filter(pack=>pack.pilot).map(pack=>pack.id),
   paidKinds:Object.values(PACK_KINDS).filter(pack=>pack.pilot&&pilotMarket.price(pack.id+':'+pack.size)!==undefined).map(pack=>pack.id),
 }):null;
@@ -7392,10 +7387,44 @@ if(pilotMode){
 }
 window.requestIdleCallback?.(prepareCardBackArt);
 if(pilotMode){
-  const kick=()=>loadPilotRoster().then(count=>{
+  const retryButton=byId('rosterRetry'), sheet=byId('dialogBody');
+  const delays=[1500,5000,15000];
+  let loading=false, done=false, retries=0, timer;
+  function showRosterStatus(failed){
+    retryButton.hidden=!failed;
+    const id=sheet.querySelector('[data-waiting-source]')?.dataset.waitingSource;
+    if(dialog.open&&id&&viewed?.card?.id===id)domI18n.html(sheet,pilotSources(viewed.card,failed));
+  }
+  function retrySource(event){
+    if(event.target.closest('[data-retry-roster]'))kick();
+  }
+  async function kick(){
+    if(loading||done)return;
+    clearTimeout(timer);
+    loading=true;
+    showRosterStatus(false);
+    let count;
+    try{
+      count=await loadPilotRoster();
+    }catch(error){
+      console.warn('后台名单没有下完',error);
+      showRosterStatus(true);
+      if(navigator.onLine!==false&&retries<delays.length)timer=setTimeout(kick,delays[retries++]);
+      return;
+    }finally{
+      loading=false;
+    }
+    done=true;
+    window.removeEventListener('online',kick);
+    retryButton.removeEventListener('click',kick);
+    sheet.removeEventListener('click',retrySource);
+    showRosterStatus(false);
     if(screen==='binder')renderBinder();
     console.info('后台名单已到',count);
-  }).catch(error=>console.warn('后台名单没有下完',error));
+  }
+  window.addEventListener('online',kick);
+  retryButton.addEventListener('click',kick);
+  sheet.addEventListener('click',retrySource);
   if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>requestAnimationFrame(kick));
   else setTimeout(kick,0);
 }
