@@ -105911,13 +105911,13 @@
       "素材类型": "官网主视觉插画",
       "front": {
         "文件": "assets/card-prints/bgm-102486/front.png",
-        "sha256": "ae5f084bbf344485c2c46b2c4ce5ed07d7fd2381ef14ab8deaf7bd989a66337f"
+        "sha256": "cc7443a5a1cca7c6b42941a1a61ec079c7d33f08c4afa962275ec5a7d1e8d50a"
       },
       "back": {
         "文件": "assets/card-prints/bgm-102486/back.png",
         "sha256": "6e4931e89afcd07b11d415facc4489a81fbecdb7a8380389f525587c2c5dc45b"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-63855",
@@ -110127,13 +110127,13 @@
       "素材类型": "宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-14557/front.png",
-        "sha256": "00b3b7da0682400abf7f697cc9e0823ff6974f12d3f8aa48e4a075e1804cbd4a"
+        "sha256": "18bc4fda2366f890bbc3835820375ad42cbed22657f032972768398f84d0a045"
       },
       "back": {
         "文件": "assets/card-prints/bgm-14557/back.png",
         "sha256": "dafa7268da8e21ec7320d38c9ca6c8c314a9251f3345b46f3447c73fa47a98ec"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-32223",
@@ -110161,13 +110161,13 @@
       "素材类型": "宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-32223/front.png",
-        "sha256": "46b0f2c3ad03a53b43b5d5788e43801307798d00f05388dbe2441af92f3c756d"
+        "sha256": "0e30763c43a8bcbf158cb850a46ba19f9d5757af8672fa78fb9752a9daf92125"
       },
       "back": {
         "文件": "assets/card-prints/bgm-32223/back.png",
         "sha256": "d06223a5e4ebc9cc13de92f8eab78283eebe4a1ae6ec8452ffe9540831f20d61"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-749",
@@ -111589,13 +111589,13 @@
       "素材类型": "宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-10569/front.png",
-        "sha256": "619b63c1aa76bf5e83faa0a5315c262db90ac745d78d9cd688a0b1956bddc155"
+        "sha256": "a8f6062efbad198947065d284f8c100dbbb9a92edc77ae6362a5774b1bdcd554"
       },
       "back": {
         "文件": "assets/card-prints/bgm-10569/back.png",
         "sha256": "73d9e941a7422efcff11a62f9823d9b6dc83cada5bc8d3b0b01e33e11303569d"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-17599",
@@ -114377,13 +114377,13 @@
       "素材类型": "宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-22144/front.png",
-        "sha256": "8bee48ff61feafcd178e48a5f4ef1993abe2a5c1bb57611acbe22a46636c2b26"
+        "sha256": "129abbc5b2a5157c123e84a02ab052b00b3e2fa9705d84c72d09c3f7719afde3"
       },
       "back": {
         "文件": "assets/card-prints/bgm-22144/back.png",
         "sha256": "861b4da388612564477947f85fd352023b8890a9967fc4508ae090726ac5a036"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-72602",
@@ -116825,13 +116825,13 @@
       "素材类型": "吉卜力工作室发布的电影剧照",
       "front": {
         "文件": "assets/card-prints/bgm-255/front.png",
-        "sha256": "890af2f2f655d5bd6dff21fa2650a007d5ee0226523a516f1472f7e0afd68abd"
+        "sha256": "278bf24fa394160fc6fc39ae45bb83d4b1151a8f6cbb78d128bdf439cb22e961"
       },
       "back": {
         "文件": "assets/card-prints/bgm-255/back.png",
         "sha256": "03a0d9d51eff95921a126b476b9abfaaf1f27426f62022466bde0dcc44c901ee"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-72646",
@@ -118627,13 +118627,13 @@
       "素材类型": "用于封套的独立角色场景画稿",
       "front": {
         "文件": "assets/card-prints/bgm-20533/front.png",
-        "sha256": "08b307e2a06a676d27b34a1496024b39ee0ab86225655b8a14d56e97ab1d90c9"
+        "sha256": "fce68081f0d7b6a0c8376efa81963b901f16720cac9b3c558fa475fad74a77c1"
       },
       "back": {
         "文件": "assets/card-prints/bgm-20533/back.png",
         "sha256": "1032c089457bba0c352f830aa6496ec57e80d955277a59ea803e77e014ce3118"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-2353",
@@ -118661,13 +118661,13 @@
       "素材类型": "宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-2353/front.png",
-        "sha256": "cf36f94e4109a2c7dc0437316c958a301fc90aeebfeea8f6df95614f40c1f598"
+        "sha256": "f48a0d1a37b3fac151c2b492ec3864064c4fb5da914e644777c47a3ba99d1a4e"
       },
       "back": {
         "文件": "assets/card-prints/bgm-2353/back.png",
         "sha256": "6780abe36e2a462857a9ffd0b803788decc8e5b1f8c3eba1142fcca19c0bdc69"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-72599",
@@ -124611,13 +124611,13 @@
       "素材类型": "独立漫画场景插画",
       "front": {
         "文件": "assets/card-prints/bgm-18645/front.png",
-        "sha256": "5c400fa2971591ca8e9d706b18bd28c5c737a361cbfa2e950d881c52818ecd8d"
+        "sha256": "8fa6348e57ce7bee4624d91f4a5fc77959523f03516355f9ad467e40a5453ff5"
       },
       "back": {
         "文件": "assets/card-prints/bgm-18645/back.png",
         "sha256": "9594f23d64c7a2d4de00e0b583387a80cc41381827afd7ce2e7d83e13e3c91cc"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-18086",
@@ -125665,13 +125665,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-21951/front.png",
-        "sha256": "ce5758fc614d5ebf037170add541a49d3b1ce7aaef482a5ca3431b4706013394"
+        "sha256": "9b128b59e8380804c790ae6303ba9e5562e10349585740c333f0170ec4f54981"
       },
       "back": {
         "文件": "assets/card-prints/bgm-21951/back.png",
         "sha256": "eb0b2c68f89c6b080538f335b2d63cc4f7d99b91834ee1dc2c95a44e5c67e05f"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-92177",
@@ -125699,13 +125699,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-92177/front.png",
-        "sha256": "a0854e5ed41e3b72b828c94f3a236fc81c1056541ef873c54cc240d687582c8f"
+        "sha256": "38f41d94b62f42133963f7e7093f4ad7ef2f22bf8391941ad06c3471bf343981"
       },
       "back": {
         "文件": "assets/card-prints/bgm-92177/back.png",
         "sha256": "c31ba359ce420c5638cd943a73ed6f6ffeb1d0af252e24af2ae018eb83ebbe39"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-15143",
@@ -125733,13 +125733,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-15143/front.png",
-        "sha256": "ede9ad8ecf9de59547294750e40edf3d6e47472277dea66efe728ddd4024b440"
+        "sha256": "a08a5a6a9641fd59d15b72a0af54d18ee6b0077a639abaab2b0e834b5c43064c"
       },
       "back": {
         "文件": "assets/card-prints/bgm-15143/back.png",
         "sha256": "7e5a6c7f3ff78f4cfb86ac892a78cacb783aabcc332f265b50a731986c0343ce"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-11598",
@@ -125767,13 +125767,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-11598/front.png",
-        "sha256": "aa1b7bac03107c1fd73ca21d1fbb52399ea10a4d39014d3cbae24cf6f91ee7af"
+        "sha256": "d29febcc52f3ef072ade9a03e5c8c592ff1296329f66283efc1cbc38105e9778"
       },
       "back": {
         "文件": "assets/card-prints/bgm-11598/back.png",
         "sha256": "6e94b48c8a5b431a0553f3d05bb97305db718c5ef321776274d619e670014ee0"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-21638",
@@ -125869,13 +125869,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-92129/front.png",
-        "sha256": "decd574f026992bae508455dcb5a146b915f49cbc8661c59c0068b1fee155fab"
+        "sha256": "8e5d92a3d98abc657e9100dfeaaeff3237d243ccea69619d698c7e7b1978eb03"
       },
       "back": {
         "文件": "assets/card-prints/bgm-92129/back.png",
         "sha256": "020d350bf9f7e81c200cb954632ec59080f5a71a2e2d85ca21f59ba876a9f47a"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-37803",
@@ -125903,13 +125903,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-37803/front.png",
-        "sha256": "1dff19af0b75f72dd4135e699c62b0e843c3051135c97e7d673808d047241c57"
+        "sha256": "266defe47d8d328cbff4394fbed2c1e728c4b0e3c78402b5e74e8ae12cf8c8e5"
       },
       "back": {
         "文件": "assets/card-prints/bgm-37803/back.png",
         "sha256": "5813891ac95ffaf78896f1cef7edb06d61ae84539fef50ed0539c7d4fdd9b268"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-35454",
@@ -125937,13 +125937,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-35454/front.png",
-        "sha256": "1b865d71dac3d3a2c4bf7e3a3af4a505cf7ba2b31a29dd7112f1824b0ee2e6a2"
+        "sha256": "43fcb477f635882003dcb9f9bcdb8a1f8ce5a81469191ffeea45f2bcd9461542"
       },
       "back": {
         "文件": "assets/card-prints/bgm-35454/back.png",
         "sha256": "71c6dab61ce78e85f036f4ebba0383b914f4a182c6840504749e45b307173cf8"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-68032",
@@ -125971,13 +125971,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-68032/front.png",
-        "sha256": "81f0ca2a489b88921b2018159c360f4699afe2ea51d14717112c886e0f6d062a"
+        "sha256": "6ba4c05e2e5a4a611e0640dcd5cf6d26cc0edb9bbdfa23c8da341f2d0bfabda6"
       },
       "back": {
         "文件": "assets/card-prints/bgm-68032/back.png",
         "sha256": "f59079b9f98c7991a56c15e1aa963419b949499fc50e5ec9b2f95689735910f8"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-69400",
@@ -126005,13 +126005,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-69400/front.png",
-        "sha256": "30771fac34a3b402435541ca93b0752783fef09258675c560b1170490990465e"
+        "sha256": "660633b7d8cc2b3bef07e32540903384547af0e98252465dfcd05b9420a2daec"
       },
       "back": {
         "文件": "assets/card-prints/bgm-69400/back.png",
         "sha256": "b221554173f999bb12dee3e06bc789c5147154bd55a591251ea5e6713617c5ae"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-35335",
@@ -126039,13 +126039,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-35335/front.png",
-        "sha256": "34e63d7f5d7c56039dd6898253eeeb2eb65743a919435821860811eb1ac95eac"
+        "sha256": "4afaf14145fe071748f6e9a3bc779cdc13e92e0fefa1599d40ba35ddaf4850c3"
       },
       "back": {
         "文件": "assets/card-prints/bgm-35335/back.png",
         "sha256": "c5394842ffa56324cfad0636806b0230b1127329123e9730242ea9be90ef35c7"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-77993",
@@ -126073,13 +126073,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-77993/front.png",
-        "sha256": "a23bcd4b9d7e50ae9b328568c57318a08e431b21e04ca8796942435b1ca0cb62"
+        "sha256": "e73cd7a2dd8697dcf5491e10f94351198290d9f9cac5f01367cb0ffc18521f09"
       },
       "back": {
         "文件": "assets/card-prints/bgm-77993/back.png",
         "sha256": "09e970b8c7aca3ca33786225cc6186fe777ba1ed98fe631e6da7a2ef53446e2d"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-75850",
@@ -126107,13 +126107,13 @@
       "素材类型": "官方主视觉",
       "front": {
         "文件": "assets/card-prints/bgm-75850/front.png",
-        "sha256": "879360c0ba8e4963ace14824f432abdce5a83e3c7c5b4593b426b34231513a80"
+        "sha256": "63cebb512f402346f675b734eb9d9c526cfe96b5d10c4805a87e368f230e29c0"
       },
       "back": {
         "文件": "assets/card-prints/bgm-75850/back.png",
         "sha256": "50fa8debdfa2ced078369a7ce59c9acbb536f27b4bca043cc20ca895735ad32d"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-74757",
@@ -126345,13 +126345,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-44816/front.png",
-        "sha256": "10767f4a34ee1a77578499c028c3b19d59ce6bc50086b2a16911f2e76a4da5ec"
+        "sha256": "b7ec6ad9026e84333028f445eac1e26a20682f67cbe4f34931271f29c30f8db5"
       },
       "back": {
         "文件": "assets/card-prints/bgm-44816/back.png",
         "sha256": "f09fd91fb35dbb644be1936c6ac742254cc27248def039623dc49d19c6b2a2d3"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-143589",
@@ -126379,13 +126379,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-143589/front.png",
-        "sha256": "46c1049e27c9e91a04aac056480c150faa561eb5c10008356b8a2aaa3831a3ab"
+        "sha256": "36260e120ba9f2a4d8a6cd9455ab91e5b96104f4c896f7819b001391cd9f6f9c"
       },
       "back": {
         "文件": "assets/card-prints/bgm-143589/back.png",
         "sha256": "809fed4760f84044ae50861eafbc72e563d0da8836b2adb08c9dc0ace0226d96"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-63717",
@@ -126413,13 +126413,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-63717/front.png",
-        "sha256": "1cd0700e6e43d98c96514ea71d394a57b9312338121fd3336370c8a03bb0a8b1"
+        "sha256": "cd2a06853331b7c1c2620289c170bd8071c41479bd265fae15f36b91adc4c84b"
       },
       "back": {
         "文件": "assets/card-prints/bgm-63717/back.png",
         "sha256": "d1a8aa9a46e8d84f68fe091f91c1e88147a8eb71cbc6b31bac3441f301a92791"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-22383",
@@ -126447,13 +126447,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-22383/front.png",
-        "sha256": "09a30e1acd05090b5bd77c67f2f411c166b94ab53e57b8e98bc9ccbdc10e0a18"
+        "sha256": "acd8d3b016b5a543284b56182871d5092d3deaa9d59bda748db88f0786c33de2"
       },
       "back": {
         "文件": "assets/card-prints/bgm-22383/back.png",
         "sha256": "4a0c4cd1f82f0e88bf5df034f6643a03d3c27c92451181574ab6ae31fcf1eb54"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-33",
@@ -126481,13 +126481,13 @@
       "素材类型": "动画官方主视觉",
       "front": {
         "文件": "assets/card-prints/bgm-33/front.png",
-        "sha256": "bb92a3984e9fb79a336f72cbee98431992cca78f2fab0e15be742e1e26fd3d6a"
+        "sha256": "8d860811e8c045bee0a1ef34eadb8b1a42f79e9d695f281ca1ff76c69601b489"
       },
       "back": {
         "文件": "assets/card-prints/bgm-33/back.png",
         "sha256": "f62340f6eb827b4e79e7f48b28408bb0e5c8edb86f776c2db1758d0d70a56c66"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-49591",
@@ -126515,13 +126515,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-49591/front.png",
-        "sha256": "0c8bda79908bff450bafa6be5f40ac33b7ca7cc423b929a248fc9df887300c9d"
+        "sha256": "1c0682b3cb1c4392005ef88da839adca41cc59cde67b27121df2c739bba13c19"
       },
       "back": {
         "文件": "assets/card-prints/bgm-49591/back.png",
         "sha256": "b9aaebd367c0286356c0062966c3dd67d6c1a05c203d29aa85b67389d80e0250"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-178749",
@@ -126549,13 +126549,13 @@
       "素材类型": "项目方补图，类型待核",
       "front": {
         "文件": "assets/card-prints/bgm-178749/front.png",
-        "sha256": "215d05b3c5bb851267328f149d157ae3f02256c24df2d9180884160cc563022a"
+        "sha256": "2a3311e95e4371cc6521cd5d886290f935b30d50a28adf48e94f5eab19216157"
       },
       "back": {
         "文件": "assets/card-prints/bgm-178749/back.png",
         "sha256": "dbf240b231378de03ed81a40793f61b03207f509876b45e920bfe9e5dfd01c38"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-4451",
@@ -126583,13 +126583,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-4451/front.png",
-        "sha256": "6135df2a21e79e8e11d90faf2d6e8437175b5a05e3101a6e568543010337ccd0"
+        "sha256": "19c58f2ed91bfe743a30f3af935d1e7af879142c9d5d458b8d31b65854fdd6b3"
       },
       "back": {
         "文件": "assets/card-prints/bgm-4451/back.png",
         "sha256": "d65f71eb0e6667de1cd3bed36790cdae33e7122a5c68ada707f7027af159a533"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-13012",
@@ -126617,13 +126617,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-13012/front.png",
-        "sha256": "b9fcfb9cd59deddddf245ea260654095e7bd0bc98cee31e9fe37530984c082cd"
+        "sha256": "1a841896e65cf0b37ec401bd9b90ecabde45fd8239ae4ac0f2908269bb7f8e14"
       },
       "back": {
         "文件": "assets/card-prints/bgm-13012/back.png",
         "sha256": "7f48ed3eef8bb211dca1ff03a1d3b16c0b82dccb96767ff536e9ef0abf037608"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-61550",
@@ -126651,13 +126651,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-61550/front.png",
-        "sha256": "8feca2ab57c8cd4c734c6be2cbfa1a4a5e6fb0394d7376b44342359a2b09612a"
+        "sha256": "c74d4f74d4480820ac2f2e79657ea6cf9f57876545418eff8bbdd0895be096b3"
       },
       "back": {
         "文件": "assets/card-prints/bgm-61550/back.png",
         "sha256": "ccacd9e52540985cc65a945dfecaabc573e6b89a1c7012fdc91b7f858c3dd103"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-47496",
@@ -126685,13 +126685,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-47496/front.png",
-        "sha256": "6725b8ef79be6769f4a01ecec4c971e5c1fec83b2dc17e1f4fbaa7c80cd3334b"
+        "sha256": "7391f7c1ce44fb9e6bd4e68c816bfba06358904eae438d64eeca0dae08a6a520"
       },
       "back": {
         "文件": "assets/card-prints/bgm-47496/back.png",
         "sha256": "c8a9353c17f732f8ce0d7917d5244b76ecca01a9c9c2c9d2222c55c8367ccbf3"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-6540",
@@ -126719,13 +126719,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-6540/front.png",
-        "sha256": "20eff82efae8527643bd819b0fd4b8e06bbe6d2dbd8198bf313fdea45305d918"
+        "sha256": "948a5898630bd1c24dc923e1006a744bbff6b9bd812dd6480c54190e8f009d15"
       },
       "back": {
         "文件": "assets/card-prints/bgm-6540/back.png",
         "sha256": "d2c15498d5d2ac1f461ab2e0981a77790cc80d84d42176aa19c0b8ccd8fa85bd"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-111433",
@@ -126889,13 +126889,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-36395/front.png",
-        "sha256": "c3d564e6acf2a4c3bc66754eec1db1372d0c303423618b0496119796b35b7250"
+        "sha256": "144e027b996353f708b9143d070f5d3e545d9a64c3b81070fd29d3d57bca52ae"
       },
       "back": {
         "文件": "assets/card-prints/bgm-36395/back.png",
         "sha256": "78936a525799389ef65a1448a3daf40528ff3ac360e4a61be6258b61d1fd5370"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-77003",
@@ -126923,13 +126923,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-77003/front.png",
-        "sha256": "897c776163f6156312edbfd62b467878eac468103392a760690b7091d98ef725"
+        "sha256": "06aad0108aa3cbdacc885e6c5eb5623a3e3ab82619d119dad4aa1810ab245c48"
       },
       "back": {
         "文件": "assets/card-prints/bgm-77003/back.png",
         "sha256": "11afd31ebcac6a9379cdf7e1230f04e730b699ef8cf2fc9a84e781baf8832e88"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-48617",
@@ -126957,13 +126957,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-48617/front.png",
-        "sha256": "8297af7778917e4a58c878875396e72f87a216b22596846628f472d8bde662cd"
+        "sha256": "2ed7f5227a1c2e29040baf379631d7e5a04eea31eb9a3bc746ae3124db07e583"
       },
       "back": {
         "文件": "assets/card-prints/bgm-48617/back.png",
         "sha256": "67523a5bb135cdd7438e44edc16bbeddaa3e6fe4c93c8d5c914a6c45048cab6c"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-16867",
@@ -126991,13 +126991,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-16867/front.png",
-        "sha256": "32192dc4d9a0bf41a9d2cd481cd548ea8ade46eb42d1a5782ad62316db5d3a5f"
+        "sha256": "d465bf18ce4e72194a97106d92eb5bbd9d06522be5ae6254089bd6abb5099482"
       },
       "back": {
         "文件": "assets/card-prints/bgm-16867/back.png",
         "sha256": "069bf64f909341c7d495b26e7d1d27ac405fd8e21dab6481c9f317f4e0c323b4"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-11590",
@@ -127025,13 +127025,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-11590/front.png",
-        "sha256": "c11be441354664316f6ed6d5069a4d0b338de92c0f3533b41e9562222bfc0122"
+        "sha256": "a0447272203c230d293c7455f63986af01178e3c11871c019c9854dee756e818"
       },
       "back": {
         "文件": "assets/card-prints/bgm-11590/back.png",
         "sha256": "79950bc22fd8fc8cc01b932efadb194b36cbe509bfdd7ffe8889ac3e729a2860"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-25779",
@@ -127297,13 +127297,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-74758/front.png",
-        "sha256": "41b3fba59e1b15d9958ff13008e7a31cb1972ba7bb87f127a5d42b69c562d8cf"
+        "sha256": "1f59de9fe6c8ab98942c7911edfd013d5956f34de83a27bd86aed70958c06c2d"
       },
       "back": {
         "文件": "assets/card-prints/bgm-74758/back.png",
         "sha256": "8c9f114924796ea2a63129554ae2a60fac21092b7c97a6dffb44cfbe3289bab1"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-112713",
@@ -127331,13 +127331,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-112713/front.png",
-        "sha256": "8b8869e23181c1ea2f69ec27b59b8b87b33e816972f91c0cd6074f44a2f8f071"
+        "sha256": "2f5cf8a8ff905243a198897cef1187d1cacf2137ff223e5d4593d138c874ba3d"
       },
       "back": {
         "文件": "assets/card-prints/bgm-112713/back.png",
         "sha256": "8b26bce3dfb7ed3c5b6c9d0ad651c6fb2d38fbb148e433f8beceb32a2563e8e1"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-49953",
@@ -127365,13 +127365,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-49953/front.png",
-        "sha256": "dd58c527a3b236560cea262bf94bb378510bfac7312d28928b9694f8e2a40a0b"
+        "sha256": "4c50d3ac7303e5d032a7a8bcaea034b38874648359e9f1dbc2213580d0d95040"
       },
       "back": {
         "文件": "assets/card-prints/bgm-49953/back.png",
         "sha256": "14d11492666de34e42b2ba4a9b70542c314facf1589874e52263fb99c6b38e4a"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-72110",
@@ -127399,13 +127399,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-72110/front.png",
-        "sha256": "5574b193bde4f6100c18ca61e1087d7b77d4dcb181918acdd46f2cba6ac23ef2"
+        "sha256": "a6cafa439087ec79b5d910437de4201f9a16b7f44fbbe368ea9cd8a44c651e8e"
       },
       "back": {
         "文件": "assets/card-prints/bgm-72110/back.png",
         "sha256": "75fd6210979ce852cc7b5f25d26ca1676bcdca1a66748eefe0e9232466068888"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-2740",
@@ -127433,13 +127433,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-2740/front.png",
-        "sha256": "ffb819276ee58d3f92064a889ece70eacbe2fce0ec9e107ac1b889ccee0bc1e8"
+        "sha256": "d26caacb03ed3f373a503f31113ebc5d0ab5d8a7c25aa9171df5023c3823c1f9"
       },
       "back": {
         "文件": "assets/card-prints/bgm-2740/back.png",
         "sha256": "73fc73b16216d1358423fd6879e586b5b3cbd4601d4de85819668d446007f628"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-1638",
@@ -127467,13 +127467,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-1638/front.png",
-        "sha256": "07bff6a7c072d3228f6d6b27d9df526cd5e34ead3061c28694c2de93f4438fda"
+        "sha256": "39e26068af4f25eadbdb7634c1effc093037095dd2a2d74638af51e1b50e41d9"
       },
       "back": {
         "文件": "assets/card-prints/bgm-1638/back.png",
         "sha256": "761f8bd9c0e5bf1507686b7408e8ab336e8c728355e8b57ffd07025fe5a1dc75"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-35675",
@@ -127501,13 +127501,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-35675/front.png",
-        "sha256": "1ef47daaa0e7e81fce7a3a9e44f6f905005c1c362f19d2101fff3210e1e91d8e"
+        "sha256": "939f12abbeaa5278c5ee7e2938016e3764b0a7281ba7206d945aa4a75dadba96"
       },
       "back": {
         "文件": "assets/card-prints/bgm-35675/back.png",
         "sha256": "eea8e83fbf025347ace9dd664b2d560c2ab26351672a57280db151e47af45fad"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-23650",
@@ -127535,13 +127535,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-23650/front.png",
-        "sha256": "dcd079b934ac08573467e5349050ac4f0ea7876556a00946a03cb13675a4f794"
+        "sha256": "5fa135fdbe7ea7fd3e3e377cf19e210d6240404366f343e4cdc374531f48816c"
       },
       "back": {
         "文件": "assets/card-prints/bgm-23650/back.png",
         "sha256": "2a470790ce58d8917a0f801588ac6781235f34238c21bbbd3b372766a79f65a5"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-37335",
@@ -127569,13 +127569,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-37335/front.png",
-        "sha256": "a9cc60a9694c0c7f1582777a77dedba7285c1abc383b18d4cad95371290d3ea1"
+        "sha256": "7685db654693fe56dd14477ba3174cf312fcd7207251cced058f04efcf424727"
       },
       "back": {
         "文件": "assets/card-prints/bgm-37335/back.png",
         "sha256": "8c0373e158656f95d109a8648546b5b8151c7e2402781b7e6dbaed396981d683"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-24872",
@@ -127603,13 +127603,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-24872/front.png",
-        "sha256": "c6356497d9e1788034edcd6fb98f0e717dbadf15befa5ebbdc0fab6a629b4921"
+        "sha256": "c489888e3c7d887a28b64ebba881b4bc3708771967b333c0dbd8859a11f941dd"
       },
       "back": {
         "文件": "assets/card-prints/bgm-24872/back.png",
         "sha256": "96f34c10c34c2e6617d944577fb82d846cacbd9253554dbc817841448ac69a56"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-5999",
@@ -127637,13 +127637,13 @@
       "素材类型": "官方主视觉",
       "front": {
         "文件": "assets/card-prints/bgm-5999/front.png",
-        "sha256": "be2aae16f973c6a4a44b419b8bd3ea99285c8fca3021c4404cd80c8d29cf0ef4"
+        "sha256": "36d9a12261077633b5168245cd4b5007efcd879f3a0b6089ec55677131309e00"
       },
       "back": {
         "文件": "assets/card-prints/bgm-5999/back.png",
         "sha256": "75d57ace2bea929fb47b00a0baffd5dacdfd60002506a54cc6b14ea5a0ec3bd2"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-7056",
@@ -127671,13 +127671,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-7056/front.png",
-        "sha256": "11be85a838eba46914eb164f5d90c9d57e0ceaf63875bf4e78d5182d08bf464b"
+        "sha256": "2927f264960b3bfa45f245e9e7902b6afd5a13e3962763776e15f282b839efc4"
       },
       "back": {
         "文件": "assets/card-prints/bgm-7056/back.png",
         "sha256": "c8c7b2674e5e3c993421645619eefd8a2012376cfd5adb71785596d3efe35657"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-20634",
@@ -127705,13 +127705,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-20634/front.png",
-        "sha256": "f904d103aa48edd8617b6b7b1764a4011de5806a0cd2cb1fef096089060b4b29"
+        "sha256": "c0f7692337a4e5dffe81b73a1df713b70d39ffe110de0175c9ae75ae379b4f50"
       },
       "back": {
         "文件": "assets/card-prints/bgm-20634/back.png",
         "sha256": "cc7a3ed5a5696975a1b5b91b193ed006108d101545522534b563e427b59a181a"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-11601",
@@ -127739,13 +127739,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-11601/front.png",
-        "sha256": "4fa132cb0f86c09b8cf2f152ddd5df87b7b6ba6ec2c4ec6fefb742be8bd8478c"
+        "sha256": "1f4519907a7eec8c0f7da01270b32b6a98dfb4c1c4f4963814650ff620c474fc"
       },
       "back": {
         "文件": "assets/card-prints/bgm-11601/back.png",
         "sha256": "db73595ccc751852d8b92ccabd37b3412f3214dfffb01d1043f6c51692c64c33"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-3188",
@@ -127773,13 +127773,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-3188/front.png",
-        "sha256": "425cddca633d389410c485d1c93e039bafee13258405f8dc746928e4d6577dee"
+        "sha256": "cd4df3007fd1a41b8ad9de6a2cd66fa2ee5ffb754f6d55768ab76c97ccdede19"
       },
       "back": {
         "文件": "assets/card-prints/bgm-3188/back.png",
         "sha256": "822907c82326fb9c64615f693bd8d82b223fb5ee375e81a3c3d69711effb5a5d"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-11566",
@@ -127807,13 +127807,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-11566/front.png",
-        "sha256": "559e58a3af1aa52479dbf4ea627e6c881bb08217eead105329330ea8dfb7a0a1"
+        "sha256": "ddf28794eba2107c71d933c43504541021eeb69fad90f35ea856a317e7341882"
       },
       "back": {
         "文件": "assets/card-prints/bgm-11566/back.png",
         "sha256": "983de4661c9a08dfc77f20e4ea778209b0f2508c4c6f45a0696004b739402f95"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-23402",
@@ -127977,13 +127977,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-11767/front.png",
-        "sha256": "55ea7594fc6afd936d3d8a293891e98d16a1026cbcd4446d71ea99b2a0003050"
+        "sha256": "071f88e2dfc3ed09fb447487d9d30071cd3c6162cf624e38708c0924ae2ae6fb"
       },
       "back": {
         "文件": "assets/card-prints/bgm-11767/back.png",
         "sha256": "dbafe457088e03a67cf2de0750f1243b352adb8d14f9fdd6e9b2613a6043137a"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-24328",
@@ -128011,13 +128011,13 @@
       "素材类型": "官方宣传视觉图",
       "front": {
         "文件": "assets/card-prints/bgm-24328/front.png",
-        "sha256": "559189cfe53901080a57e635bb117eb3e381265464e2768ff0299d535464aecd"
+        "sha256": "d63f8006c7ab178e41a50325e0c0369a1f6fdf524a0e1ee2cd7d81a52bb4b19c"
       },
       "back": {
         "文件": "assets/card-prints/bgm-24328/back.png",
         "sha256": "5139f384ae7ea643143595c1336038658078607144c8ed1bb105be6fe0983c08"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-106926",
@@ -128045,13 +128045,13 @@
       "素材类型": "官方角色图",
       "front": {
         "文件": "assets/card-prints/bgm-106926/front.png",
-        "sha256": "690df4d5e3c8336759e911067f3a8fdda55fbec3fab418fbaf002cea86bf0ec5"
+        "sha256": "37869d6c92035058459acc027e1870eb9b88ef0d9770967d71378c924efc668f"
       },
       "back": {
         "文件": "assets/card-prints/bgm-106926/back.png",
         "sha256": "b4dd35c37e89d99df73dd9b638c509e0388584465f099f17069dcb988bb92f12"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-35252",
@@ -128079,13 +128079,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-35252/front.png",
-        "sha256": "5ae9f167f0cb1f070c3c70f54e311e732181650791d01c3381be449f3c1ce9a7"
+        "sha256": "4fe62a6c76c3f6e9a6daaecf939bd7f20774aa1c02020f2c0724bccf91b31159"
       },
       "back": {
         "文件": "assets/card-prints/bgm-35252/back.png",
         "sha256": "2be62be2e3e78e6bb18189911d3399e09e3096e4b602afbff49c3245be63e203"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-20227",
@@ -128113,13 +128113,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-20227/front.png",
-        "sha256": "361df96a5e66614d75bbe616fdcf06a550583055a95d84d8d3f72cc99ebad088"
+        "sha256": "069c5ab5bfa48bbd1c50dd1e2a36c6a820c370cc5cf5add2782cfb84d1a861eb"
       },
       "back": {
         "文件": "assets/card-prints/bgm-20227/back.png",
         "sha256": "8b768e8dca8be5e326f354d17a57c065e09a83ddd13d7beca86cddf8603b21ee"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-22080",
@@ -128147,13 +128147,13 @@
       "素材类型": "官方主视觉",
       "front": {
         "文件": "assets/card-prints/bgm-22080/front.png",
-        "sha256": "370b9e6ca1049dfe10063e215332b12200812ba373068b299907084da90dd405"
+        "sha256": "a295962d603e163171a6f486d5e2b73239cf982ed0b2a7adc6a10b32c944b62f"
       },
       "back": {
         "文件": "assets/card-prints/bgm-22080/back.png",
         "sha256": "5242b39c412d49b977c52d3c05fdd476656f4293e807b5c0ed0d4b7857290f72"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-26049",
@@ -128181,13 +128181,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-26049/front.png",
-        "sha256": "22c5dde6307a2cec6b8ce53ae9aed5fc9ee00d9e05a72296e2976aed48c9995a"
+        "sha256": "b3c2357297891f4190041620b33bd63fa4bb38602be7c9b2c03d9f89e2b9454d"
       },
       "back": {
         "文件": "assets/card-prints/bgm-26049/back.png",
         "sha256": "d9c097071027e58f2602048780321d0a38bb85422957e3a0917ac86f4395af43"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-73599",
@@ -128215,13 +128215,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-73599/front.png",
-        "sha256": "3a181eb4f70df9401d3dc8a7e84dbe0c5ab4c01c9918b8e65967f24c23bd3af1"
+        "sha256": "20afa045c89204303381d021a9024aaa21e8863c8e60ecac934390dea8167b8d"
       },
       "back": {
         "文件": "assets/card-prints/bgm-73599/back.png",
         "sha256": "a2ee31795cdeeec161ae1f561b119eebc3ba4d9d7f668c5fdb5e2120f462efba"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-17601",
@@ -128249,13 +128249,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-17601/front.png",
-        "sha256": "461588f8e0ecd88e775110e9023276b5bb224fc09098ad6da88cae1a06825446"
+        "sha256": "132b3ce7d3bd6e1f3b389c7418ff33a989be6498ffab17469fd625dd056f9b60"
       },
       "back": {
         "文件": "assets/card-prints/bgm-17601/back.png",
         "sha256": "24d090f561229a1fc0501c81ae5cd192b21eca7f415c5f83617b47626ba85c59"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-87364",
@@ -128317,13 +128317,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-185506/front.png",
-        "sha256": "249489c55341b2aa19b57ff3bef427796dd1fa4bbe3bba2c5756530db80c8064"
+        "sha256": "b1e402b7d9b195b6ae4197e04a6362d41a9ac9495c0ec45d886c6eea344a4f65"
       },
       "back": {
         "文件": "assets/card-prints/bgm-185506/back.png",
         "sha256": "390bcdbc123f6a4b558578522c0ddede03cd394349a1ccc83796f5030da2c4e0"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-99234",
@@ -128351,13 +128351,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-99234/front.png",
-        "sha256": "11f5981297bae73cc71e9df9c6d0612a62f8048cb6402c10b9003dbf317b9e7a"
+        "sha256": "e9e4cbf7ae992bfe8ab0a5f726241c341427c28c037656c99d24a44a694cdb95"
       },
       "back": {
         "文件": "assets/card-prints/bgm-99234/back.png",
         "sha256": "6926a19ee7b1184821e5451c33d8e3aa8f5b5dcc394117ecfeb52990e66f6e06"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-63718",
@@ -128385,13 +128385,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-63718/front.png",
-        "sha256": "65d3c80f3eb37d84d0c214f2a7f3ce2693607bd4e89c828afed48da95bca8011"
+        "sha256": "597e6d164a8e516fe3a3784974e115f6d6a91468444cd73a88808ac0603ff88e"
       },
       "back": {
         "文件": "assets/card-prints/bgm-63718/back.png",
         "sha256": "aed2461c28dc5be0bb02476b9d6ee794e1f3217b889bad81651ab1bf4620d899"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-212951",
@@ -128419,13 +128419,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-212951/front.png",
-        "sha256": "b6b6f7ed945cb49a390d30b956e121189dc7b8c1fcad76ea84e5b2d6a24a15e1"
+        "sha256": "7aa2e78fb8545e8bdca75e48d6d0229a2aa0bcfa25e4a75aefad0dda009227cf"
       },
       "back": {
         "文件": "assets/card-prints/bgm-212951/back.png",
         "sha256": "ca39a810067cb5e6dfd85d5b21613fa13fa4e116282ffdd645fec2f6140cd57d"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-111327",
@@ -128453,13 +128453,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-111327/front.png",
-        "sha256": "ffbabc6627773e9e4353b7840c832e592d281f9ca207c0c901f1ff1f307a2783"
+        "sha256": "221ede698fb5799f3d79493c0664245b8ea6c8c8a91c01863ab051becca9961b"
       },
       "back": {
         "文件": "assets/card-prints/bgm-111327/back.png",
         "sha256": "8d4658c849535be6b8665edaa5b6496cd148e6c39a4216063633579ff3d4a9e5"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38492",
@@ -128487,13 +128487,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-38492/front.png",
-        "sha256": "0eb4d08fe9e900dd23d78df6460845ea35f036ab171a1589be792a38ea9206dd"
+        "sha256": "f860443298bcd4c0618507929e775ebd3d57eae68730629929115b76100b9e3f"
       },
       "back": {
         "文件": "assets/card-prints/bgm-38492/back.png",
         "sha256": "15d9203eb2b140dba0502483137edbb35a7dcdd631bdc8c4a8f35c96899fb995"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-123758",
@@ -128521,13 +128521,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-123758/front.png",
-        "sha256": "c29284f80050f32c9d290b238376090f849f641132249feb8e93c2fa9d66cdec"
+        "sha256": "87af93400bca916ad9ad7d17654e5b76215b1111828cca5a1bcc2fd7550705fe"
       },
       "back": {
         "文件": "assets/card-prints/bgm-123758/back.png",
         "sha256": "199b23aebeef418940e0e8cf8c9421cdee262a2531cb98e7511d19817b2642b3"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-33562",
@@ -128657,13 +128657,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-132521/front.png",
-        "sha256": "8d1fe68c25990d434cfad7dee7712e15c301c83548c3578a50ef00fdad079557"
+        "sha256": "d06891080cf377032b56081f50a1777a47ae3bde1229b8467964a84ab2d3d799"
       },
       "back": {
         "文件": "assets/card-prints/bgm-132521/back.png",
         "sha256": "9ef32f45509a02d5e45cf06977899d130a8c356e89758ce1a0909afa4368a699"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-101580",
@@ -128691,13 +128691,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-101580/front.png",
-        "sha256": "bcb13acd427ca239b9583a7b18a80a8c4c7e218c5c9bacb5997993bacec0b979"
+        "sha256": "014bdb76be81e90a267ad3a6233f19143dbdbd3488cc32bddf1eb0859bcfdefd"
       },
       "back": {
         "文件": "assets/card-prints/bgm-101580/back.png",
         "sha256": "4dbd3ab58de8a81a8f004dc2fad4bd0efa93a18bbb52dd8d35c30cd48332c90e"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-59989",
@@ -128725,13 +128725,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-59989/front.png",
-        "sha256": "ee4418a076b5836b4b8cc85555397f4e480b7817b44570acaaff176f509389fa"
+        "sha256": "0d0fb7e588e1cc51055d504ad47337e9992dfbac9ed7aa4f95b94a9c6b066ac8"
       },
       "back": {
         "文件": "assets/card-prints/bgm-59989/back.png",
         "sha256": "449778fd376e2c37eec1b62a28e6e37af250eed25abe7b36b0e12f214d9330f6"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-101794",
@@ -128759,13 +128759,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-101794/front.png",
-        "sha256": "2e9aa7bc6c4073fa2bbdfb0d50170586d33ad9d77a6e148c296521c1ae44dc44"
+        "sha256": "b76d8f045a6282081cbd3f7aa6684e04b09a2d066094fdbd02d66b200b879135"
       },
       "back": {
         "文件": "assets/card-prints/bgm-101794/back.png",
         "sha256": "49891cec28436d47bb0fcce7a60f4f6d02404a017585a0bd66b93399d1dd0070"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-8539",
@@ -128793,13 +128793,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-8539/front.png",
-        "sha256": "088c3ccafc592aad866599d8a63ea4431334503f2823570e61b5fbe94a664cec"
+        "sha256": "9c10d3646338112b7089ea8e1f806553c546a511d7e6b7c404b1152f35eebf0c"
       },
       "back": {
         "文件": "assets/card-prints/bgm-8539/back.png",
         "sha256": "7edbbd180804a94de78514f09ce88512c78767808a9887f4416a4de66cc1726a"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36616",
@@ -128827,13 +128827,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-36616/front.png",
-        "sha256": "7aef98a95642637f672aef729199249e73eca8188f96ae47e1562a40920968cc"
+        "sha256": "72e158c943b3fe7e9b1ac6931e9f6568b073ff53e3f6615e294138f0a26dd855"
       },
       "back": {
         "文件": "assets/card-prints/bgm-36616/back.png",
         "sha256": "087abfdcdedb55c27dc06a0282172082a17fdc6fff8210d69e54954721071527"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-8322",
@@ -128861,13 +128861,13 @@
       "素材类型": "官方主视觉",
       "front": {
         "文件": "assets/card-prints/bgm-8322/front.png",
-        "sha256": "60ee32e7b765e8688cb2debf6ebdf143aad5713bc8668e8b44ea4004a7ca3132"
+        "sha256": "405bc2ca5e88195b2c2ac7f4b9b2631778aed6a98feac4bef18e4c8acbb53a55"
       },
       "back": {
         "文件": "assets/card-prints/bgm-8322/back.png",
         "sha256": "cc03800d5d23d31f909832e905a84e54ea56c5bab87dc33c80122658ffe30f16"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-154127",
@@ -128895,13 +128895,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-154127/front.png",
-        "sha256": "890b8e228270a2b3dcd4f426333ff4a14b10b617beac17908d86ff46369d0937"
+        "sha256": "0a4555d979833417dfb56afcb54431d9f752466c81ceb6f8c54cbdf7f1223ff4"
       },
       "back": {
         "文件": "assets/card-prints/bgm-154127/back.png",
         "sha256": "cc6b91ea6891c1b1aa68393990e1ff0a26a02b17b0cd658ec6dcb53ffa33c7e7"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-18561",
@@ -128929,13 +128929,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-18561/front.png",
-        "sha256": "88a955a04e2fa5985cdca895c2c231c92a1538e699d74c5f699b40ad40e26f52"
+        "sha256": "d7fea5deaeef7339734635bd2418931e96bd43451bf1d2ff0c58a8251fa2a53f"
       },
       "back": {
         "文件": "assets/card-prints/bgm-18561/back.png",
         "sha256": "8647b68403c0504fbfb661f311b5cdb5189e2c2c5ae136046cb909de79374057"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-112127",
@@ -128963,13 +128963,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-112127/front.png",
-        "sha256": "db45bcb26d1b1f038c6d928c94dcbb03ff0f1f7c8b2d6329edc46ec316a8f4fd"
+        "sha256": "08444bd4da1e8ff5c7a4b58ca6857b8029f42f31774e8e001ee5be0fc0e72ceb"
       },
       "back": {
         "文件": "assets/card-prints/bgm-112127/back.png",
         "sha256": "39716bab43cf10a2a2ebdcc64dccb0d49859805118a98fdc2421c9313b85c5fd"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-75073",
@@ -129133,13 +129133,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-25372/front.png",
-        "sha256": "7fafbf7049c7242876dabdfa1a1da2ff42a51df4bed6226461e8d5e4f24464f1"
+        "sha256": "d88835a528b7575b9a8427fbef85780bad264588c180314e8174030c281863e1"
       },
       "back": {
         "文件": "assets/card-prints/bgm-25372/back.png",
         "sha256": "941ecec7f455faa06e9fb3b80b3c43508d666240a10d442f531151992fa4a8cb"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36100",
@@ -129167,13 +129167,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-36100/front.png",
-        "sha256": "038a9290387cfa444a9c611f3c79756ab4eb7ca6af3a612dd003a76db9d2370a"
+        "sha256": "48dcbf28ad32ba8c4b7626c270d8026830e7d1709257815bba25649e9dd66d6f"
       },
       "back": {
         "文件": "assets/card-prints/bgm-36100/back.png",
         "sha256": "ff8d3942dae73a90eca1587d39490b58dcc14739315c5942c528007ffef5aabb"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-26551",
@@ -129201,13 +129201,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-26551/front.png",
-        "sha256": "491437262527354dcae952d5c55edc4e2058a44511bbd432b6f83fff7fd3ae02"
+        "sha256": "e2ab01e67fc821f2421dcfdd4188265ac8747c6a192469c4311a191c5e3dc3b5"
       },
       "back": {
         "文件": "assets/card-prints/bgm-26551/back.png",
         "sha256": "2915fafc287cf90639dd5303b2f8d39aea4587520ab2bc2ce1f92cf6fc7194ce"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-51247",
@@ -129235,13 +129235,13 @@
       "素材类型": "Bangumi 角色图",
       "front": {
         "文件": "assets/card-prints/bgm-51247/front.png",
-        "sha256": "49045d034267e60d3c90374aa3a2c4d59764cffb6855c5db0f38ecccc3254e76"
+        "sha256": "227ac422ccb70845647cf623e14934c21c4534940f7e3d7d6ed7c98d9b896c05"
       },
       "back": {
         "文件": "assets/card-prints/bgm-51247/back.png",
         "sha256": "6c7a39a94c7c5846aac2aa479d6592d4f305d7b0dbb642349fb3c6150796550d"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-11452",
@@ -129269,13 +129269,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-11452/front.png",
-        "sha256": "e00f4f4bc5709e74f6fe87dec506815e9c057f435ce013d1c69b441f488f5d5b"
+        "sha256": "a87c550408252e995d9155fd89d36606c39133998ae0b272ce109da9cb82274f"
       },
       "back": {
         "文件": "assets/card-prints/bgm-11452/back.png",
         "sha256": "bc966c7ee2f0f8b7e4d5544935e10edf619f181bab6fd9327de089024cba46d3"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-28554",
@@ -129303,13 +129303,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-28554/front.png",
-        "sha256": "e2d711ba119195246c8d2e1a5bd83326b9620513c884e1de0eb262470888d8b7"
+        "sha256": "33026b91030aab474b4b947a1b53cff1c87004c9e34065ff34216a9ab36a1874"
       },
       "back": {
         "文件": "assets/card-prints/bgm-28554/back.png",
         "sha256": "d8b21597d76bf9e3aec8ecf697625b90c2dbaf46aa72edc47982858d257ec488"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-487",
@@ -129337,13 +129337,13 @@
       "素材类型": "Bangumi 角色图",
       "front": {
         "文件": "assets/card-prints/bgm-487/front.png",
-        "sha256": "3665d07dbefb48a56aa53c35b000edfc1055a5e8e6d9fcfca168e6ce2ba8bc27"
+        "sha256": "cc18ec6db112d57e285cd0ea71c105c5481420be0eedfb55dbe321bb191c44e9"
       },
       "back": {
         "文件": "assets/card-prints/bgm-487/back.png",
         "sha256": "94062e56062957da1cd9d86f21a4486d6c8daee343f0de7db264b4ff5bd4607c"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-40461",
@@ -129439,13 +129439,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-38206/front.png",
-        "sha256": "89b5669645e48e76d4d82ccf8600461bf55ac9d0d0f326e8c887b8eb1dd97229"
+        "sha256": "4b6e70cdab0bbbc5f13641345720554239be0bc0698209bff1da66102f443b85"
       },
       "back": {
         "文件": "assets/card-prints/bgm-38206/back.png",
         "sha256": "5b54c1e9ec7153908202a869689898939997a28466aaec89a43cc0e8a14e43e1"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-18378",
@@ -129473,13 +129473,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-18378/front.png",
-        "sha256": "36e2e7fa7f884854e78f31e10396d61b476a722a32ee38792ee129feba1363fe"
+        "sha256": "2ad64c98668d18a5be59f72177edce954dbbd1db0555c2dbd70fa591a1a69a23"
       },
       "back": {
         "文件": "assets/card-prints/bgm-18378/back.png",
         "sha256": "6038a0ab3f177f0522599f5074ce41058cac051a0ddd9da79f45490fee09306f"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-9433",
@@ -129575,13 +129575,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-13838/front.png",
-        "sha256": "560faeee54adf1809ad81ccdf8ddf091d5478b6a5f8a5d3b57d4525dbb6c0fb7"
+        "sha256": "8b0e123f76902f1cf3fdf972e2747aea0adfb702aa3e182831d7fbf12fbe659e"
       },
       "back": {
         "文件": "assets/card-prints/bgm-13838/back.png",
         "sha256": "982c5fdf3e045ea5f979f164ff18cb7e7ea63c74d1738343224ec165ada948a3"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-10453",
@@ -129609,13 +129609,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-10453/front.png",
-        "sha256": "aeb26521fef7f8cb8754eb630622d2bbd000152cdd61e5cee5a917c966e7b30e"
+        "sha256": "c657629ed3e0e5d381b05a3f228a955b113247767d1f439f4cb8d453012d4add"
       },
       "back": {
         "文件": "assets/card-prints/bgm-10453/back.png",
         "sha256": "76d54c2281515a7007c9528014f6ca3127d2288f3b19f2a713914d16d0766856"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-70123",
@@ -129643,13 +129643,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-70123/front.png",
-        "sha256": "31404cf4c2d3cda15c24ff787da943643de568e4c82540c488522a972123338b"
+        "sha256": "bfda670a1aa97f96d60f262458cc4d371a43b18e73c5d91ab63581715db194f0"
       },
       "back": {
         "文件": "assets/card-prints/bgm-70123/back.png",
         "sha256": "8420bc5617c1de28dd746d6f0b741cdb1452e67346471837c164a0a33846772a"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-69803",
@@ -129677,13 +129677,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-69803/front.png",
-        "sha256": "66962fceaa18f0499c7241477ee02f5325955246a70441ede03a34fe9c596aa0"
+        "sha256": "c9e7677473d7879477d18ed289aafcf74eb73ab8c3db8cd09665e2f06cfb7e18"
       },
       "back": {
         "文件": "assets/card-prints/bgm-69803/back.png",
         "sha256": "97fe9e794b6272d3c37c93e312046f5d7270a44068174a407755e07701cc70de"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-31659",
@@ -129711,13 +129711,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-31659/front.png",
-        "sha256": "4a9ca403d5f9456d461887759f3b9dbd87dd101924b396d1b2f8abd9f5819825"
+        "sha256": "66a85317ab335734a82ce14ba29601563d00d4dea2bc3769389c710ffcde0410"
       },
       "back": {
         "文件": "assets/card-prints/bgm-31659/back.png",
         "sha256": "6b976cec8c7a108b3d0eaa824ee2b916fd5bccc45a6a749cff94e9545c5e8134"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-61921",
@@ -129745,13 +129745,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-61921/front.png",
-        "sha256": "bec123190eb6135ae9bd95576ffde7b893034c5214e4c584a6871c8976cce70c"
+        "sha256": "5a7a617191c5b2a002ecf365db8712755ad1fd38584710b29efc9388dfdf564c"
       },
       "back": {
         "文件": "assets/card-prints/bgm-61921/back.png",
         "sha256": "b01e183f53914304fb7bc54e23e4a909b2753d10f2bf54d76735388be5a169ac"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-20012",
@@ -129779,13 +129779,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-20012/front.png",
-        "sha256": "2d478b9f5b19badeefa8cd6de87ebbcdc249fc712e0d2fc2486f8d4b5ae9937c"
+        "sha256": "ea829cc5dad378b95221e08d25f49e725b43a716eeed924831a954b6160ed333"
       },
       "back": {
         "文件": "assets/card-prints/bgm-20012/back.png",
         "sha256": "b55998716c5d076236ce03f0d7442eb9819a524e692590dbfb52584853788325"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-13516",
@@ -129813,13 +129813,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-13516/front.png",
-        "sha256": "1e121960b41c3d6a9d6f1f8c93b72064a3fede921d4151022eb8659c0e4d18e3"
+        "sha256": "6fb4295406e31448f4adb34c09f7f9a64400630ee57548f196edf8068d3386ed"
       },
       "back": {
         "文件": "assets/card-prints/bgm-13516/back.png",
         "sha256": "e811133eda019a8cb31e90134f55c81643deb9bea504720f91b87569a2028810"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-7501",
@@ -129847,13 +129847,13 @@
       "素材类型": "漫画彩页",
       "front": {
         "文件": "assets/card-prints/bgm-7501/front.png",
-        "sha256": "b2ec16485d72da94abf73d979cc0e9aed1923c4406b4de80b35c049bfe24a5ad"
+        "sha256": "a28fede5336b9c06e695bf7ae6ee8f2e7129ce49dc54ff342f5f71d1687b0ad9"
       },
       "back": {
         "文件": "assets/card-prints/bgm-7501/back.png",
         "sha256": "55bbbd00b87cff760b5894a524ad2b6bbe787ad57f37ac47e8a7414298d09a78"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-51211",
@@ -129881,13 +129881,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-51211/front.png",
-        "sha256": "f50cb40a0c6b9d9c0f8beb0f3d398b5d3c2391d3803ccfd35b143318b10c727b"
+        "sha256": "9f85f86299354981ca9b3f5416d42e80bd56d55e0fafac18cc69137fc02559f6"
       },
       "back": {
         "文件": "assets/card-prints/bgm-51211/back.png",
         "sha256": "ebfd98485c788186c5fc8e03f102584b407277019d2ed3e18ac4dc77b8672791"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-11188",
@@ -129915,13 +129915,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-11188/front.png",
-        "sha256": "c0c55adc730e3c2ffbc6f36e8a060e96c69071c0189a5e85bf43310166f1c340"
+        "sha256": "91e8fdcbbba7b3085d627623097fc98ceb174a36caa47463718579a9232f774a"
       },
       "back": {
         "文件": "assets/card-prints/bgm-11188/back.png",
         "sha256": "7ca1a020df026a5201649a6f5136b0ff3b4693df5fb3482c53d8e169a93726b6"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-7095",
@@ -129949,13 +129949,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-7095/front.png",
-        "sha256": "9afa8748184764f6c35fe955d868b5bfe1942328f0a86bdcd60b06078d46b3c1"
+        "sha256": "cc2249e794084cff437194a43097f67d01fe0e436ab4c6be7758d6567c93cc5c"
       },
       "back": {
         "文件": "assets/card-prints/bgm-7095/back.png",
         "sha256": "c5154919e9e7fc42de348a5e855f2df47d72a8d9d63d58557e124de528622ce1"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-20302",
@@ -130255,13 +130255,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-60979/front.png",
-        "sha256": "534c0d64e5cb4cff37ac619bac096e013a991afa2991f7670b17fdd56db32ff2"
+        "sha256": "6c3c9b4776a8da1906e4821353c3e753966523d674b8ff1cc05b8aab32a02c99"
       },
       "back": {
         "文件": "assets/card-prints/bgm-60979/back.png",
         "sha256": "2dbc94f9b9e58413640644162d9c01843a462b374d4f5ab17364d179c3b66d40"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-14277",
@@ -130289,13 +130289,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-14277/front.png",
-        "sha256": "7f209d4961bc91c59c721b4261bb2d3cfbedbd6b35ae5c4f27c7a224fb233e53"
+        "sha256": "ba08c86d738d31a65ee0b26ea43996d858958163e412c67ae9e13e1e2d1e7a4e"
       },
       "back": {
         "文件": "assets/card-prints/bgm-14277/back.png",
         "sha256": "b90bacff93c8b421b076c31ce35d0234c84be06ad27a55f795efc09412b46bd1"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-154353",
@@ -130323,13 +130323,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-154353/front.png",
-        "sha256": "e46f84bac57a13c7c0147cce1b9a383a813c506e4b008ac1a69977f30b2077e2"
+        "sha256": "8028957ba6a277071097aaa50096e74747b4f94a27f1fde9921e92c4372bbea3"
       },
       "back": {
         "文件": "assets/card-prints/bgm-154353/back.png",
         "sha256": "5c98f3e239ddd53de8e407ab8436cb2c0a71b264bbe555fc04aef0559d17a54b"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-41834",
@@ -130357,13 +130357,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-41834/front.png",
-        "sha256": "44cbaf40bc99cea881e9f1d178b6ded65efef3362bb384a8d27634fd4d4c66a0"
+        "sha256": "ed3f918b4a8f105eff2df034f2cad3334a6453ba39e0b3741a2631b3e2f8d1aa"
       },
       "back": {
         "文件": "assets/card-prints/bgm-41834/back.png",
         "sha256": "4996450bf5dbf460c331c604add1efd89d63d747bb812ca780cfd7cceb212f18"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-21003",
@@ -130391,13 +130391,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-21003/front.png",
-        "sha256": "ea7dc5621db94c6a5f73864bdb8a40a611fc38e170cdabdc3768ae599308dc47"
+        "sha256": "79b1453227c84c297f9e28588c947b2b574cbfa320da59070ad6e500b9243f7e"
       },
       "back": {
         "文件": "assets/card-prints/bgm-21003/back.png",
         "sha256": "44df4bf9c081bd083acddca81424ceab701e79f0291deadf997b88d45502b811"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-26612",
@@ -130425,13 +130425,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-26612/front.png",
-        "sha256": "e26973b1be3a18badbb234508bde5c8a93e9e73c0b92dcf48bed812fb9609a8e"
+        "sha256": "c6def1057416e6bd7a3e0acfc9a4c811f543e2af1b8bb4afb8128c31497642d6"
       },
       "back": {
         "文件": "assets/card-prints/bgm-26612/back.png",
         "sha256": "3ffa06e9c1276c1ebc6a5b6f064381a8f9fa38c84405f25013a0a824e33edcbb"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-491",
@@ -130459,13 +130459,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-491/front.png",
-        "sha256": "63d80d8c9e2417a49beca73452ef5c12adc656f8e12e174a65dbbf7f618a012a"
+        "sha256": "0fd136ef67a49d6e93a8c159e5a211c9e27a6de00d987230f279cfacc5c2c281"
       },
       "back": {
         "文件": "assets/card-prints/bgm-491/back.png",
         "sha256": "5a94cfe5e51d94d4bc50f7bd993febd48dc7b29a72065690247bd0298c6141a6"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-65432",
@@ -130629,13 +130629,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-1650/front.png",
-        "sha256": "c2877d641d6bbe4547d78a1fd93e71749ab13e3af9de9dc6f26fdc25f6568f72"
+        "sha256": "daf76026af285bed5a39d2203799c3824d00b9317eb9d9e93b869efa483ad883"
       },
       "back": {
         "文件": "assets/card-prints/bgm-1650/back.png",
         "sha256": "2976ea8488818c410da9be4c0bcc4f2af36220b7a914e2f436673f0fb6e21db3"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-17749",
@@ -130663,13 +130663,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-17749/front.png",
-        "sha256": "73550c62ae9d0a80c038b0c37550fb405858cb0e44adedf10811f8fa28dabd55"
+        "sha256": "1fb5523a5ae27e23f73c05480ed6520d9236650cb09b18fc4b7850e99ed2f8c9"
       },
       "back": {
         "文件": "assets/card-prints/bgm-17749/back.png",
         "sha256": "d679098784f374e3886d1d535080d5957ef0717c3e2c4effa825ce243e06cea2"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-106294",
@@ -130697,13 +130697,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-106294/front.png",
-        "sha256": "b892bce77b6b6761f6f8a58201f7c9430f66728a190d7dec119676bc0827f985"
+        "sha256": "116a2d20d44d0b524bee83467ee7d0953962bc3420b45b74ce974d61afb2ba28"
       },
       "back": {
         "文件": "assets/card-prints/bgm-106294/back.png",
         "sha256": "91badaab7fae4a24a7094b164d69764155485f000b973aa5ceeaafbae9aaf92b"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-14227",
@@ -130731,13 +130731,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-14227/front.png",
-        "sha256": "f59aaf90ebf9c90743ec92ae8316a78ab511f78ac5608ec221946265c3855924"
+        "sha256": "92498251eec922386c6f1da2a05f7bcc16029a388c251ae1e3e315f9400860ab"
       },
       "back": {
         "文件": "assets/card-prints/bgm-14227/back.png",
         "sha256": "93394168d14f79f806fa3c34e7bc8db466fc45053afb4c41ec713697c5a5e0c6"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-21766",
@@ -130765,13 +130765,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-21766/front.png",
-        "sha256": "da74de7e552f0aadefd58ca0573b9de3582f655fa2d0d5d31c2cb65a2858af9b"
+        "sha256": "944fe125fa09f075dd2110080352eed820ce0fe82441fc1ab0d0b2af515e6b10"
       },
       "back": {
         "文件": "assets/card-prints/bgm-21766/back.png",
         "sha256": "7aa4dadaf764b58e6a9f41053afae3894f659015a4bb61c0aa6533b05740f349"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-20115",
@@ -130799,13 +130799,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-20115/front.png",
-        "sha256": "dce64fc8400a2d7db61ce153c82d9ff2e8acf2367f5469020addf1b0da3986ec"
+        "sha256": "c3141d373fda7522feaad4cb70363c687ef261f313bafd2e9820b470631fd93b"
       },
       "back": {
         "文件": "assets/card-prints/bgm-20115/back.png",
         "sha256": "ebd39c267d41f29eee1f5b7a4c51ba6809b37fa52215a702735348c9d8208edc"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-13014",
@@ -130833,13 +130833,13 @@
       "素材类型": "项目方补图，类型待核",
       "front": {
         "文件": "assets/card-prints/bgm-13014/front.png",
-        "sha256": "9708213d44c4e16c69b66dce9df7dea2c186cac61b5c2306c051e0624ec61fa4"
+        "sha256": "1196360aeaf1b3c91184c126c1ed8918986eb811855361643df4e1a764bb8253"
       },
       "back": {
         "文件": "assets/card-prints/bgm-13014/back.png",
         "sha256": "17153916c26d24c094100ce885d5987bfcf56888f3b05e7f9fc9038ae209316c"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-13396",
@@ -130867,13 +130867,13 @@
       "素材类型": "TV动画官方主视觉",
       "front": {
         "文件": "assets/card-prints/bgm-13396/front.png",
-        "sha256": "ace42a5ab9665d4a451076254c4329a9928fa4e8482307f55372ff6337ce5a95"
+        "sha256": "c90d5c5f054c618ca326db031adcf16b2e06c0985301420323b4db1cd05cb0ab"
       },
       "back": {
         "文件": "assets/card-prints/bgm-13396/back.png",
         "sha256": "e6100b5cb9dd07b40af45a7b66dbaa26c73ed0d858bc7530e426c59d06f97ed8"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36013",
@@ -130901,13 +130901,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-36013/front.png",
-        "sha256": "37c8a222611172539d0e8074732a5694a97bdc52e64ff282e20fa9f80747d92f"
+        "sha256": "afd9bcd0b08906d29517d789aefaef976039d859e97746e58ad46e028d6aeaa3"
       },
       "back": {
         "文件": "assets/card-prints/bgm-36013/back.png",
         "sha256": "3e8cc12e6a1c478d4514ba7a4c15bac65950960e42fdf18a26e751f900ebf02b"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-10694",
@@ -130969,13 +130969,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-360/front.png",
-        "sha256": "5b769a06509b6708c3637e3752c2e3c9e604a0e302fd811b6bc1da4cd26df286"
+        "sha256": "adcabb47a4ebbfc4e6797aa286397c1efbd043f44ff07b15ac538194ed06b955"
       },
       "back": {
         "文件": "assets/card-prints/bgm-360/back.png",
         "sha256": "ff193eecd8e902ee64072f567a468c9b0ddc068c06c3f46bb24d584765e907d6"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-117527",
@@ -131037,13 +131037,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-36603/front.png",
-        "sha256": "bfb1f34dc8996cf61e8aa70f22f3fbc5a65e5493a3de1305f470b79896502899"
+        "sha256": "24d6b3fe733a4ce9c03d394691ad16708f38cd296a5a462411a8f28dbe9c6824"
       },
       "back": {
         "文件": "assets/card-prints/bgm-36603/back.png",
         "sha256": "ef52ec964f67e0e8a5ea274f46e5fa4b405e7555a1a70f91bbf42ff9f2c10e9a"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-501",
@@ -131071,13 +131071,13 @@
       "素材类型": "官方主视觉",
       "front": {
         "文件": "assets/card-prints/bgm-501/front.png",
-        "sha256": "f5841850e960390e2de81fc365d76540e284b9d1633aef58bed5f33c968f69f6"
+        "sha256": "cdeeaead6f68a51b2544bea92470255e6b3457abd28ae65190d4b7904013f2f9"
       },
       "back": {
         "文件": "assets/card-prints/bgm-501/back.png",
         "sha256": "5d2d0aaacab0409b176b3a568c3d02de22b8642da8d69143e791fee1aa8858b7"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-34205",
@@ -131139,13 +131139,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-22553/front.png",
-        "sha256": "a51d1d50eb743586388ae52296f380c16b722831864d76fe4806e2db5ce6ecaa"
+        "sha256": "48a2314562cd0382b47ff86d0c2941785ef68cd3505678ddb3520978cd60c858"
       },
       "back": {
         "文件": "assets/card-prints/bgm-22553/back.png",
         "sha256": "34fb0fbe2052933148e76ed8494e2148d5f2e0016c7ebf152a9d27f0a2cb29be"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36554",
@@ -131173,13 +131173,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-36554/front.png",
-        "sha256": "5897bfa2741c2b04f1d2c99252f274677a3ae99633f143e1ef4e820ae9a9cc4a"
+        "sha256": "7f409918884f87a3cbdfd4c711d11e7e4e8aeec88662efdd9bd463870c985f01"
       },
       "back": {
         "文件": "assets/card-prints/bgm-36554/back.png",
         "sha256": "b928287aa092be56cc70540cb067e6c411d8434647a72fa064f18e29a6bae3de"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-76366",
@@ -131207,13 +131207,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-76366/front.png",
-        "sha256": "64e5978e0508f0132e2b9594cef0ae750924b9c8944f51f25ef4fe6d18da0b21"
+        "sha256": "49bb82942a211fd4a00862e4e47368b34a143e2f05602a4a476a55f1fe4f23fb"
       },
       "back": {
         "文件": "assets/card-prints/bgm-76366/back.png",
         "sha256": "cc1f0251eca86cad6c60933b451df3bb8e32f200cb00b454750099c9f6dd6bcf"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-22077",
@@ -131241,13 +131241,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-22077/front.png",
-        "sha256": "04a5cd507d1599603d34a8f5223143a8433f14b7a2f2ac41133dd23d8c40d889"
+        "sha256": "f49a8d352bd52122ed7aef0b4dbcb966918eb29474db1c1a1cb4af36cdd243c9"
       },
       "back": {
         "文件": "assets/card-prints/bgm-22077/back.png",
         "sha256": "395c818057e1ba5197752ccc719593c0d0aa405b972776b7ea3df4f21d2090cd"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-1704",
@@ -131275,13 +131275,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-1704/front.png",
-        "sha256": "6e3fac1475773254802c6d6e85b64684db8007401c5ef8c963b76810cf5aa4bb"
+        "sha256": "4d17044f8f85afca3f18f8548912e14d69be7ecaa69fc3833964b1f7c16f3314"
       },
       "back": {
         "文件": "assets/card-prints/bgm-1704/back.png",
         "sha256": "981d3f134832d1f6f32e96207f8d5aaaf6e9138c6d7dae988f183d8bd5404da0"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-12522",
@@ -131309,13 +131309,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-12522/front.png",
-        "sha256": "f54db5df260ceb3f4f651d33683385478743f50de27867b785c067ec0ca6f3b6"
+        "sha256": "7df193d3d43b3e79937b98391ffcc2dc9a050d84ba19ef8616d399d0d382a39c"
       },
       "back": {
         "文件": "assets/card-prints/bgm-12522/back.png",
         "sha256": "e51073771227a7eda4e5151bee5063842530df9c38ac8a0e818d82a36463158d"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-367",
@@ -131343,13 +131343,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-367/front.png",
-        "sha256": "bab6fe3df0da273b47eaa208f092c27e4d623586c8e07492481c49218cb11247"
+        "sha256": "8a420e7235c75c105f148d5f1543f86d9281b287e902a64b2e29951dfb614d5d"
       },
       "back": {
         "文件": "assets/card-prints/bgm-367/back.png",
         "sha256": "9da059ae258b231b3889af0b20f2795c147d7985d2508449616433a254b0ace9"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-10361",
@@ -131377,13 +131377,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-10361/front.png",
-        "sha256": "a3e85988ce8b0f05741aedfdee18cb55ffb146728c99bac328439f9c5a60be1c"
+        "sha256": "238fd21bb01969ace7c4b6f709f2aef482b4204720ad962cef26f403bcf881a5"
       },
       "back": {
         "文件": "assets/card-prints/bgm-10361/back.png",
         "sha256": "3be9cd600807ff0789100552a556f468b1131defdafdccec5ce4c49b41e9b986"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-28061",
@@ -131411,13 +131411,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-28061/front.png",
-        "sha256": "4b19d30044c14cc4b015b158aabfe23ad2f7c3da52f19daeaf8f08b5c236512a"
+        "sha256": "45fae9143b92584136b542a4b15c2ce564070c6804ae5e16f68ae456d0da206d"
       },
       "back": {
         "文件": "assets/card-prints/bgm-28061/back.png",
         "sha256": "926d93caf5dfe798e4fd788f3b45766cfc93c2125fdea515786edfcfcf332760"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-10538",
@@ -131445,13 +131445,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-10538/front.png",
-        "sha256": "1ad0c86529dacd203b7b773c91bbdf6c43b51c7fb6404886aa7796efcee2c817"
+        "sha256": "7431aecf109a0b4044bed964bf67ef80e6b2194f4e58fd03f985ac9a253f6983"
       },
       "back": {
         "文件": "assets/card-prints/bgm-10538/back.png",
         "sha256": "9958519049f61286e2c3a707a3085e9398f034b94bd14ee736726c34d4829650"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-10681",
@@ -131513,13 +131513,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-1681/front.png",
-        "sha256": "54c89d4467d6b77f905487b6f3c18028d2590935bb01781cef4587d7bc52fa22"
+        "sha256": "7a4578d6798136ca2d334a9ed84d79689a64ff3cc64766414d940ac4691ba84b"
       },
       "back": {
         "文件": "assets/card-prints/bgm-1681/back.png",
         "sha256": "db1cddbed7d2c860bef6cccb88155145c2a022c2952440bec6c979889b67f4e1"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-32219",
@@ -131547,13 +131547,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-32219/front.png",
-        "sha256": "5a137597f3f235d94f2e50c832619c750b442975d4bf8fc445b67678b66ecab1"
+        "sha256": "f28d29281c1c0be8d97f88c50f5435ef364e3ec99ad33bc45e9466d9f6a52b11"
       },
       "back": {
         "文件": "assets/card-prints/bgm-32219/back.png",
         "sha256": "d52ef29a5cbb86da81277c6416595497246f587e21ff601b1d3657a90c0f582c"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-16972",
@@ -131581,13 +131581,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-16972/front.png",
-        "sha256": "ecea79e7f41629633f65649f778da29aaf0913dbf6c7e983249ade1cad7a2af1"
+        "sha256": "6051554c608cb70e9fa725e38b4e57d3da6f5bdb8f356c5355ee531ee884ef2a"
       },
       "back": {
         "文件": "assets/card-prints/bgm-16972/back.png",
         "sha256": "599a76bdd1d7db7a413b67aea3ed2df432ca02ae56d042f56924f89496f77abf"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-52707",
@@ -131649,13 +131649,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-125586/front.png",
-        "sha256": "30a5d7c8287e79178a21a35029cae5cf74b4c027c0c3c9630776cfde851416d1"
+        "sha256": "9ddebcdbb24b1527faf602776a05befbb6cc33f1f9ff84a4cbf8dfd6aaf44eb0"
       },
       "back": {
         "文件": "assets/card-prints/bgm-125586/back.png",
         "sha256": "d400bd9fffea747e16d31724c1e05b707d36e99e7859695eec0d56c605da6cb6"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-42228",
@@ -131683,13 +131683,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-42228/front.png",
-        "sha256": "8a3081c7c60163761652d8ff1ebf30d8baba7b17ddc947a3bd72da9b52cbb21b"
+        "sha256": "b11ef9f6817725adc99367bbf364f43882428432f6ed8b767a032a6eb925a998"
       },
       "back": {
         "文件": "assets/card-prints/bgm-42228/back.png",
         "sha256": "d2ade84e2bc3a1047e8034cad7dda6aecd4eba2426cb56f813db4935af434027"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-15834",
@@ -131717,13 +131717,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-15834/front.png",
-        "sha256": "97b35b502d69d18e917147b7397331ccb17dda1b8fc25a2439f4ae61af3e25f8"
+        "sha256": "a0ff9f7ea53851332fa27b0638597576dbe067e07d98eae8b3838dfa576e1be8"
       },
       "back": {
         "文件": "assets/card-prints/bgm-15834/back.png",
         "sha256": "a9e7a35c897af433ad633caf70000ad5d2319554366189aebcb6d494cd960730"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-77000",
@@ -131751,13 +131751,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-77000/front.png",
-        "sha256": "bbf85a44e12e65b4c4c0c4b0b9893a98e7b98cd5c4593df0cf8c147822ad9d23"
+        "sha256": "fab7fe5de5f03f3a4f14a89f6064bad9251edbd677707a51f202860674ebd2df"
       },
       "back": {
         "文件": "assets/card-prints/bgm-77000/back.png",
         "sha256": "1548e969a5c54b9b2eab89e6a28ceb0abd94728e82406a30ad4a7ea8431d1ec5"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-4682",
@@ -131819,13 +131819,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-33610/front.png",
-        "sha256": "d2e5b84021072fb18f19ba93e5338ea8035c69779a99ca7235d715994884d26e"
+        "sha256": "bbef539ba1e61e3fda30fedbd79844ff2f999ebc070421e287d8532a8ccf82b6"
       },
       "back": {
         "文件": "assets/card-prints/bgm-33610/back.png",
         "sha256": "07dd783fdb9db161163e89050aee65c602d7b310fae02dbd9fe3b7871b3472d1"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-10842",
@@ -131853,13 +131853,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-10842/front.png",
-        "sha256": "e3c232f6c18f8910f7ec1a81447e4123354032ab6582ac4387f3fd6541bad2b5"
+        "sha256": "91820794b5618cdcf31ec5c59dbb65ed397c5a6b512f47fd881fe99c986879db"
       },
       "back": {
         "文件": "assets/card-prints/bgm-10842/back.png",
         "sha256": "0a85803468d89c364923d26d5c567a5d45f1db8179b0a12fb7ca0288ebdee474"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-29622",
@@ -131887,13 +131887,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-29622/front.png",
-        "sha256": "da8426f36cd50429869513ca72849f884bfacc83720f311b7649d3ca75cd2510"
+        "sha256": "057b5dcda68999cc76f3a2413797271434890ba9c42c099141c242cb3d2fd20a"
       },
       "back": {
         "文件": "assets/card-prints/bgm-29622/back.png",
         "sha256": "e4f948b85742db0fc565a8a22fdec2a8139dc295d62745de763647282915ae38"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-23335",
@@ -131921,13 +131921,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-23335/front.png",
-        "sha256": "3634d4cf539b1a120b835f5b4b20108a7241c54f15a6ecacc0793ea4b86c30ef"
+        "sha256": "1091c41e7a242cc5c1689c5fbbe0d18e02ea3ed5a61ec418836fbd06b94b14f1"
       },
       "back": {
         "文件": "assets/card-prints/bgm-23335/back.png",
         "sha256": "9be6744a240556e3f4c59374c12694f8f77891daa4b123f715ec1e635543dfa0"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-148141",
@@ -132023,13 +132023,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-12429/front.png",
-        "sha256": "38912156e9b41973247a2c919ed023707df1b3ba57dd4226cfc7c3491ff49a93"
+        "sha256": "16e18350d80436ff1fc47d976aff6bd986e352afedf441e078f8d4b9dd906908"
       },
       "back": {
         "文件": "assets/card-prints/bgm-12429/back.png",
         "sha256": "d7984be759fb2c6bb013e9948bc448b149f3ee5b4285e69151c6f427efbbf92e"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-115394",
@@ -132057,13 +132057,13 @@
       "素材类型": "官方主视觉",
       "front": {
         "文件": "assets/card-prints/bgm-115394/front.png",
-        "sha256": "0d8dad12d40fa7a19b1c3913e65a5e9bca65c771fc8a42625b1b748f1e62e967"
+        "sha256": "25efa55d896e6fb21da1d4299e969d05ff76fca1a2c4d00d3637e90fc092dc82"
       },
       "back": {
         "文件": "assets/card-prints/bgm-115394/back.png",
         "sha256": "0326de3b022491cb317b0f62abccb34df1d1a756c8b3864c56c7d09ad67dc286"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-127260",
@@ -132091,13 +132091,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-127260/front.png",
-        "sha256": "53a153ca4f9242aed6ccdad8354e9ab31340c7a144d8bacc9abde01088fbcb78"
+        "sha256": "b840923d977ccaddf81ab6c1a226d05f66f3526709ca66e76465fa0765f2a526"
       },
       "back": {
         "文件": "assets/card-prints/bgm-127260/back.png",
         "sha256": "0fe697f7d5016ac6000f8375da887f146373242bed369068dc6f5496dcc165b7"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-69402",
@@ -132125,13 +132125,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-69402/front.png",
-        "sha256": "a6cfb15ed8d6acbeb3d7118618a9744b4d7e40b2ec6c93d35bdb529b787b249c"
+        "sha256": "acb7654e196b1c2e2fe6e3e25575bbdf21ef9d0454440edf3663b01aed0e3aaa"
       },
       "back": {
         "文件": "assets/card-prints/bgm-69402/back.png",
         "sha256": "67c5eb8391f0085b1921354fa17f73c9b91364d0937ca14ea924c8fb17ba27bc"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-113567",
@@ -132227,13 +132227,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-28930/front.png",
-        "sha256": "873b6006e7d2d3a0c0534a6115aaf0bb7ae01ef4c220d4147a429f9694be61aa"
+        "sha256": "3c06457d7d32d8f0630cc261fdb066a250874c09cd2a7471330e443ddd264142"
       },
       "back": {
         "文件": "assets/card-prints/bgm-28930/back.png",
         "sha256": "f0ba2c1c6c744ddeae7aa497f6a3da6db43b44b252c53d0784cadad94e78750f"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-2214",
@@ -132261,13 +132261,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-2214/front.png",
-        "sha256": "f11bd36095c1b454604078a6e4b786eb64054abafba2bedbb75236f313c4f7aa"
+        "sha256": "1d1722d226795b897ac89b69a0b1216fda013bb9a0fb769ea45cb69653764acb"
       },
       "back": {
         "文件": "assets/card-prints/bgm-2214/back.png",
         "sha256": "24227ef6618f0191810672643fe23593bddb122a65c57486b84f9e023cb0ff71"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-397",
@@ -132295,13 +132295,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-397/front.png",
-        "sha256": "df06e9c134bf3270f82c1c719fc506feae16d11d2294432b03023df4ffe38ea3"
+        "sha256": "9beef222c8bd472fcbe97e4ef52e3cae4b893a064182d6dc873e8c0ff9994e48"
       },
       "back": {
         "文件": "assets/card-prints/bgm-397/back.png",
         "sha256": "24c2c6ad2df5c1522cbc6096da0bf78b103fe3162c3b0cccd3a67155b961bf4c"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-23651",
@@ -132329,13 +132329,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-23651/front.png",
-        "sha256": "610edd62966893f0a0ae2aa40b74c93121dc2b3ee18329cf9fff5edb4cf80cdc"
+        "sha256": "dd3a7170ec35a99dc1063290891ff2db85e86247c128181f6c02362841750a66"
       },
       "back": {
         "文件": "assets/card-prints/bgm-23651/back.png",
         "sha256": "53c8a84c2ce43baf4f6fb623a6126992cf0b5595efcacdbf364273ee4b4996c4"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-14187",
@@ -132363,13 +132363,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-14187/front.png",
-        "sha256": "026297aa7a06c9ec028741409d846f715fce88c51dd80826c0db6ae684d04d49"
+        "sha256": "0aeab32d4e49269934052ced697ee7dc1211ad0b22707a9359d2d673b0ce6234"
       },
       "back": {
         "文件": "assets/card-prints/bgm-14187/back.png",
         "sha256": "579de9dcc5292bcb25178db09dc150035dc4bc2608411cec923a632a29318630"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-22804",
@@ -132397,13 +132397,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-22804/front.png",
-        "sha256": "7463117a505b00d430c3533903512de01253a7f0ddf96daeb0cf352268a89dfd"
+        "sha256": "90d6f216edf694c6d7ee7ef1fb3b2b93e3e54e56e25c9c16a84fe643a283b577"
       },
       "back": {
         "文件": "assets/card-prints/bgm-22804/back.png",
         "sha256": "d13474064c45a8b7ebadfaf05ded32c2a860ec8dbd2a2110502eee38d8c0516c"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-17441",
@@ -132431,13 +132431,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-17441/front.png",
-        "sha256": "fa7739ebdc41a042838d8d5cc8ac7305cd80448b4029ca9fc4fab9f844bffecd"
+        "sha256": "5497561dd14bf410b1010e2f2bacbaddc3c3330d223bb243c064daf2d50e37ee"
       },
       "back": {
         "文件": "assets/card-prints/bgm-17441/back.png",
         "sha256": "47905f93c016a7da584db2fdb5385f19b8631feb021d7a08861016a2f31dfeaa"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-33391",
@@ -132465,13 +132465,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-33391/front.png",
-        "sha256": "4b094b4a4dc86b0fb248137c55ea6a031d0a8138e791a54318ade1950591c63f"
+        "sha256": "ff0306c14247eb66f70c46015db8993d61b39804a1b3a0908247a75ae0097b41"
       },
       "back": {
         "文件": "assets/card-prints/bgm-33391/back.png",
         "sha256": "511d836c7d16b428a36a5bf904e68a3a5be7c63ecc89023a2b57b9cdb5805b6e"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38065",
@@ -132499,13 +132499,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-38065/front.png",
-        "sha256": "4aa75fc2826ad5dc7a5a04dfe49ec22738d7ca877b1f1bd7c25e9a8a84ab7ccf"
+        "sha256": "b9e7b5f1ef248178abe23ade4b53cb45747d4ec4424c08efcf391bb1ce568d38"
       },
       "back": {
         "文件": "assets/card-prints/bgm-38065/back.png",
         "sha256": "d5f1a9693e3bbf14bbf256c2078be3de14c718f91bdbc129346e37cc0cd3e4af"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-3499",
@@ -132533,13 +132533,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-3499/front.png",
-        "sha256": "d8082fdfbd985424852c2f5868f64e122c7dd41796b3026b8585d34863f89ddd"
+        "sha256": "995e66897c3e8b041e5ee5f438cb939ca0eeff7a3cb8b6a009a83465ba54e579"
       },
       "back": {
         "文件": "assets/card-prints/bgm-3499/back.png",
         "sha256": "ab36c357640c1b5fc3d44fe7989be0d252d357f5d0f4c8ca8673abc4ace7b77d"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-28579",
@@ -132567,13 +132567,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-28579/front.png",
-        "sha256": "1014fcbe1582965681172696fbbb1bbe48b5341525455f334e7c17065036c290"
+        "sha256": "cc7f21d20143a64534aa233174b446001005be3afe894139be83fa50c6b7202a"
       },
       "back": {
         "文件": "assets/card-prints/bgm-28579/back.png",
         "sha256": "f471284e60ffaa8391f1d297265f02e023647a87cdb6f9e971f5e1e883e65b95"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-170169",
@@ -132669,13 +132669,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-19491/front.png",
-        "sha256": "9758e830d222858e734309ef4705c7a29ab7377b7059eec426f72b10e1c99570"
+        "sha256": "a6f490e96f16ee57f12e6b1112ebca86259eb8f8ff814ff0f471d8ebfeca944d"
       },
       "back": {
         "文件": "assets/card-prints/bgm-19491/back.png",
         "sha256": "3e1ece8d8c1568441cbf412677c870530ebd368d287fce7b63a5e33617eb3638"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-107074",
@@ -132703,13 +132703,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-107074/front.png",
-        "sha256": "64a83faa4689039ab4a49a89ace3c3e4022a3fcc3390c2f9dce3d2be20b182a8"
+        "sha256": "8a0562d62faf3743f69e94b112627876a52f6e4603f62e8e33bca497ecda0bd7"
       },
       "back": {
         "文件": "assets/card-prints/bgm-107074/back.png",
         "sha256": "44a5f55330de523f174eb718310fda240eb0d02485dfa54a9e25053fefb8d348"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-20469",
@@ -132737,13 +132737,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-20469/front.png",
-        "sha256": "300693ab6c65490af85543caab45f587c87e7e1e62822a4953d823408e33a338"
+        "sha256": "71d7b8c1f93f1e51246b0d70479b051b6f6bb2499cf9f7c65aed90dac5535c3c"
       },
       "back": {
         "文件": "assets/card-prints/bgm-20469/back.png",
         "sha256": "d3cd6720fb1b9dc56c07d4fbe8beae93efcf20cfb42fee70c4eff6fdbafcd06d"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-33172",
@@ -132771,13 +132771,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-33172/front.png",
-        "sha256": "3f9dde10b33bee6d9c1cba0e3c9ebcc9f7b620ad36397fff17b3cdd09e0bd6a8"
+        "sha256": "04ad042c4179395d56b517a22eacbba5c2f16e0e8ecdf8a91d91d4708b560472"
       },
       "back": {
         "文件": "assets/card-prints/bgm-33172/back.png",
         "sha256": "eff503b99232fd3fbedd281b977a4714dd412b363be1f15fe74300c4f9c9bd1d"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-33879",
@@ -132805,13 +132805,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-33879/front.png",
-        "sha256": "fe746a6c9be7eab10d0eade1b64707b1f8cdfa81ce6a13f992c8ec979d6eaad8"
+        "sha256": "464c5247e213dd687be2d3193ce30aa51574a1a27ee6c4eb8630a0142d32ea5e"
       },
       "back": {
         "文件": "assets/card-prints/bgm-33879/back.png",
         "sha256": "cf7033907c300ec39d7d0aa22ec716cbb1c3a2f58ebae57b5ea40efcc62c5ad5"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-10615",
@@ -132839,13 +132839,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-10615/front.png",
-        "sha256": "dbabbecb99c021fce729670f7fccfae366e7772ba763dfa859ab6964ced72357"
+        "sha256": "c107e53b2f729ca0ba52d425cd014837140c916f0df8bdc0f336692fd2e4c9a0"
       },
       "back": {
         "文件": "assets/card-prints/bgm-10615/back.png",
         "sha256": "7e610de1798a1d1051b414a948040bc2cf27dc3b18c9fa2b040c4e1203cacf1b"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-109666",
@@ -132975,13 +132975,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-2903/front.png",
-        "sha256": "6f9c2c9ae9a61d4366ca3f42542c10b518e10fb014d5f65aa6cd4a0b4379a644"
+        "sha256": "e4705f2d76dc71eb14a4c2bd2b294b6348c9d0192c17a4cfab4b1901c3364e25"
       },
       "back": {
         "文件": "assets/card-prints/bgm-2903/back.png",
         "sha256": "f384ca50a1541d7e926b14f5bc3fa2e3ff5288e3daf7f1a2aac6ecf9ae571844"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-100232",
@@ -133247,13 +133247,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-74068/front.png",
-        "sha256": "d8e0c141561ef167d035f7aa1f8705f94b25fc52b4afc2c97dfc4c320b17e71b"
+        "sha256": "eba57e9c6547a26396d307039908a6cbd4cc12fd83db2603e1e0cfe695da11ea"
       },
       "back": {
         "文件": "assets/card-prints/bgm-74068/back.png",
         "sha256": "72e050d0b4dd52fc7d2ba9e830b3c9395afbc8ad35c8ebd87ca78af3f2163cee"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-19390",
@@ -133281,13 +133281,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-19390/front.png",
-        "sha256": "cda2b7cba1c30c1f301e6d5cd96cc85d5111a42418d5ba59c0bdb7c2b19c06b6"
+        "sha256": "e211d0f3d6b8e9d1a124d6e6d304502749833dad877bf608fd813c1e7d537d0c"
       },
       "back": {
         "文件": "assets/card-prints/bgm-19390/back.png",
         "sha256": "54a84a9c5a654df217400791e0dc5a687f03dc1ed3d07a38e73639ad3db4344c"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-5797",
@@ -133315,13 +133315,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-5797/front.png",
-        "sha256": "6a184ba9d9d96fa453f5d7ec5453f7166f7e604d704410cff8b98f0f1663cfbf"
+        "sha256": "e259a384f988dda6b65b2b72d2fdeb59a0f26fc66d781a1257c9a76286fd289f"
       },
       "back": {
         "文件": "assets/card-prints/bgm-5797/back.png",
         "sha256": "62a804e6dad17b86fce70cb8c13c51fa5d0a54f37f3c5484f1b293938732e115"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-16202",
@@ -133349,13 +133349,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-16202/front.png",
-        "sha256": "a50cbeec6219b1f7288a9e7872172920677bf8863cc81519e074b26a39d5d0ff"
+        "sha256": "247c7d68dcba205d01ffaa08fe2b77a2adaf4655f04bd8dc5169069886cb2543"
       },
       "back": {
         "文件": "assets/card-prints/bgm-16202/back.png",
         "sha256": "d801a2635fdad1bc0f7c3f72a3c691c07d0342620fd70c41ce4e44da88f3c87e"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-27115",
@@ -133383,13 +133383,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-27115/front.png",
-        "sha256": "46d234cedbd78257d1a9259741e7adfff53897606fdf0dbbb571858647ccc642"
+        "sha256": "2ad7a54378e39702a5f6d0fa28ab0287315c71b9f32a4c361368a40ef50be1c2"
       },
       "back": {
         "文件": "assets/card-prints/bgm-27115/back.png",
         "sha256": "248ff9c66a5804fdc25b47544df091aaafad606f2e275051b355b91ae984a244"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-6689",
@@ -133417,13 +133417,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-6689/front.png",
-        "sha256": "6e96f479c88b09b0406f0ef01181072267c602a3f4baf47eeb8ad594bbf4e1c7"
+        "sha256": "0e99e8a094034ee20684607cc0d0b7ecdb7f456f44a55944057cc1833fa3e84b"
       },
       "back": {
         "文件": "assets/card-prints/bgm-6689/back.png",
         "sha256": "bd09ad02f7f29697503d00f399cb26068c939638b8d694b2341c3411ef7c6626"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-11599",
@@ -133451,13 +133451,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-11599/front.png",
-        "sha256": "5dadc30d040b524e62acfd4c2605fecdf3c41d6a2a6f80f8e4e729080c9be5b1"
+        "sha256": "97ffd8b24b76ddb39c886e02b2de47e39db7429e0f5c4a9750c92f7fc755f2d7"
       },
       "back": {
         "文件": "assets/card-prints/bgm-11599/back.png",
         "sha256": "278009b58a024407c9e3ec7d03f5a36a74a0425d5e868f1f6fead28e2cad8154"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-250",
@@ -133485,13 +133485,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-250/front.png",
-        "sha256": "309ab7725f9a8507e355f03ff639c6d34231b94645d7da92901371f48cfbc455"
+        "sha256": "cf57c5db8876768a0ccd92237561e588e250c47b85020510195067ab97aa43a0"
       },
       "back": {
         "文件": "assets/card-prints/bgm-250/back.png",
         "sha256": "b4d3fd9a3240d4fc38896bfe909b2419550e42abf650e45a313e676c5e7fe630"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-12816",
@@ -133519,13 +133519,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-12816/front.png",
-        "sha256": "043fe4cac556fdc7f79ce23e9406be7a2f465ed633c12147274e5d27f0c1f902"
+        "sha256": "6f90e9ee15b51377f4a0a707dc56530b7ae020a9cfc9620137eb5f8131e10e1a"
       },
       "back": {
         "文件": "assets/card-prints/bgm-12816/back.png",
         "sha256": "e68066c904e3ee5a8e0ae267eae7d3727ccfaf86c29a36a941746a29ae1ec073"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-77210",
@@ -133553,13 +133553,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-77210/front.png",
-        "sha256": "4d972a1f3ce172d648c67807032ac7ae74bcee0f87bdf2a169923ce637a206d4"
+        "sha256": "90c69c4357a5c78567a768894e3e1f359ba92e3e3eb7efb5584cf3575783f1bb"
       },
       "back": {
         "文件": "assets/card-prints/bgm-77210/back.png",
         "sha256": "fdbb492566f4c91ed80d43c7ac7e86e72ed60840af5879bf437c009146557fc8"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-7260",
@@ -133587,13 +133587,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-7260/front.png",
-        "sha256": "489fc1e05b36c381238ddfc2ac28571c144b6a94e412f9ba899d95457adae53a"
+        "sha256": "06fc36efe212c3a6b6046acfdc5691d86c9f893b9ba1d5a9cb19446ab04b0fba"
       },
       "back": {
         "文件": "assets/card-prints/bgm-7260/back.png",
         "sha256": "62345b177597cecade064578b44d1158e1c54b19764cd9f27db6ea753af82c1a"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-2792",
@@ -133621,13 +133621,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-2792/front.png",
-        "sha256": "f8c1122afb391c73da7db2b976ab57bb6d5abed47ce0a9c918de632046542a98"
+        "sha256": "feb0a576a24d53c5606a049a9b4c864fbaf38faaf6500208187572d87167b4ff"
       },
       "back": {
         "文件": "assets/card-prints/bgm-2792/back.png",
         "sha256": "9c773bc6b78d5589062403efe942cdf927276c10c6dccf0136d9ced032b60a22"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-10722",
@@ -133655,13 +133655,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-10722/front.png",
-        "sha256": "3cc7eac186fe6986dad9bd995b65f9bf1ab9a857bce345cff41c808f74131ef9"
+        "sha256": "8ce918c026df0e7c25880e50ae53e17430855d3431035f4e72a468c09838a62e"
       },
       "back": {
         "文件": "assets/card-prints/bgm-10722/back.png",
         "sha256": "35d9f6181760ee75df3c0f5f8bec58d0688e04750ebdb4294bc9c0303828bfd3"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-7253",
@@ -133689,13 +133689,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-7253/front.png",
-        "sha256": "2a2d634b1fc81f3a531b86e3157838bed020fe54c3fa6668d4ee3034764ccbdc"
+        "sha256": "def2a12913e142c894e8c49f770462af7790fe0b785b337730c819f1c3c0c0b4"
       },
       "back": {
         "文件": "assets/card-prints/bgm-7253/back.png",
         "sha256": "1b9607216211db82c7d51c1c38d2248dc4b478889c78519deb52ab994245610d"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-43240",
@@ -133927,13 +133927,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-24055/front.png",
-        "sha256": "836734ba2d3d8de6ec7aa93a7cb645a8a4a383c25412142eee9feaa0846d4f63"
+        "sha256": "ceeb9eefed149fad2f64b0be89a43bfefc388b3ad364b6002d7de5da854f0893"
       },
       "back": {
         "文件": "assets/card-prints/bgm-24055/back.png",
         "sha256": "171a71f85ec7ff9e6f643033e08249379ae2588fe7817ff6548d43a09d736643"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-19306",
@@ -133961,13 +133961,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-19306/front.png",
-        "sha256": "fd67c0c463c898f34b88fd85d8a2c33df40c92dd464c3ac68abc74a030229b36"
+        "sha256": "cd7090e5e751cf5a900a10deb41e7ef9da5586a394e1f3d72faa25c1cfae31d2"
       },
       "back": {
         "文件": "assets/card-prints/bgm-19306/back.png",
         "sha256": "5add8ad87ae65704b699b4699778848350aa04435d16287b20a8addea4ef695e"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-74245",
@@ -133995,13 +133995,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-74245/front.png",
-        "sha256": "cacb4d9c5650ad1fad7a15350158f54d6cc593453b688eaa0a3d833bd2d15c5b"
+        "sha256": "e97d26fa834ba9413e8d9a28f42474332c78322ad48dcdbff4dfbd0f3dd75d62"
       },
       "back": {
         "文件": "assets/card-prints/bgm-74245/back.png",
         "sha256": "6eb652c044e5259927e2bb07a4cffa65936dfb2024279f1c04df06c22b219106"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-185005",
@@ -134029,13 +134029,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-185005/front.png",
-        "sha256": "7731ec8cd7adf60f51971f616a429738cc69610b11f2b67213bc645a3b981f0d"
+        "sha256": "cf79612f8d30b455cd8eaaa196e8b55613dd5bbfc883108ad1e6a695ed1a2964"
       },
       "back": {
         "文件": "assets/card-prints/bgm-185005/back.png",
         "sha256": "b686aa7b20564219a7d204b4987ab6ed9d8a96701dfec53f204cab0ff3691874"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-22079",
@@ -134063,13 +134063,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-22079/front.png",
-        "sha256": "515dbd5b1e6d3ef37aaa3479ff1c1fb2ed2caf92566cc60419c79af0055db774"
+        "sha256": "2ded8b1eec4e8729e61d86afb902c803878c3b25dbd1efa11e54a137f1d7102e"
       },
       "back": {
         "文件": "assets/card-prints/bgm-22079/back.png",
         "sha256": "005df7cbbafaeff2dc08a67574cd86f7bb6253995b2924b620198e5c40c03c59"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-129072",
@@ -134097,13 +134097,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-129072/front.png",
-        "sha256": "84e869a751f2c3fda71022a77be63e1a57279aa0f690599397f72f1a490fac5e"
+        "sha256": "4e4527b7a77c9761305b7543e6b8ba435877364f9df3a46afb4fd426be783d37"
       },
       "back": {
         "文件": "assets/card-prints/bgm-129072/back.png",
         "sha256": "d06abb151e874a91d051ba063e7a4d05f68df2f1782f0900e34eb32a622bf518"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-176851",
@@ -134199,13 +134199,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-14963/front.png",
-        "sha256": "231829dbf699b88a43052b4b90a17652b3191337193e301acb443473809a51ad"
+        "sha256": "34739d899c1438424f8afc2ae54846e4a01d1d2ede4e4cae0b64c6c91dc23f88"
       },
       "back": {
         "文件": "assets/card-prints/bgm-14963/back.png",
         "sha256": "3e633c48128403c6d6b7f7e082fc750c22b6a3bb55050846767a321f5c23966b"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-189022",
@@ -134233,13 +134233,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-189022/front.png",
-        "sha256": "7a1ca10cca78dfe555dbbb155f1c9d7b6e033f5c79b8b8569f9263e966c70df8"
+        "sha256": "74c7188f6923d4cf27f47968766be1929d00646b78d2d3e63ca0aa1f498575e9"
       },
       "back": {
         "文件": "assets/card-prints/bgm-189022/back.png",
         "sha256": "751dae7d50596e8b34bf3e69f944fc274db1d2c0e095d8fb3396a3a87f474c12"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-257",
@@ -134267,13 +134267,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-257/front.png",
-        "sha256": "64361bd6bc205fc2eb62ea3217a33be9414c5f2a5b496db2d890437c89e2e150"
+        "sha256": "efb0c417ee91babbd1ed5f41733982b6ff945cd4037fa169a1e2c9ac047210e5"
       },
       "back": {
         "文件": "assets/card-prints/bgm-257/back.png",
         "sha256": "f7aa66060a4acedd0955ce7e41e1d86c5ec039e89eb8efe16667dfdb4f16183b"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-14966",
@@ -134301,13 +134301,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-14966/front.png",
-        "sha256": "7890c19fa9de73164ae75491aaa70ade41e299c2e1d1b72089c5e2241ebafc32"
+        "sha256": "34ebb55cd786b40d900546d8db96a68ba40283d03078eafb60d29fafc572255a"
       },
       "back": {
         "文件": "assets/card-prints/bgm-14966/back.png",
         "sha256": "eec8cf3c5a3f078318b5b809bd08379150ec7a675cc78110d5ff5d23bd1768ce"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-64878",
@@ -134369,13 +134369,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-77001/front.png",
-        "sha256": "8b95ceed5a12a00238294d2ff28ab16813970bd4d023a4e40eba11f8aec2fb61"
+        "sha256": "bb2d5cc04ecbb830adc06cd0adeefeeee68969467471546e6148020bce83ac55"
       },
       "back": {
         "文件": "assets/card-prints/bgm-77001/back.png",
         "sha256": "d8bf0d0107eafdd0e23f30d3937dfe060ae8345f3335f0d65b9f795d6d0c1159"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-61666",
@@ -134403,13 +134403,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-61666/front.png",
-        "sha256": "5e751c21618c941a5f510b387e18bd0db451c29d144afb27912bf6fae35e6509"
+        "sha256": "efeeed596a3d4da5c3395f00855e167cafd5cefd43f7d82448f1d02c74b2abe7"
       },
       "back": {
         "文件": "assets/card-prints/bgm-61666/back.png",
         "sha256": "f288563693f6ec5a3d25ae74c62acac428bde84bebbb86174268859cd33c4ee8"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-16900",
@@ -134437,13 +134437,13 @@
       "素材类型": "官方画集插画",
       "front": {
         "文件": "assets/card-prints/bgm-16900/front.png",
-        "sha256": "84360c5119203f2e91a8227f51fd25230141b40f4a4f136c2ca4e296a2646d19"
+        "sha256": "bfcd2af7440128c1e63a7f4022663373d8140e310a2521e2e6d7ac11ba3ecd6e"
       },
       "back": {
         "文件": "assets/card-prints/bgm-16900/back.png",
         "sha256": "901aca776a53917f7f06573f0931b5d81877aa875b1aa0e6bf07d4f4989ef074"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-40510",
@@ -134573,13 +134573,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-28879/front.png",
-        "sha256": "b109c08c9a7737e503f99d9557ff2ea47b41bddf52415a31f891ba4e4c23ba63"
+        "sha256": "900ac588e24aea25a69141936b818123a7c62c7e305a220e07cc3b589afc9083"
       },
       "back": {
         "文件": "assets/card-prints/bgm-28879/back.png",
         "sha256": "158c0f9a54623428af17b2a3f7666f63fc957b66b23971bd57e85e87bfebb1dc"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-18575",
@@ -134607,13 +134607,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-18575/front.png",
-        "sha256": "057b663473d32b19532dca58e5fa25377caf52f8bd98edc2bbf7ba345b8b1c78"
+        "sha256": "fec394de7cdb89f8b143db88199224ff53bb4fc0223846998168acea7d5b26fd"
       },
       "back": {
         "文件": "assets/card-prints/bgm-18575/back.png",
         "sha256": "bdc95048a93db44ac6fb7372a2d620c6ce49f05695092ffd1dfe8eee234f256b"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-11855",
@@ -134641,13 +134641,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-11855/front.png",
-        "sha256": "82c7429ce066e90e49889b8a1c036c6efb19f882904755aa26ec49e2e9431184"
+        "sha256": "b16219193a46d874168364c713088bbf5094c1ea59e6da099c298dce5370b336"
       },
       "back": {
         "文件": "assets/card-prints/bgm-11855/back.png",
         "sha256": "896e516e74fcd74138c781245b1b390af73795230abf2e7430f1df794ddb6b2d"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-31249",
@@ -134675,13 +134675,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-31249/front.png",
-        "sha256": "dc9cdffe85d4d28dd85e419028412bf90b0c146ab9b50464d51bfe3ad6573b93"
+        "sha256": "52eebb08a700d12a66582bff8fbaa5af1156c9fd1d2c08d2e84f1cf30674c9b7"
       },
       "back": {
         "文件": "assets/card-prints/bgm-31249/back.png",
         "sha256": "1c698d75fa4153440e7dcaae2ea367722964834f4cb8831dc9e4fc0b47011df2"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-73305",
@@ -134709,13 +134709,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-73305/front.png",
-        "sha256": "2e35c3ba3472a442aee367373f66b44a316b8f5859fe587f51f472d3de929aa6"
+        "sha256": "fdccac270e6bcd915355e4189ecf92995b41bbf484a53263bd12a2068385950b"
       },
       "back": {
         "文件": "assets/card-prints/bgm-73305/back.png",
         "sha256": "dbe80717d984a2cdc57ffd6f16aa19e2c2c092bc24a144116a6ecd47dbccd937"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-152211",
@@ -134811,13 +134811,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-21213/front.png",
-        "sha256": "c025ee0a4a14537dcc0b0de44470a7e812ce85b3b2866bb1d1c8b432529a6968"
+        "sha256": "6cee17a0448611aa09b7d385e9611e92d00c3b6bd5226f46354e088322cf0d40"
       },
       "back": {
         "文件": "assets/card-prints/bgm-21213/back.png",
         "sha256": "4702c0ea22f75886a43fd57f47d50e6dea7ccd1cd1bd6652b6677b4bfe1b5678"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-4198",
@@ -134845,13 +134845,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-4198/front.png",
-        "sha256": "5a23990e0b943d79b99c31069c976e36608b15f4354937649e78af092448032f"
+        "sha256": "91e777f168b999cbc444a8221c3d451cd5f7e4142a03f4f3a58e1514aa74f715"
       },
       "back": {
         "文件": "assets/card-prints/bgm-4198/back.png",
         "sha256": "095853d959f7f9ae5dc781cb77646c8064b8ebeb2598707923c3b07f4219c705"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-40768",
@@ -134879,13 +134879,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-40768/front.png",
-        "sha256": "5f1e7642915786a8d0d0544c0138b1c3bebef4f8dc3329a8318cb0b1aef1de17"
+        "sha256": "89fa9a239f8d81ab25ab7b55522a02d4dafd3f0cdf16f4ea69d5f63fa9b722c5"
       },
       "back": {
         "文件": "assets/card-prints/bgm-40768/back.png",
         "sha256": "9f19d4fbaaf7ee294dda6f8dca34465395d59c671e90ea7454676eb5ed9a2ccd"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-381",
@@ -134913,13 +134913,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-381/front.png",
-        "sha256": "be6ff813c36d7550d0233e777de9190eeab20f92f71a81b2559b68aab96f0f22"
+        "sha256": "41c7fc9f30b32a6c0425146f99ddad5a5c9f759a48a4705fc5360ebab2b1ba60"
       },
       "back": {
         "文件": "assets/card-prints/bgm-381/back.png",
         "sha256": "bd55dfa2407e55c5c2e89243d31a9051dd6714b6e1690d7d2c0a0a1b6a4ffc83"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-13043",
@@ -134947,13 +134947,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-13043/front.png",
-        "sha256": "8cce79971c4b43192761f271f710ff54e9b1bcc3c2b684510313095dccb924ce"
+        "sha256": "ce07149c1f87dc748e07fc29aef6b5a6d3e766d7b20000347766c234219c5281"
       },
       "back": {
         "文件": "assets/card-prints/bgm-13043/back.png",
         "sha256": "6e2f8067b3645c46e01225335881fbf953d071f0bed70890430f0fb936b809d7"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-190993",
@@ -134981,13 +134981,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-190993/front.png",
-        "sha256": "fd818c625145100c841bd98cbdf2e6908046b4a4c51c036ae85a99486aa233d1"
+        "sha256": "809017ec6b1b2534f905b4954a3e15acdf2bf65d81c6992a720f3355c4e4abfc"
       },
       "back": {
         "文件": "assets/card-prints/bgm-190993/back.png",
         "sha256": "17c9e5ec8b1a480a16f7026a696e3d4bc2753d427a7d586364aacede75cdac8c"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-47",
@@ -135015,13 +135015,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-47/front.png",
-        "sha256": "0a92c742aaafacc967a7b84359e38bed1431d1681276c0c7745d76f3d19faf3d"
+        "sha256": "892564889c48bb756800fb6a3d315ba44aae982f949f95f9e9cfea3947609e22"
       },
       "back": {
         "文件": "assets/card-prints/bgm-47/back.png",
         "sha256": "ad7ee92e2c26377ac41c77a8941d4c95ba7708f2c38f127149fbf5a282f0e6ce"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-70971",
@@ -135083,13 +135083,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-107087/front.png",
-        "sha256": "9df0c808ae9eef86b7d705bedde124b254efb7bc6c218faf8410bb694c33dfe1"
+        "sha256": "ed0ad92ec9b3a95b6c8931552db9010802180e913f0d99cec99b21be4d05f706"
       },
       "back": {
         "文件": "assets/card-prints/bgm-107087/back.png",
         "sha256": "fb4495f47875b4ae737a352a30354a58a43925000b27673fdf73be3dfc8cb5e4"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-67133",
@@ -135117,13 +135117,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-67133/front.png",
-        "sha256": "8860a3f3d4845ce2434e7d89ea1e93081cf47b3e1cb4b83b34e4b0640b122947"
+        "sha256": "6f2a8db316783869913056bf6c821eca4d74463c38137f64461e466c03d1a766"
       },
       "back": {
         "文件": "assets/card-prints/bgm-67133/back.png",
         "sha256": "c907a69020e9f10f00ec11959b1f0a45140b7e3ea53662e1f53da51deb77df22"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-125291",
@@ -135151,13 +135151,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-125291/front.png",
-        "sha256": "c40fd08ef23af7efd45190a3e01387a0c616e0ffbf6c25d219d0b2e39152d164"
+        "sha256": "9a559b4e8fd92cd1e52fc5443f8f4ac7d47e42b4e6af683725e4e812f48e74d8"
       },
       "back": {
         "文件": "assets/card-prints/bgm-125291/back.png",
         "sha256": "20faa44a1ce3b21c71883183556464dae3e87e6ba41dd7500be990ddc98e0302"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-164315",
@@ -135185,13 +135185,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-164315/front.png",
-        "sha256": "9e98a519a0e413fd96687bc334da736b4bd13af3e62e7a1e12d559ac25e4cbfc"
+        "sha256": "c58fe81f6800e56cb534747c1eb7bb50a0f8980dfa44c08a50f4338e20b17f1f"
       },
       "back": {
         "文件": "assets/card-prints/bgm-164315/back.png",
         "sha256": "7ab6d0bd8d2a2af603368ed7905df725b3baae1662da535a171bb24f5410ee90"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-13019",
@@ -135219,13 +135219,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-13019/front.png",
-        "sha256": "a0542fbb07d455c85edb307c6923cf563ff6421309b44e19f6c400add92abffc"
+        "sha256": "bc577c921aa7d58633150025ea2cec3b70b0987b699ddf7b6dc94de8ed64efb1"
       },
       "back": {
         "文件": "assets/card-prints/bgm-13019/back.png",
         "sha256": "a7c8c232f89c2769e8f142736ac92b44fb2a4c72160fb4560ebc19851bb5dae0"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-65746",
@@ -135253,13 +135253,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-65746/front.png",
-        "sha256": "081c21a19c30cb20dad7739485e8a1f586e945f3ce78d1441a0f988a2965457b"
+        "sha256": "084d2599c4806c4511ae0dbf3da9a896b0402a2ef104894e2fbc58e836d74a61"
       },
       "back": {
         "文件": "assets/card-prints/bgm-65746/back.png",
         "sha256": "c60e94f29588bf30d95a502ddd903bf1c44e0809c65c3d249335aaaed8dc02b5"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-17363",
@@ -135287,13 +135287,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-17363/front.png",
-        "sha256": "8b495c1bf0dac857ba056f27cddb0d8448111476e66419e72d9947601c3337e3"
+        "sha256": "4d3d50d8a5f3c03c49f224ccf82361b90adc9174f45cc935a07890f3c3f666f5"
       },
       "back": {
         "文件": "assets/card-prints/bgm-17363/back.png",
         "sha256": "2df33987a487574da413adbe7fcf8048c0a258b1ff74005b32e857046c63aed9"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-70503",
@@ -135321,13 +135321,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-70503/front.png",
-        "sha256": "1a36076362e8f9e017837a726e1679cdfd68320514eb76677eb4040f572917b4"
+        "sha256": "2ec2fcd808287bfbc2c8782f94e70a02e45dc0390a6fcd741f8722f5ef59909f"
       },
       "back": {
         "文件": "assets/card-prints/bgm-70503/back.png",
         "sha256": "4908988c2276eeb1c1f10d05f2845ee84672e0d2e8e3b4c2e818860840e26a34"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-102530",
@@ -135355,13 +135355,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-102530/front.png",
-        "sha256": "4869d3ad6155ca162a948f807c20d80b12e3b19c597f3d29401395655e67543f"
+        "sha256": "6445e5e2f27adacdfae9e04a07c2ea3e0a587719918088231e2e1f05184628a5"
       },
       "back": {
         "文件": "assets/card-prints/bgm-102530/back.png",
         "sha256": "cf0d80f136c4dfb2a8b119381d2a1e1b4ed53600529d4516fe3c281fdb724b88"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-18181",
@@ -135389,13 +135389,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-18181/front.png",
-        "sha256": "fb2ccfdc38c38c1b01df5d0a34ee800cc60bdaaab343fa31848a1e2d309dddef"
+        "sha256": "cb38756e2a6eba9dc90f49da782129faedf8648052f9284b9b845e5c0d02d8ef"
       },
       "back": {
         "文件": "assets/card-prints/bgm-18181/back.png",
         "sha256": "654d593e6a1a26b3f3680976972db1ac6b99f6312403151e804e45723495be9c"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-3002",
@@ -135423,13 +135423,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-3002/front.png",
-        "sha256": "c78caba224b26b2ec036426a723b8bf54264d234bfbc7c94ee2d9da4401a9ae8"
+        "sha256": "9ec446802111d2c5d5a996480773ed21bc8f3b601ed35d7b7b48bb61ca1d75c4"
       },
       "back": {
         "文件": "assets/card-prints/bgm-3002/back.png",
         "sha256": "c9d005d3e6c0e0a4eb6649bb6d562b6423e86c5c51815aba76a2ca1348085dd1"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-5215",
@@ -135457,13 +135457,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-5215/front.png",
-        "sha256": "42961e15e40db926f77571bb66a132a44e1ebf54235e241562d32f5118e97a08"
+        "sha256": "8ec0f218ea4a079e11859b15f97d9fad4e7e0faca2e0ab34617ee5ce43b98ba3"
       },
       "back": {
         "文件": "assets/card-prints/bgm-5215/back.png",
         "sha256": "7adb6df077a9466c1ad5106b28e3954f679062d6fd7675ff677f8bb0eb18f738"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-18178",
@@ -135491,13 +135491,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-18178/front.png",
-        "sha256": "5a5706efa9ebc7691db0f78d579f89db5cdfe2f7c5f5fcd48a9b0c5d3df5d9b7"
+        "sha256": "df2dedf167818b414d3d1440e32f7ebb0fcac323b0ea3bdf10dab5bd8039bae4"
       },
       "back": {
         "文件": "assets/card-prints/bgm-18178/back.png",
         "sha256": "17e251dcfbf66c64657530504409551e0b54cfabd497247f65b5fd87e9569b21"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-16494",
@@ -135525,13 +135525,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-16494/front.png",
-        "sha256": "534a87be236f3c03935a95bd574764d77552f3572d1b54ca479f7f9a4873714e"
+        "sha256": "c2e5e39132da92d0ecb5eb63d399e7e75c681ee597d13d65d1c7c6a4f55fc023"
       },
       "back": {
         "文件": "assets/card-prints/bgm-16494/back.png",
         "sha256": "07c421a8640ab69207ca059dfb47f792341879dabbb4308550becd3c52a56b19"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-41231",
@@ -135559,13 +135559,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-41231/front.png",
-        "sha256": "3d1e121914becee905c33bb9563e4f9d4e016a4f9360092d50a91fb5231f4428"
+        "sha256": "a0921869e9aa95b4f0ac81a6b2bc8adab7e87f3511e69d54d44dab4440b06502"
       },
       "back": {
         "文件": "assets/card-prints/bgm-41231/back.png",
         "sha256": "7296a5338e3aade4ab3bbc04fc4b20a638b7a66e7af08eb47117aa19b152a09c"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-49541",
@@ -135593,13 +135593,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-49541/front.png",
-        "sha256": "111f58b11bf843d9c3c3492db8a2487d93ab98efa38be3810bb71a1126150cd9"
+        "sha256": "deb1d7fca94709727e51e664056804203bc6b31d40be5681b4f62a4e0e106dba"
       },
       "back": {
         "文件": "assets/card-prints/bgm-49541/back.png",
         "sha256": "880a7c4445d87f00f6eabc0ec1d605fc0ecf89daa9d89b075b12863f7806fc37"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-69943",
@@ -135627,13 +135627,13 @@
       "素材类型": "项目方补图，类型待核",
       "front": {
         "文件": "assets/card-prints/bgm-69943/front.png",
-        "sha256": "c25ad4a9af30cda44788fc189feed2d2d7e2d450348d145ce84548b7bcfaae6e"
+        "sha256": "0768c5980ca43b9e4afc1047312aa46dd20e453fadb9fc3f67c07e5433947ade"
       },
       "back": {
         "文件": "assets/card-prints/bgm-69943/back.png",
         "sha256": "a34232818d2d736c9b40592d0a565a2e904296141b4756505bb528925713239a"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-25789",
@@ -135661,13 +135661,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-25789/front.png",
-        "sha256": "5a2780e31fd032feabcd46be6738ae063e5b8419973377d20704066d78d1edb5"
+        "sha256": "6c8ca60289e611f6d2b147362f5cb08c6de6edab2ba545460daaf2b781a3c1cd"
       },
       "back": {
         "文件": "assets/card-prints/bgm-25789/back.png",
         "sha256": "a13826f224d246a06727b1ca6ab53898737cc109905782fd70e659933e281eac"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-25384",
@@ -135831,13 +135831,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-20481/front.png",
-        "sha256": "29fa82488b57f88e3af04b617d577f73d642e26ef93d498959ec6951c5e87b3e"
+        "sha256": "7a4b462909846dbb11d57b589426f6f79fed9a5103da9714ba94c5d00a4d1587"
       },
       "back": {
         "文件": "assets/card-prints/bgm-20481/back.png",
         "sha256": "098df3e46ef03a5271cd11eb08e9e91c12a5b1996914f68db6f264f7b8c65186"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38064",
@@ -135865,13 +135865,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-38064/front.png",
-        "sha256": "a609c90645a5471989f355eee651bdb3ee28e3f2c0788cf3dd906747a7656a2b"
+        "sha256": "1e613fb16d2d5c4808fcfdf92f26c6cce541f0431e3ee2b4fb596490a79fcdee"
       },
       "back": {
         "文件": "assets/card-prints/bgm-38064/back.png",
         "sha256": "6b2ec0433dfa54319a563f27596507341a6fbdf3540d65b1df9bcfaeb69735db"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-57716",
@@ -135899,13 +135899,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-57716/front.png",
-        "sha256": "099cbf538ac4941ae9c5a9d7b237b3276f135e4c2972fe8bedf020b5d3b3050e"
+        "sha256": "68fabd94ffd20674e5565960a6d1d0197efd996ccd50c5e11c8c81b245f6c865"
       },
       "back": {
         "文件": "assets/card-prints/bgm-57716/back.png",
         "sha256": "cf23f990c4839357417da4692b8febcd25436e53a82d459e70952002304f09eb"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-24358",
@@ -136069,13 +136069,13 @@
       "素材类型": "项目方补图，类型待核",
       "front": {
         "文件": "assets/card-prints/bgm-73173/front.png",
-        "sha256": "9cca27bbb1bf106c5ee0e14fa967f6bfef19ccd86314a0742df5cd78308f63f2"
+        "sha256": "7da0a3c04ab28825b01537487d1e921450597413982d04906c89dfe9ba88534b"
       },
       "back": {
         "文件": "assets/card-prints/bgm-73173/back.png",
         "sha256": "5a0030a25df2db1292f41faa9d759876052b979a9e59a096373983208fe8eaf7"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-150",
@@ -136205,13 +136205,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-35667/front.png",
-        "sha256": "bc32042bec26538afd852d17f65400d59fc27db2d4e7f967ca314a5f56a32a91"
+        "sha256": "352ca1f92fee7cf9e13b9322d7677f8268ce68ef1d2b5db47d97c7c14968be37"
       },
       "back": {
         "文件": "assets/card-prints/bgm-35667/back.png",
         "sha256": "36071cd2b23e35884e7a34d5fa74ae748666593822ade50881ef697bd4dc9fe9"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-28570",
@@ -136239,13 +136239,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-28570/front.png",
-        "sha256": "81eb3122eb0cee41eef7a8a20c35fa36cf636ac76f1ec9b0073525f776dcc2fb"
+        "sha256": "70dcaceda53b64452016764134a3d35ada394f33fcec09d1640783e5d55493de"
       },
       "back": {
         "文件": "assets/card-prints/bgm-28570/back.png",
         "sha256": "d537132805fd216a3bd7f1baf26b97319a57afcd18b324b31a117a30854b6476"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-13783",
@@ -136273,13 +136273,13 @@
       "素材类型": "同人图",
       "front": {
         "文件": "assets/card-prints/bgm-13783/front.png",
-        "sha256": "c68fa52dff16b93f74d3683711d28d862cade4852a32f2e6320b335ce903503f"
+        "sha256": "669f3e37066aa9eba228e9b6017d28b2275029662922a4c5045fa5514919dd97"
       },
       "back": {
         "文件": "assets/card-prints/bgm-13783/back.png",
         "sha256": "121a986bb9bcdb387214fa0c10ab6e0f9581e4eaea15d38df085b193f3426a1d"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-14772",
@@ -136307,13 +136307,13 @@
       "素材类型": "项目方提供图",
       "front": {
         "文件": "assets/card-prints/bgm-14772/front.png",
-        "sha256": "34be070b68426b144090aaae8ab7d584dfc63661bf0a9a76b96510d4c653f1e3"
+        "sha256": "c47999e4bb25146abf42343a36feb4f3e309abaa7a04a00619d02cc73f2fbf7e"
       },
       "back": {
         "文件": "assets/card-prints/bgm-14772/back.png",
         "sha256": "368da1db8751df6ed3e51dba67c4fe17c81ea6ebac11523e37e580e7d1500ada"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-26793",
@@ -136443,13 +136443,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-11399/front.png",
-        "sha256": "878d4ccb5210b5a52c0c04d05dadd641a8ed3cbe0f24e8b8d815e2c99818625c"
+        "sha256": "0b4690556e5bb82846acabd4637542996cb12a0ca7894c58f37cb0ddbe5d643f"
       },
       "back": {
         "文件": "assets/card-prints/bgm-11399/back.png",
         "sha256": "496cf98b9e70098e0d76374c0340ee5aba06e5d0fd9d59fb0cfa3d26fca982e5"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-133206",
@@ -136477,13 +136477,13 @@
       "素材类型": "官方主视觉",
       "front": {
         "文件": "assets/card-prints/bgm-133206/front.png",
-        "sha256": "f2efff8102277a6cd17544f8fa61de0ee69b6cf4ce401342fe578c47db984075"
+        "sha256": "baf5679bd01275faa5983ee239aa5eb4cacaf8bf979766d0f317bce1be5e88dd"
       },
       "back": {
         "文件": "assets/card-prints/bgm-133206/back.png",
         "sha256": "f70eef82870d73234400c8360e995e320508878648d3f0482d6251fbbd34f21e"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-14918",
@@ -136511,13 +136511,13 @@
       "素材类型": "项目方提供图",
       "front": {
         "文件": "assets/card-prints/bgm-14918/front.png",
-        "sha256": "f355dc75472f51f474dc029476ffdecc549ce36b619f70a9966ee5c6242958fd"
+        "sha256": "7d1857fb639fccc657f708a0d1e801da52aaa3070f2b5ca62d56ba52e00fed78"
       },
       "back": {
         "文件": "assets/card-prints/bgm-14918/back.png",
         "sha256": "0c0c241fd5fc53ba5de967f620eb5ed29a8079179e0e0635cf47af4a19d361c7"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-20467",
@@ -136545,13 +136545,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-20467/front.png",
-        "sha256": "1cd01aab14249fe350b0baf33f05f77ef4df5bfd462520c1aba63d6047328304"
+        "sha256": "c5ac1827c4d44fcffb3f0ca737f159467ef20490bbda2008054c812168ead80d"
       },
       "back": {
         "文件": "assets/card-prints/bgm-20467/back.png",
         "sha256": "c9851aeb3b6be4270f63fa4a39ae80b7ada4bf029eb4acbcc6912d47eae69e99"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-11865",
@@ -136579,13 +136579,13 @@
       "素材类型": "官方主视觉",
       "front": {
         "文件": "assets/card-prints/bgm-11865/front.png",
-        "sha256": "ef7bad5a6f91d755377ebab26dd2049a81f86ba8f670e4fa0db830b6956681c2"
+        "sha256": "e48513d92fb0c645469224b89f6019c2c068fa48c02e4cc1fbe5d8aa04061c5c"
       },
       "back": {
         "文件": "assets/card-prints/bgm-11865/back.png",
         "sha256": "f15caad754bec564c164caa569f2afddc3b730d327b204b92f551163f3d6925e"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-6293",
@@ -136613,13 +136613,13 @@
       "素材类型": "动画剧照",
       "front": {
         "文件": "assets/card-prints/bgm-6293/front.png",
-        "sha256": "3a7d1d4173c475e220cd5b895c189b224736766f6df15da9810d753a24c8804a"
+        "sha256": "0503509591aa699b837bd1c0522cf1aa4e3fa5f31d3f9cf7f567113f47c1803d"
       },
       "back": {
         "文件": "assets/card-prints/bgm-6293/back.png",
         "sha256": "5b1b338bf065ee71e99531881e414ad8711d256b8c25ee07b9e70448a5f0c0bb"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-172963",
@@ -136647,13 +136647,13 @@
       "素材类型": "漫画单行本封面（项目方指定）",
       "front": {
         "文件": "assets/card-prints/bgm-172963/front.png",
-        "sha256": "56abca66f8b5087bbb6c26bc5b838a1707183f2e928e14c8a5f1aa3a064a5f84"
+        "sha256": "8b595fc418831915f6dacddbe8affeb56580759b9dc879a7895ab29887ea2468"
       },
       "back": {
         "文件": "assets/card-prints/bgm-172963/back.png",
         "sha256": "dbef830d19576f0f075b8447002b82d301e8d1add6c3968a186d6813d2b9221e"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-178",
@@ -136715,13 +136715,13 @@
       "素材类型": "同人图",
       "front": {
         "文件": "assets/card-prints/bgm-37476/front.png",
-        "sha256": "0f1de7dfe659713437f4b6a6662dc233e672dd3ea3695a3631483935cd604993"
+        "sha256": "0ef4dcc64f0fda0687e0996d7de2039c227936c4b966f998645676aeb8893949"
       },
       "back": {
         "文件": "assets/card-prints/bgm-37476/back.png",
         "sha256": "0ca2fd9ed490aa3dc3537110db81280384a40fcbb7b127b30ad856c41102fb68"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-13544",
@@ -136817,13 +136817,13 @@
       "素材类型": "项目方提供图",
       "front": {
         "文件": "assets/card-prints/bgm-605/front.png",
-        "sha256": "918a7054951406074e54edcf3ffa3fd9d55bbe9c6d25d963d82b551310e96de1"
+        "sha256": "085e28d8ee531d4a2b78e0a7bb2ddae974a87c6e752d1d8ddb23f87a20761d02"
       },
       "back": {
         "文件": "assets/card-prints/bgm-605/back.png",
         "sha256": "65acdd9fc9f6c388de25970712cbebef280af7fd9aa147f2af22acb5d4f246cd"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-76968",
@@ -136851,13 +136851,13 @@
       "素材类型": "游戏画面（项目方指定）",
       "front": {
         "文件": "assets/card-prints/bgm-76968/front.png",
-        "sha256": "64800096e5e50c19a7aa8599be755b6c2c8153685e732670ebcc523d1fb0ebdf"
+        "sha256": "a80a6c4034306a76682793a2563d083711a43890ebf20007a0f1b6ac88fed5d5"
       },
       "back": {
         "文件": "assets/card-prints/bgm-76968/back.png",
         "sha256": "745c51a7625a2af0639244520be87ec2f0fb007bd3592caaff0ca458cee1f024"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-166699",
@@ -136953,13 +136953,13 @@
       "素材类型": "项目方提供图",
       "front": {
         "文件": "assets/card-prints/bgm-34060/front.png",
-        "sha256": "2b47a833c3914236d3e296c66368cec5ef7f2af18017272a648841526c0ffd0c"
+        "sha256": "320441bfcbfbfdea5ff117e374137c55c01889326c206a1bb069b217ea63b2b4"
       },
       "back": {
         "文件": "assets/card-prints/bgm-34060/back.png",
         "sha256": "e06190bad27dbd7433f9b4a0eed314c295c313ca2293b7adac23da962796925b"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-21772",
@@ -136987,13 +136987,13 @@
       "素材类型": "项目方提供图",
       "front": {
         "文件": "assets/card-prints/bgm-21772/front.png",
-        "sha256": "e4bf7e8d8d3dcc20b8e516f4fde05f6e1df1f56b8bdb144dc63797793d645290"
+        "sha256": "ff2a50b14ff5d25b84c9cf8efb6668105fa279e5a4d89390eaeeae4de59311fd"
       },
       "back": {
         "文件": "assets/card-prints/bgm-21772/back.png",
         "sha256": "d8c273b4dd14644bb1b33e2c091b6e471a3a26ced7e8aee169b4f22f3efedf7f"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-197401",
@@ -137055,13 +137055,13 @@
       "素材类型": "项目方提供图",
       "front": {
         "文件": "assets/card-prints/bgm-92946/front.png",
-        "sha256": "1d13c3cd14d346f23336fe95a848013065e71235c32ccdb99f287b49012311e2"
+        "sha256": "0c935aa6bfb4da70906897f33a59c15e1ab0a371b796cb482c0adf841abe7cf9"
       },
       "back": {
         "文件": "assets/card-prints/bgm-92946/back.png",
         "sha256": "b198bb11c0b4df1b7549eb6ab382e3c4315086b8db2375d59957387fa58e761b"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-149633",
@@ -137157,13 +137157,13 @@
       "素材类型": "官方角色立绘",
       "front": {
         "文件": "assets/card-prints/bgm-12080/front.png",
-        "sha256": "08185912c7465375cd956f418323b4c0a815adebc6c71381b4f01f853183f234"
+        "sha256": "e6c3e037566c28dd928deb1e9db1ce3347d3e801e94273cd619e0fac7e2940a4"
       },
       "back": {
         "文件": "assets/card-prints/bgm-12080/back.png",
         "sha256": "5eab11df2db32afd1aef665356b90885153e2d50a097f48ea64db3bfe292a1fb"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-41521",
@@ -137191,13 +137191,13 @@
       "素材类型": "项目方提供图",
       "front": {
         "文件": "assets/card-prints/bgm-41521/front.png",
-        "sha256": "9bd9da1b1d8ef9931b006c7c4d8b0473e53b07390097c1ce753823b5ac60ec4d"
+        "sha256": "a2694b6c74f431b065fd30beb18b97dec1cadce3d4303e52f0a4fc6fc0aabd99"
       },
       "back": {
         "文件": "assets/card-prints/bgm-41521/back.png",
         "sha256": "06d57d61bd03e87527d22e7942ec39125ce9bd1d8d87da46193822e463e5a954"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-37596",
@@ -137293,13 +137293,13 @@
       "素材类型": "项目方提供图",
       "front": {
         "文件": "assets/card-prints/bgm-10958/front.png",
-        "sha256": "d79f7237d709a6dee3fa74e7716f3b030694b6c54e4b17f2ac40126dd0139b96"
+        "sha256": "89b2d41433f4958e937af81406a0939538d9943bb58c8121be834c11b0a548f4"
       },
       "back": {
         "文件": "assets/card-prints/bgm-10958/back.png",
         "sha256": "2af68a7a113c3fa674c6328f7ff59a1300a3de75913b795c2f344532418870fa"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-81218",
@@ -137395,13 +137395,13 @@
       "素材类型": "游戏事件CG（项目方指定）",
       "front": {
         "文件": "assets/card-prints/bgm-11370/front.png",
-        "sha256": "075ecaf8b657abcc353fee9868cc1317d0e7d8a0a3f994dd23afcc1847d854e2"
+        "sha256": "3d1cfd7d96bb7f6b91e9e9530c79384e677de48f364919a89d89c109c6058ccb"
       },
       "back": {
         "文件": "assets/card-prints/bgm-11370/back.png",
         "sha256": "8f5397e6268525ba4589b2fae3e1e89dbf5feff9732ef5e0e3f42417f83c8d80"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-192686",
@@ -137463,13 +137463,13 @@
       "素材类型": "官方宣传插画",
       "front": {
         "文件": "assets/card-prints/bgm-23422/front.png",
-        "sha256": "6307ede383f76ad982033dd8930ee971f8504d05b7ba0c0c05568319bee19707"
+        "sha256": "cb092bff62f90cc1a4c01ac5ce465efc188f23a506bdeca1aee5c425524515fd"
       },
       "back": {
         "文件": "assets/card-prints/bgm-23422/back.png",
         "sha256": "bc23acc50d05ae61369ca214f5d2ef7eef4f53d465d542119b5fd9beea2a6703"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     }
   ],
   "原有工艺样张": [

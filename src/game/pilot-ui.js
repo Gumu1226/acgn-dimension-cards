@@ -66,6 +66,21 @@ export function decoratePilotCard(node, card) {
   node.classList.add('pilot-card');
   node.dataset.tier=card.rarity; node.dataset.name=card.name; node.dataset.side='front';
   node.tabIndex=0;node.setAttribute('role','button');node.setAttribute('aria-pressed','false');node.setAttribute('aria-label',card.name+'，正面，查看背面');
+  if (!['SSR','UR'].includes(card.rarity) || !card.bgmId || typeof WebGLRenderingContext === 'undefined' ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const image = node.querySelector('.pc-front img');
+  // 首帧预留控件的位置，后到的光效不挪动卡面或下一包按钮。
+  const hint = node.closest('#resultView')?.querySelector('.pc-flip-hint') ?? node.nextElementSibling;
+  if (!image || !hint) return;
+  const bar = document.createElement('div');
+  bar.className = 'pc-foil-controls';
+  bar.inert = true;
+  hint.after(bar);
+  requestAnimationFrame(() => {
+    if (!node.isConnected || !node.contains(image)) return bar.remove();
+    import('./pilot-foil.js').then(({watchFoil}) => watchFoil(node, image, card.rarity, bar))
+      .catch(() => bar.remove());
+  });
 }
 
 // A tap or a deliberate sideways swipe flips the card. Vertical gestures scroll the page.

@@ -3529,7 +3529,7 @@ byId('packSummaryDone').addEventListener('click',()=>{sfx('nav');prepareNext();}
     if(gesture){gesture=null;resetCardSwipe();}
   });
   view.addEventListener('pointerdown',e=>{
-    if(e.target.closest('.pilot-card, #skipPackButton')||!e.isPrimary||e.button!==0||!canAdvanceResult()||zoomedTouch(e))return;
+    if(e.target.closest('.pilot-card, #skipPackButton, .pc-foil-controls')||!e.isPrimary||e.button!==0||!canAdvanceResult()||zoomedTouch(e))return;
     blockClickUntil=0;
     resetCardSwipe();
     gesture={id:e.pointerId,x:e.clientX,y:e.clientY,horizontal:false};
