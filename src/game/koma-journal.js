@@ -1,7 +1,7 @@
 // 可玛的个人册。仅点开时加载，使用独立的本机记忆，绝不写入抽卡存档。
 import { KOMA_SCENES as scenes } from './koma-story.js';
 import { mountKomaCards } from './koma-cards.js';
-import { artUrl, KOMA_PROFILE } from './koma-art.js';
+import { artUrl, KOMA_PROFILE, KOMA_PROFILE_WEBP } from './koma-art.js';
 
 const chapters = [
   [1, '横线后面'], [6, '偷师笔记'], [11, '摊主的心事'], [16, '属于我的第二页'],
@@ -13,34 +13,44 @@ export function available(scene, state, level, preview = false) {
     (level >= scene.level && (scene.id === 1 || read(state, scene.id - 1)));
 }
 
-// 不给正式站增加无条件的样式请求。单文件版在构建时已内联。
-export function journalStyles() {
-  if (document.querySelector('style[data-koma]')) return Promise.resolve();
-  return Promise.all(['koma-journal', 'koma-cards'].map(name => {
-    const current = document.getElementById(name);
-    if (current?.sheet) return;
-    return new Promise((resolve, reject) => {
-      if (current) {
-        current.addEventListener('load', resolve, {once:true});
-        current.addEventListener('error', reject, {once:true});
-        return;
-      }
-      const link = document.createElement('link');
-      link.id = name;
-      link.rel = 'stylesheet';
-      link.href = './src/styles/' + name + '.css';
-      link.onload = resolve;
-      link.onerror = () => { link.remove(); reject(new Error(name)); };
-      document.head.append(link);
-    });
-  }));
+function picture(alt, y = 25) {
+  return `<figure class="kj-art" style="--kj-y:${y}%" aria-busy="true">
+    <img alt="${alt}" hidden>
+    <span role="status">正在载入画稿…</span>
+    <button type="button" data-kj="retry" hidden>画稿没载入，点此重试</button>
+  </figure>`;
 }
 
-function picture(src, alt, y = 25) {
-  return `<figure class="kj-art" style="--kj-y:${y}%"><img src="${src}" alt="${alt}" decoding="async"><button type="button" data-kj="retry" hidden>画稿没载入，点此重试</button></figure>`;
+async function showPicture(art, src, warm) {
+  const placeholder = art.querySelector('img');
+  // WebKit 对刚失败的节点再次 decode 可能仍返回上一次的失败，重试换新节点。
+  const img = warm || new Image();
+  const retry = art.querySelector('[data-kj=retry]');
+  const expand = art.parentElement.querySelector('.kj-expand');
+  retry.hidden = img.hidden = true;
+  if (expand) expand.hidden = true;
+  art.setAttribute('aria-busy','true');
+  img.alt = placeholder.alt;
+  if (!warm) img.src = src;
+  placeholder.replaceWith(img);
+  try {
+    await img.decode();
+  } catch {
+    if (!img.isConnected) return;
+    if (src === KOMA_PROFILE_WEBP && KOMA_PROFILE_WEBP !== KOMA_PROFILE) {
+      return showPicture(art,KOMA_PROFILE);
+    }
+    art.setAttribute('aria-busy','false');
+    retry.hidden = false;
+    return;
+  }
+  if (!img.isConnected) return;
+  art.setAttribute('aria-busy','false');
+  img.hidden = false;
+  if (expand) expand.hidden = false;
 }
 
-export function mountJournal(host, { memory, level, preview, sound }) {
+export function mountJournal(host, { memory, level, preview, sound, portrait }) {
   const initial = memory.visit();
   host.innerHTML = `
     <nav class="kj-nav" aria-label="可玛的册子">
@@ -57,7 +67,8 @@ export function mountJournal(host, { memory, level, preview, sound }) {
       state.persistent ? '阅读记录仅保存在此浏览器，不随存档码转移' : '浏览器无法保存，记录仅在本次浏览中保留';
   };
   hint(initial);
-  const nav = (name, html) => {
+  let upcoming;
+  const nav = (name, html, src) => {
     for (const button of host.querySelectorAll('.kj-nav button')) {
       if (button.dataset.kj === name) button.setAttribute('aria-current', 'page');
       else button.removeAttribute('aria-current');
@@ -65,19 +76,24 @@ export function mountJournal(host, { memory, level, preview, sound }) {
     page.innerHTML = html;
     scroller.scrollTop = 0;
     if (host.contains(document.activeElement) || document.activeElement === document.body) page.focus({preventScroll:true});
-    const img = page.querySelector('.kj-art > img');
-    if (img) {
-      const fail = () => {
-        if (!page.contains(img)) return;
-        img.hidden = true;
-        img.nextElementSibling.hidden = false;
-        const expand = page.querySelector('.kj-expand');
-        if (expand) expand.hidden = true;
-      };
-      img.onerror = fail;
-      if (img.complete && !img.naturalWidth) fail();
-    }
+    const warm = name === 'profile' ? portrait :
+      upcoming?.getAttribute('src') === src ? upcoming : null;
+    portrait = upcoming = null;
+    if (src) showPicture(page.querySelector('.kj-art'),src,warm);
   };
+
+  // 回答后才低优先级预取可直达的下一幕。只留一张，不替未解锁的插画占流量。
+  function warmNext(next) {
+    const src = artUrl(next.art);
+    const net = navigator.connection;
+    if (src.startsWith('data:') || !navigator.onLine || document.hidden ||
+        net?.saveData || /2g$/.test(net?.effectiveType) || upcoming?.getAttribute('src') === src) return;
+    const img = new Image();
+    upcoming = img;
+    img.fetchPriority = 'low';
+    img.src = src;
+    img.decode().catch(() => { if (upcoming === img) upcoming = null; });
+  }
 
   function profile() {
     const state = memory.read();
@@ -91,7 +107,7 @@ export function mountJournal(host, { memory, level, preview, sound }) {
       (action === 'gift' ? '拆开可玛的纸包' : '翻翻小剧场');
     nav('profile', `
       <div class="kj-cover">
-        ${picture(KOMA_PROFILE, '白间可玛一脚跨出漫画分镜，笑着露出小虎牙')}
+        ${picture('白间可玛一脚跨出漫画分镜，笑着露出小虎牙')}
         <span class="kj-edition">乱入企划！ &nbsp; / &nbsp; 01</span>
         <div class="kj-name"><small>SHIROMA KOMA</small><h3>白间可玛</h3><span>白間 コマ &nbsp; · &nbsp; 卡摊摊主</span></div>
       </div>
@@ -101,7 +117,7 @@ export function mountJournal(host, { memory, level, preview, sound }) {
         <dl><div><dt>年纪</dt><dd>约 22 岁</dd></div><div><dt>小习惯</dt><dd>递包前敲两下横线</dd></div></dl>
         ${read(state, 16) ? '<p class="kj-note">「白间可玛」这四个字，是她自己取的。</p>' : ''}
         <button type="button" class="kj-primary" data-kj="${action}" data-id="${next?.id || 1}">${label}<span aria-hidden="true">→</span></button>
-      </div>`);
+      </div>`, KOMA_PROFILE_WEBP);
   }
 
   function index(restoreId) {
@@ -154,17 +170,26 @@ export function mountJournal(host, { memory, level, preview, sound }) {
       <div class="kj-choices" role="group" aria-label="你想怎么回答">
         ${scene.choices.map(({text}, i) => `<button type="button" data-kj="answer" data-id="${id}" data-choice="${i}"><span aria-hidden="true">${i ? 'B' : 'A'}</span>${text}</button>`).join('')}
       </div>`;
+    // 回答、换答只切换对白，保留同一张插画和正在加载中的请求。
+    const current = page.querySelector('.kj-read');
+    if (current?.dataset.scene === String(id)) {
+      current.querySelector('.kj-words').innerHTML = dialogue;
+      scroller.scrollTop = 0;
+      page.focus({preventScroll:true});
+      if (answer && canContinue && current.querySelector('.kj-art img:not([hidden])')) warmNext(next);
+      return;
+    }
     nav('index', `<div class="kj-read" data-scene="${id}">
       <div class="kj-heading">
         <button type="button" class="kj-back" data-kj="index" data-id="${id}">‹ 目录</button>
         <h3>${scene.title}</h3>
         <span class="kj-folio">第 ${two(id)} 幕<span> · Lv.${scene.level}</span></span>
       </div>
-      <div class="kj-panel${scene.tall ? ' kj-tall' : ''}">${picture(artUrl(scene.art), scene.title, scene.focusY)}
-        <button type="button" class="kj-expand" data-kj="expand" aria-expanded="false" aria-label="展开完整插画"><span aria-hidden="true">全图</span></button>
+      <div class="kj-panel${scene.tall ? ' kj-tall' : ''}">${picture(scene.title, scene.focusY)}
+        <button type="button" class="kj-expand" data-kj="expand" aria-expanded="false" aria-label="展开完整插画" hidden><span aria-hidden="true">全图</span></button>
         <span>${scene.stage}</span></div>
       <div class="kj-words" aria-live="polite">${dialogue}</div>
-    </div>`);
+    </div>`, artUrl(scene.art));
   }
 
   function album(gift) {
@@ -197,12 +222,8 @@ export function mountJournal(host, { memory, level, preview, sound }) {
         break;
       }
       case 'retry': {
-        const img = hit.previousElementSibling;
-        hit.hidden = true;
-        img.hidden = false;
-        const expand = page.querySelector('.kj-expand');
-        if (expand) expand.hidden = false;
-        img.src = img.src;
+        const art = hit.closest('.kj-art');
+        showPicture(art,art.closest('.kj-cover') ? KOMA_PROFILE_WEBP : art.querySelector('img').getAttribute('src'));
         break;
       }
     }

@@ -196,7 +196,10 @@ test('真实构建核对全部成卡包，拦住缺动作、缺名单脚本和�
   }
   const check = () => checkPilotBuild({siteDir,files});
   const page = check();
-  const fonts = fontFolderIn(readFileSync(join(siteDir,'index.html'),'utf8'));
+  const home = readFileSync(join(siteDir,'index.html'),'utf8');
+  assert.doesNotMatch(home, /id="pilotGallery"|全卡预览/);
+  for (const id of ['komaButton','pilotArchive','binderButton']) assert.ok(home.includes('id="'+id+'"'), id);
+  const fonts = fontFolderIn(home);
   const read = name => readFileSync(join(projectRoot,name));
   assert.equal(fonts, fontFolder(read));
   const style = readFileSync(join(siteDir,page,'src/styles/game.css'),'utf8');
@@ -208,7 +211,8 @@ test('真实构建核对全部成卡包，拦住缺动作、缺名单脚本和�
     assert.notEqual(fontFolder(name => name === path ? Buffer.from('changed') : read(name)), fonts);
   }
   for (const key of [page+'/assets/mascot/tiaoge-lean-wink.mp4',page+'/assets/mascot/koma/N-0.webp',
-    page+'/assets/mascot/koma/scene-19.webp',page+'/assets/mascot/koma/UR-1.webp',page+'/assets/mascot/koma/profile.png',page+'/src/game/pilot-roster-worker.js',
+    page+'/assets/mascot/koma/scene-19.webp',page+'/assets/mascot/koma/UR-1.webp',page+'/assets/mascot/koma/profile.png',
+    page+'/assets/mascot/koma/profile.webp',page+'/src/game/pilot-roster-worker.js',
     ...foilPaths.map(path => page+'/'+path),
     fonts+'/archive-bold.woff',fonts+'/archive-regular.woff',fonts+'/LICENSE.txt',
     release+'/assets/print-bundles/'+last+'-front.bin']) {

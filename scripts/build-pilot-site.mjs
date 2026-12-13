@@ -105,6 +105,8 @@ try {
     .replace('拆开卡包，按游戏作品收集海王星角色与女神形态。','收集动画、漫画、游戏和轻小说中的角色，查看双面卡与作品图鉴。')
     .replace('<span class="number">海王星</span> · 次元图鉴','<span class="number">跨作品</span> · 角色收藏卡')
     .replace('拆开卡包，收集游戏业界的角色与女神形态。',`共 ${pilotCards.length} 张 · 动画、漫画、游戏与轻小说`)
+    // 独立试玩站不提供全卡预览，保留共用模板供本机和旧版使用。
+    .replace(/<button\b[^>]*\bid="pilotGallery"[^>]*>[^<]*<\/button>/,'')
     .replace(/<a class="pc-(?:launch|legacy)"[^>]*>[^<]*<\/a>/g,'');
   if (page.includes('海王星') || !page.includes('data-pilot-edition') || !page.includes(shareDescription)) throw Error('独立版首页模板不匹配');
   const hash = createHash('sha256').update(page);

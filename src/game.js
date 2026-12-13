@@ -5540,18 +5540,69 @@ if(pilotMode){
   const preview = document.documentElement.hasAttribute('data-koma-preview');
   mascot=createMascot({preview,slots:{home:levelRow,binder:document.querySelector('.binder-heading'),trophy:byId('trophyTitle'),market:byId('marketTitle')},storeKey:STORE+'-mascot',lang:()=>LANG,image:'./assets/mascot/tiaoge-lean.webp',faces:Object.fromEntries(['happy','surprised','wink','sleepy','point'].map(name=>[name,'./assets/mascot/tiaoge-face-'+name+'.webp'])),clips:Object.fromEntries(MASCOT_CLIPS.map(name=>[name,'./assets/mascot/tiaoge-lean-'+name+'.mp4'])),reducedMotion:motion});
   mascot.onPoke=page=>page!=='home'&&mascotPage(page,true);
-  byId('komaButton').addEventListener('click', async () => {
+  // 只在点开后并行取样式和脚本。已成功的样式保留，失败的链接允许下次重建。
+  const sheets = new Map();
+  function journalStyles() {
+    if (document.querySelector('style[data-koma]')) return;
+    return Promise.all(['koma-journal','koma-cards'].map(name => {
+      if (!sheets.has(name)) sheets.set(name,new Promise((resolve,reject) => {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = './src/styles/' + name + '.css';
+        link.onload = () => resolve();
+        link.onerror = () => { link.remove(); sheets.delete(name); reject(new Error(name)); };
+        document.head.append(link);
+      }));
+      return sheets.get(name);
+    }));
+  }
+
+  // WebKit 会记住子模块加载失败的入口。重试时直接重取失败依赖，并换一个入口请求。
+  // 单文件版始终用字面量导入，交给内嵌的 import map 处理。
+  let journalCode, journalFailures = 0;
+  function journalModule(dependencies) {
+    if (journalCode) return journalCode;
+    const entry = journalFailures && !document.querySelector('style[data-koma]')
+      ? dependencies.then(() => import('./game/koma-journal.js?retry=' + journalFailures))
+      : import('./game/koma-journal.js');
+    journalCode = entry.catch(error => {
+      journalFailures++;
+      journalCode = null;
+      throw error;
+    });
+    return journalCode;
+  }
+
+  byId('komaButton').addEventListener('click', () => {
     if (navigationLocked()) return;
-    openDialog(preview ? '白间可玛 · 全幕试读' : '白间可玛', '<div class="koma-journal" data-i18n="manual"><p role="status">翻开画稿中…</p></div>');
+    openDialog(preview ? '白间可玛 · 全幕试读' : '白间可玛', '<div class="koma-journal" data-i18n="manual"></div>');
     const host = dialog.querySelector('.koma-journal');
-    try {
-      const journal = await import('./game/koma-journal.js');
-      await journal.journalStyles();
-      if (dialog.open && host.isConnected) journal.mountJournal(host, {memory:mascot.memory, level:save.level.lv, preview, sound:sfx});
-    } catch (error) {
-      if (dialog.open && host.isConnected) host.textContent = '画稿没能打开，请联网后刷新再试。';
-      console.warn('可玛的画稿暂未载入', error);
+    let portrait;
+    const active = () => dialog.open && host.isConnected;
+    async function load() {
+      host.innerHTML = '<p role="status">翻开画稿中…</p>';
+      try {
+        // 使用同一个 Image 挂载，慢脚本不会拖住立绘，也不会为已失败的 WebP 再发请求。
+        const story = import('./game/koma-story.js');
+        const cards = import('./game/koma-cards.js');
+        const art = import('./game/koma-art.js').then(({KOMA_PROFILE_WEBP}) => {
+          if (active() && !portrait) {
+            portrait = new Image();
+            portrait.src = KOMA_PROFILE_WEBP;
+          }
+        });
+        // 预热失败时由入口的静态依赖判定最终结果，不能让预热本身阻止重试。
+        const dependencies = Promise.allSettled([story, cards, art]);
+        const [journal] = await Promise.all([journalModule(dependencies), journalStyles(), dependencies]);
+        if (active()) journal.mountJournal(host, {memory:mascot.memory, level:save.level.lv, preview, sound:sfx, portrait});
+      } catch (error) {
+        if (!active()) return;
+        host.innerHTML = '<p role="status">画稿没能打开。</p><button type="button" data-kj="reload">重新载入</button>';
+        host.querySelector('button').addEventListener('click',load,{once:true});
+        console.warn('可玛的画稿暂未载入', error);
+      }
     }
+    load();
   });
   mascot.mount(screen);
   mascotHome();

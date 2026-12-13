@@ -4,7 +4,7 @@ import { mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium, webkit, devices } from 'playwright';
 import { komaEcho } from '../src/game/koma-memory.js';
-import { artUrl } from '../src/game/koma-art.js';
+import { artUrl, KOMA_PROFILE, KOMA_PROFILE_WEBP } from '../src/game/koma-art.js';
 import { KOMA_SCENES as scenes } from '../src/game/koma-story.js';
 
 const readURL = new URL(process.argv[2]);
@@ -34,12 +34,14 @@ const shot = async name=>{
   await page.screenshot({path:join(output,engine+'-'+name+'.png')});
 };
 const save = () => page.evaluate(k=>localStorage.getItem(k),store);
+// 预抽也会写普通档，等它入档后再单独比较打开剧场前后的存档。
+const waitForPack = () => page.waitForFunction(k=>JSON.parse(localStorage.getItem(k))?.pending?.cards?.length, store);
 const history = () => page.evaluate(k=>localStorage.getItem(k+'-koma-v1'),store);
-const picture = async () => page.locator('.kj-art img').evaluate(img=>img.decode());
+const picture = async () => page.locator('.kj-art img:visible').evaluate(img=>img.decode());
 const open = async () => {await hit('#komaButton'); await wait('.kj-cover'); await picture();};
-// 透明 PNG 中的发梢、鞋底、墨框四个边界都要在档案图窗内。
-async function checkPortrait() {
-  const bounds = await page.locator('.kj-cover img').evaluate(img=>{
+// 透明立绘中的发梢、鞋底、墨框四个边界都要在档案图窗内。
+async function checkPortrait(target = page, expected = KOMA_PROFILE_WEBP) {
+  const bounds = await target.locator('.kj-cover img').evaluate(img=>{
     const {width:w, left:x, height:h, top:y} = img.getBoundingClientRect();
     const box = img.closest('.kj-cover').getBoundingClientRect();
     return {
@@ -47,9 +49,104 @@ async function checkPortrait() {
       inFrame:x+.08*w>=box.left && x+.92*w<=box.right && y+.15*h>=box.top && y+.80*h<=box.bottom,
     };
   });
-  assert.match(bounds.source,/profile\.png$/);
+  assert.equal(bounds.source,expected);
   assert.deepEqual(bounds.size,[1248,1872]);
   assert.ok(bounds.inFrame);
+}
+// 新上下文在首次打开前就断图，避免 WebKit 复用已解码过的立绘。
+async function checkPortraitRecovery() {
+  const cold = await browser.newPage({...devices['iPhone 13'], deviceScaleFactor:1});
+  cold.setDefaultTimeout(7500);
+  try {
+    const attempts = [];
+    let allowPNG = false;
+    await cold.route(/\/mascot\/koma\/profile\.(webp|png)$/, route => {
+      const ext = route.request().url().split('.').pop();
+      attempts.push(ext);
+      return allowPNG && ext === 'png' ? route.continue() : route.abort();
+    });
+    await cold.goto(base);
+    await cold.locator('#homeCount:not(:empty)').waitFor();
+    assert.deepEqual(attempts,[]);
+    await cold.locator('#komaButton').click();
+    const retry = cold.locator('.kj-cover [data-kj="retry"]');
+    await retry.waitFor({state:'visible'});
+    assert.deepEqual(attempts,['webp','png']);
+    allowPNG = true;
+    await retry.click();
+    const image = cold.locator('.kj-cover img[src$="profile.png"]:visible');
+    await image.evaluate(img => img.decode());
+    assert.deepEqual(attempts,['webp','png','webp','png']);
+    await checkPortrait(cold,KOMA_PROFILE);
+    assert.ok(await retry.isHidden());
+  } finally {
+    await cold.close();
+  }
+}
+// 按住入口时，样式、依赖和立绘应已并行起步。模拟 WebKit 缓存失败依赖的情况，
+// 确认重试留在当前文档，不依赖刷新；慢图时还能读对白并选择。
+async function checkJournalLoading() {
+  const cold = await browser.newPage({...devices['iPhone 13'], deviceScaleFactor:1});
+  cold.setDefaultTimeout(7500);
+  const requested = [];
+  const images = name => requested.filter(path => path === name).length;
+  cold.on('request', req => requested.push(new URL(req.url()).pathname.split('/').pop()));
+  const entry = Promise.withResolvers(), next = Promise.withResolvers();
+  try {
+    await cold.route('**/koma-journal.js', async route => { await entry.promise; await route.fallback(); });
+    await cold.route('**/scene-02.webp', async route => { await next.promise; await route.continue(); });
+    await cold.goto(readURL.href);
+    await cold.locator('#homeCount:not(:empty)').waitFor();
+    const warming = cold.waitForRequest('**/profile.webp');
+    await cold.locator('#komaButton').click();
+    await warming;
+    for (const file of ['koma-story.js','koma-cards.js','koma-art.js','koma-journal.css','koma-cards.css']) {
+      assert.equal(images(file),1,file);
+    }
+    entry.resolve();
+    await cold.locator('.kj-cover img').evaluate(img=>img.decode());
+    assert.equal(images('profile.webp'),1);
+    await cold.locator('.kj-bio [data-kj=scene]').click();
+    const first = cold.locator('.kj-panel img');
+    await first.evaluate(img=>img.decode());
+    assert.equal(images('scene-02.webp'),0);
+    const warmingNext = cold.waitForRequest('**/scene-02.webp');
+    await cold.locator('[data-choice="0"]').click();
+    await warmingNext;
+    assert.equal(images('N-0.webp'),1);
+    await cold.locator('.kj-words .kj-primary').click();
+    await cold.locator('.kj-art[aria-busy=true] [role=status]').waitFor();
+    assert(await cold.locator('.kj-expand').isHidden());
+    assert(await cold.locator('[data-choice="0"]').isEnabled());
+    next.resolve();
+    await cold.locator('.kj-expand').waitFor();
+    assert.equal(images('scene-02.webp'),1);
+    assert.equal(images('scene-03.webp'),0);
+  } finally {
+    entry.resolve();
+    next.resolve();
+    await cold.close();
+  }
+}
+async function checkJournalRetry() {
+  const cold = await browser.newPage({...devices['iPhone 13'],deviceScaleFactor:1});
+  cold.setDefaultTimeout(7500);
+  try {
+    let offline = true;
+    await cold.route('**/koma-cards.js', route=>offline ? route.abort() : route.fallback());
+    await cold.goto(base);
+    await cold.locator('#homeCount:not(:empty)').waitFor();
+    await cold.locator('#komaButton').click();
+    const before = await cold.evaluate(()=>performance.timeOrigin);
+    const retry = cold.locator('.koma-journal [data-kj="reload"]');
+    await retry.waitFor();
+    offline = false;
+    await retry.click();
+    await cold.locator('.kj-cover img').evaluate(img=>img.decode());
+    assert.equal(await cold.evaluate(()=>performance.timeOrigin),before);
+  } finally {
+    await cold.close();
+  }
 }
 const close = async () => {await hit('#dialogClose'); await page.locator('#dialog').waitFor({state:'hidden'});};
 const fits = async () => {
@@ -57,13 +154,16 @@ const fits = async () => {
   assert.deepEqual(bad,[]);
 };
 try {
+  await checkJournalLoading();
+  await checkJournalRetry();
   await page.goto(base);
   await wait('#homeCount:not(:empty)');
   assert(!requests.some(u=>/koma-(journal|story|cards|art)|mascot\/koma\//.test(u)));
   await shot('home');
+  await waitForPack();
   const before=await save();
   await open();
-  assert(!requests.some(u=>/\/mascot\/koma\/.+\.webp$/.test(u)));
+  assert.deepEqual(requests.filter(u=>u.includes('/mascot/koma/')).map(u=>u.split('/').pop()), ['profile.webp']);
   await checkPortrait();
   await shot('profile');
   await tap('index');
@@ -82,6 +182,7 @@ try {
   await hit('[data-choice="1"]');
   await wait('.kj-end');
   await tap('cards');
+  assert(!requests.some(u=>u.endsWith('/scene-02.webp')), '不可读的下一幕不预取');
   assert(await page.locator('.kp-gift').isDisabled());
   await close();
   const persisted=await history();
@@ -160,6 +261,14 @@ try {
     await hit('.kp-index [data-tier="'+tier+'"]');
     await wait('.kp-sheet[data-state=card]');
     await fits();
+    if (tier === 'R') {
+      const [left,right] = await page.locator('.kp-sheet[data-print=R] .kp-frame').evaluate(frame => {
+        const style = getComputedStyle(frame);
+        return [style.borderTopLeftRadius,style.borderTopRightRadius];
+      });
+      assert.ok(parseFloat(right) > 0);
+      assert.equal(left,right,'R 卡图窗左右上角的半径应一致');
+    }
     await shot('tier-'+tier);
     await hit('.kp-sheet');
     await wait('.kp-reverse');
@@ -172,14 +281,8 @@ try {
   await wait('.kp-sheet[data-print=gift][data-state=card]');
   await close();
   await page.setViewportSize({width:320,height:568});
-  const cover = '**/assets/mascot/koma/profile.png';
-  await page.route(cover, route=>route.abort());
-  await hit('#komaButton');
-  await wait('.kj-cover [data-kj="retry"]');
-  await page.unroute(cover);
-  await hit('.kj-cover [data-kj="retry"]');
-  await wait('.kj-cover img');
-  await picture();
+  await checkPortraitRecovery();
+  await open();
   await fits();
   await checkPortrait();
   await shot('small');
@@ -203,6 +306,7 @@ try {
   await page.reload();
   await wait('.mascot-figure');
   await shot('veteran');
+  await waitForPack();
   const high=await save();
   await open();
   await tap('index');

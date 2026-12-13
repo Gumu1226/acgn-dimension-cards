@@ -57,7 +57,7 @@
 .kp-frame img, .kp-comic img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 33%; }
 .kp-sheet[data-print=SR] .kp-frame img { object-fit: contain; }
 .kp-sheet[data-print=N] .kp-frame { border-bottom: 2px dashed #997b56; }
-.kp-sheet[data-print=R] .kp-frame { border-radius: 8cqi 2cqi 0 0; }
+.kp-sheet[data-print=R] .kp-frame { border-radius: 2cqi 2cqi 0 0; }
 .kp-sheet[data-print=SR] .kp-frame::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: repeating-linear-gradient(-50deg, #633974 0 .9cqi, transparent 1cqi 2cqi);

@@ -159,8 +159,7 @@ export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights,
   const sheet=document.getElementById('dialogBody');
   let scope=pilotScopes[0], preview=0;
   const pageSize=24;
-  const searchKeys=pilotCards.map(c=>[c.name,c.english,c.bgmId,c.rarity,...c.works.map(id=>works.get(id)?.name)].join(' ').toLowerCase());
-  let query='', page=0, matches=[];
+  let searchKeys, query='', page=0, matches=[];
   let volume=debutVolumes[0].edition, inspected='', poolSlot=0, poolPage=0, poolQuery='';
   let infoBack=null;
   const sectionHints={standard:'全池与四大媒介',current:'新卡与每周主题',collection:'高稀有与图鉴补缺'};
@@ -239,6 +238,7 @@ export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights,
   window.setInterval(refreshGuide,60000);
   document.addEventListener('visibilitychange',refreshGuide);
   function drawGalleryPage() {
+    searchKeys??=pilotCards.map(c=>[c.name,c.english,c.bgmId,c.rarity,...c.works.map(id=>works.get(id)?.name)].join(' ').toLowerCase());
     const term=query.trim().toLowerCase();
     matches=pilotCards.flatMap((_,i)=>searchKeys[i].includes(term)?[i]:[]);
     const pages=Math.ceil(matches.length/pageSize);
@@ -277,7 +277,7 @@ export function mountPilot({ openDialog, closeDialog, packKind, eligibleWeights,
   document.getElementById('homePackInfo').addEventListener('click',()=>{
     const key=currentOwned();if(key)showPackInfo(key,null);
   });
-  document.getElementById('pilotGallery').addEventListener('click',gallery);
+  document.getElementById('pilotGallery')?.addEventListener('click',gallery);
   sheet.addEventListener('input',e=>{
     if(e.target.matches('#pilotGallerySearch')){query=e.target.value;page=0;drawGalleryPage();}
   });
