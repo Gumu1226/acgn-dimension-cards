@@ -61,7 +61,7 @@ async function pose(page, mode, opposite) {
 }
 
 const calls=page=>page.evaluate(()=>window.permissionCalls);
-async function swipe(page,dynamic) {
+async function swipe(page,dynamic,beforeRelease) {
   const box=await result(page).boundingBox();
   const x=Math.round(box.x+box.width/2), y=Math.round(box.y+box.height/2);
   const dx=Math.round(box.width*.3), dy=Math.round(box.height*.07);
@@ -81,12 +81,16 @@ async function swipe(page,dynamic) {
       await page.waitForFunction(()=>window.dragPixels.length===2);
       assert.deepEqual(await calls(page),before,'拖动抬手前不应请求权限');
     }else await move(x+dx,y);
+    if(beforeRelease)await beforeRelease();
     if(session)await touch('touchEnd');
     else await page.mouse.up();
   }finally{await session?.detach();}
   if(dynamic){
     await pose(page,'idle');
     assert.equal(await page.locator('body').getAttribute('data-screen'),'result','拖动不应跳卡');
+  }else if(beforeRelease){
+    assert.equal(await result(page).getAttribute('data-side'),'front','加载中开始的拖动不应在抬手时变成翻面');
+    assert.equal(await page.locator('body').getAttribute('data-screen'),'result','加载中拖动不应跳卡');
   }else await page.locator('#personCard[data-side="back"]').waitFor();
 }
 
@@ -150,6 +154,13 @@ async function check(browser,root,card,scenario) {
     storageState:{cookies:[],origins:[{origin:new URL(root).origin,localStorage:[{name:store,value:JSON.stringify(seed)}]}]}});
   page.setDefaultTimeout(url?30000:12000);
   const errors=[],resources=[];
+  const gate=scenario==='noGL'?Promise.withResolvers():null;
+  const modulePath=/\/src\/game\/pilot-foil\.js$/;
+  // 加载前与回退后都没有动画标记。确认当前正面确实尝试过图层，且已卸载。
+  const fallback=()=>page.waitForFunction(()=>{
+    const front=document.querySelector('#personCard .pc-front');
+    return front && front===window.foilAttempt && !front.classList.contains('pc-foil-body');
+  });
   page.on('pageerror',e=>errors.push(e.message));
   page.on('request',r=>{const p=new URL(r.url()).pathname;if(extra.test(p))resources.push(p);});
   try {
@@ -172,12 +183,17 @@ async function check(browser,root,card,scenario) {
         return permission;
       };
       Object.defineProperty(window,'DeviceOrientationEvent',{configurable:true,value:Orientation});
-      if(scenario==='noGL'){
+      if(scenario==='noGL'||scenario==='broken'){
         const context=HTMLCanvasElement.prototype.getContext;
         HTMLCanvasElement.prototype.getContext=function(type,...args){
-          return type.includes('webgl') ? null : context.call(this,type,...args);
+          if(type.includes('webgl')){
+            if(this.matches('.pc-foil'))window.foilAttempt=document.querySelector('#personCard .pc-front.pc-foil-body');
+            if(scenario==='noGL')return null;
+          }
+          return context.call(this,type,...args);
         };
-      }else if(window.WebGLRenderingContext){
+      }
+      if(scenario!=='noGL'&&window.WebGLRenderingContext){
         // 比较实际画布中心色块，排除空画布、静态贴图和只有 CSS 变换的情况。
         const gl=WebGLRenderingContext.prototype,draw=gl.drawArrays;
         gl.drawArrays=function(...args){
@@ -191,10 +207,12 @@ async function check(browser,root,card,scenario) {
         };
       }
     },{scenario,permission});
-    let broken;
+    if(gate)await page.route(modulePath,async route=>{
+      await gate.promise;
+      await route.continue();
+    },{times:1});
     if(scenario==='broken'){
       await page.route(/\/src\/foil\/.*\.png$/,route=>route.fulfill({status:503}));
-      broken=page.waitForResponse(r=>r.url().includes('/src/foil/')&&r.status()===503).catch(()=>null);
     }
 
     await page.goto(root,{waitUntil:'domcontentloaded'});
@@ -209,7 +227,11 @@ async function check(browser,root,card,scenario) {
     assert.deepEqual([before.level.lv,before.level.charge,before.level.lifetimeExp],[23,9,223]);
     assert.deepEqual(resources,[],'首页不应下载反光资源');
     const pouch=await page.locator('#pouch').boundingBox();
-    await page.touchscreen.tap(pouch.x+pouch.width/2,pouch.y+pouch.height/2);
+    const [fault]=await Promise.all([
+      gate?page.waitForRequest(modulePath):scenario==='broken'?
+        page.waitForResponse(r=>r.url().includes('/src/foil/')&&r.status()===503):null,
+      page.touchscreen.tap(pouch.x+pouch.width/2,pouch.y+pouch.height/2),
+    ]);
     await page.waitForFunction(name=>document.body.dataset.screen==='result'&&
       document.querySelector('#personCard[data-side="front"]:not(.hold)')?.dataset.name===name,card.name);
     const hd=await result(page).evaluate(el=>{
@@ -253,7 +275,17 @@ async function check(browser,root,card,scenario) {
       if(permission==='denied')await swipe(page,true);
       await flip('back');
     }else{
-      if(broken)assert(await broken,'未触发遮罩异常测试');
+      if(gate){
+        // 在模块仍被阻塞时按下并横拖，等模拟的 WebGL 失败完成后再松手。
+        await swipe(page,false,async()=>{
+          assert.equal(await page.evaluate(()=>window.foilAttempt),undefined);
+          gate.resolve();
+          await fallback();
+        });
+      }else if(scenario==='broken'){
+        assert(fault,'未触发遮罩异常测试');
+        await fallback();
+      }
       await quiet(page);
       await still();
       if(scenario==='reduce')assert.deepEqual(resources,[],'减少动态时不应请求反光资源');
@@ -271,6 +303,7 @@ async function check(browser,root,card,scenario) {
     await page.locator(binder(card.id)).tap();
     await page.locator('#personCard[data-side="front"]').waitFor();
     assert.equal(await result(page).getAttribute('data-name'),card.name);
+    if(gate||scenario==='broken')await fallback();
 
     if(active){
       await pose(page,'idle');
@@ -313,7 +346,10 @@ async function check(browser,root,card,scenario) {
     const reloaded=await save(page);
     for(const key of ['keys','favorites','packs','dupes','draws','shards'])assert.deepEqual(reloaded[key],after[key],key);
     assert.deepEqual(errors,[]);
-  } finally { await page.close(); }
+  } finally {
+    gate?.resolve();
+    await page.close();
+  }
 }
 
 const chrome='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
