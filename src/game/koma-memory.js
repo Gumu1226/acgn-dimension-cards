@@ -1,14 +1,15 @@
-// 跨作品版的陪伴记录只跟着本机浏览器。既不写进游戏存档，也不保存卡片、台词或时间。
+// 日常阅读独立保存。只在导出 ACGN1 时附上记录，不携带卡片、台词或时间。
+import { stageStorageWrite } from './save-storage.js';
+
 const KEY = 'acgn-first-test-v1-koma-v1';
 const STORY = 2, FINALE = 19;
 const validScene = id => Number.isInteger(id) && id >= 1 && id <= FINALE;
 const validChoice = index => index === 0 || index === 1;
 const empty = () => ({ visited: false, choices: {}, opened: false });
 
-function decode(raw) {
-  if (raw === null) return empty();
-  const { story, visited, choices, opened } = JSON.parse(raw);
-  if ((story !== undefined && story !== STORY) ||
+function parseRecord(value, legacy = false) {
+  const { story, visited, choices, opened } = value;
+  if ((story !== STORY && !(legacy && story === undefined)) ||
       typeof visited !== 'boolean' || typeof opened !== 'boolean' ||
       !choices || typeof choices !== 'object' || Array.isArray(choices) ||
       Object.entries(choices).some(([id, index]) => !validScene(+id) || String(+id) !== id ||
@@ -17,15 +18,29 @@ function decode(raw) {
     throw Error('Invalid Koma memory');
   }
   // 早期试读稿的选项含义已变。保留已读和拆包，用 null 表示还没在新稿中选过。
-  if (story === undefined) for (const id of Object.keys(choices)) choices[id] = null;
-  return { visited, choices, opened };
+  const copy = { ...choices };
+  if (story === undefined) for (const id of Object.keys(copy)) copy[id] = null;
+  return { visited, choices: copy, opened };
+}
+
+function decode(raw) {
+  return raw === null ? empty() : parseRecord(JSON.parse(raw), true);
+}
+
+// 只有本机旧稿可以没有版本号。显式附在存档里的损坏记录不能当成旧码略过。
+export function readKomaArchive(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value) ||
+      Object.keys(value).some(k => !['story', 'visited', 'choices', 'opened'].includes(k))) {
+    throw Error('Invalid Koma archive');
+  }
+  return { story: STORY, ...parseRecord(value) };
 }
 
 // 试读完全绕过本机记录。存储被禁用、损坏或写不进去时，保留原值，本页继续靠内存阅读。
 export function createKomaMemory({ preview = false, storage } = {}) {
   let state = empty(), persistent = !preview;
   function update(change) {
-    // 首次查看档案或主动点可玛才读。同一浏览器开了两页时，先接上另一页的进度。
+    // 按需读取。同一浏览器开了两页时，先接上另一页的进度。
     if (persistent) {
       try {
         storage ??= globalThis.localStorage;
@@ -40,6 +55,31 @@ export function createKomaMemory({ preview = false, storage } = {}) {
   }
   return {
     read: () => update(),
+    preview,
+    get persistent() { return persistent; },
+    archive() {
+      if (preview) return;
+      const { visited, choices, opened } = update();
+      return { story: STORY, visited, choices, opened };
+    },
+    // 确认导入时才重新读取目标端。主档写入失败时由调用方撤销本次更改。
+    stageImport(record) {
+      if (preview || !record.visited) return;
+      if (!persistent) throw Error('Koma memory unavailable');
+      storage ??= globalThis.localStorage;
+      const before = storage.getItem(KEY);
+      const local = decode(before);
+      let changed = !local.visited || (record.opened && !local.opened);
+      for (const [id, choice] of Object.entries(record.choices)) {
+        if (!Object.hasOwn(local.choices, id) || (local.choices[id] === null && validChoice(choice))) {
+          local.choices[id] = choice;
+          changed = true;
+        }
+      }
+      if (!changed) return;
+      const next = JSON.stringify({ story: STORY, visited: true, choices: local.choices, opened: local.opened || record.opened });
+      return stageStorageWrite(storage, KEY, next, before);
+    },
     visit: () => update(s => {
       if (s.visited) return false;
       s.visited = true;

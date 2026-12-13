@@ -29,6 +29,7 @@ import { WISH_CALLS, RECENT_WISH_LIMIT, validWish } from './game/wish-catalog.js
 import { createLanguageLoader } from './i18n/loader.js';
 import { createSaveStorage, retireNeptuniaStorage } from './game/save-storage.js';
 import { createMascot, MASCOT_CLIPS } from './game/mascot.js';
+import { readKomaArchive } from './game/koma-memory.js';
 import { encodeArchive, decodeArchive, ARCHIVE_FORMAT, ARCHIVE_VERSION, PILOT_ARCHIVE_FORMAT } from './game/archive-code.js';
 
 export const gameReady = (async()=>{
@@ -5314,8 +5315,16 @@ function showArchiveMenu(message=saveStorage.blocked?'无法读取此存档文�
   }
 }
 function archiveMessage(message){domI18n.text(byId('archiveMessage'),message);}
+function komaArchiveSummary(koma){
+  const count=Object.keys(koma.choices).length;
+  return `可玛小剧场已读 ${count} 幕，纪念卡${koma.opened?'已':'未'}拆封。`;
+}
 async function showArchiveExport(){
+  const koma=mascot?.memory.archive();
   openDialog('导出存档',`
+    ${koma?`<p>${komaArchiveSummary(koma)}首次选择随存档码保存。</p>`:''}
+    ${koma&&!mascot.memory.persistent?'<p>浏览器存储异常，只能带上本页可读的可玛记录。</p>':''}
+    ${mascot?.memory.preview?'<p>全幕试读记录不会导出。</p>':''}
     <div class="save-actions">
       <a class="archive-action" id="archiveDownload" download hidden>保存存档文件</a>
       <button class="archive-action" type="button" id="archiveCopy" disabled>复制存档码</button>
@@ -5326,7 +5335,7 @@ async function showArchiveExport(){
   const field=byId('archiveText'),link=byId('archiveDownload');
   archiveMessage('正在生成存档码…');
   let text;
-  try{text=await encodeArchive(save,pilotMode?PILOT_ARCHIVE_FORMAT:ARCHIVE_FORMAT);}
+  try{text=await encodeArchive(koma?{...save,koma}:save,pilotMode?PILOT_ARCHIVE_FORMAT:ARCHIVE_FORMAT);}
   catch{
     if(field.isConnected&&dialog.open)archiveMessage('无法导出存档。');
     return;
@@ -5407,11 +5416,17 @@ async function readArchive(text){
   if(!Array.isArray(keys)||!keys.every(validKey)||!packs||typeof packs!=='object'||Array.isArray(packs)||
       !Object.entries(packs).every(([key,count])=>validPackKey(key)&&Number.isSafeInteger(count)&&count>0)||
       !Number.isSafeInteger(draws)||draws<0||!validLevel(level,pilotMode))throw Error('Invalid save data');
-  return normalizeSave(raw);
+  const koma=backup.format===PILOT_ARCHIVE_FORMAT&&Object.hasOwn(raw,'koma')?readKomaArchive(raw.koma):null;
+  return {game:normalizeSave(raw),koma};
 }
-function confirmArchiveImport(imported){
+function confirmArchiveImport({game:imported,koma}){
+  const memory=mascot?.memory;
+  const note=!memory?'':memory.preview?'全幕试读不会导入可玛记录。':
+    !koma?'这份存档没有可玛记录，本机记录会保留。':
+    `${komaArchiveSummary(koma)}导入时合并已读和拆封记录，同一幕保留本机的首次选择。`;
   openDialog('导入存档',`
     <p>导入会覆盖此设备上的当前存档。</p>
+    ${note?`<p>${note}</p>`:''}
     <div class="save-actions">
       <button class="claim" type="button" id="archiveConfirm">确认导入</button>
       <button class="archive-action" type="button" data-archive-action="cancel">取消</button>
@@ -5421,9 +5436,16 @@ function confirmArchiveImport(imported){
   byId('archiveConfirm').addEventListener('click',event=>{
     const button=event.currentTarget;
     button.disabled=true;
-    try{saveStorage.write(imported,true);}
+    let merging=false;
+    const merge=()=>{
+      merging=true;
+      const undo=memory.stageImport(koma);
+      merging=false;
+      return undo;
+    };
+    try{saveStorage.write(imported,true,koma?merge:undefined);}
     catch{
-      archiveMessage('无法保存导入的存档。');
+      archiveMessage(merging?'无法合并本机的可玛记录，导入已停止。请先导出当前存档，再检查浏览器存储。':'无法保存导入的存档。');
       button.disabled=false;
       return;
     }
