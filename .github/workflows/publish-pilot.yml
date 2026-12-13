@@ -1,6 +1,5 @@
-# PR 只跑本地预检。main 上仅有流程、检查脚本或数据文档变动时只读验收现网。
-# 真正发布需要仓库 Secret HERENOW_API_KEY。发布步骤以外不传递密钥。
-name: 发布跨作品首测
+# PR 仅做本地预检。官网发布权限只在 main 实际部署时授予独立任务。
+name: 发布 ACGN官网
 
 on:
   pull_request:
@@ -40,7 +39,9 @@ permissions:
   contents: read
 
 jobs:
-  publish:
+  check:
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -76,6 +77,9 @@ jobs:
           GIT_NO_LAZY_FETCH: '1'
         run: npm test
 
+      - name: 演练官网发布与回退
+        run: python3 -B scripts/official/test_receiver.py
+
       - name: 复算全池数据
         run: python3 -B scripts/check-project-data.py --rarity-pool
 
@@ -88,15 +92,14 @@ jobs:
       - name: 本地浏览器回归
         run: node scripts/check-pilot-browser.mjs
 
-      - name: 沿用线上成卡包
+      - name: 沿用官网成卡包
         id: reuse
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.plan.outputs.mode == 'reuse'
         env:
-          HERENOW_CLIENT: github-actions
-          HERENOW_API_KEY: ${{ secrets.HERENOW_API_KEY }}
+          ACGN_OUTPUT: ${{ runner.temp }}/official
         run: |
           code=0
-          node scripts/publish-pilot-site.mjs ${{ inputs.dry_run && '--dry-run' || '' }} || code=$?
+          node scripts/official/build.mjs reuse || code=$?
           if [[ "$code" == 78 ]]; then
             echo "::notice::卡池或评分有变，改走 fresh"
             echo "fallback=true" >> "$GITHUB_OUTPUT"
@@ -104,33 +107,62 @@ jobs:
             exit "$code"
           fi
 
-      - name: 展开成卡 PNG 并安装 Pillow
-        id: prints
+      - name: 展开 PNG 并重打成卡包
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && (steps.plan.outputs.mode == 'fresh' || steps.reuse.outputs.fallback == 'true')
+        env:
+          ACGN_OUTPUT: ${{ runner.temp }}/official
         run: |
           git sparse-checkout add assets/card-prints
-          # 完整检出后逐个复核 PNG 内容，避免将稀疏预检的清单比对当作字节校验。
           node --test test/pilot.test.mjs
           python3 -m pip install Pillow
+          node scripts/official/build.mjs fresh
 
-      - name: 重打成卡包
-        id: fresh
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.prints.outcome == 'success'
-        env:
-          HERENOW_CLIENT: github-actions
-          HERENOW_API_KEY: ${{ secrets.HERENOW_API_KEY }}
-        run: node scripts/publish-pilot-site.mjs --fresh ${{ inputs.dry_run && '--dry-run' || '' }}
-
-      - name: 公网资源与浏览器验收
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !inputs.dry_run
-        env:
-          MODE: ${{ steps.plan.outputs.mode }}
-          RELEASE: ${{ steps.fresh.outputs.release || steps.reuse.outputs.release }}
+      - name: 只读验收 ACGN官网
+        if: github.event_name == 'push' && steps.plan.outputs.mode == 'verify'
         run: |
-          args=(--url https://unbound-sketch-yeg9.here.now/)
-          if [[ "$MODE" != verify ]]; then
-            [[ "$RELEASE" =~ ^release-[a-f0-9]{12}$ ]] || { echo "::error::发布命令未返回有效页面目录"; exit 1; }
-            args+=(--expect-release "$RELEASE")
-          fi
-          node scripts/check-pilot-release.mjs "${args[@]}"
-          node scripts/check-pilot-browser.mjs "${args[@]}"
+          node scripts/check-pilot-release.mjs --url https://acgncards.com/
+          node scripts/check-pilot-browser.mjs --url https://acgncards.com/
+
+      - name: 保存已校验的静态包
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !inputs.dry_run && (steps.plan.outputs.mode == 'reuse' || steps.plan.outputs.mode == 'fresh')
+        uses: actions/upload-artifact@v4
+        with:
+          name: acgn-official
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+          path: |
+            ${{ runner.temp }}/official/site.tar
+            ${{ runner.temp }}/official/release.json
+
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !inputs.dry_run && (needs.check.outputs.mode == 'reuse' || needs.check.outputs.mode == 'fresh')
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          sparse-checkout: |
+            src
+            scripts
+            assets/mascot
+            assets/fonts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: acgn-official
+          path: ${{ runner.temp }}/official
+      - name: 准备验收浏览器
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx --no-install playwright install --with-deps chromium
+      - name: 发布香港单页、验收官网与确认版本
+        run: node scripts/official/publish.mjs
