@@ -62,6 +62,7 @@ export async function turnUpStackPrint(node,onFront) {
   try{await settle.finished;}catch{}
   if(node.contains(turner))node.classList.remove('pc-next-print');
 }
+const motionByPrint = new WeakMap();
 export function decoratePilotCard(node, card) {
   node.classList.add('pilot-card');
   node.dataset.tier=card.rarity; node.dataset.name=card.name; node.dataset.side='front';
@@ -69,21 +70,22 @@ export function decoratePilotCard(node, card) {
   if (!['SSR','UR'].includes(card.rarity) || !card.bgmId || typeof WebGLRenderingContext === 'undefined' ||
       matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const image = node.querySelector('.pc-front img');
-  // 首帧预留控件的位置，后到的光效不挪动卡面或下一包按钮。
-  const hint = node.closest('#resultView')?.querySelector('.pc-flip-hint') ?? node.nextElementSibling;
-  if (!image || !hint) return;
-  const bar = document.createElement('div');
-  bar.className = 'pc-foil-controls';
-  bar.inert = true;
-  hint.after(bar);
+  if (!image) return;
+  // null 预留本张正面的拖动手势。即使按下与抬手之间刚好完成加载，也不改判翻面。
+  motionByPrint.set(image,null);
+  const fallback = () => motionByPrint.delete(image);
   requestAnimationFrame(() => {
-    if (!node.isConnected || !node.contains(image)) return bar.remove();
-    import('./pilot-foil.js').then(({watchFoil}) => watchFoil(node, image, card.rarity, bar))
-      .catch(() => bar.remove());
+    if (!node.isConnected || !node.contains(image)) return fallback();
+    import('./pilot-foil.js').then(({watchFoil}) => {
+      const motion = watchFoil(node, image, card.rarity);
+      if (!motion || motion.signal.aborted) return fallback();
+      motionByPrint.set(image, motion);
+      motion.signal.addEventListener('abort',fallback,{once:true});
+    }).catch(fallback); // 模块缺失或静态降级时恢复原手势。
   });
 }
 
-// A tap or a deliberate sideways swipe flips the card. Vertical gestures scroll the page.
+// 正面可以晃动时，横拖与纵拖都留给这张卡。普通卡、静态降级和卡背仍可横滑翻面。
 export function bindPilotFlips(container) {
   let down=null, swipeClick=false;
   container.addEventListener('pointerdown',event=>{
@@ -91,19 +93,36 @@ export function bindPilotFlips(container) {
     if(!node||!event.isPrimary||event.button!==0)return;
     swipeClick=false;
     if(zoomedTouch(event))return;
-    down={node,id:event.pointerId,x:event.clientX,y:event.clientY};
+    const motion=node.dataset.side==='front'?motionByPrint.get(node.querySelector('.pc-front img')):undefined;
+    down={node,id:event.pointerId,x:event.clientX,y:event.clientY,start:event.timeStamp,motion,moved:false};
     node.setPointerCapture(event.pointerId);
+    motion?.press(event);
+  });
+  container.addEventListener('pointermove',event=>{
+    if(down?.id!==event.pointerId||down.motion===undefined)return;
+    down.moved ||= Math.hypot(event.clientX-down.x,event.clientY-down.y)>7;
+    down.motion?.move(event);
   });
   container.addEventListener('pointerup',event=>{
     if(down?.id!==event.pointerId)return;
-    const {node,x,y}=down;down=null;
+    const {node,x,y,start,motion,moved}=down;down=null;
     const dx=Math.abs(event.clientX-x),dy=Math.abs(event.clientY-y);
+    if(motion!==undefined){
+      const dragged=moved||Math.hypot(dx,dy)>7;
+      swipeClick=dragged||event.timeStamp-start>350;
+      motion?.release(dragged);
+      return;
+    }
     swipeClick=Math.max(dx,dy)>12;
     if(dx>40 && dx>dy*1.2)flipPilotCard(node,Math.sign(event.clientX-x));
   });
-  document.addEventListener('acgn:cancel-gesture',()=>{down=null;});
+  const cancel=()=>{
+    if(down?.motion!==undefined){down.motion?.cancel();swipeClick=true;}
+    down=null;
+  };
+  document.addEventListener('acgn:cancel-gesture',cancel);
   for(const type of ['pointercancel','lostpointercapture']){
-    container.addEventListener(type,event=>{if(down?.id===event.pointerId)down=null;});
+    container.addEventListener(type,event=>{if(down?.id===event.pointerId)cancel();});
   }
   container.addEventListener('click',event=>{
     const node=event.target.closest('.pilot-card');

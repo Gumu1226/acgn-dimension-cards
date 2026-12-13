@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102020">
+<title>晃动卡面 · ACGN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 38% 14%,#27514e,transparent 70%),#0d1919;color:#f6f1df;font:16px/1.6 -apple-system,"PingFang SC",sans-serif;display:grid;place-items:center}
+main{width:min(100%,460px);padding:26px 24px}header,section{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #c2d7be35;padding-bottom:15px}
+header{font:600 22px Georgia,serif;letter-spacing:.1em;color:#f5d59c}small{font:13px system-ui;color:#bccfc6;letter-spacing:0}h1{font:600 clamp(25px,7.7vw,32px) "Songti SC",serif;margin:22px 0 10px}
+p{margin:9px 0 15px;color:#cfddd3}section{justify-content:start;gap:12px;padding:14px 0}strong{font:600 16px Georgia;letter-spacing:.06em;color:#efcd8f;border:1px solid currentColor;padding:4px 6px;text-align:center;width:55px;border-radius:5px}section+section strong{color:#a2e1da}
+button,a{width:100%;min-height:48px;border:none;border-radius:12px;display:grid;place-items:center;cursor:pointer;text-decoration:none;font:600 16px system-ui;color:#f5e3c0}
+button{margin:20px 0 6px;background:linear-gradient(120deg,#f8e5b8,#dfbe7e);color:#302916}
+[hidden]{display:none}footer{color:#b7c8bf;font-size:13px;margin-top:9px}
+#note{font-size:14px;color:#d2e4d8;margin:16px 0 0}#status:empty{display:none}
+</style>
+<main>
+<header>ACGN<small>晃卡体验 · 本机预览</small></header>
+<h1>把卡放在光下，晃一晃</h1>
+<p>撕开首页的十连包，按住卡面向四角慢慢拖。停下看纹理，松手让卡片回正。轻点翻面。</p>
+<section><strong>SSR</strong>阿良良木月火<small>金箔格纹</small></section>
+<section><strong>UR</strong>缇娜夏<small>虹彩星屑</small></section>
+<p id="note"></p>
+<button id="try">领取体验包</button>
+<a href="./">进入普通试玩</a>
+<footer>这里使用独立体验档。已开出的卡也可以从图鉴里重新打开。</footer>
+<p id="status" role="status"></p>
+</main>
+<script>
+const key='acgn-first-test-v1', button=document.querySelector('#try'), message=document.querySelector('#status');
+const motion=window.isSecureContext && window.DeviceOrientationEvent;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelector('#note').textContent = reduced.matches
+  ? '系统已开启减少动态效果，当前仅展示静态卡面。'
+  : !motion ? '此入口可直接拖动卡面。要试手机倾斜，请从 Mac 扫描 HTTPS 入口。'
+  : typeof motion.requestPermission==='function' ? '领取时允许 Safari 访问动作与方向，就能转动手机看反光。拒绝后仍可用手指拖动。'
+  : '也可以轻轻转动手机，让光线跟着角度变化。';
+function canStart(){
+  try {
+    if(localStorage.getItem(key)===null) return true;
+    message.textContent='已有本机进度。可继续试玩，或在图鉴中重看已开出的卡。';
+  } catch { message.textContent='浏览器未开放本机存储。'; }
+  button.hidden=true;
+  document.querySelector('a').textContent='继续试玩';
+  return false;
+}
+canStart();
+button.onclick=async()=>{
+  if(!canStart()||button.disabled)return;
+  button.disabled=true;
+  if (!reduced.matches && typeof motion?.requestPermission==='function') {
+    try {
+      const permission=await motion.requestPermission();
+      if (permission==='granted'||permission==='denied')
+        sessionStorage.setItem('acgn-foil-consent-once',permission);
+    } catch { /* 拖动时再试 */ }
+  }
+  if(!canStart())return;
+  const pack='acgnTen:10', ids=['bgm-14557','bgm-123758','bgm-7254','bgm-10600','bgm-13299','bgm-8539','bgm-2353','bgm-102127','bgm-12392','bgm-106926'];
+  try {
+    localStorage.setItem(key,JSON.stringify({keys:[],favorites:[],draws:0,dupes:0,shards:0,baseLimited:true,guideSeen:true,sound:false,
+      currentPack:pack,packs:{[pack]:1,'acgn:1':10},pending:{pack,cards:[ids[0]],rest:ids.slice(1).map(key=>({key}))}}));
+    location.replace('./');
+  } catch { button.disabled=false; message.textContent='无法保存体验档，请检查浏览器的存储设置。'; }
+};
+addEventListener('pageshow',canStart);
+</script>
+</html>

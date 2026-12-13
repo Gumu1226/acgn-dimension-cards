@@ -2671,7 +2671,7 @@ function resetTilt(){
   for(const name of ['--rx','--ry','--mx'])card.style.removeProperty(name);
   clearTimeout(restTimer);restTimer=setTimeout(()=>card.classList.remove('rest'),460);
 }
-card.addEventListener('pointermove',event=>{if(!mobileRender&&!motion.matches&&screen==='result'&&!event.buttons&&!cardStage.classList.contains('advancing'))tiltCard(event);});
+card.addEventListener('pointermove',event=>{if(!mobileRender&&!motion.matches&&screen==='result'&&!event.buttons&&!card.hasAttribute('data-foil-motion')&&!cardStage.classList.contains('advancing'))tiltCard(event);});
 for(const type of ['pointerleave','pointerup','pointercancel'])card.addEventListener(type,resetTilt);
 
 const PACK_GLOW=[[.72,.78,.9],[.25,.5,1],[.6,.35,1],[1,.62,.15],[1,.55,.8]];
@@ -3529,7 +3529,7 @@ byId('packSummaryDone').addEventListener('click',()=>{sfx('nav');prepareNext();}
     if(gesture){gesture=null;resetCardSwipe();}
   });
   view.addEventListener('pointerdown',e=>{
-    if(e.target.closest('.pilot-card, #skipPackButton, .pc-foil-controls')||!e.isPrimary||e.button!==0||!canAdvanceResult()||zoomedTouch(e))return;
+    if(e.target.closest('.pilot-card, #skipPackButton')||!e.isPrimary||e.button!==0||!canAdvanceResult()||zoomedTouch(e))return;
     blockClickUntil=0;
     resetCardSwipe();
     gesture={id:e.pointerId,x:e.clientX,y:e.clientY,horizontal:false};

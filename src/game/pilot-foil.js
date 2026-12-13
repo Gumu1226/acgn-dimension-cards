@@ -1,6 +1,7 @@
 import { createFoil } from './foil-renderer.js';
+import { watchOrientation, requestCardMotion } from './foil-motion.js';
 
-// 只复用一张画布、一个上下文。切卡时先撤掉旧任务，短暂保留同档公用纹理。
+// 同一时间只有一张可交互的单卡。快速换卡复用上下文与同档公用纹理。
 const canvas = document.createElement('canvas');
 canvas.className = 'pc-foil';
 canvas.setAttribute('aria-hidden', 'true');
@@ -8,8 +9,9 @@ canvas.hidden = true;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const viewport = window.visualViewport;
 const zoomed = () => viewport?.scale > 1.01;
-const clamp = n => Math.min(1, Math.max(0, n));
-let renderer, detach, idleTimer;
+const clamp = n => Math.min(1, Math.max(-1, n));
+const angle = () => window.screen.orientation?.angle ?? window.orientation ?? 0;
+let renderer, detach, idleTimer, demonstrated = false;
 function release() {
   clearTimeout(idleTimer);
   renderer?.destroy();
@@ -21,68 +23,61 @@ canvas.addEventListener('webglcontextlost', event => {
   release();
 });
 
-function toolbar(bar) {
-  bar.setAttribute('role', 'group');
-  bar.setAttribute('aria-label', '卡面反光');
-  bar.innerHTML = '<button type="button" data-foil-replay>重播扫光</button>' +
-    '<button type="button" data-foil-pad aria-label="拖动或用方向键调节光向">滑动控光</button>' +
-    '<button type="button" data-foil-tilt aria-pressed="false">倾斜</button>' +
-    '<span role="status"></span>';
-}
-
-export function watchFoil(node, image, tier, bar) {
+export function watchFoil(node, image, tier) {
   const dialog = document.getElementById('dialog');
   const preview = node.closest('#dialogBody');
   const result = node.closest('#resultView');
   if (!node.isConnected || !node.contains(image) || reduced.matches ||
-      (preview ? !dialog.open : result.hidden)) return bar.remove();
+      (preview ? !dialog.open : result.hidden)) return;
   detach?.();
 
   const life = new AbortController();
   const listen = (target, type, fn) => target?.addEventListener(type, fn, {signal:life.signal});
-  toolbar(bar);
-  const pad = bar.querySelector('[data-foil-pad]');
-  const tilt = bar.querySelector('[data-foil-tilt]');
-  const status = bar.querySelector('[role=status]');
   const observer = new MutationObserver(sync);
-  let request, ready = false, first = true, away = false;
-  let frame = 0, timer = 0, token = 0, origin, drag, x = .5, y = .5;
+  const hint = preview ? node.nextElementSibling : result.querySelector('.pc-flip-hint span');
+  const originalHint = hint.textContent;
+  const body = image.parentElement;
+  body.classList.add('pc-foil-body');
+  let request, active, ready = false, away = false;
+  let origin, grip, frame = 0, last = 0, demoStart = 0;
+  // 横向倾角、纵向倾角和抬起高度。正面与反光共用同一组连续姿态。
+  const pose = [0,0,0], velocity = [0,0,0], goal = [0,0,0];
+  const front = () => node.dataset.side === 'front' && !node.inert &&
+    !node.matches('.hold, .pc-next-print') && !node.closest('.advancing') && (preview || !dialog.open);
 
-  function enter(mode, message = '') {
-    token++;
+  function rest() {
     cancelAnimationFrame(frame);
     frame = 0;
-    clearTimeout(timer);
-    window.removeEventListener('deviceorientation', orient);
-    origin = null;
-    if (drag != null && pad.hasPointerCapture(drag)) pad.releasePointerCapture(drag);
-    drag = null;
-    bar.dataset.mode = mode;
-    status.textContent = message;
-    tilt.setAttribute('aria-pressed', String(mode === 'tilt'));
-    tilt.textContent = mode === 'tilt' ? '停止' : '倾斜';
-    if (mode === 'idle' || mode === 'tilt') canvas.hidden = true;
+    origin = grip = null;
+    pose.fill(0);
+    velocity.fill(0);
+    goal.fill(0);
+    body.style.removeProperty('transform');
+    body.style.removeProperty('filter');
+    canvas.hidden = true;
+    if (active) node.dataset.foilMotion = 'idle';
   }
-
-  function stop() { enter('idle'); }
-  function cancelLoad() {
+  function pause() {
     request?.abort();
     request = null;
+    if (!active) return;
+    active.abort();
+    active = null;
+    rest();
+    delete node.dataset.foilMotion;
+    hint.textContent = originalHint;
   }
   function destroy() {
     observer.disconnect();
     life.abort();
-    cancelLoad();
-    stop();
+    pause();
     canvas.remove();
-    bar.remove();
+    body.classList.remove('pc-foil-body');
     detach = null;
     clearTimeout(idleTimer);
     idleTimer = setTimeout(release, 5000);
   }
   detach = destroy;
-  const front = () => node.dataset.side === 'front' && !node.matches('.hold, .pc-next-print') &&
-    !node.closest('.advancing') && (preview || !dialog.open);
   function sync() {
     if (life.signal.aborted) return;
     if (reduced.matches || !node.contains(image) || !node.isConnected ||
@@ -92,22 +87,32 @@ export function watchFoil(node, image, tier, bar) {
       return;
     }
     const background = document.hidden || away;
-    bar.inert = !front() || background || zoomed() || node.inert || !ready;
     if (background || zoomed() || !front()) {
-      cancelLoad();
-      stop();
+      pause();
       if (background) {
         ready = false;
         release();
       }
       return;
     }
-    if (ready || request || !image.complete || !image.naturalWidth) return;
+    if (active || request || !image.complete || !image.naturalWidth) return;
+    if (ready) {
+      active = new AbortController();
+      hint.textContent = '拖动晃卡 · 轻点翻面';
+      node.dataset.foilMotion = 'idle';
+      watchOrientation(orient, active.signal);
+      if (!demonstrated) {
+        demonstrated = true;
+        demoStart = performance.now();
+        aim('demo', 0, 0, 0);
+      }
+      return;
+    }
     const job = request = new AbortController();
     const timeout = setTimeout(() => {
       if (request === job) destroy();
     }, 12000);
-    // 开包已有一对解码后的图。全卡预览则等现有的高清图片，绝不另拉一张。
+    // 开包已有一对解码后的图。全卡预览等同一张高清正面，不再下载第二份。
     async function prepare() {
       if (image.naturalWidth !== 1000 || image.naturalHeight !== 1400) return destroy();
       await image.decode();
@@ -120,10 +125,6 @@ export function watchFoil(node, image, tier, bar) {
       request = null;
       ready = true;
       sync();
-      if (first && front() && !zoomed()) {
-        first = false;
-        sweep();
-      }
     }
     prepare().catch(() => {
       if (!job.signal.aborted) {
@@ -133,111 +134,94 @@ export function watchFoil(node, image, tier, bar) {
     }).finally(() => clearTimeout(timeout));
   }
 
-  function draw(u, v, strength = 1) {
-    x = clamp(u);
-    y = clamp(v);
-    if (!ready || !front() || document.hidden || zoomed() || reduced.matches) return stop();
-    if (!renderer?.draw(x, y, strength)) return destroy();
-    canvas.hidden = false;
-  }
-  function follow(u, v) {
-    x = clamp(u);
-    y = clamp(v);
-    if (!frame) frame = requestAnimationFrame(() => {
-      frame = 0;
-      draw(x, y);
-    });
-  }
-  function sweep() {
-    enter('sweep');
-    const start = performance.now(), duration = tier === 'UR' ? 1200 : 800;
-    function tick(now) {
-      const t = clamp((now - start) / duration);
-      if (t === 1) return stop();
-      const s = .5 - .5*Math.cos(Math.PI*t);
-      draw(.04 + .92*s, .1 + .8*s, Math.min(1, Math.min(t, 1-t)*6));
-      if (bar.dataset.mode === 'sweep') frame = requestAnimationFrame(tick);
+  function aim(mode, x, y, lift) {
+    if (!active) return;
+    if (mode !== node.dataset.foilMotion) node.dataset.foilMotion = mode;
+    goal[0] = clamp(x);
+    goal[1] = clamp(y);
+    goal[2] = lift;
+    if (!frame) {
+      last = performance.now();
+      frame = requestAnimationFrame(step);
     }
-    frame = requestAnimationFrame(tick);
+  }
+  function step(now) {
+    frame = 0;
+    if (!active || !front() || zoomed() || document.hidden || reduced.matches) return sync();
+    const mode = node.dataset.foilMotion;
+    let moving = false;
+    if (mode === 'demo') {
+      const t = Math.min(1, Math.max(0, (now-demoStart)/780));
+      if (t === 1) return rest();
+      const lift = Math.sin(t*Math.PI);
+      pose[0] = -.4*Math.sin(t*2*Math.PI)*lift;
+      pose[1] = .18*lift;
+      pose[2] = .65*lift;
+      moving = true;
+    } else {
+      // 以秒为单位的阻尼弹簧。跟手时响应快，松手沿原速度略微回弹后停帧。
+      const omega = mode === 'drag' ? 52 : mode === 'settle' ? 17 : 28;
+      const damping = mode === 'settle' ? .69 : .94;
+      const dt = Math.min(.05, Math.max(.001, (now-last)/1000));
+      const steps = Math.ceil(dt*240), h = dt/steps;
+      for (let i=0; i<pose.length; i++) {
+        for (let n=0; n<steps; n++) {
+          velocity[i] += (omega*omega*(goal[i]-pose[i]) - 2*damping*omega*velocity[i])*h;
+          pose[i] += velocity[i]*h;
+        }
+        if (Math.abs(goal[i]-pose[i]) > .001 || Math.abs(velocity[i]) > .03) moving = true;
+      }
+      if (!moving && mode === 'settle') return rest();
+    }
+    last = now;
+    const x = clamp(pose[0]), y = clamp(pose[1]), lift = Math.max(0, clamp(pose[2]));
+    if (!renderer?.draw(.5+.48*x, .5+.48*y, lift)) return destroy();
+    canvas.hidden = false;
+    // 只动正面。外层 .pc-turner 的翻面、发牌动画和静止的手势命中区域保持独立。
+    // WebKit 可能把父层透视压平，直接把透视投影写入正面矩阵。
+    body.style.transform = 'perspective(clamp(670px, 275cqw, 1100px)) translateZ(' + (.1+8*lift) + 'px) rotateX(' + (-9*y) + 'deg) rotateY(' + (12*x) + 'deg)';
+    body.style.filter = 'drop-shadow(' + (-7*x) + 'px ' + (8-5*y) + 'px 8px rgb(40 28 13 / ' + (.24*lift) + '))';
+    if (moving) frame = requestAnimationFrame(step);
   }
 
-  function point(target, e) {
-    const box = target.getBoundingClientRect();
-    if (box.width && box.height) follow((e.clientX-box.left)/box.width, (e.clientY-box.top)/box.height);
+  function point(mode, event, box) {
+    if (!box.width || !box.height) return;
+    aim(mode, (event.clientX-box.left)*2/box.width-1, (event.clientY-box.top)*2/box.height-1, 1);
   }
-  listen(node, 'pointermove', e => {
-    if (e.pointerType !== 'mouse' || e.buttons || bar.inert || !['idle','hover'].includes(bar.dataset.mode)) return;
-    if (bar.dataset.mode !== 'hover') enter('hover');
-    point(node, e);
-  });
-  for (const event of ['pointerleave','pointercancel','pointerdown']) {
-    listen(node, event, () => { if (bar.dataset.mode === 'hover') stop(); });
+  function settle() {
+    grip = origin = null;
+    aim('settle', 0, 0, 0);
   }
-  listen(bar.querySelector('[data-foil-replay]'), 'click', sweep);
-  listen(pad, 'pointerdown', e => {
-    if (!e.isPrimary || e.button !== 0 || zoomed()) return;
-    enter('pad');
-    drag = e.pointerId;
-    pad.setPointerCapture(drag);
-    point(pad, e);
-  });
-  listen(pad, 'pointermove', e => { if (drag === e.pointerId) point(pad, e); });
-  listen(pad, 'pointerup', e => { if (drag === e.pointerId) drag = null; });
-  for (const event of ['pointercancel','lostpointercapture']) {
-    listen(pad, event, e => { if (drag === e.pointerId) stop(); });
-  }
-  listen(pad, 'click', e => {
-    if (e.detail) return;
-    if (bar.dataset.mode === 'pad') return stop();
-    enter('pad');
-    draw(.5, .5);
-  });
-  listen(pad, 'keydown', e => {
-    const delta = {ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1]}[e.key];
-    if (!delta || e.ctrlKey || e.metaKey || e.altKey) return;
-    e.preventDefault();
-    if (bar.dataset.mode !== 'pad') enter('pad');
-    draw(x + delta[0]/20, y + delta[1]/20);
-  });
-
-  const angle = () => window.screen.orientation?.angle ?? window.orientation ?? 0;
   function orient({beta, gamma}) {
-    if (!Number.isFinite(beta) || !Number.isFinite(gamma)) return;
+    if (!active || grip || node.dataset.foilMotion === 'hover' ||
+        !Number.isFinite(beta) || !Number.isFinite(gamma)) return;
     if (!origin || origin.angle !== angle()) {
-      clearTimeout(timer);
+      if (node.dataset.foilMotion === 'tilt') settle();
       origin = {beta, gamma, angle:angle()};
-      return draw(.5, .5);
+      return;
     }
     const a = origin.angle * Math.PI/180;
     const dx = gamma-origin.gamma, dy = (beta-origin.beta+540)%360-180;
-    const u = clamp(.5 + (dx*Math.cos(a) + dy*Math.sin(a))/40);
-    const v = clamp(.5 + (dy*Math.cos(a) - dx*Math.sin(a))/40);
-    follow(x + (u-x)*.3, y + (v-y)*.3);
-  }
-  listen(tilt, 'click', async () => {
-    if (bar.dataset.mode === 'tilt') return stop();
-    const fallback = () => enter('idle', '倾斜不可用，可滑动控光或重播。');
-    const api = window.DeviceOrientationEvent;
-    if (!window.isSecureContext || !api) return fallback();
-    enter('tilt');
-    const pending = token;
-    if (typeof api.requestPermission === 'function') {
-      timer = setTimeout(fallback, 15000);
-      let granted = false;
-      try { granted = await api.requestPermission() === 'granted'; } catch {}
-      if (pending !== token) return;
-      clearTimeout(timer);
-      if (!granted) return fallback();
+    const x = clamp((dx*Math.cos(a) + dy*Math.sin(a))/23);
+    const y = clamp((dy*Math.cos(a) - dx*Math.sin(a))/23);
+    const radius = Math.hypot(x,y);
+    if (radius < .045) {
+      if (node.dataset.foilMotion === 'tilt') aim('settle', 0, 0, 0);
+      return;
     }
-    timer = setTimeout(fallback, 3000);
-    window.addEventListener('deviceorientation', orient);
-  });
+    if (node.dataset.foilMotion === 'tilt' && Math.hypot(x-goal[0], y-goal[1]) < .014) return;
+    aim('tilt', x, y, Math.min(1, radius*2));
+  }
 
-  // 翻背、弹窗、跨卡和退到后台均立即停止。缩放时把手势全部交还浏览器。
+  listen(node, 'pointermove', event => {
+    if (!active || grip || event.pointerType !== 'mouse' || event.buttons) return;
+    point('hover', event, node.getBoundingClientRect());
+  });
+  listen(node, 'pointerleave', () => { if (node.dataset.foilMotion === 'hover') settle(); });
   listen(image, 'load', sync);
   listen(reduced, 'change', sync);
   listen(viewport, 'resize', sync);
-  listen(document, 'acgn:cancel-gesture', stop);
+  listen(document, 'acgn:cancel-gesture', rest);
   listen(document, 'visibilitychange', sync);
   listen(window, 'pagehide', () => { away = true; sync(); });
   listen(window, 'pageshow', () => { away = false; sync(); });
@@ -248,6 +232,24 @@ export function watchFoil(node, image, tier, bar) {
     observer.observe(result, {attributeFilter:['hidden']});
     observer.observe(node.parentElement, {attributeFilter:['class']});
   }
-  stop();
   sync();
+
+  // 与翻面共用唯一一次指针捕获。双指、弹窗等取消事件不会触发授权。
+  return {
+    signal:life.signal,
+    press(event) {
+      if (!active) return;
+      grip = node.getBoundingClientRect();
+      point('drag', event, grip);
+    },
+    move(event) {
+      if (grip) point('drag', event, grip);
+    },
+    release(moved) {
+      if (!grip || !active) return;
+      settle();
+      if (moved) requestCardMotion();
+    },
+    cancel() { if (grip) rest(); }
+  };
 }

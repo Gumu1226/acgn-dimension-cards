@@ -1,6 +1,6 @@
 // 独立站完整包或增量包的手机预览。默认仅本机。--lan 才监听一个私网地址，Ctrl+C 停止。
 // 只读构建产物，成卡只转发已核对索引的固定分段，不接收上传或转发客户端凭据。
-import { createReadStream, readFileSync, readdirSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { networkInterfaces } from 'node:os';
 import { join, posix } from 'node:path';
@@ -26,7 +26,7 @@ const {offsets} = checkPrintIndex(data('pilot-art'),data('print-offsets'));
 const bundles = new Map();
 for (const [file,ends] of Object.entries(offsets)) {
   const name=posix.join('/',release,file);
-  const local=file.startsWith('./assets/print-bundles/') ? join(root,name) : null;
+  const local=file.startsWith('./assets/print-bundles/') || existsSync(join(root,name)) ? join(root,name) : null;
   if (local && statSync(local).size!==ends.at(-1)) throw Error('本地成卡包长度不符 '+name);
   bundles.set(name,{ends,local});
 }
@@ -43,7 +43,8 @@ function include(path, file) {
 include('/','index.html');
 // 仅本机专用预览提供。只在空白来源创建体验档，保留已存在的进度。
 if (showcase) {
-  const raw=readFileSync(join(projectRoot,'scripts/foil-showcase.html'));
+  const motion=existsSync(join(root,release,'src/game/foil-motion.js'));
+  const raw=readFileSync(join(projectRoot,motion?'scripts/motion-showcase.html':'scripts/foil-showcase.html'));
   files.set('/try',{type:'text/html',raw,gzip:gzipSync(raw)});
 }
 for (const folder of [release,fonts]) {
