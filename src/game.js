@@ -1880,7 +1880,7 @@ async function setLang(code,save=true){
   domI18n.text(heading.firstElementChild,pilotMode?'跨作品':'海王星');
   heading.lastChild.nodeValue=pilotMode?' · 角色收藏卡':' · 次元图鉴';
   domI18n.text(byId('gameTagline'),pilotMode?`共 ${pilotCards.length} 张 · 动画、漫画、游戏与轻小说`:'拆开卡包，收集游戏业界的角色与女神形态。');
-  document.title=pilotMode?'跨作品 · 角色收藏卡首测':'海王星 · 次元图鉴';
+  document.title=pilotMode?(location.hostname==='acgncards.com'?'ACGN官网':'跨作品 · 角色收藏卡'):'海王星 · 次元图鉴';
   if(save)try{localStorage.setItem(LANG_KEY,code);}catch{}
   domI18n.translate(document.body);
   document.dispatchEvent(new Event('langchange'));
@@ -5298,7 +5298,7 @@ document.body.append(archiveFile);
 
 function showArchiveMenu(message=saveStorage.blocked?'无法读取此存档文件。':''){
   openDialog('存档管理',`
-    ${pilotOnly?'<p>本站使用跨作品首测存档（ACGN1）。</p>':''}
+    ${pilotOnly?'<p>本站使用跨作品存档（ACGN1）。</p>':''}
     <div class="save-actions">
       <button class="archive-action" type="button" data-archive-action="export">导出存档</button>
       <button class="archive-action" type="button" data-archive-action="import">导入存档</button>

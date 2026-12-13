@@ -11,7 +11,7 @@
 - **评分更新。** 关注分来自[归并人物表](docs/project/data/popularity.csv)。收藏档位按同一作品的 B＋C 加一次 A。海王星已发行卡也按现行规则重评，历史发行档单列。只有经项目方授权作处置的卡位可直接定主观档，保留缺项、版本和理由。[本期主观定档](docs/project/design/全池稀有度/主观定档.csv) 全池分布按完整卡位名册复算，命令为 `python3 scripts/check-project-data.py --rarity-pool`。卡背首轮使用[五档初评规则](docs/project/design/五档初评规则.md)，五项各填一个档位数值，资料不足时直接判断。后续详审按证据记录单点、区间或待考。原作和官方资料不足时，Bangumi 或萌娘百科的具体记载也可用于评分，两站对同一事实有冲突时以 Bangumi 为准。修改比较判例或量表后，在仓库根目录运行 `python3 docs/project/design/五维评分复算.py --pool docs/project/data`。[五项评分的资料来源](docs/project/design/跨作品评分与五档卡面标准.md#五项评分的资料来源)
 - **制卡与资产。** 先查[角色卡资产库](docs/project/design/角色卡资产/README.md)，按人物主编号＋形态匹配卡号和画面版本。已有成卡直接复用正反面 PNG，初音等已做过工艺试排的沿用合适图窗。新卡按 v1.4 五档正面及千寻、镜音铃的双面原稿制作。首批 500 人按永久卡号、评分作品和形态取[已回填的六维数值](docs/project/design/首批500人/首批500人六维评分名单.csv)，制卡时把六个数值与雷达图一并印入卡背。第二批 2,000 张按[已发行名单](docs/project/design/第二批2000人/)及[六维总表](docs/project/data/card-scores.csv)取值，逐卡记录本版图源。开包、图鉴、离线版使用同一对文件。
 - **用图更新。** 四类媒介都按档位找图。N／R／SR 先查萌娘百科、Bangumi，符合本档即采用。两站无本档合格图时，查官网或 X 等平台的官方账号，符合任一档即可采用。SSR／UR 先查官方或署名画师发表的图，符合 SSR 或 UR 即采用。两档都不符合时，直接查萌娘百科或 Bangumi，符合任一档即可采用。所有档位禁用游戏内画面，包括实况、战斗、对话、菜单和过场截图或截帧。用人物主编号核对角色和卡位形态。通常形象可以采用同一收录角色在其他作品或媒介里的通常造型，独立形态卡用对应形态。评分作品沿用定稿，实际图源的作品、版本、署名、适用范围、发表依据和裁切分别按实登记。认真找过仍没有可用图的卡，标为冷门小众，优先级最低，等全池其余角色上线后再处理；以后同类同样标记。项目方已确认公开仓库可展示合成的正反面 PNG，未裁原图存于本机。[五档选图标准](docs/project/design/跨作品评分与五档卡面标准.md#四五档卡面制作标准)
-- **游戏更新。** 海王星发行卡以 [neptunia.js](src/data/neptunia.js) 为准，跨作品首测以 [pilot.js](src/data/pilot.js) 和成卡资产库为准。扩池沿用已发布的卡号、`characterId`、`formId` 和旧存档的对应关系。原 here.now 地址发布独立首测，仅接收 ACGN1，发布方法见下节。改动抽卡、图鉴或存档后运行 `npm test`。
+- **游戏更新。** 海王星发行卡以 [neptunia.js](src/data/neptunia.js) 为准，跨作品首测以 [pilot.js](src/data/pilot.js) 和成卡资产库为准。扩池沿用已发布的卡号、`characterId`、`formId` 和旧存档的对应关系。[ACGN官网](https://acgncards.com/)使用香港服务器，沿用 ACGN1，发布方法见下节。改动抽卡、图鉴或存档后运行 `npm test`。
 
 ## 协作与发布
 
@@ -23,10 +23,9 @@ Claude、Codex 和 Grok 都可能改这个仓库。各方按同一套规则留�
 - **每次改动都记一条。** [操作日志](docs/project/操作日志.md)同时是 Mac 本地的改动记录：推送、发布，本地仓库里还没提交的改动，以及仓库外的本地文件改动（私人样卡、找图 `outputs/`、即梦创作目录等），做完都在最上面加一条：日期时间、操作者（Claude／Codex／Grok／项目方）、改动、位置、推送状态、发布版本和待办。不另设第二份日志。没提交的条目随下一次提交进 PR。
 - **提交署名。** 每个提交的说明末尾加一行 `Agent: Claude`、`Agent: Codex` 或 `Agent: Grok`。项目方代为提交 Grok 的产出时也写 `Agent: Grok`。查看谁改了什么：`git log --format='%h %ad %(trailers:key=Agent,valueonly,separator=) %s' --date=short`。
 - **分支。** Claude 用 `claude/`、Codex 用 `codex/`、Grok 用 `grok/` 开头的分支，经 PR 合并到 main。直接推 main 前须经项目方同意。
-- **发布原试玩网址。** 跨作品首测发布在 here.now 站 `unbound-sketch-yeg9`，统一用 `npm run publish:pilot`。默认沿用线上成卡包，只换页面与脚本；卡池、评分或成卡有变时加 `--fresh`（需本机 PNG 和 Pillow）；先看效果加 `--dry-run`。密钥取自环境变量 `HERENOW_API_KEY` 或 `~/.herenow/credentials`，绝不写入仓库。运行前设 `HERENOW_CLIENT=claude-code` 或 `HERENOW_CLIENT=codex`，here.now 后台会记下每个版本由谁发布。脚本会带上当前线上版本号提交，若对方刚发布过会报 409 而不会覆盖，此时先拉取最新代码再发布。
-- **自动发布。** 先看[发布与扩池检查](docs/project/发布与扩池检查.md)。PR 无密钥运行测试、全池复算、扩池与浏览器预检。main 上仅改工作流、脚本、测试、依赖或受监测的数据文档时只读验收现网。入口、源码、字体或看板娘变动才自动发布。成卡 PNG、`src/data/pilot*.js` 或成卡偏移变动优先重打，沿用时明确检测到卡池或评分变化也转重打。脚本单独改动如要上线，按项目方授权从 main 手动发布。实际发布后核对版本、清单及公网验收，把 Actions 摘要的版本号补进日志。
-- **智能体若仍要显式触发（可选，非主路径）。** Cursor 云端 GitHub App 令牌即便 Actions=Read and write，对 `workflow_dispatch` 仍可能 403。若需要智能体主动点一次发布，请用 durable 手段之一：把带 `actions:write` 的 classic／fine-grained PAT 存为 Cursor secret 供云端用；或在本机已 `gh auth`、能跑 `gh workflow run` 的 self-hosted worker。主路径仍是上面的仓库自动 fresh，不依赖这些。
-- **GitHub Pages 只作归档和旧存档兼容。** 海王星早期测试已结束，不再作为发行站或日常验收目标。新玩家进入[跨作品试玩站](https://unbound-sketch-yeg9.here.now/)。Pages 用 `pages-archive.html` 生成归档说明，用 `pages-pilot.html` 为原来的 `?pool=pilot` 书签提供同源跨作品入口。保留 `pilotOnly=false` 和旧卡资源，避免清理旧档或丢掉混合进度。保留 `_config.yml` 对原始首页与 `assets/card-prints/` 的排除，勿恢复 `.nojekyll`。两个 `pages-*.js` 模板按部署提交读取成卡并支持导出分享图。涉及归档入口或旧档兼容时运行 `node --test test/pages.test.mjs`，再验归档页、旧书签和原存档。
+- **正式站统一称「ACGN官网」。** 唯一正式域名为 [acgncards.com](https://acgncards.com/)，www 跳转至根域。here.now 保留作原站导档，hk 为预览，test 是独立的 OSS 测试地址。不要向原站发布官网更新。
+- **自动发布。** 见[发布与扩池检查](docs/project/发布与扩池检查.md)。PR 只预检。main 上入口、源码、字体或看板娘变更由「发布 ACGN官网」直接部署香港服务器的单页版。成卡、卡池或评分变动自动重打成卡包。仅脚本、测试、依赖、工作流或受监测的数据文档变动时只读验收。手动运行从 main 选 reuse 或 fresh，dry_run 只构建校验。完成后记录官网页面版本、Actions 运行和公网验收结果。无需 here.now 密钥。
+- **GitHub Pages 只作归档和旧存档兼容。** 海王星早期测试已结束，不再作为发行站或日常验收目标。新玩家进入[ACGN官网](https://acgncards.com/)。Pages 用 `pages-archive.html` 生成归档说明，用 `pages-pilot.html` 为原来的 `?pool=pilot` 书签提供同源跨作品入口。保留 `pilotOnly=false` 和旧卡资源，避免清理旧档或丢掉混合进度。保留 `_config.yml` 对原始首页与 `assets/card-prints/` 的排除，勿恢复 `.nojekyll`。两个 `pages-*.js` 模板按部署提交读取成卡并支持导出分享图。涉及归档入口或旧档兼容时运行 `node --test test/pages.test.mjs`，再验归档页、旧书签和原存档。
 
 ## 多 AI 分工与交接
 

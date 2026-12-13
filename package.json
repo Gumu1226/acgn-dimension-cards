@@ -16,10 +16,11 @@
     "test": "node --test",
     "check:pilot": "node scripts/check-pilot-pool.mjs && node scripts/check-pilot-release.mjs",
     "check:pilot-browser": "node scripts/check-pilot-browser.mjs",
-    "publish:pilot": "node scripts/publish-pilot-site.mjs",
+    "build:official": "node scripts/official/build.mjs reuse",
     "check:standard": "node scripts/check-site-standard.mjs"
   },
   "devDependencies": {
-    "playwright": "1.66.0"
+    "playwright": "1.66.0",
+    "rollup": "4.71.0"
   }
 }

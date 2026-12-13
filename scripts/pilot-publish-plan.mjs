@@ -8,7 +8,7 @@ const git = (...args) => execFileSync('git', args, { cwd: projectRoot, encoding:
 const commitId = /^[a-f0-9]{40}$/;
 
 export function publishMode(paths) {
-  // 只有进入试玩站的内容变动才自动发布。改检查脚本、工作流或数据文档时只验现网。
+  // 只有进入 ACGN官网的内容变动才自动发布。改检查脚本、工作流或数据文档时只验现网。
   if (paths.some(path => /^(src\/data\/(pilot[^/]*|print-offsets)\.js$|assets\/card-prints\/)/.test(path))) return 'fresh';
   if (paths.some(path => /^(index\.html$|src\/|assets\/(mascot|fonts)\/)/.test(path))) return 'reuse';
   return 'verify';

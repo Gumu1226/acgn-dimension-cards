@@ -65,7 +65,9 @@ function requiredAssets() {
 export function checkPilotIndex(html, expected) {
   const release = html.match(/<base href="\.\/(release-[0-9a-f]{12})\/">/)?.[1];
   requireValid(release && (!expected || release === expected), '页面目录不符，实际 ' + release + '，预期 ' + (expected || 'release-…'));
-  requireValid(html.includes('data-pilot-edition') && html.includes('src="./src/main.js"') &&
+  const inline = html.includes('<script type="module" data-acgn-entry="'+release+'">') &&
+    html.includes('<title>ACGN官网</title>') && html.includes('property="og:title" content="ACGN官网"');
+  requireValid(html.includes('data-pilot-edition') && (inline || html.includes('src="./src/main.js"')) &&
     html.includes('共 ' + ids.length + ' 张 ·'), '首页版本或卡数不符');
   const description = ids.length.toLocaleString('en-US') + ' 张双面角色收藏卡，涵盖动画、漫画、游戏与轻小说。';
   for (const key of ['og:description','twitter:description']) {
