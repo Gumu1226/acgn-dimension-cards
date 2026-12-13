@@ -10,6 +10,7 @@ import { projectRoot } from './project.mjs';
 import { bundleSizes, printModule } from './bind-print-release.mjs';
 import { bindFonts, fontFolder, fontFolderIn, fontPaths } from './pilot-fonts.mjs';
 import { pilotCards } from '../src/data/pilot.js';
+import { KOMA_ASSETS } from '../src/game/koma-art.js';
 import { trophyWaves } from '../src/data/trophy-index.js';
 import { MASCOT_CLIPS } from '../src/game/mascot.js';
 
@@ -190,7 +191,7 @@ export function checkPilotBuild({siteDir,files}) {
   const generated = new Set(['data/edition.js','data/neptunia.js','data/neptunia-art.js','data/pilot-art.js','data/print-offsets.js']);
   const modules = readdirSync(join(projectRoot,'src'), {recursive:true}).map(name => name.replaceAll('\\','/'))
     .filter(name => /\.(js|css)$/.test(name) && !generated.has(name)).map(name => 'src/' + name);
-  for (const path of [...modules,...requiredAssets(),...foilPaths]) {
+  for (const path of [...modules,...requiredAssets(),...foilPaths,...KOMA_ASSETS]) {
     const expected = path === 'src/styles/game.css' ? bindFonts(source(path), fonts) : source(path);
     if (foilPaths.includes(path)) checkFoil(path,expected);
     requireValid(read(path).equals(expected), '构建文件与仓库不符 ' + path);

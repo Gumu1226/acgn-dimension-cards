@@ -3,6 +3,7 @@ import { closeSync, constants, copyFileSync, existsSync, linkSync, mkdirSync, mk
 import { basename, dirname, join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pilotCards } from '../src/data/pilot.js';
+import { KOMA_ASSETS } from '../src/game/koma-art.js';
 import { MASCOT_CLIPS } from '../src/game/mascot.js';
 import { bindPrintReleasePaths, FRESH_BUNDLE_SIZE, printModule } from './bind-print-release.mjs';
 import { checkFoil, checkPrintIndex, foilPaths, readPrintModule } from './check-pilot-release.mjs';
@@ -34,6 +35,7 @@ try {
   files.set('src/styles/game.css', bindFonts(files.get('src/styles/game.css'), fonts));
   for (const name of ['lean', ...['happy', 'surprised', 'wink', 'sleepy', 'point'].map(face => 'face-' + face)]) include(`assets/mascot/tiaoge-${name}.webp`);
   for (const clip of MASCOT_CLIPS) include(`assets/mascot/tiaoge-lean-${clip}.mp4`);
+  for (const path of KOMA_ASSETS) include(path);
   for (const path of foilPaths) {
     include(path);
     checkFoil(path,files.get(path));

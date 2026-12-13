@@ -46,7 +46,7 @@ await new Promise(r => server.listen(0, '127.0.0.1', r));
 const BASE = `http://127.0.0.1:${server.address().port}/?pool=pilot`;
 
 const { chromium, devices } = createRequire(import.meta.url)('playwright');
-const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
+const browser = await chromium.launch({ executablePath:process.env.CHROME_PATH || undefined, args: ['--enable-unsafe-swiftshader'] });
 const phone = devices['iPhone 13'];
 const results = [];
 const record = (id, level, name, pass, value, limit, note = '') => results.push({ id, level, name, pass, value, limit, note });
@@ -211,7 +211,8 @@ const colors = new Set((css.match(/#[0-9a-fA-F]{3,8}\b/g) || []).map(c => c.toLo
 if (want('D2')) record('D2', '目标', 'CSS 里直接写的色值种数', colors.size <= LIMIT.cssColors, colors.size + ' 种', '≤ ' + LIMIT.cssColors + ' 种', '其余改用 CSS 变量');
 if (want('F3')) {
   const { MASCOT_LINES } = await import(join(projectRoot, 'src/game/mascot.js'));
-  const skip = /^(sfx|name$|hide$|show$)/;
+  // groups 是「动画／漫画／游戏／轻小说」占位符词典，不是台词场合。
+  const skip = /^(sfx|name$|hide$|show$|groups$)/;
   const thin = Object.entries(MASCOT_LINES.zh).filter(([k, v]) => !skip.test(k) && (Array.isArray(v) ? v.length : 1) < LIMIT.mascotLines).map(([k]) => k);
   record('F3', '目标', `看板娘每个场合 ≥ ${LIMIT.mascotLines} 句`, thin.length === 0, thin.length + ' 个场合不足', '0 个', thin.join('、'));
 }
