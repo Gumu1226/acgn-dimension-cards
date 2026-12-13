@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { projectRoot } from '../scripts/project.mjs';
 import { KOMA_SCENES as scenes } from '../src/game/koma-story.js';
-import { KOMA_ART, KOMA_PROFILE, KOMA_ASSETS, artUrl } from '../src/game/koma-art.js';
+import { KOMA_ART, KOMA_PROFILE, KOMA_PROFILE_WEBP, KOMA_ASSETS, artUrl } from '../src/game/koma-art.js';
 import { available } from '../src/game/koma-journal.js';
 import { levelCost } from '../src/game/level-rules.js';
 
@@ -64,8 +64,8 @@ test('打包包含全部剧场和画册用图，同一张只算一次，旧画�
   const expected = new Set([...scenes.map(s=>s.art),'N-0','R-1','SR-2','SSR-1','UR-1']);
   assert.equal(expected.size,20);
   assert.deepEqual(new Set(KOMA_ART),expected);
-  assert.equal(KOMA_ASSETS.length,expected.size+1);
-  assert.deepEqual(new Set(KOMA_ASSETS), new Set([KOMA_PROFILE,...Array.from(expected,artUrl)].map(s=>s.slice(2))));
+  assert.equal(KOMA_ASSETS.length,expected.size+2);
+  assert.deepEqual(new Set(KOMA_ASSETS), new Set([KOMA_PROFILE,KOMA_PROFILE_WEBP,...Array.from(expected,artUrl)].map(s=>s.slice(2))));
   const root = join(projectRoot, 'docs/project/design/看板娘/可玛卡图');
   for (const id of KOMA_ART.filter(id => !id.startsWith('scene-'))) {
     const files = readdirSync(root).filter(n => n.startsWith(id+'_') && n.endsWith('.webp') && !n.includes('握拳版'));
@@ -78,4 +78,23 @@ test('人物档案逐字节沿用指定全身 PNG，开场仍为卡摊横线', (
   const source = join(projectRoot, 'docs/project/design/看板娘/跳格/跳格-跨框-全身参考.png');
   assert.ok(readFileSync(source).equals(readFileSync(join(projectRoot,KOMA_PROFILE))));
   assert.equal(scenes[0].art, 'N-0');
+});
+
+test('档案传输图保留全身尺寸、透明通道和 PNG 的生成标识，体积小于原图四分之一', () => {
+  assert.equal(KOMA_PROFILE_WEBP, './assets/mascot/koma/profile.webp');
+  const png = readFileSync(join(projectRoot, KOMA_PROFILE));
+  const webp = readFileSync(join(projectRoot, KOMA_PROFILE_WEBP));
+  assert.ok(webp.length < png.length / 4);
+  assert.equal(webp.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(webp.readUInt32LE(4) + 8, webp.length);
+  assert.equal(webp.toString('ascii', 8, 16), 'WEBPVP8X');
+  assert.equal(webp.readUIntLE(24, 3) + 1, png.readUInt32BE(16));
+  assert.equal(webp.readUIntLE(27, 3) + 1, png.readUInt32BE(20));
+  assert.equal(webp[20] & 0x14, 0x14); // ALPH + XMP
+  const start = png.indexOf('<?xml');
+  const end = png.indexOf('<?xpacket end=', start);
+  assert.ok(start > 0 && end > start);
+  const xmp = png.subarray(start, png.indexOf('?>', end) + 2);
+  assert.ok(xmp.includes('TC260:AIGC'));
+  assert.ok(webp.includes(xmp));
 });

@@ -125,6 +125,7 @@ async function checkGame(page, root, options, stage, net) {
         pilot:document.documentElement.hasAttribute('data-pilot-edition'),
       }));
       assert(pilot,'需要独立跨作品版入口');
+      assert.equal(await page.locator('#homeView #pilotGallery').count(),0,'正式站首页不提供全卡预览');
       release = checkRelease(root,base,entry,release);
     }
   };

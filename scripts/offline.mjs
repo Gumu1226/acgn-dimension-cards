@@ -25,7 +25,7 @@ for (const file of readdirSync(join(projectRoot, 'src'), { recursive: true }).fi
   } else if (path === 'src/game/koma-art.js' && pilot) {
     const art = Object.fromEntries(KOMA_ART.map(id => [id, asset(artUrl(id), 'image/webp')]));
     code = 'export const KOMA_PROFILE = ' + JSON.stringify(asset(KOMA_PROFILE, 'image/png')) +
-      '; const art = ' + JSON.stringify(art) + '; export const artUrl = id => art[id];';
+      '; export const KOMA_PROFILE_WEBP = KOMA_PROFILE; const art = ' + JSON.stringify(art) + '; export const artUrl = id => art[id];';
   } else if (path === 'src/game/foil-mask.js' && pilot) {
     // import.meta.url 指向 data:，单文件版同时嵌入两档共用的工艺遮罩。
     const masks = {};

@@ -75,7 +75,7 @@ html.pilot-edition {
   display:inline-flex; align-items:center; gap:4px; color:var(--accent-seal); border-color:var(--line-strong);
 }
 @media (min-width:371px) and (max-width:410px) {
-  .pilot-edition body:not(.fresh) .pc-pilot-controls { padding-inline-end:38px; }
+  .pilot-edition body:not(.fresh) .pc-pilot-controls:where(:has(> #pilotGallery)) { padding-inline-end:38px; }
 }
 .pilot-edition .pc-launch, .pilot-edition[data-pilot-edition] .pc-legacy { display: none; }
 .pilot-edition :where(.pc-pilot-controls) > a { display: inline-flex; align-items: center; justify-content: center; }
@@ -503,7 +503,7 @@ body:has(dialog[open]) #cardStage[data-binder-tier] :is(.aura,.pool i) { animati
 .pilot-edition #gameTagline { margin-top: 5px; font-size: 13px; color: var(--ink-secondary); letter-spacing: .05em; }
 .pilot-edition .pc-entry { margin: 10px auto 0; }
 @media (max-width: 370px) {
-  .pilot-edition body:not(.fresh) .pc-pilot-controls { padding-inline-end: 66px; }
+  .pilot-edition body:not(.fresh) .pc-pilot-controls:where(:has(> #pilotGallery)) { padding-inline-end: 66px; }
   .pilot-edition .pc-pilot-controls > :is(a,button) { padding-inline: 8px; }
 }
 .pilot-edition .level-row {
@@ -877,7 +877,7 @@ body:has(dialog[open]) #cardStage[data-binder-tier] :is(.aura,.pool i) { animati
   .pilot-edition #homeView .pc-pilot-controls > :is(button,a) { padding-inline: 5px; }
   .pilot-edition #homeView .mascot[data-page="home"] .mascot-bubble { max-width: 204px; right: 0; }
   .pilot-edition #homeView .mascot[data-page="home"] { --h: 44px; }
-  .pilot-edition body:not(.fresh) #homeView .pc-pilot-controls { padding-inline-end: 60px; }
+  .pilot-edition body:not(.fresh) #homeView .pc-pilot-controls:where(:has(> #pilotGallery)) { padding-inline-end: 60px; }
 }
 .print-status { margin:6px auto; text-align:center; color:var(--ink-secondary,#485450); font-size:.82rem; }
 
