@@ -207,7 +207,8 @@ test('真实构建核对全部成卡包，拦住缺动作、缺名单脚本和�
     assert.ok(!files.has(page+'/'+path));
     assert.notEqual(fontFolder(name => name === path ? Buffer.from('changed') : read(name)), fonts);
   }
-  for (const key of [page+'/assets/mascot/tiaoge-lean-wink.mp4',page+'/src/game/pilot-roster-worker.js',
+  for (const key of [page+'/assets/mascot/tiaoge-lean-wink.mp4',page+'/assets/mascot/koma/N-0.webp',
+    page+'/assets/mascot/koma/scene-19.webp',page+'/assets/mascot/koma/UR-1.webp',page+'/assets/mascot/koma/profile.png',page+'/src/game/pilot-roster-worker.js',
     ...foilPaths.map(path => page+'/'+path),
     fonts+'/archive-bold.woff',fonts+'/archive-regular.woff',fonts+'/LICENSE.txt',
     release+'/assets/print-bundles/'+last+'-front.bin']) {

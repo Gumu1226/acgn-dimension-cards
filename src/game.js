@@ -3646,7 +3646,10 @@ dialog.addEventListener('click',event=>{
 dialog.addEventListener('click',event=>{const tag=event.target.closest('#dialogBody [data-ability]');if(tag){const fromList=!!event.target.closest('.all-tags');abilityDetails(Number(tag.dataset.ability),fromList?allTags:null);}});
 // A detail opened from the full talent list steps back to the list instead of closing.
 dialog.addEventListener('cancel',event=>{if(dialogBack){event.preventDefault();const back=dialogBack;dialogBack=null;back();}});
-dialog.addEventListener('close',()=>{if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});});
+dialog.addEventListener('close',()=>{
+  if (!dialog.open) dialog.querySelector('.koma-journal')?.remove();
+  if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});
+});
 
 // 直接绘制当前包，避免跨作品首屏先生成一套旧模板纹理。
 pack3d.packKey=save.currentPack;
@@ -5534,8 +5537,22 @@ fitTitle();
 fitDock();
 if(pilotMode){
   mascotDrawsSeen=save.draws;
-  mascot=createMascot({slots:{home:levelRow,binder:document.querySelector('.binder-heading'),trophy:byId('trophyTitle'),market:byId('marketTitle')},storeKey:STORE+'-mascot',lang:()=>LANG,image:'./assets/mascot/tiaoge-lean.webp',faces:Object.fromEntries(['happy','surprised','wink','sleepy','point'].map(name=>[name,'./assets/mascot/tiaoge-face-'+name+'.webp'])),clips:Object.fromEntries(MASCOT_CLIPS.map(name=>[name,'./assets/mascot/tiaoge-lean-'+name+'.mp4'])),reducedMotion:motion});
+  const preview = document.documentElement.hasAttribute('data-koma-preview');
+  mascot=createMascot({preview,slots:{home:levelRow,binder:document.querySelector('.binder-heading'),trophy:byId('trophyTitle'),market:byId('marketTitle')},storeKey:STORE+'-mascot',lang:()=>LANG,image:'./assets/mascot/tiaoge-lean.webp',faces:Object.fromEntries(['happy','surprised','wink','sleepy','point'].map(name=>[name,'./assets/mascot/tiaoge-face-'+name+'.webp'])),clips:Object.fromEntries(MASCOT_CLIPS.map(name=>[name,'./assets/mascot/tiaoge-lean-'+name+'.mp4'])),reducedMotion:motion});
   mascot.onPoke=page=>page!=='home'&&mascotPage(page,true);
+  byId('komaButton').addEventListener('click', async () => {
+    if (navigationLocked()) return;
+    openDialog(preview ? '白间可玛 · 全幕试读' : '白间可玛', '<div class="koma-journal" data-i18n="manual"><p role="status">翻开画稿中…</p></div>');
+    const host = dialog.querySelector('.koma-journal');
+    try {
+      const journal = await import('./game/koma-journal.js');
+      await journal.journalStyles();
+      if (dialog.open && host.isConnected) journal.mountJournal(host, {memory:mascot.memory, level:save.level.lv, preview, sound:sfx});
+    } catch (error) {
+      if (dialog.open && host.isConnected) host.textContent = '画稿没能打开，请联网后刷新再试。';
+      console.warn('可玛的画稿暂未载入', error);
+    }
+  });
   mascot.mount(screen);
   mascotHome();
 }

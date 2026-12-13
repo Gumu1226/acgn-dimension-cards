@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { projectRoot } from './project.mjs';
 import { cards } from '../src/data/neptunia.js';
 import { pilotCards } from '../src/data/pilot.js';
+import { KOMA_ART, KOMA_PROFILE, artUrl } from '../src/game/koma-art.js';
 
 const pilot = process.argv.includes('--pilot');
 const webp = pilot && process.argv.includes('--webp');
@@ -21,6 +22,10 @@ for (const file of readdirSync(join(projectRoot, 'src'), { recursive: true }).fi
   if (path === 'src/data/neptunia-art.js') {
     const images = Object.fromEntries(cards.map(card => [card.id, asset('assets/neptunia/' + card.id + '.webp', 'image/webp')]));
     code = 'const images = ' + JSON.stringify(images) + '; export function portraitUrl(id) { return images[id]; }';
+  } else if (path === 'src/game/koma-art.js' && pilot) {
+    const art = Object.fromEntries(KOMA_ART.map(id => [id, asset(artUrl(id), 'image/webp')]));
+    code = 'export const KOMA_PROFILE = ' + JSON.stringify(asset(KOMA_PROFILE, 'image/png')) +
+      '; const art = ' + JSON.stringify(art) + '; export const artUrl = id => art[id];';
   } else if (path === 'src/game/foil-mask.js' && pilot) {
     // import.meta.url 指向 data:，单文件版同时嵌入两档共用的工艺遮罩。
     const masks = {};
@@ -53,7 +58,10 @@ if (!page.includes(entry)) throw Error('找不到游戏模块入口');
 page = page.replace(entry, () => '<script type="importmap">' + JSON.stringify({ imports }) +
   '</script>\n<script type="module">import "neptunia/src/main.js";</script>');
 const credits = read('assets/fonts/LICENSE.txt');
-if (pilot) page = page.replace('<html ', '<html data-pilot-edition ');
+if (pilot) {
+  const journalCSS = ['koma-journal', 'koma-cards'].map(name => read('src/styles/' + name + '.css')).join('\n');
+  page = page.replace('<html ', '<html data-pilot-edition ').replace('</head>', () => '<style data-koma>' + journalCSS + '</style></head>');
+}
 else page = page.replace('class="pc-launch" href="?pool=pilot"', 'class="pc-launch" href="https://gumu1226.github.io/acgn-dimension-cards/?pool=pilot"');
 const attribution = pilot ? '跨作品成卡版。各卡的图源、署名、版本及裁切记录可从资料与出处查阅。' : '角色图由《海王星》系列官方角色页提供。各卡图来源见同版素材表。';
 page = page.replace('</body>', () => '<!-- ' + attribution + '\n' + credits.replace(/-->/g,'') + ' -->\n</body>');

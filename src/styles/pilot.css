@@ -71,6 +71,12 @@ html.pilot-edition {
   border-radius: 5px; text-decoration: none; font-size: .84rem;
 }
 .pc-pilot-controls { display: none; }
+.pilot-edition .pc-pilot-controls #komaButton {
+  display:inline-flex; align-items:center; gap:4px; color:var(--accent-seal); border-color:var(--line-strong);
+}
+@media (min-width:371px) and (max-width:410px) {
+  .pilot-edition body:not(.fresh) .pc-pilot-controls { padding-inline-end:38px; }
+}
 .pilot-edition .pc-launch, .pilot-edition[data-pilot-edition] .pc-legacy { display: none; }
 .pilot-edition :where(.pc-pilot-controls) > a { display: inline-flex; align-items: center; justify-content: center; }
 .pilot-edition .pc-pilot-controls {

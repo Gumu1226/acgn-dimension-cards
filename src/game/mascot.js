@@ -1,5 +1,6 @@
 // 看板娘白间可玛（原名跳格）：趴在主页、图鉴、奖杯、市场的标题栏上。状态存在本机，不进入存档或 ACGN1。
 import { createClipPlayer } from './mascot-player.js';
+import { createKomaMemory, komaEcho } from './koma-memory.js';
 export const MASCOT_LINES = {
   zh: {
     empty: '包拆完啦，去市场看看？',
@@ -10,7 +11,7 @@ export const MASCOT_LINES = {
     welcomeNone: '欢迎回来！存档已经接上了。',
     packUR: 'UR！让我也沾沾运气！',
     packSSR: '出 SSR 了，不错嘛～',
-    tips: ['抓到你啦！我是白间可玛，叫我可玛就行～', '卡背印着六维图，翻过来看看！', '抽到重复的卡会变成星屑。', '图鉴里能查到每张卡的出处。'],
+    tips: ['抓到你啦！我是白间可玛，叫我可玛吧。', '翻个面？我偷看一眼卡背的六维图。', '咦，眼熟？重复卡会变成星屑哦。', '想找谁？来，我陪你翻图鉴。', 'SSR 和 UR，拖着晃一晃会反光！', '星屑能在市场换包。我陪你挑？'],
     hide: '隐藏看板娘', show: '显示看板娘', name: '看板娘白间可玛',
   },
   'zh-Hant': {
@@ -321,33 +322,38 @@ const PAGE_LINES = {
 };
 for (const [code, lines] of Object.entries(PAGE_LINES)) Object.assign(MASCOT_LINES[code], lines);
 
-// 常触发的台词有好几种说法，每次随机挑一句，同一场合不会连着说同一句。第一句保持原来的说法
+// 常触发的台词轮换使用，同一场合不会连着说同一句。
 const VARIANTS = {
   zh: {
-    dupe: ['这张你已经有了，换成星屑吧～', '撞卡啦！星屑 +1，不亏不亏。', '又是老熟人……那就拆成星屑攒着吧。', '重复了？星屑罐子又满了一点。'],
-    sameWork: ['又是《{work}》！你跟这部很有缘嘛。', '《{work}》连着来，这是在暗示什么吗？', '《{work}》的角色好像特别喜欢你的卡包。', '又一位《{work}》的角色翻进来了！'],
-    streak: ['连着三包都是{group}角色呢。', '三连{group}！今天是{group}日吗？', '{group}角色排着队来找你了。'],
-    newCard: ['《{work}》的{name}，收下啦！', '{name}从《{work}》那一格翻过来了！', '新面孔！《{work}》的{name}，可玛帮你夹进图鉴了。', '欢迎{name}！《{work}》又多一位熟人。'],
-    milestone: ['已经拆了 {n} 包！是老手了呢。', '第 {n} 包达成！可玛给你鼓掌——啪啪啪！', '{n} 包了！你的卡册越来越厚了。'],
-    packUR: ['UR！让我也沾沾运气！', 'UR——！快、快让我摸一下！', '是 UR！今天的你闪闪发光！', '天哪 UR！这一格我要裱起来！'],
-    packSSR: ['出 SSR 了，不错嘛～', 'SSR！手气热起来了哦。', '哦——SSR！这张很能打呢。', 'SSR 到手，再来一包试试？'],
-    chest: ['宝箱在闪哦～点开看看！', '宝箱就在我手边，快来开！', '叮——宝箱可以领了！', '别让宝箱等太久，它会闹脾气的～'],
-    empty: ['包拆完啦，去市场看看？', '卡包空了……市场那边说不定有免费的哦。', '手上没包了，去市场补点货吧！'],
-    levelUp: ['升级啦！宝箱给你备好了。', '等级 UP！宝箱已经在闪了！', '又升一级！快去开宝箱～'],
-    trophy: ['新奖杯到手，厉害！', '叮！解锁新奖杯！', '奖杯柜又多一座，帅气！'],
-    welcome: ['欢迎回来！还有 {n} 包没拆。', '回来啦！你还攒着 {n} 包呢。'],
-    morning: ['早呀！今天也来拆一包？', '早上好～第一包运气最好哦（可玛瞎说的）。', '早！今天想从哪一格翻进去？'],
-    noon: ['午休时间，拆一包提提神？', '中午好～吃饱了就来拆一包！', '午间特供：一包好运，现拆现开。'],
-    evening: ['晚上好～今天过得怎么样？', '傍晚啦，拆一包犒劳自己？', '欢迎回来～今天也辛苦了！'],
-    night: ['还不睡？再拆一包就去睡哦。', '夜深了……最后一包，说好了哦！', '这么晚还来找可玛？那就陪你一包～'],
-    poke1: ['嗯？怎么啦？', '有事找可玛？', '干嘛干嘛～'],
-    poke2: ['别、别戳啦！', '再戳要变形了啦！', '哎呀！很痒的！'],
-    poke3: ['哼，不理你了。', '可玛生气了，躲起来！', '……（装作没看见）'],
-    wake: ['啊，你回来啦！', '唔……我没睡，真的！', '哇！吓我一跳……欢迎回来！'],
-    binderProgress: ['已经收了 {n} 张，离全图鉴还差 {left} 张～', '收了 {n} 张！剩下 {left} 张还在分镜外面游荡呢。', '{n} 张到手，再抓 {left} 张就满啦！'],
-    trophyNear: ['「{name}」只差 {left} 就到手了！', '「{name}」近在眼前，还差 {left}！', '冲啊！再 {left} 就能拿下「{name}」！'],
-    marketFree: ['有 {n} 份免费包能领，快去！', '{n} 份免费包在排队等你！', '免费的！{n} 份！不领白不领！'],
-    marketNone: ['货架在补货，过会儿再来看看～', '暂时没有免费包，等会儿就补货啦。', '货还在路上，可玛帮你盯着！'],
+    dupe: ['老熟人！这回带了星屑来。', '叮铃。猜猜？星屑又多了！', '又见面啦。星屑我替你接住！', '重复卡变星屑，我负责听响。'],
+    sameWork: ['又是《{work}》！你俩约好的？', '连着见两次《{work}》，眼熟了吧？', '《{work}》又来啦，我刚好记得！', '《{work}》又找你！这次我坐中间。'],
+    streak: ['连着三包见到{group}角色啦！', '{group}三连！这一排可真整齐。', '又是{group}！三回，我可没数错。'],
+    newCard: ['新面孔！{name}，欢迎光临！', '{name}！呼，抢在你前面喊了。', '《{work}》来人啦！往这边坐。', '就看一眼。……好吧，再看一眼。', '你看卡，我偷看你笑没笑。'],
+    milestone: ['{n} 包啦！来，跟我击个掌！', '拆到 {n} 包！我拍得手都红了。', '{n} 包！允许我替你得意一小会儿。'],
+    packUR: ['UR！我先看！……好好好，一起。', 'UR！这回算它赢。就赢一点点！', '哇，UR！我刚才是不是破音了？', '这张 UR 给我瞧瞧，我学学怎么登场！', 'UR！我喊得比你快吧？'],
+    packSSR: ['SSR！给我留条缝，我也想看！', 'SSR！我差点把脸贴上去了。', '哇，SSR！我想再看它闪一下。', 'SSR！我也想来个这么帅的出场。'],
+    chest: ['宝箱在我手边。你开，我探头！', '宝箱亮了，照得我雀斑都发光。', '看这边！宝箱旁边有个我。', '宝箱！好想开。忍住，手收好。'],
+    empty: ['包拆完啦。要不要一起逛市场？', '没包啦。正好，两只手捧着看图鉴！', '没包也能来找我。凳子分你一半？'],
+    levelUp: ['升级！我先跳一下，宝箱归你！', '升级宝箱在这儿！空着那只手，击掌？', '又升级了！等我把彩带捋顺。', '升级啦！看我蹦得比你还高。'],
+    trophy: ['新奖杯！我能站旁边蹭张合影吗？', '奖杯到手！来，摆个得意的表情。', '新奖杯！嘿，你这回可得意了吧。'],
+    welcome: ['回来啦！{n} 包，我一包都没偷拆。', '存档接上啦，还有 {n} 包。数两遍了！', '{n} 包没拆！这回我坐你旁边看。'],
+    welcomeNone: ['接上存档啦！还认得我这撮头发吗？', '存档找着啦！猜猜谁探头最快？', '存档接好喽！我往里挪挪，一起玩。'],
+    morning: ['早！你看，我这撮头发比我先醒。', '早……啊，哈欠也会传给你吗？', '我先说的早！今天这局算我赢。'],
+    noon: ['吃饱没？我这儿刚好有个空位。', '午休！先借你半张凳子，挤得下。', '中午好！今天我跟瞌睡打了个平手。'],
+    evening: ['我刚想找人说话。你来得正好！', '今天怎么样？你说，我托着脸听。', '坐这儿！我挪过了，真能坐下。'],
+    night: ['嘘，我这撮头发都睡着了。', '困了就去睡，卡包可跑不过我。', '我把摊子收小点，陪你坐一会儿。'],
+    poke1: ['嗯？我在。你找哪颗雀斑？', '戳对啦！这里是白间可玛。', '哎，我刚梳好的那一撮！', '干嘛，想跟我比谁手快？'],
+    poke2: ['好痒！数雀斑不许上手！', '等会儿，换我戳你两下！', '哈哈，停！我虎牙都藏不住了。'],
+    poke3: ['我躲。……头发也得躲！', '这里没人。……糟，笑出声了。', '先躲一会儿。露馅了算你赢。'],
+    sleep: ['再眯一小会儿……', '呼……这包我来递……', '嗯……我才没输……'],
+    wake: ['我刚才眨了个有点长的眼。', '醒了醒了！脸上没印字吧？', '嗯？我刚梦见自己赢你三局！'],
+    binderProgress: ['点名喽！{n} 张到，空位 {left} 个。', '{n} 张，空 {left} 格。你翻，我扶着！', '数完啦！收了 {n} 张，空 {left} 格。'],
+    binderEmpty: ['第一格留给谁？我先举个手。', '第一页还空着，猜猜谁会先来？', '图鉴还空着，我先探个头。'],
+    trophyIdle: ['奖杯柜借我照一下。头发翘了没？', '哪一座最好看？咱俩一起指！', '你看奖杯，我练练颁奖的姿势。'],
+    trophyNear: ['「{name}」差 {left}！我记着呢。', '「{name}」差 {left}，我先练练鼓掌！', '哎，「{name}」就差 {left} 啦！'],
+    marketFree: ['这边！免费能领 {n} 份，我数过了。', '免费包有 {n} 份！我替你数了两遍。', '{n} 份可免费领。嘿，我先发现的！'],
+    marketNone: ['这会儿没免费包。陪我逛一圈？', '免费包暂时没啦。咱们随便看看。', '等货架换新？我陪你看倒计时。'],
+    aside: ['今天这撮头发听话吗？我问它不理我。', '我刚想喊你。哎，你又抢先了！', '先说好，我画你，你可不许偷笑。', '我一笑你也跟着笑。发现了吧？', '教你个帅气的出场。咳……重来！', '我给你留了个好位子。就在我旁边。', '偷看？我都探出半个身子了！', '比谁先笑？……哎呀，这局不算！', '给你个机会，夸夸我今天的发型！', '我就笑一下。虎牙露出来没有？'],
   },
   'zh-Hant': {
     dupe: ['這張你已經有了，換成星屑吧～', '撞卡啦！星屑 +1，不虧不虧。', '又是老熟人……那就拆成星屑攢著吧。', '重複了？星屑罐子又滿了一點。'],
@@ -450,6 +456,8 @@ const CLIP_CHOICES = {
   trophyIdle: { talk: 1, nod: 1 },
   binderProgress: { talk: 2, wink: 1, nod: 1 },
   tips: { talk: 2, poke: 1, wink: 1, wave: 1 },
+  aside: { talk: 2, look: 1, hum: 1, wink: 1 },
+  echo: { talk: 2, wink: 2, look: 1 },
   welcome: { wave: 3, point: 1, talk: 1 },
   welcomeNone: { wave: 3, talk: 1 },
   morning: { wave: 2, talk: 1 },
@@ -472,7 +480,9 @@ const FACE_OF = {
 };
 
 // slots：页面名 → 她要趴的那个标题元素。没有登记的页面她就不出现。
-export function createMascot({ slots, storeKey, lang, image, faces = {}, clips = {}, reducedMotion }) {
+export function createMascot({ slots, storeKey, lang, image, faces = {}, clips = {}, reducedMotion, preview = false }) {
+  const memory = createKomaMemory({ preview });
+  let lastEcho = '', asideNext = true;
   let prefs = { hidden: false, introduced: false };
   try { prefs = { ...prefs, ...JSON.parse(localStorage.getItem(storeKey)) }; } catch {}
   delete prefs.edge; delete prefs.pos;
@@ -502,7 +512,7 @@ export function createMascot({ slots, storeKey, lang, image, faces = {}, clips =
   }
 
   let page = null, current = null, timer = 0, sleepTimer = 0, tiltTimer = 0, sulkUntil = 0, onPoke = null;
-  let tipIndex = 1 + Math.floor(Math.random() * 3), pokes = [];
+  let tipIndex = Math.floor(Math.random() * 3), pokes = [];
   const lastPick = {};
   const active = () => !!page;
   const still = () => reducedMotion.matches;
@@ -699,7 +709,22 @@ export function createMascot({ slots, storeKey, lang, image, faces = {}, clips =
     if (n > 1) { hop(); return; }
     if (current && current.kind !== 'think') { close(); return; }
     if (onPoke?.(page)) return;
-    say('tips', { index: tipIndex++ });
+    // 玩家主动来聊天才提起剧场。听过的那句只接一次，再点就在闲话与实用提示之间轮换。
+    if (page === 'home' && lang() === 'zh') {
+      const record = memory.read();
+      const echo = komaEcho(record);
+      if (echo && echo !== lastEcho) {
+        if (say('echo', { text: echo })) { lastEcho = echo; asideNext = false; }
+        return;
+      }
+      if (record.visited && asideNext) {
+        if (say('aside')) asideNext = false;
+        return;
+      }
+      asideNext = true;
+    }
+    // 第 0 句是首次自我介绍。
+    say('tips', { index: 1 + tipIndex++ % (pick('tips').length - 1) });
   });
   bubble.addEventListener('click', close);
   toast.addEventListener('click', close);
@@ -708,6 +733,7 @@ export function createMascot({ slots, storeKey, lang, image, faces = {}, clips =
 
   function paint() { root.hidden = prefs.hidden || !active(); if (root.hidden) { toast.hidden = true; toast.classList.remove('in'); } }
   return {
+    memory,
     say,
     close,
     get page() { return page; },

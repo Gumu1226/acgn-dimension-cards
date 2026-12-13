@@ -10,8 +10,8 @@ import { checkPilotIndex, checkPrintIndex, checkRange } from './check-pilot-rele
 import { fontFolderIn } from './pilot-fonts.mjs';
 import { projectRoot } from './project.mjs';
 
-const {values:{release,lan,port,showcase}} = parseArgs({options:{
-  showcase:{type:'boolean'},release:{type:'string'}, lan:{type:'boolean'}, port:{type:'string',default:'5174'},
+const {values:{release,lan,port,showcase,koma}} = parseArgs({options:{
+  koma:{type:'boolean'},showcase:{type:'boolean'},release:{type:'string'}, lan:{type:'boolean'}, port:{type:'string',default:'5174'},
 }});
 if (!/^release-[0-9a-f]{12}$/.test(release) || !/^\d+$/.test(port) || +port>65535) {
   throw Error('用法 node scripts/preview-pilot.mjs --release release-xxxxxxxxxxxx [--lan] [--port 5174] [--showcase]');
@@ -41,6 +41,11 @@ function include(path, file) {
   files.set(path,{type,raw,gzip:type.startsWith('text/') && gzipSync(raw)});
 }
 include('/','index.html');
+// 只有显式开启的本机服务提供全幕试读，绝不在构建或游戏存档中植入高等级。
+if (koma) {
+  const raw = Buffer.from(page.replace('<html ', '<html data-koma-preview '));
+  files.set('/read',{type:'text/html',raw,gzip:gzipSync(raw)});
+}
 // 仅本机专用预览提供。只在空白来源创建体验档，保留已存在的进度。
 if (showcase) {
   const motion=existsSync(join(root,release,'src/game/foil-motion.js'));
@@ -115,4 +120,4 @@ const server = createServer((req,res)=>{
   }
   res.writeHead(status,{...headers,'Content-Length':bytes.length}).end(req.method==='HEAD'?undefined:bytes);
 });
-server.listen(+port,host,()=>console.log('预览 http://'+host+':'+server.address().port+(showcase?'/try':'/?perf=1')));
+server.listen(+port,host,()=>console.log('预览 http://'+host+':'+server.address().port+(koma?'/read':showcase?'/try':'/?perf=1')));

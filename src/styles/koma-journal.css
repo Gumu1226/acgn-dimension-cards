@@ -1,0 +1,120 @@
+/* 个人册用同一张游戏纸底。目录与对白保留手机原生滚动和放大。 */
+.pilot-edition #dialog:has(.koma-journal) {
+  width:min(460px,calc(100vw - 16px)); margin:auto;
+  max-height:min(860px,calc(100dvh - max(10px,env(safe-area-inset-bottom)) - max(10px,env(safe-area-inset-top))));
+}
+#dialog:has(.koma-journal) .dialog-head { padding:6px 12px 6px 18px; border:0; }
+#dialog:has(.koma-journal) .dialog-head h2 { font-size:17px; font-weight:800; }
+#dialog:has(.koma-journal) .dialog-body { padding:0; }
+.koma-journal { color:var(--ink-primary); text-align:left; font:14px/1.56 var(--sans,system-ui); letter-spacing:.01em; }
+:where(.koma-journal) button { border:0; color:inherit; font:inherit; cursor:pointer; background:none; }
+:where(.koma-journal) button:disabled { cursor:default; }
+:where(.koma-journal) button:active:not(:disabled) { opacity:.78; }
+.koma-journal [hidden] { display:none !important; }
+.kj-nav { display:grid; grid-template-columns:repeat(3,1fr); background:var(--bg-surface); position:sticky; top:0; z-index:3; border-bottom:1px solid var(--line-hairline); }
+.kj-nav button { position:relative; color:var(--ink-muted); font-weight:650; }
+.kj-nav [aria-current] { color:var(--accent-seal); font-weight:850; }
+.kj-nav [aria-current]::after { content:''; height:3px; position:absolute; bottom:0; inset-inline:24%; background:currentColor; border-radius:2px; }
+.kj-page { padding:14px 16px 0; outline:none !important; }
+.kj-local { padding:10px 10px 14px; font-size:11px; color:var(--ink-muted); text-align:center; }
+.kj-cover, .kj-panel { isolation:isolate; overflow:hidden; border:2px solid var(--ink-primary); position:relative; }
+.kj-art { margin:0; width:100%; height:100%; display:grid; place-items:center; position:absolute; inset:0; z-index:-1; background:var(--paper-texture) var(--bg-paper); }
+.kj-art img { width:100%; height:100%; min-height:0; position:absolute; object-fit:cover; object-position:50% var(--kj-y,25%); }
+.kj-art button { background:var(--bg-surface); border-radius:6px; padding-inline:8px; text-decoration:underline; font-weight:700; z-index:1; }
+.kj-name, .kj-edition, .kj-panel > span { pointer-events:none; }
+.kj-cover {
+  height:auto; aspect-ratio:1.12; container-type:inline-size;
+  background:var(--bg-paper); box-shadow:3px 3px 0 var(--ink-primary);
+}
+.kj-cover .kj-art {
+  background:
+    radial-gradient(circle at 1px 1px, #ab513431 .8px, transparent 1px) 0 0/4px 4px,
+    linear-gradient(105deg, #fff9e9 0 32%,#f9e7cf 78%,#f7d7c1);
+}
+/* 原立绘的上下留白为透明像素，整个人和墨框都留在可见范围内。 */
+.kj-cover .kj-art img { width:85%; height:auto; right:-4%; top:-17.4%; object-fit:contain; }
+.kj-cover .kj-art button { position:absolute; right:5%; max-width:62%; }
+.kj-edition { position:absolute; top:0; left:0; font-size:clamp(10px,3.25cqw,12px); font-weight:700; color:var(--bg-surface); background:var(--ink-primary); padding:2px 6px; letter-spacing:.08em; }
+.kj-name { position:absolute; inset:0; color:var(--ink-primary); }
+.kj-name h3, .kj-name span { writing-mode:vertical-rl; position:absolute; top:17%; white-space:nowrap; }
+.kj-name h3 { left:9%; font:900 11.1cqw/1.1 var(--font-serif); letter-spacing:.11em; margin:0; color:inherit; }
+.kj-name span { left:3%; font-size:clamp(11px,3.6cqw,15px); line-height:1; font-weight:700; color:var(--accent-seal); letter-spacing:.075em; }
+.kj-name small { position:absolute; left:3%; bottom:7%; width:min-content; font:800 max(11px,3.55cqw)/1.12 var(--font-num); letter-spacing:.09em; padding-top:5px; border-top:2px solid var(--accent-seal); }
+@media (max-height:500px) and (orientation:landscape) {
+  .kj-cover { aspect-ratio:1.66; }
+  .kj-cover .kj-art img { width:56%; right:0; top:-16%; }
+  .kj-name h3, .kj-name span, .kj-name small { writing-mode:horizontal-tb; left:6%; }
+  .kj-name h3 { top:40%; font-size:8.6cqw; }
+  .kj-name span { top:61%; font-size:3.1cqw; }
+  .kj-name small { bottom:auto; top:28%; width:auto; font-size:2.7cqw; border-top:0; }
+}
+@media (max-height:620px) and (orientation:portrait) {
+  .kj-cover { aspect-ratio:1.2; }
+  .kj-cover .kj-art img { width:79%; top:-16%; }
+  .kj-name h3 { left:12%; font-size:10.2cqw; }
+  .kj-name span { left:5%; letter-spacing:.02em; }
+  .kj-name small { bottom:5%; left:7%; }
+  .kj-page .kj-bio { margin-top:11px; }
+  .kj-page .kj-bio p { margin:3px 0 6px; line-height:1.4; }
+  .kj-page .kj-bio dl { padding-block:6px; margin:8px 0; }
+}
+.kj-bio { margin-top:20px; }
+.kj-bio strong { font:800 17px/1.5 var(--font-serif); }
+.kj-bio p { margin:5px 0 10px; }
+.kj-bio dl { display:flex; gap:15px; margin:12px 0; padding-block:10px; font-size:12px; border-block:1px dashed var(--line-strong); flex-wrap:wrap; row-gap:4px; }
+.kj-bio dl div { display:flex; gap:6px; }
+.kj-bio dt { color:var(--accent-seal); font-weight:750; }
+.kj-bio dd { margin:0; }
+.kj-note { color:var(--accent-teal); font-family:var(--font-serif); }
+.koma-journal .kj-primary { display:flex; width:100%; justify-content:space-between; padding:10px 16px; align-items:center; background:var(--action); color:white; font-weight:750; border-radius:var(--r-sm); min-height:47px; }
+.kj-primary span { font:21px/1 var(--font-num); }
+.kj-count { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.kj-count h3, .kj-read h3 { margin:0; font:900 21px/1.4 var(--font-serif); color:var(--ink-primary); }
+.kj-count span, .kj-contents p { color:var(--ink-muted); font-size:12px; }
+.kj-contents p { margin:6px 0 10px; }
+.kj-contents h4 { margin:18px 0 0; padding:5px 8px; border-left:4px solid var(--accent-seal); background:var(--bg-paper); font:800 15px/1.45 var(--font-serif); }
+.koma-journal .kj-row { display:grid; grid-template-columns:24px 1fr auto; width:100%; gap:8px; align-items:center; min-height:51px; padding:6px 5px; border-bottom:1px solid var(--line-hairline); text-align:left; scroll-margin-block:50px 6px; }
+.kj-row span { font:italic bold 18px/1 var(--font-num); color:var(--accent-seal); }
+.kj-row small { color:var(--accent-teal); font-weight:700; }
+.kj-row:disabled > * { color:var(--ink-muted); font-weight:400; }
+.kj-page:has(.kj-read) { padding-top:0; }
+.kj-heading { display:flex; align-items:center; gap:8px; min-height:46px; }
+.kj-read h3 { flex:1; font-size:clamp(16px,4.8vw,20px); }
+.koma-journal .kj-back { color:var(--accent-teal); font-weight:750; min-width:44px; text-align:left; }
+.kj-folio { font-size:12px; color:var(--ink-muted); font-variant-numeric:tabular-nums; }
+@media (max-width:375px) { .kj-folio span { display:none; } }
+/* 保持取景比例，避免矮屏和旁白挡住分镜中的手势与道具。 */
+.kj-panel { background:var(--bg-paper); scroll-margin-top:48px; }
+.kj-panel .kj-art { position:relative; height:auto; aspect-ratio:326/224; }
+.kj-panel.kj-tall .kj-art { aspect-ratio:6/5; }
+.kj-panel > span { display:block; padding:4px 8px; border-top:1px solid var(--ink-primary); background:var(--bg-surface); color:var(--ink-primary); font-size:12px; font-weight:600; }
+.kj-panel .kj-expand { position:absolute; inset:0; width:100%; display:flex; align-items:flex-start; justify-content:flex-end; padding:6px; cursor:zoom-in; }
+.kj-expand span { font-weight:700; font-size:11px; padding:3px 7px; color:white; background:#151a19c7; border-radius:var(--r-pill); }
+.kj-read[data-scene="1"] .kj-expand { justify-content:flex-start; }
+.kj-panel.kj-full .kj-art { aspect-ratio:3/4; }
+.kj-full .kj-art img { object-fit:contain; }
+.kj-full .kj-expand { cursor:zoom-out; }
+.kj-words { padding-top:12px; }
+.kj-speech { position:relative; padding:0 0 0 12px; border-left:3px solid var(--accent-seal); font-size:15px; font-weight:550; }
+.kj-speech p { margin:0 0 5px; }
+.kj-choices { display:grid; gap:8px; margin-top:14px; }
+.kj-choices button { display:flex; align-items:center; gap:10px; border:1px solid var(--teal-line); color:var(--teal-deep); border-radius:var(--r-sm); min-height:48px; text-align:left; font-weight:650; padding:7px 10px; background:var(--teal-soft); }
+.kj-choices span { font:italic bold 18px/1 var(--font-num); }
+.kj-player { margin:0 0 12px; text-align:right; font-size:13px; color:var(--accent-teal); }
+.kj-words .kj-end { color:var(--ink-muted); font-size:13px; margin:12px 0; }
+.koma-journal .kj-replay { display:block; margin:auto; text-decoration:underline; color:var(--ink-muted); font-size:13px; }
+@media(max-height:710px) {
+  .kj-page { padding:10px 12px 0; }
+  .kj-speech { font-size:14px; }
+}
+@media (min-width:600px) and (max-height:500px) and (orientation:landscape) {
+  .pilot-edition #dialog:has(.kj-read):not(:has(.kj-full)) { width:min(760px,calc(100vw - 16px)); }
+  .kj-read:not(:has(.kj-full)) { display:grid; grid-template-columns:min(39%,62svh) minmax(0,1fr); column-gap:14px; align-items:start; }
+  .kj-heading { grid-column:1/-1; }
+  .kj-words { padding-top:0; }
+  .kj-choices { margin-top:8px; gap:6px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .kj-words { animation:kj-rise .2s ease-out; }
+  @keyframes kj-rise { from {transform:translateY(4px); opacity:.4} }
+}
