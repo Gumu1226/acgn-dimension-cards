@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1919">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="studio.css">
+  <title>卡面工艺室 · ACGN</title>
+  <script defer src="cards.js"></script>
+  <script defer src="light.js"></script>
+  <script defer src="controls.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <header><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="m9 6-6 2 6 24 8-2M13 4h19v26H13zM22.5 9c1 6 1.5 7 6 8-4.5 1-5 2-6 8-1-6-1.5-7-6-8 4.5-1 5-2 6-8Z"/></svg>ACGN<span>卡面工艺室</span></div>
+    <nav>
+      <button id="choose" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>选卡</button>
+      <a href="compare.html" id="compare"><svg viewBox="0 0 24 24"><path d="M3 4h7v16H3zM14 4h7v16h-7z"/></svg>四态对照</a>
+    </nav>
+  </header>
+  <main class="desk">
+    <aside id="rail"><div id="library"></div></aside>
+    <section class="viewer" aria-label="样卡预览">
+      <div class="dial" aria-hidden="true"></div>
+      <button id="prev" class="arrow" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div id="stage" aria-busy="true">
+        <img id="base" alt="" draggable="false">
+        <canvas id="light" hidden aria-hidden="true"></canvas>
+        <span id="wait" role="status">正在取卡…</span>
+      </div>
+      <button id="next" class="arrow" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      <div class="count" id="count"></div>
+    </section>
+    <section class="panel" aria-label="工艺与光源">
+      <div class="meta" aria-live="polite">
+        <div class="tier"><strong id="rarity"></strong><span id="craft"></span></div>
+        <h1 id="name"></h1><p id="work"></p>
+      </div>
+      <div class="modes" role="group" aria-label="卡面状态">
+        <button data-view="original">原卡</button><button data-view="still">静态</button>
+        <button data-view="left">左上光</button><button data-view="right">右下光</button>
+      </div>
+      <div id="lighting">
+        <div class="padtitle">光源板<span id="mode"></span></div>
+        <div id="pad" tabindex="0" role="group" aria-label="手动光源，拖动或用方向键移动"><i></i></div>
+        <div class="buttons">
+          <button id="sweep"><svg viewBox="0 0 24 24"><path d="M9 3c.5 6 2 8 7 9-5 1-6.5 3-7 9-.5-6-2-8-7-9 5-1 6.5-3 7-9ZM18 2v6m-3-3h6M19 15v6m-3-3h6"/></svg>扫光一次</button>
+          <button id="tilt" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2" transform="rotate(18 12 12)"/><path d="m3 3-1 4m20 10-1 4m-12-4 2 .6"/></svg>倾斜感应</button>
+        </div>
+      </div>
+      <p id="hint" role="status"></p>
+    </section>
+  </main>
+  <dialog id="drawer" aria-label="选择样卡"><form method="dialog"><span>选择样卡</span><button aria-label="关闭">×</button></form></dialog>
+</body>
+</html>

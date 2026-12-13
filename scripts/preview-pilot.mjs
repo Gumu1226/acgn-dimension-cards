@@ -1,6 +1,6 @@
-// 独立站增量包的手机预览。默认仅本机。--lan 才监听一个私网地址，Ctrl+C 停止。
+// 独立站完整包或增量包的手机预览。默认仅本机。--lan 才监听一个私网地址，Ctrl+C 停止。
 // 只读构建产物，成卡只转发已核对索引的固定分段，不接收上传或转发客户端凭据。
-import { readFileSync, readdirSync } from 'node:fs';
+import { createReadStream, readFileSync, readdirSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { networkInterfaces } from 'node:os';
 import { join, posix } from 'node:path';
@@ -10,11 +10,11 @@ import { checkPilotIndex, checkPrintIndex, checkRange } from './check-pilot-rele
 import { fontFolderIn } from './pilot-fonts.mjs';
 import { projectRoot } from './project.mjs';
 
-const {values:{release,lan,port}} = parseArgs({options:{
-  release:{type:'string'}, lan:{type:'boolean'}, port:{type:'string',default:'5174'},
+const {values:{release,lan,port,showcase}} = parseArgs({options:{
+  showcase:{type:'boolean'},release:{type:'string'}, lan:{type:'boolean'}, port:{type:'string',default:'5174'},
 }});
 if (!/^release-[0-9a-f]{12}$/.test(release) || !/^\d+$/.test(port) || +port>65535) {
-  throw Error('用法 node scripts/preview-pilot.mjs --release release-xxxxxxxxxxxx [--lan] [--port 5174]');
+  throw Error('用法 node scripts/preview-pilot.mjs --release release-xxxxxxxxxxxx [--lan] [--port 5174] [--showcase]');
 }
 const root = join(projectRoot,'outputs/站点发布/跨作品首测-' + release.slice(8));
 const page = readFileSync(join(root,'index.html'),'utf8');
@@ -25,12 +25,14 @@ const data = name => readFileSync(join(root,release,'src/data',name+'.js'),'utf8
 const {offsets} = checkPrintIndex(data('pilot-art'),data('print-offsets'));
 const bundles = new Map();
 for (const [file,ends] of Object.entries(offsets)) {
-  if (!file.startsWith('../release-')) throw Error('只支持沿用线上成卡的预览');
-  bundles.set(posix.join('/',release,file), ends);
+  const name=posix.join('/',release,file);
+  const local=file.startsWith('./assets/print-bundles/') ? join(root,name) : null;
+  if (local && statSync(local).size!==ends.at(-1)) throw Error('本地成卡包长度不符 '+name);
+  bundles.set(name,{ends,local});
 }
 
 const types = {'.js':'text/javascript','.css':'text/css','.html':'text/html','.txt':'text/plain',
-  '.woff':'font/woff','.mp4':'video/mp4','.webp':'image/webp'};
+  '.woff':'font/woff','.mp4':'video/mp4','.webp':'image/webp','.png':'image/png'};
 const files = new Map();
 function include(path, file) {
   const type = types[posix.extname(file)];
@@ -39,6 +41,11 @@ function include(path, file) {
   files.set(path,{type,raw,gzip:type.startsWith('text/') && gzipSync(raw)});
 }
 include('/','index.html');
+// 仅本机专用预览提供。只在空白来源创建体验档，保留已存在的进度。
+if (showcase) {
+  const raw=readFileSync(join(projectRoot,'scripts/foil-showcase.html'));
+  files.set('/try',{type:'text/html',raw,gzip:gzipSync(raw)});
+}
 for (const folder of [release,fonts]) {
   const base = join(root,folder);
   for (const item of readdirSync(base,{recursive:true,withFileTypes:true})) {
@@ -48,10 +55,19 @@ for (const folder of [release,fonts]) {
   }
 }
 
-async function servePrint(req,res,path,ends) {
+async function servePrint(req,res,path,{ends,local}) {
   const index = ends.findIndex((end,i) => req.headers.range ===
     'bytes='+(i ? ends[i-1] : 4*(ends.length+1))+'-'+(end-1));
   if (index < 0) return res.writeHead(400).end();
+  if (local) {
+    const start=index ? ends[index-1] : 4*(ends.length+1), end=ends[index]-1;
+    res.writeHead(206,{'Content-Type':'application/octet-stream','Content-Length':end-start+1,
+      'Content-Range':'bytes '+start+'-'+end+'/'+ends.at(-1),'Accept-Ranges':'bytes','Cache-Control':'no-store'});
+    const stream=createReadStream(local,{start,end});
+    res.once('close',()=>stream.destroy());
+    stream.on('error',()=>res.destroy()).pipe(res);
+    return;
+  }
   const controller = new AbortController();
   res.once('close',()=>controller.abort());
   const response = await fetch('https://unbound-sketch-yeg9.here.now'+path,{
@@ -83,7 +99,7 @@ const server = createServer((req,res)=>{
   if (!file) return res.writeHead(404).end();
   const gzip = file.gzip && /\bgzip\b/.test(req.headers['accept-encoding']);
   let bytes = gzip ? file.gzip : file.raw, status=200;
-  const headers = {'Content-Type':file.type,'Cache-Control':path==='/'?'no-store':'public, max-age=3600',
+  const headers = {'Content-Type':file.type,'Cache-Control':file.type==='text/html'?'no-store':'public, max-age=3600',
     'X-Content-Type-Options':'nosniff','Vary':'Accept-Encoding'};
   if (gzip) headers['Content-Encoding']='gzip';
   if (file.type==='video/mp4') {
@@ -98,4 +114,4 @@ const server = createServer((req,res)=>{
   }
   res.writeHead(status,{...headers,'Content-Length':bytes.length}).end(req.method==='HEAD'?undefined:bytes);
 });
-server.listen(+port,host,()=>console.log('预览 http://'+host+':'+server.address().port+'/?perf=1'));
+server.listen(+port,host,()=>console.log('预览 http://'+host+':'+server.address().port+(showcase?'/try':'/?perf=1')));

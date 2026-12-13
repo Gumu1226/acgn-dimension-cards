@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102020">
+<title>工艺体验包 · ACGN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 25%,#234543,transparent 72%),#0d1919;color:#f6f1df;font:16px/1.65 -apple-system,"PingFang SC",sans-serif;display:grid;place-items:center}
+main{width:min(100%,460px);padding:28px 25px}header,section{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #c2d7be35;padding-bottom:15px}
+header{font:600 22px Georgia,serif;letter-spacing:.1em;color:#f5d59c}small{font:13px system-ui;color:#bccfc6;letter-spacing:0}h1{font:600 32px "Songti SC",serif;margin:24px 0 10px}
+p{margin:9px 0 15px;color:#cfddd3}section{justify-content:start;gap:14px;padding:15px 0}strong{font:600 16px Georgia;letter-spacing:.06em;color:#efcd8f;border:1px solid currentColor;padding:4px 6px;text-align:center;width:56px;border-radius:5px}section+section strong{color:#a2e1da}
+button,a{width:100%;min-height:50px;border:none;border-radius:12px;display:grid;place-items:center;cursor:pointer;text-decoration:none;font:600 16px system-ui;color:#f5e3c0}
+button{margin:24px 0 6px;background:linear-gradient(120deg,#f8e5b8,#dfbe7e);color:#302916}
+[hidden]{display:none}footer{color:#b7c8bf;font-size:13px;margin-top:13px}
+</style>
+<main>
+<header>ACGN<small>本机预览 · 第五阶段</small></header>
+<h1>试试卡面反光</h1>
+<p>十张卡已选好。领取后，撕开首页的十连包，试试「重播扫光」和「滑动控光」。</p>
+<section><strong>SSR</strong>阿良良木月火<small>金箔格纹</small></section>
+<section><strong>UR</strong>缇娜夏<small>虹彩星屑</small></section>
+<button id="try">领取体验包</button>
+<a href="./">进入普通试玩</a>
+<footer>体验档只在这个预览地址生效。进入游戏后可以翻面、双指放大，或从图鉴重新打开已收集的卡。</footer>
+<p id="status" role="status"></p>
+</main>
+<script>
+const key='acgn-first-test-v1', button=document.querySelector('#try'), message=document.querySelector('#status');
+function canStart(){
+  try {
+    if(localStorage.getItem(key)===null) return true;
+    message.textContent='已有本机进度。可继续试玩，或在图鉴中重看已开出的卡。';
+  } catch { message.textContent='浏览器未开放本机存储。'; }
+  button.hidden=true;
+  document.querySelector('a').textContent='继续试玩';
+  return false;
+}
+canStart();
+button.onclick=()=>{
+  if(!canStart())return;
+  const pack='acgnTen:10', ids=['bgm-14557','bgm-123758','bgm-7254','bgm-10600','bgm-13299','bgm-8539','bgm-2353','bgm-102127','bgm-12392','bgm-106926'];
+  try {
+    localStorage.setItem(key,JSON.stringify({keys:[],favorites:[],draws:0,dupes:0,shards:0,baseLimited:true,guideSeen:true,sound:false,
+      currentPack:pack,packs:{[pack]:1,'acgn:1':10},pending:{pack,cards:[ids[0]],rest:ids.slice(1).map(key=>({key}))}}));
+    location.replace('./');
+  } catch { message.textContent='无法保存体验档，请检查浏览器的存储设置。'; }
+};
+addEventListener('pageshow',canStart);
+</script>
+</html>

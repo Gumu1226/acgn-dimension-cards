@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { pilotCards } from '../src/data/pilot.js';
-import { printModule } from '../scripts/bind-print-release.mjs';
+import { FRESH_BUNDLE_SIZE, printModule } from '../scripts/bind-print-release.mjs';
 import {
-  checkBundle, checkPilotIndex, checkPrintIndex, checkPrintPaths, checkRange,
+  checkBundle, checkFoil, checkPilotIndex, checkPrintIndex, checkPrintPaths, checkRange, foilPaths,
 } from '../scripts/check-pilot-release.mjs';
 
 test('缺少单侧原稿时即使稀疏检出也能定位卡号', () => {
@@ -95,4 +95,47 @@ test('公网分段响应拒绝整包回退、错误区间及截断内容', () =>
   assert.throws(()=>check(200,'bytes 10-19/64',10),/HTTP/);
   assert.throws(()=>check(206,'bytes 11-20/64',10),/HTTP/);
   assert.throws(()=>check(206,'bytes 10-19/64',9),/HTTP/);
+});
+
+
+test('16 张新包的两位槽号、末包与全池数量正确，拒绝容量混用和不可信索引', async () => {
+  assert.equal(FRESH_BUNDLE_SIZE,16);
+  const ids = pilotCards.map(card => card.id);
+  for (const root of ['./assets/print-bundles/','../release-abc123456789/assets/print-bundles/']) {
+    const art = printModule(ids,root,16);
+    const module = await import('data:text/javascript,' + encodeURIComponent(art));
+    const offsets = {};
+    for (let i = 0; i < ids.length; i+=16) for (const side of ['front','back','thumb']) {
+      const name = root + i/16 + '-' + side + '.bin';
+      const n = Math.min(16,ids.length-i);
+      offsets[name] = Array.from({length:n},(_,j) => {
+        assert.equal(module.pilotPrint(ids[i+j],side),name+'#'+j);
+        return 4*(n+1) + 200*(j+1);
+      });
+    }
+    const index = 'export default ' + JSON.stringify(offsets) + ';\n';
+    assert.equal(checkPrintIndex(art,index).bundleSize,16);
+    assert.equal(Object.keys(offsets).length,3*Math.ceil(ids.length/16));
+    for (const bad of [art.replace('slot%16','slot%10'), art.replace('slot/16','slot/12').replace('slot%16','slot%12'), art+'throw Error()']) {
+      assert.throws(()=>checkPrintIndex(bad,index),/寻址/);
+    }
+    assert.throws(()=>checkPrintIndex(printModule(ids,root),index),/卡数/);
+    assert.throws(()=>checkPrintIndex(art,index.replace('{','{"extra":5,"extra":6,')),/格式/);
+    assert.throws(()=>checkPrintIndex(art,index.replace('268,','4294967296,')),/偏移/);
+  }
+});
+
+test('13 个共享遮罩必须为指定分辨率的 RGBA PNG', () => {
+  assert.equal(new Set(foilPaths).size,13);
+  assert.ok(foilPaths.includes('src/foil/SSR/etch.png'));
+  assert.ok(!foilPaths.includes('src/foil/UR/etch.png'));
+  for (const path of foilPaths) {
+    const bytes = readFileSync(new URL('../' + path,import.meta.url));
+    checkFoil(path,bytes);
+    for (const offset of [0,19,23,25,bytes.length-1]) {
+      bytes[offset] ^= 1;
+      assert.throws(()=>checkFoil(path,bytes),/遮罩/);
+      bytes[offset] ^= 1;
+    }
+  }
 });

@@ -21,6 +21,15 @@ for (const file of readdirSync(join(projectRoot, 'src'), { recursive: true }).fi
   if (path === 'src/data/neptunia-art.js') {
     const images = Object.fromEntries(cards.map(card => [card.id, asset('assets/neptunia/' + card.id + '.webp', 'image/webp')]));
     code = 'const images = ' + JSON.stringify(images) + '; export function portraitUrl(id) { return images[id]; }';
+  } else if (path === 'src/game/foil-mask.js' && pilot) {
+    // import.meta.url 指向 data:，单文件版同时嵌入两档共用的工艺遮罩。
+    const masks = {};
+    for (const tier of ['SSR','UR']) {
+      for (const name of ['foil','nL','nR','nU','nD','tile',...(tier==='SSR'?['etch']:[])]) {
+        masks[tier+'/'+name] = asset('src/foil/'+tier+'/'+name+'.png', 'image/png');
+      }
+    }
+    code = 'const masks = '+JSON.stringify(masks)+'; export function foilMask(tier,name){return masks[tier+"/"+name];}';
   } else if (path === 'src/data/pilot-art.js' && pilot) {
     code = "export function pilotPrint(id,side='front'){return document.getElementById('print-'+id+'-'+side).textContent;}\n" +
       (webp ? "export function pilotThumbnailPath(id){return pilotPrint(id,'thumb');}" :

@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { pilotCards, pilotWorks } from '../src/data/pilot.js';
-import { pilotPrint } from '../src/data/pilot-art.js';
+import { pilotPrint, pilotThumbnailPath } from '../src/data/pilot-art.js';
 import { pilotScores } from '../src/data/pilot-scores.js';
 import { installPilotScores } from '../src/data/pilot-score-store.js';
 import { cardFaces, composeCard } from '../src/game/card-faces.js';
@@ -14,6 +14,7 @@ import { flipPilotCard, pilotSources } from '../src/game/pilot-ui.js';
 import { currentPackKey, currentTheme, debutVolumes, issuedDebutVolumes, packWeek, pilotScopes, pilotPackKinds } from '../src/game/pilot-packs.js';
 import { waveTwoCards } from '../src/data/pilot-wave2.js';
 import { waveThreeCards } from '../src/data/pilot-wave3.js';
+import { waveFourCards } from '../src/data/pilot-wave4.js';
 import { createPackRules } from '../src/game/pack-rules.js';
 import { createCatalog } from '../src/game/neptunia-catalog.js';
 import { PILOT_ARCHIVE_FORMAT, encodeArchive, decodeArchive } from '../src/game/archive-code.js';
@@ -187,6 +188,24 @@ test('each scored dossier plots six axes in print order and exposes the same num
     const description = axes.map((axis,i) => axis + ' ' + labels[i]).join('，');
     assert.ok(cardFaces(card).includes(description));
     assert.ok(pilotSources(card).includes(description));
+  }
+});
+
+test('第四批 246 张高档卡更新工艺后，卡号、人物形态、评分作品、档位和卡背保持原样', () => {
+  const byId = new Map(assets.跨作品成卡.map(row => [row.卡号, row]));
+  const high = waveFourCards.filter(c => c.rarity === 'SSR' || c.rarity === 'UR');
+  assert.deepEqual(countsByTier(high), [0,0,0,187,59]);
+  // 64a81483 的发行快照，仅正面和成卡版本随工艺调整。
+  const snapshot = high.map(c => [c.id, c.characterId, c.formId, c.works, c.rarity, byId.get(c.id).back.sha256]);
+  assert.equal(createHash('sha256').update(JSON.stringify(snapshot)).digest('hex'),
+    '0b2cdb66710b3a47f0bdd05a3353bc22b5ff135b24a95c03e55a3ba0f7867e92');
+  for (const card of high) {
+    const {id, printRevision} = card;
+    assert.ok(printRevision >= 2, id);
+    assert.equal(byId.get(id).成卡版本, printRevision, id);
+    const url = './assets/card-prints/' + id + '/front.png?v=' + printRevision;
+    assert.equal(pilotPrint(id, 'front', printRevision), url);
+    assert.equal(pilotThumbnailPath(id, printRevision), url);
   }
 });
 

@@ -29,13 +29,16 @@ export function resolvePrintRelease({ livePaths, liveRelease, artText }) {
   throw Error(`线上成卡包分在多个目录（${onLive.join('、')}），且 pilot-art 未指向唯一目录；请改用 --fresh 或修好索引`);
 }
 
-// 构建与验收使用同一份成卡寻址模块。
-export function printModule(ids, bundleRoot) {
+// 新包压至 765 个文件，为上一版的 1,224 个包留足名额。旧包的寻址文本保持逐字兼容。
+export const FRESH_BUNDLE_SIZE = 16;
+export const bundleSizes = [10, FRESH_BUNDLE_SIZE];
+export function printModule(ids, bundleRoot, bundleSize = 10) {
+  if (!bundleSizes.includes(bundleSize)) throw Error('不支持的成卡包容量 ' + bundleSize);
   return `const slots = new Map(${JSON.stringify(ids)}.map((id, i) => [id, i]));
 export function pilotPrint(id, side='front') {
   const slot = slots.get(id);
   if (slot === undefined) throw Error('未知成卡 ' + id);
-  return '${bundleRoot}' + Math.floor(slot/10) + '-' + side + '.bin#' + (slot%10);
+  return '${bundleRoot}' + Math.floor(slot/${bundleSize}) + '-' + side + '.bin#' + (slot%${bundleSize});
 }
 export function pilotThumbnailPath(id) { return pilotPrint(id, 'thumb'); }
 `;

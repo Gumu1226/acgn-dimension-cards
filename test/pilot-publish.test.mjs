@@ -1,15 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { execFile, spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, posix } from 'node:path';
 import { promisify } from 'node:util';
 import { projectRoot } from '../scripts/project.mjs';
 import { pilotCards } from '../src/data/pilot.js';
 import { printModule } from '../scripts/bind-print-release.mjs';
-import { checkPilotBuild } from '../scripts/check-pilot-release.mjs';
+import { checkPilotBuild, checkPrintIndex, foilPaths, retainPreviousFiles } from '../scripts/check-pilot-release.mjs';
 import { fontFolder, fontFolderIn, fontPaths } from '../scripts/pilot-fonts.mjs';
 import { assertCurrentMain, publishMode, verifyPublishedSite, workflowPlan } from '../scripts/pilot-publish-plan.mjs';
 
@@ -27,7 +28,7 @@ test('发布计划按完整推送范围判定，流程改动只验现网，PR �
     'scripts/check-pilot-release.mjs', 'scripts/build-pilot-site.mjs', 'test/pilot-publish.test.mjs',
     'package-lock.json', 'package.json', 'docs/project/当前进度.md', '_config.yml'];
   assert.equal(publishMode(checks), 'verify');
-  for (const page of ['index.html', 'src/game.js', 'assets/mascot/a.mp4', 'assets/fonts/a.woff']) {
+  for (const page of ['index.html', 'src/game.js', 'src/foil/SSR/etch.png', 'assets/mascot/a.mp4', 'assets/fonts/a.woff']) {
     assert.equal(publishMode([...checks, page]), 'reuse');
   }
   for (const print of ['src/data/pilot.js', 'src/data/pilot-wave4.js', 'src/data/pilot-scores.js',
@@ -207,6 +208,7 @@ test('真实构建核对全部成卡包，拦住缺动作、缺名单脚本和�
     assert.notEqual(fontFolder(name => name === path ? Buffer.from('changed') : read(name)), fonts);
   }
   for (const key of [page+'/assets/mascot/tiaoge-lean-wink.mp4',page+'/src/game/pilot-roster-worker.js',
+    ...foilPaths.map(path => page+'/'+path),
     fonts+'/archive-bold.woff',fonts+'/archive-regular.woff',fonts+'/LICENSE.txt',
     release+'/assets/print-bundles/'+last+'-front.bin']) {
     const file = files.get(key);
@@ -215,9 +217,89 @@ test('真实构建核对全部成卡包，拦住缺动作、缺名单脚本和�
     assert.throws(check, error => error.message.includes(key.split('/').pop()));
     files.set(key,file);
   }
+  // 再沿用已经跨目录的页面，其包仍在第一版目录。两种入口都必须重现同一个发布版号。
+  for (const options of [['--reuse-prints',join(siteDir,page)],['--live-prints',join(siteDir,page),'--print-release',release]]) {
+    const {stdout} = await promisify(execFile)(process.execPath,['scripts/build-pilot-site.mjs',...options],{
+      cwd:projectRoot, env:{ ...process.env, PILOT_BUILD_OUTPUT:join(root,'build') }, timeout:30000,
+    });
+    assert.equal(stdout.trim(),siteDir);
+  }
   // 换掉模拟的远端评分引用，确认构建不会导入它。删除测试目录里的软链接，不触碰原文件。
   const scores = join(dir, 'pilot-scores.js');
   unlinkSync(scores);
   writeFileSync(scores, 'throw Error("unexpected evaluation");');
   await assert.rejects(run(), /卡池或评分有变/);
+});
+
+function bundleFixture(ids,root,size) {
+  const art = printModule(ids,root,size), offsets = {};
+  for (let i=0;i<ids.length;i+=size) for (const side of ['front','back','thumb']) {
+    const n = Math.min(size,ids.length-i);
+    offsets[root+(i/size)+'-'+side+'.bin'] = Array.from({length:n},(_,j) => 4*(n+1) + (j+1)*120);
+  }
+  const index = 'export default ' + JSON.stringify(offsets) + ';\n';
+  return {art,index,...checkPrintIndex(art,index,ids)};
+}
+
+function previousFixture({separate,fresh,size}) {
+  const page = 'release-941ca78e6f39';
+  const print = separate ? 'release-755b12a89f20' : page;
+  const fonts = 'fonts-27e54ae5f29f3d91';
+  const ids = pilotCards.map(c => c.id);
+  const old = bundleFixture(ids,(separate ? '../'+print : '.')+'/assets/print-bundles/',size);
+  const next = bundleFixture(ids,(fresh ? '.' : '../'+print)+'/assets/print-bundles/',fresh ? 16 : size);
+  const html = '<html data-fonts="'+fonts+'"><base href="./'+page+'/">共 '+ids.length+' 张 ·';
+  const live = new Map(), files = new Map();
+  const add = (path,text='x') => live.set(path,{path,size:Buffer.byteLength(text),hash:createHash('sha256').update(text).digest('hex')});
+  add(page+'/src/data/pilot-art.js',old.art);
+  add(page+'/src/data/print-offsets.js',old.index);
+  for (const path of ['src/main.js','src/game.js','src/styles/game.css','src/data/pilot.js','src/data/pilot-scores.js','src/game/lazy.js']) add(page+'/'+path);
+  for (const path of fontPaths) add(fonts+'/'+path.split('/').pop());
+  for (const [ref,ends] of Object.entries(old.offsets)) {
+    const path = posix.join(page,ref);
+    live.set(path,{path,size:ends.at(-1),hash:'c'.repeat(64)});
+  }
+  if (fresh) for (const ref of Object.keys(next.offsets)) files.set('release-cccccccccccc/'+ref.slice(2),{});
+  const shared = fonts+'/archive-bold.woff';
+  files.set(shared,{...live.get(shared),local:true});
+  add('release-000000000000/src/main.js');
+  return {files,live,html,art:old.art,index:old.index,next,fresh,page,print,shared};
+}
+
+test('fresh 与增量均保留上一版页面、实际成卡目录和字体，共用路径只计一次', () => {
+  for (const size of [10,16]) for (const separate of [true,false]) for (const fresh of [true,false]) {
+    const fixture = previousFixture({separate,fresh,size});
+    const {files,page,print,shared,live} = fixture;
+    const {keptPrevious,printRelease} = retainPreviousFiles(fixture);
+    assert.equal(printRelease,print);
+    assert.equal(keptPrevious,live.size-2);
+    assert.equal(files.get(shared).local,true);
+    assert.ok(files.get(page+'/src/game/lazy.js').carried);
+    assert.equal(files.has('release-000000000000/src/main.js'),false);
+    assert.equal([...files.keys()].filter(path => path.endsWith('.bin')).length,
+      3*Math.ceil(pilotCards.length/size) + (fresh ? 3*Math.ceil(pilotCards.length/16) : 0));
+  }
+});
+
+test('旧版缺包、同路径冲突、偏移错配或完整清单超过 2500 时禁止继续', () => {
+  for (const fresh of [true,false]) {
+    const make = () => previousFixture({separate:true,fresh,size:10});
+    const missing = make();
+    missing.live.delete(missing.print+'/assets/print-bundles/0-thumb.bin');
+    assert.throws(()=>retainPreviousFiles(missing),/0-thumb.bin/);
+    const conflict = make();
+    conflict.files.get(conflict.shared).hash = 'd'.repeat(64);
+    assert.throws(()=>retainPreviousFiles(conflict),/冲突/);
+    const full = make();
+    while (full.files.size+full.live.size-2 < 2500) full.files.set('other-'+full.files.size,{});
+    retainPreviousFiles(full);
+    assert.equal(full.files.size,2500);
+    full.files.set('one-too-many',{});
+    assert.throws(()=>retainPreviousFiles(full),/2501.*2500/);
+    if (!fresh) {
+      const changed = make();
+      changed.next.offsets[changed.next.root+'0-thumb.bin'][0]++;
+      assert.throws(()=>retainPreviousFiles(changed),/偏移/);
+    }
+  }
 });
