@@ -76,7 +76,7 @@ async function servePrint(req,res,path,{ends,local}) {
   }
   const controller = new AbortController();
   res.once('close',()=>controller.abort());
-  const response = await fetch('https://unbound-sketch-yeg9.here.now'+path,{
+  const response = await fetch('https://acgncards.com'+path,{
     headers:{'Accept-Encoding':'identity',Range:req.headers.range},redirect:'error',
     signal:AbortSignal.any([controller.signal,AbortSignal.timeout(15000)]),
   });

@@ -7,6 +7,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, posix } from 'node:path';
 import { promisify } from 'node:util';
+import { officialIndex } from '../scripts/official/build.mjs';
 import { projectRoot } from '../scripts/project.mjs';
 import { pilotCards } from '../src/data/pilot.js';
 import { printModule } from '../scripts/bind-print-release.mjs';
@@ -81,55 +82,35 @@ test('回读核对版本和全部文件，短暂旧版可重试，第三方切�
   }
 });
 
-test('工作流以无密钥预检为前置，只有 main 两个发布步骤可接收密钥', () => {
-  assert.match(workflow, /\n  pull_request:\n/);
-  assert.doesNotMatch(workflow, /pull_request_target|continue-on-error|secrets: inherit/);
-  const steps = workflow.split(/^      - (?:name|uses): /m);
-  const secret = steps.filter(step => step.includes('secrets.HERENOW_API_KEY'));
-  assert.equal(secret.length, 2);
-  for (const step of secret) {
-    assert.match(step, /if: github.event_name != 'pull_request' && github.ref == 'refs\/heads\/main'/);
-    assert.match(step, /node scripts\/publish-pilot-site\.mjs/);
+test('只有 main 实际部署任务可用 OIDC，PR、只读验收和预演均无发布权限', () => {
+  const [check,deploy] = workflow.split('\n  deploy:\n');
+  assert.match(check,/\n  pull_request:\n/);
+  assert.doesNotMatch(workflow,/pull_request_target|continue-on-error|secrets[:.]|HERENOW|here\.now|publish-pilot-site/);
+  assert.doesNotMatch(check,/id-token: write|official\/publish\.mjs/);
+  for (const step of ['assets/card-prints/bgm-7254','npm test','check-project-data.py --rarity-pool',
+    'npm run check:pilot','node scripts/check-pilot-browser.mjs','scripts/official/test_receiver.py',
+    'node scripts/official/build.mjs fresh','node scripts/check-pilot-release.mjs --url https://acgncards.com/']) {
+    assert(check.includes(step),step);
   }
-  const before = workflow.slice(0, workflow.indexOf(secret[0]));
-  for (const item of ['assets/card-prints/bgm-7254', 'npm test', 'check-project-data.py --rarity-pool',
-    'npm run check:pilot', 'node scripts/check-pilot-browser.mjs']) assert.ok(before.includes(item), item);
-  assert.doesNotMatch(before, /\n +assets\/card-prints\s*\n/);
-  assert.match(secret[0], /steps.plan.outputs.mode == 'reuse'/);
-  assert.match(secret[1], /steps.prints.outcome == 'success'/);
-  assert.match(workflow, /steps.plan.outputs.mode == 'fresh' \|\| steps.reuse.outputs.fallback == 'true'/);
+  assert.match(check,/steps.plan.outputs.mode == 'fresh' \|\| steps.reuse.outputs.fallback == 'true'/);
+  assert.match(deploy,/needs: check/);
+  assert.match(deploy,/if: github.event_name != 'pull_request' && github.ref == 'refs\/heads\/main' && !inputs.dry_run && \(needs.check.outputs.mode == 'reuse' \|\| needs.check.outputs.mode == 'fresh'\)/);
+  assert.match(deploy,/id-token: write/);
+  assert.match(deploy,/run: node scripts\/official\/publish.mjs/);
 });
 
-// 实跑 Actions 的 shell 片段。替身命令仅回显参数，既不跑真实发布命令也不访问公网。
-test('只有明确的卡池变动会重试 fresh，线上验收锁定发布目录并传播失败', t => {
-  const steps = workflow.split(/^      - name: /m);
-  const shell = step => step.split('        run: |\n')[1].replaceAll(/\$\{\{ inputs.dry_run .*?\}\}/g, '');
-  const reuse = shell(steps.find(step => step.includes('id: reuse')));
-  const live = shell(steps.at(-1));
-  const output = join(tempDir(t), 'workflow output');
-  const run = (script, values) => spawnSync('bash', ['-euc',
-    'node() { echo "$@"; return "$STATUS"; }\n' + script], {
-    encoding: 'utf8', env: { STATUS: '0', GITHUB_OUTPUT: output, ...values },
-  });
-  writeFileSync(output, '');
-  assert.equal(run(reuse, { STATUS: '1' }).status, 1);
-  assert.equal(run(reuse, {}).status, 0);
-  assert.equal(readFileSync(output, 'utf8'), '');
-  const fallback = run(reuse, { STATUS: '78' });
-  assert.equal(fallback.status, 0);
-  assert.match(readFileSync(output, 'utf8'), /fallback=true/);
-  const verify = { MODE: 'verify', RELEASE: '' };
-  const published = { MODE: 'fresh', RELEASE: 'release-9117b23ff108' };
-  assert.notEqual(run(live, { ...verify, MODE: 'reuse' }).status, 0);
-  assert.equal(run(live, { ...verify, STATUS: '9' }).status, 9);
-  for (const env of [verify, published]) {
-    const result = run(live, env);
-    assert.equal(result.status, 0, result.stderr);
-    const suffix = env.RELEASE ? ' --expect-release ' + env.RELEASE : '';
-    for (const command of ['release', 'browser']) {
-      assert.ok(result.stdout.split('\n').includes(`scripts/check-pilot-${command}.mjs --url https://unbound-sketch-yeg9.here.now/${suffix}`));
-    }
-  }
+test('仅卡池显式差异触发 fresh，构建错误中止', t => {
+  const step = workflow.split(/^      - name: /m).find(step => step.includes('id: reuse'));
+  const script = step.split('        run: |\n')[1];
+  const output = join(tempDir(t),'workflow output');
+  writeFileSync(output,'');
+  const run = status => spawnSync('bash', ['-euc','node() { return "$STATUS"; }\n'+script],
+    {encoding:'utf8',env:{STATUS:String(status),GITHUB_OUTPUT:output}});
+  assert.equal(run(1).status,1);
+  assert.equal(run(0).status,0);
+  assert.equal(readFileSync(output,'utf8'),'');
+  assert.equal(run(78).status,0);
+  assert.match(readFileSync(output,'utf8'),/fallback=true/);
 });
 
 test('发布命令阻断 PR、缺密钥及无效产物，正式和 dry-run 都先校验再写入', async t => {
@@ -196,6 +177,12 @@ test('真实构建核对全部成卡包，拦住缺动作、缺名单脚本和�
   }
   const check = () => checkPilotBuild({siteDir,files});
   const page = check();
+  const single = await officialIndex(siteDir,Object.fromEntries([...files].filter(([,f]) => f.carried)));
+  assert.equal(single.page,page);
+  assert(single.body.includes('data-acgn-entry="'+page+'"'));
+  assert(single.body.includes('<title>ACGN官网</title>'));
+  assert(!single.body.includes('src="./src/main.js"'));
+  assert(!single.paths.some(name => name.endsWith('.bin')));
   const home = readFileSync(join(siteDir,'index.html'),'utf8');
   assert.doesNotMatch(home, /id="pilotGallery"|全卡预览/);
   for (const id of ['komaButton','pilotArchive','binderButton']) assert.ok(home.includes('id="'+id+'"'), id);

@@ -69,6 +69,7 @@ test('Pages 归档入口不启动游戏或操作存档，仅旧跨作品书签�
   const archive = pageBody('pages-archive.html', 'index.html');
   assert.doesNotMatch(archive, /<script[^>]+src=|<iframe|http-equiv|localStorage|sessionStorage|src\/main\.js/i);
   assert.match(archive, /<h1>海王星测试站已归档<\/h1>/);
+  assert.match(archive, /class="primary" href="https:\/\/acgncards\.com\/"/);
   assert.match(archive, /href="https:\/\/unbound-sketch-yeg9\.here\.now\/"/);
   assert.match(archive, /href="\.\/pilot\.html"/);
   assert.match(archive, /不会自动跨站同步/);

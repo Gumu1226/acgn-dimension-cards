@@ -38,11 +38,12 @@ export function browserOptions(args, engine = process.env.PLAYWRIGHT_BROWSER || 
   return {engine, url:root.href, expected};
 }
 
-export function checkRelease(root, base, entry, expected) {
+export function checkRelease(root, base, entry, expected, inline) {
   const release = new URL(base).pathname.split('/').at(-2);
   assert(releasePattern.test(release) && base === new URL('./' + release + '/',root).href, '入口未指向本站发布目录');
   if (expected) assert.equal(release, expected, '页面目录与预期发布不符');
-  assert.equal(entry, new URL('src/main.js',base).href, '主脚本与页面版本不符');
+  if (inline) assert(!entry && inline === release, '内嵌主脚本与页面版本不符');
+  else assert.equal(entry, new URL('src/main.js',base).href, '主脚本与页面版本不符');
   return release;
 }
 
@@ -120,13 +121,18 @@ async function checkGame(page, root, options, stage, net) {
     assert.equal(page.url(),root,'意外跳转');
     assert((await page.locator('#gameTagline').innerText()).includes(String(pilotCards.length)), '首页卡池数量异常');
     if (live) {
-      const {base,entry,pilot} = await page.evaluate(() => ({
+      const {base,entry,pilot,inline} = await page.evaluate(() => ({
         base:document.baseURI, entry:document.querySelector('script[type=module]')?.src,
+        inline:document.querySelector('script[type=module][data-acgn-entry]')?.dataset.acgnEntry,
         pilot:document.documentElement.hasAttribute('data-pilot-edition'),
       }));
       assert(pilot,'需要独立跨作品版入口');
       assert.equal(await page.locator('#homeView #pilotGallery').count(),0,'正式站首页不提供全卡预览');
-      release = checkRelease(root,base,entry,release);
+      release = checkRelease(root,base,entry,release,inline);
+      if (new URL(root).hostname === 'acgncards.com') {
+        assert.equal(inline,release);
+        assert.equal(await page.title(),'ACGN官网');
+      }
     }
   };
   stage('首页');

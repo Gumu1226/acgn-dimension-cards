@@ -4,11 +4,11 @@
 
 ## 跨作品首测与角色卡资产
 
-原试玩网址现有 4,077 张双面角色卡，含前三批 3,100 张和第四批 977 张。第四批剩余 23 张暂缓。原有卡号、卡包和 ACGN1 玩家存档继续使用。图鉴支持按六维数值升降序排列。自抽卡可生成礼物码和分享图，玩家达到 3 级后每天可领取 3 张好友赠卡。每个卡号都有一对可直接查看的 1000 × 1400 成卡 PNG。五档工艺沿用 v1.4，未裁原图保存在本机。[第三批名单与图源](docs/project/design/第三批600人/) · [第四批记录](docs/project/design/第四批1000人/) · [进入跨作品首测](https://unbound-sketch-yeg9.here.now/) · [查看全部成卡与标准](docs/project/design/角色卡资产/README.md) · [卡包与功能验收](docs/project/design/跨作品首测与功能验收.md)
+[ACGN官网](https://acgncards.com/)现有 4,077 张双面角色卡，含前三批 3,100 张和第四批 977 张。第四批剩余 23 张暂缓。原有卡号、卡包和 ACGN1 玩家存档继续使用。图鉴支持按六维数值升降序排列。自抽卡可生成礼物码和分享图，玩家达到 3 级后每天可领取 3 张好友赠卡。每个卡号都有一对可直接查看的 1000 × 1400 成卡 PNG。五档工艺沿用 v1.4，未裁原图保存在本机。[第三批名单与图源](docs/project/design/第三批600人/) · [第四批记录](docs/project/design/第四批1000人/) · [官网发布说明](docs/project/发布与扩池检查.md) · [查看全部成卡与标准](docs/project/design/角色卡资产/README.md) · [卡包与功能验收](docs/project/design/跨作品首测与功能验收.md)
 
 主页的卡包栏可横滑切换所有已有卡包。市场的「卡包一览」按常驻、本期和收藏展示 17 款卡包。「本期供货」直接展示新卡实装、当周主题和图鉴补完计划。卡包可从当期供货、免费货架或星屑兑换获得。[查看 17 款包面](docs/project/design/乱入企划卡包封面.webp)
 
-2026-12-08，白间可玛上线原试玩网址。她会在主页等级条及图鉴、奖杯和市场的标题栏上互动。「存档」菜单可隐藏看板娘，开启系统的「减少动态效果」时使用静态立绘。[原址上线与验收记录](docs/project/design/跨作品首测与功能验收.md)
+2026-12-08，白间可玛上线原站。她会在主页等级条及图鉴、奖杯和市场的标题栏上互动。「存档」菜单可隐藏看板娘，开启系统的「减少动态效果」时使用静态立绘。[原址上线与验收记录](docs/project/design/跨作品首测与功能验收.md)
 
 ## 本期角色池
 
@@ -35,7 +35,7 @@
 
 《海王星 · 次元图鉴》是早期小规模测试，已于 2026-12-12 归档。原型包含 18 位角色、24 张卡和 3 部游戏的图鉴。[已发行卡表](src/data/neptunia.js) · [新旧档对照](docs/project/design/稀有度判例.csv) · [素材出处](docs/neptunia-card-materials.csv)
 
-现在请前往[跨作品试玩站](https://unbound-sketch-yeg9.here.now/)。以前在 GitHub Pages 玩过跨作品版的玩家，可用原设备和浏览器[打开旧档](https://gumu1226.github.io/acgn-dimension-cards/?pool=pilot)。两站进度不会自动同步。请先分别备份。试玩站只接受兼容的 ACGN1 存档，导入会覆盖当前进度。海王星 NEP1 存档或含旧版专属卡片、卡包的混合存档请保留原件。
+现在请前往[ACGN官网](https://acgncards.com/)。在 [here.now 原站](https://unbound-sketch-yeg9.here.now/) 玩过的玩家，请用原浏览器从「存档 → 导出存档」备份 ACGN1，再到正式站导入。以前在 GitHub Pages 玩过跨作品版的玩家，可用原设备和浏览器[打开旧档](https://gumu1226.github.io/acgn-dimension-cards/?pool=pilot)。不同站点的进度不会自动同步。请先分别备份。ACGN官网只接受兼容的 ACGN1 存档，导入会覆盖当前进度。海王星 NEP1 存档或含旧版专属卡片、卡包的混合存档请保留原件。
 
 试玩的抽卡玩法改编自神户小德（双双最乖）创作的《1000 亿分之一》及其社区维护版，作品图鉴参考了《次元万象 · Bangumi 角色收藏》。[上游社区源码](https://github.com/qiyongzheng/100bcards) · [改版说明](docs/neptunia-theme-study.md)
 
@@ -43,9 +43,9 @@
 
 在仓库根目录运行 `python3 scripts/check-project-data.py --rarity-pool --rarity-workers` 可复算卡位与各档数量。试玩需要 Node.js 22 或更高版本。运行 `npm run dev` 后打开 <http://127.0.0.1:5173/>，用 `npm test` 检查抽取、图鉴和存档。
 
-扩池或改动发布流程时，另跑 `npm run check:pilot` 和 `npm run check:pilot-browser`。环境准备、自动发布范围、稀疏检出与正式站只读验收见[发布与扩池检查](docs/project/发布与扩池检查.md)。
+扩池或改动发布流程时，另跑 `npm run check:pilot` 和 `npm run check:pilot-browser`。环境准备、自动发布范围、稀疏检出与各站验收见[发布与扩池检查](docs/project/发布与扩池检查.md)。
 
-跨作品首测在原 here.now 网址独立发布。用 `npm run publish:pilot` 构建并发布到 `unbound-sketch-yeg9`，main 上相关改动合并后也会由 GitHub Actions 自动发布。卡池或评分有变时加 `--fresh`，用 `node scripts/build-pilot-site.mjs --webp` 重新生成带版本目录、缩略图和双面图的成卡包。该站只装入首测卡表、卡包和成卡，浏览器打开新版时清理原海王星存档，使用 ACGN1 导入导出。
+[ACGN官网](https://acgncards.com/)由 GitHub Actions 在 main 更新后直接发布到香港服务器。运行 `npm run build:official` 可在本机生成增量单页包。成卡或评分变化时，工作流自动重打。旧站保留给玩家导出 ACGN1。
 
 离线首测版运行 `node scripts/offline.mjs --pilot --webp`，在 `私人样卡/首批500人/跨作品首测.html` 打开。两条命令的 `--webp` 选项使用 Python 3 和 Pillow，可通过 `PILOT_IMAGE_PYTHON` 选择解释器。
 

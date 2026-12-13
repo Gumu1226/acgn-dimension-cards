@@ -19,6 +19,8 @@ test('浏览器预检默认留在本机，线上版本参数不得单独或错�
 
 test('发布目录校验拒绝旧版、跨域资源和脚本串版', () => {
   assert.equal(checkRelease(root,base,main),version);
+  assert.equal(checkRelease(root,base,'',version,version),version);
+  assert.throws(() => checkRelease(root,base,'',version,'release-ffffffffffff'),/内嵌主脚本/);
   assert.equal(checkRelease(root,base,main,version),version);
   assert.throws(() => checkRelease(root,base,main,'release-ffffffffffff'),/预期发布/);
   assert.throws(() => checkRelease(root,base,root+'src/main.js',version),/主脚本/);
