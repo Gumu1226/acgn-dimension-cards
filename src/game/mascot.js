@@ -1,4 +1,4 @@
-// 看板娘白间可玛（原名跳格）：趴在主页、图鉴、奖杯、市场的标题栏上。状态存在本机，不进入存档或 ACGN1。
+// 看板娘白间可玛（原名跳格）趴在主页、图鉴、奖杯、市场的标题栏上。显隐偏好只留本机，阅读记录随 ACGN1 导出。
 import { createClipPlayer } from './mascot-player.js';
 import { createKomaMemory, komaEcho } from './koma-memory.js';
 export const MASCOT_LINES = {

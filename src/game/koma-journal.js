@@ -1,4 +1,4 @@
-// 可玛的个人册。仅点开时加载，使用独立的本机记忆，绝不写入抽卡存档。
+// 可玛的个人册。仅点开时加载，日常阅读独立保存，导出时随存档码带走。
 import { KOMA_SCENES as scenes } from './koma-story.js';
 import { mountKomaCards } from './koma-cards.js';
 import { artUrl, KOMA_PROFILE, KOMA_PROFILE_WEBP } from './koma-art.js';
@@ -64,7 +64,7 @@ export function mountJournal(host, { memory, level, preview, sound, portrait }) 
   const scroller = host.parentElement;
   const hint = state => {
     host.querySelector('.kj-local').textContent = preview ? '全幕试读 · 选择只在这次浏览中保留' :
-      state.persistent ? '阅读记录仅保存在此浏览器，不随存档码转移' : '浏览器无法保存，记录仅在本次浏览中保留';
+      state.persistent ? '已读进度、首次选择和纪念卡拆封记录可随存档码带走' : '浏览器无法保存，离开前请导出存档码';
   };
   hint(initial);
   let upcoming;
