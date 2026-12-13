@@ -20,13 +20,14 @@ const [ordinary,ssr,ur] = ids.map(id => pilotCards.find(c => c.id === id));
 assert.deepEqual([ordinary.rarity, ssr.rarity, ur.rarity], ['R','SSR','UR']);
 const pending=(pack,id)=>({pack,cards:[id],rest:[]});
 const binder=id=>'.binder-open[data-person="'+id+'"]';
-const light='#personCard .pc-front canvas.pc-foil', controls='.pc-foil-controls';
+const light='#personCard .pc-front canvas.pc-foil', removed='.pc-foil-controls,[data-foil-pad],[data-foil-replay],[data-foil-tilt]';
 const extra=/\/(?:src\/foil\/|src\/game\/[^/]*foil[^/]*\.js)/;
 const save=page=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),store);
 const result=page=>page.locator('#personCard');
 const quiet=async page=>{
   await page.locator(light).waitFor({state:'hidden'});
-  await page.locator(controls).waitFor({state:'hidden'});
+  await page.locator('#personCard[data-foil-motion]').waitFor({state:'detached'});
+  assert.equal(await page.locator(removed).count(),0);
 };
 
 function localSite() {
@@ -46,15 +47,74 @@ function localSite() {
   });
 }
 
+async function pose(page, mode, opposite) {
+  const found=await page.waitForFunction(({mode,opposite})=>{
+    const card=document.querySelector('#personCard'), body=card.querySelector('.pc-foil-body');
+    if(!body || card.dataset.foilMotion!==mode || card.dataset.side!=='front')return;
+    const transform=getComputedStyle(body).transform;
+    const m=transform==='none'?new DOMMatrixReadOnly():new DOMMatrixReadOnly(transform);
+    const flat=Math.hypot(m.m13,m.m23)<.001;
+    if(mode==='idle')return flat && card.querySelector('.pc-foil')?.hidden;
+    if(!flat && !card.querySelector('.pc-foil')?.hidden && (!opposite || m.m13*opposite<0))return m.m13;
+  },{mode,opposite});
+  return found.jsonValue();
+}
+
+const calls=page=>page.evaluate(()=>window.permissionCalls);
+async function swipe(page,dynamic) {
+  const box=await result(page).boundingBox();
+  const x=Math.round(box.x+box.width/2), y=Math.round(box.y+box.height/2);
+  const dx=Math.round(box.width*.3), dy=Math.round(box.height*.07);
+  const session=engine==='chromium'?await page.context().newCDPSession(page):null;
+  const touch=(type,x,y)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:x==null?[]:[{id:1,x,y}]});
+  const move=(x,y)=>session ? touch('touchMove',x,y) : page.mouse.move(x,y,{steps:3});
+  const before=await calls(page);
+  try {
+    if(session)await touch('touchStart',x,y);
+    else{await page.mouse.move(x,y);await page.mouse.down();}
+    if(dynamic){
+      await page.evaluate(()=>{window.dragPixels=[];});
+      await move(x-dx,y-dy);
+      const left=await pose(page,'drag');
+      await move(x+dx,y+dy);
+      await pose(page,'drag',left);
+      await page.waitForFunction(()=>window.dragPixels.length===2);
+      assert.deepEqual(await calls(page),before,'拖动抬手前不应请求权限');
+    }else await move(x+dx,y);
+    if(session)await touch('touchEnd');
+    else await page.mouse.up();
+  }finally{await session?.detach();}
+  if(dynamic){
+    await pose(page,'idle');
+    assert.equal(await page.locator('body').getAttribute('data-screen'),'result','拖动不应跳卡');
+  }else await page.locator('#personCard[data-side="back"]').waitFor();
+}
+
+async function sensor(page, allowed) {
+  // 首组读数用于校准，接着模拟手机偏转。拒绝授权后即使收到事件也不能动卡。
+  await page.evaluate(async()=>{
+    for(const [beta,gamma] of [[5,0],[24,19],[25,22]]){
+      window.dispatchEvent(Object.assign(new Event('deviceorientation'),{beta,gamma}));
+      await new Promise(requestAnimationFrame);
+    }
+  });
+  if(allowed)await pose(page,'tilt');
+  else assert.equal(await result(page).getAttribute('data-foil-motion'),'idle');
+}
+
 async function zoom(page) {
+  const box=await result(page).boundingBox();
+  const x=Math.round(box.x+box.width/2),y=Math.round(box.y+box.height/2);
   if(engine==='chromium'){
     const session=await page.context().newCDPSession(page);
     const send=(type,touchPoints)=>session.send('Input.dispatchTouchEvent',{type,touchPoints});
-    const box=await result(page).boundingBox();
-    const x=box.x+box.width/2,y=box.y+box.height/2;
-    const fingers=d=>[{x:x-d,y,id:1},{x:x+d,y,id:2}];
-    await send('touchStart',fingers(24));
-    for(let d=32;d<=96;d+=8)await send('touchMove',fingers(d));
+    const fingers=d=>[{x:x+d,y,id:1},{x:x-d,y,id:2}];
+    // 第一指已开始控光时，第二指依然能放大，不请求权限或误翻面。
+    await send('touchStart',[{x,y,id:1}]);
+    await send('touchMove',[fingers(36)[0]]);
+    await pose(page,'drag');
+    await send('touchStart',fingers(36));
+    for(let d=44;d<=112;d+=8)await send('touchMove',fingers(d));
     await send('touchEnd',[]);
     await page.waitForFunction(()=>visualViewport.scale>1.2);
     await page.locator(light).waitFor({state:'hidden'});
@@ -62,10 +122,15 @@ async function zoom(page) {
     await session.detach();
   } else {
     // WebKit 自动化不提供双指手势，用视口事件验证暂停和恢复逻辑。
+    await page.mouse.move(x,y);
+    await page.mouse.down();
+    await page.mouse.move(x+64,y,{steps:3});
+    await pose(page,'drag');
     await page.evaluate(()=>{
       Object.defineProperty(visualViewport,'scale',{configurable:true,value:2});
       visualViewport.dispatchEvent(new Event('resize'));
     });
+    await page.mouse.up();
     await page.locator(light).waitFor({state:'hidden'});
     await page.evaluate(()=>{
       delete visualViewport.scale;
@@ -73,7 +138,7 @@ async function zoom(page) {
     });
   }
   await page.waitForFunction(()=>visualViewport.scale<=1.01);
-  assert.equal(await result(page).getAttribute('data-side'),'front');
+  await pose(page,'idle');
 }
 
 async function check(browser,root,card,scenario) {
@@ -88,32 +153,44 @@ async function check(browser,root,card,scenario) {
   page.on('pageerror',e=>errors.push(e.message));
   page.on('request',r=>{const p=new URL(r.url()).pathname;if(extra.test(p))resources.push(p);});
   try {
-    console.log(engine,card.rarity,scenario);
+    const permission=scenario==='auto'?'auto':card===ur?'granted':'denied';
+    console.log(engine,card.rarity,scenario,permission);
 
-    // 只观察真实的 WebGL 绘制结果。读两个不同的中心色块，排除空画布、无变化的贴图。
-    await page.addInitScript(noGL=>{
+    await page.addInitScript(({scenario,permission})=>{
       window.foilPixels=[];
-      window.permissionCalls=0;
-      // 模拟 iOS 权限先拒绝再同意，不调用本机的传感器。
-      Object.defineProperty(window,'DeviceOrientationEvent',{configurable:true,value:{
-        requestPermission:async()=>++window.permissionCalls===1?'denied':'granted',
-      }});
-      if(noGL){
+      window.dragPixels=[];
+      window.permissionCalls=[];
+      let trustedUp=false;
+      window.addEventListener('pointerup',event=>{
+        trustedUp=event.isTrusted;
+        setTimeout(()=>{trustedUp=false;},0);
+      },true);
+      // 授权和传感器为模拟，触发拖动使用 Chromium 真实触点或 WebKit 真实鼠标事件。
+      class Orientation extends Event {}
+      if(permission!=='auto')Orientation.requestPermission=async()=>{
+        window.permissionCalls.push(trustedUp && navigator.userActivation?.isActive!==false);
+        return permission;
+      };
+      Object.defineProperty(window,'DeviceOrientationEvent',{configurable:true,value:Orientation});
+      if(scenario==='noGL'){
         const context=HTMLCanvasElement.prototype.getContext;
         HTMLCanvasElement.prototype.getContext=function(type,...args){
           return type.includes('webgl') ? null : context.call(this,type,...args);
         };
       }else if(window.WebGLRenderingContext){
+        // 比较实际画布中心色块，排除空画布、静态贴图和只有 CSS 变换的情况。
         const gl=WebGLRenderingContext.prototype,draw=gl.drawArrays;
         gl.drawArrays=function(...args){
           draw.apply(this,args);
-          if(!this.canvas.matches?.('.pc-foil') || window.foilPixels.length>=2)return;
+          if(!this.canvas.matches?.('.pc-foil'))return;
+          const samples=this.canvas.closest('[data-foil-motion="drag"]')?window.dragPixels:window.foilPixels;
+          if(samples.length>=2)return;
           const block=new Uint8Array(16*16*4);
           this.readPixels(492,692,16,16,this.RGBA,this.UNSIGNED_BYTE,block);
-          if(block[3]===255 && !window.foilPixels.includes(String(block)))window.foilPixels.push(String(block));
+          if(block[3]===255 && !samples.includes(String(block)))samples.push(String(block));
         };
       }
-    },scenario==='noGL');
+    },{scenario,permission});
     let broken;
     if(scenario==='broken'){
       await page.route(/\/src\/foil\/.*\.png$/,route=>route.fulfill({status:503}));
@@ -156,56 +233,32 @@ async function check(browser,root,card,scenario) {
       await page.locator('#personCard[data-side="'+side+'"]').waitFor();
     };
 
-    const active=scenario==='normal'&&card!==ordinary;
-    const pad=page.locator('[data-foil-pad]'), replay=page.locator('[data-foil-replay]');
+    const active=(scenario==='normal'||scenario==='auto')&&card!==ordinary;
+    const requested=active&&permission!=='auto'?[true]:[];
+    assert.equal(await page.locator(removed).count(),0,'旧光效按钮应已移除');
     if(active){
       await page.locator(light+':visible').waitFor();
       await page.waitForFunction(()=>window.foilPixels.length===2);
-      await page.locator(light).waitFor({state:'hidden'});
+      await pose(page,'idle');
       const masks=new Set(resources.filter(r=>r.includes('/src/foil/')));
       assert.equal(masks.size,card===ssr?7:6);
       assert([...masks].every(p=>p.includes('/'+card.rarity+'/')));
-      assert.equal(await page.locator(controls).count(),1);
-      assert.equal(await page.evaluate(()=>window.permissionCalls),0);
-      if(card===ssr){
-        const tilt=page.locator('[data-foil-tilt]');
-        await tilt.tap();
-        await page.locator(controls+' [role=status]').filter({hasText:'倾斜不可用'}).waitFor();
-        // 权限提示消失时控光键不能移到手指外。触点贴近上沿，复现小屏首击失效。
-        const denied=await pad.boundingBox();
-        await page.touchscreen.tap(denied.x+denied.width/2,denied.y+4);
-        await page.locator(controls+'[data-mode="pad"]').waitFor();
-        const activePad=await pad.boundingBox();
-        assert(Math.abs(activePad.y-denied.y)<1,'倾斜提示撤除后控光键移位');
-        await tilt.tap();
-        assert.equal(await page.evaluate(()=>window.permissionCalls),2);
-        await page.evaluate(()=>window.dispatchEvent(Object.assign(new Event('deviceorientation'),{beta:1,gamma:2})));
-        await page.locator(light+':visible').waitFor();
-        await tilt.tap();
-      }
-      await replay.tap();
-      await page.locator(light+':visible').waitFor();
-      if(engine==='chromium'){
-        const session=await page.context().newCDPSession(page);
-        const box=await pad.boundingBox();
-        const touch=(type,x)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:x==null?[]:[{x,y:box.y+box.height/2,id:1}]});
-        await touch('touchStart',box.x+10);
-        await touch('touchMove',box.x+box.width-10);
-        await touch('touchEnd');
-        await session.detach();
-      }else await pad.tap();
-      await page.locator(controls+'[data-mode="pad"]').waitFor();
+      assert.deepEqual(await calls(page),[],'不能提前请求传感器权限');
+      if(permission==='auto')await sensor(page,true);
       await zoom(page);
-      await pad.tap();
-      await page.locator(light+':visible').waitFor();
+      assert.deepEqual(await calls(page),[],'被缩放中断的拖动不应请求权限');
+      await swipe(page,true);
+      assert.deepEqual(await calls(page),requested,'首次完成拖动时才可请求权限');
+      await sensor(page,permission!=='denied');
+      if(permission==='denied')await swipe(page,true);
+      await flip('back');
     }else{
       if(broken)assert(await broken,'未触发遮罩异常测试');
       await quiet(page);
       await still();
       if(scenario==='reduce')assert.deepEqual(resources,[],'减少动态时不应请求反光资源');
+      await swipe(page,false);
     }
-
-    await flip('back');
     await quiet(page);
     await flip('front');
     await page.locator('#againButton').tap();
@@ -220,8 +273,10 @@ async function check(browser,root,card,scenario) {
     assert.equal(await result(page).getAttribute('data-name'),card.name);
 
     if(active){
-      await pad.tap();
-      await page.locator(light+':visible').waitFor();
+      await pose(page,'idle');
+      await swipe(page,true);
+      await sensor(page,permission!=='denied');
+      assert.deepEqual(await calls(page),requested,'进入图鉴不应重复提示权限');
       await page.locator('#resultBack').tap();
       await page.locator(binder(ordinary.id)).tap();
       await page.locator('#personCard[data-side="front"]').waitFor();
@@ -229,8 +284,10 @@ async function check(browser,root,card,scenario) {
       await quiet(page);
       await page.locator('#resultBack').tap();
       await page.locator(binder(card.id)).tap();
-      await pad.tap();
-      await page.locator(light+':visible').waitFor();
+      await pose(page,'idle');
+      const rect=await result(page).boundingBox();
+      await page.mouse.move(rect.x+.72*rect.width,rect.y+.3*rect.height);
+      await pose(page,'hover');
       if(card===ssr){
         await page.emulateMedia({reducedMotion:'reduce'});
         await quiet(page);
@@ -250,6 +307,7 @@ async function check(browser,root,card,scenario) {
     await quiet(page);
     await page.locator('#resultBack').tap();
     await page.locator(binder(card.id)).waitFor();
+    assert.deepEqual(await calls(page),requested,'本页只应授权一次');
     await page.reload({waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>document.querySelector('#homeCount strong')?.textContent==='18');
     const reloaded=await save(page);
@@ -270,8 +328,8 @@ try {
   }
   const root=url||'http://127.0.0.1:'+site.address().port+'/?pool=pilot';
   for(const card of [ordinary,ssr,ur]) await check(browser,root,card,'normal');
-  for(const scenario of ['reduce','noGL','broken'])await check(browser,root,ssr,scenario);
-  console.log(engine,browser.version(),'反光与静态回退验收通过');
+  for(const scenario of ['auto','reduce','noGL','broken'])await check(browser,root,ssr,scenario);
+  console.log(engine,browser.version(),'拖动、倾斜反光与静态回退验收通过');
 } finally {
   await browser.close();
   site?.close();
