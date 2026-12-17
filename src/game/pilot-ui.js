@@ -145,7 +145,10 @@ export function pilotSources(card, failed=false) {
   }
   const art=card.art;
   const work=works.get(card.works[0]);
+  // 作品片段 2026-12-17 起从卡背移到这里，卡背只留名字、出处、六维和天赋。
+  const sample=card.printedSample, story=sample?.caption ?? card.description;
   return `<div class="pc-sources"><p><b>${escape(card.name)} · 通常形象</b><br>${escape(card.location)}</p>
+    ${story?`<p><b>作品片段 · ${escape(sample?.title ?? card.title)}</b><br>${escape(story)}</p>`:''}
     <p>${urlLink(card.source,'取分依据')} · ${urlLink('https://bgm.tv/character/'+card.bgmId,'人物档案')} · ${urlLink(work.source,work.name)}
     ${card.otherSource?' · '+urlLink(card.otherSource,'另挂作品依据'):''}</p>
     <p>收藏评分 ${decimal(card.score)}，人物关注 ${decimal(card.attention)} ＋ 本作叙事 ${card.narrative} ＋ 形象意义 ${card.significance}。</p>

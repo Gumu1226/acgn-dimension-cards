@@ -68,6 +68,11 @@ try {
       for (const side of sides) {
         await page.evaluate(side => {
           for (const face of document.querySelectorAll('#print .face')) face.hidden = !face.classList.contains('pc-'+side);
+          // 六维图固定大小；个别卡（长名、两条长天赋）放不下时才略缩六维图。
+          if (side !== 'back') return;
+          const dossier = document.querySelector('#print .pc-back .dossier'), chart = dossier?.querySelector('.chart');
+          if (!chart) return;
+          for (let height = 80; dossier.scrollHeight > dossier.clientHeight + 0.5 && height > 60; ) { height -= 1; chart.style.height = height + 'cqw'; }
         }, side);
         const png = await page.locator('#print').screenshot({ omitBackground: true, animations:'disabled' });
         if (png.readUInt32BE(16)!==1000 || png.readUInt32BE(20)!==1400) throw Error('成卡尺寸不符');
