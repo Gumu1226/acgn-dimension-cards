@@ -101,8 +101,9 @@ test('前四批发行快照固定，后续卡号、人物形态和成卡清单�
     const row = byId.get(card.id);
     return [card.id, card.characterId, card.formId, card.works, row.front.sha256, row.back.sha256];
   });
+  // 2026-12-17 五维复评的 1,666 张重印卡背（含天赋行），卡号和正面不变。
   assert.equal(createHash('sha256').update(JSON.stringify(firstWave)).digest('hex'),
-    '3a223683ea9bc68f7c7255e370e6730e899bc387e1f9c795194db80c2f10ef78');
+    '0e2097fa82272f41a7691e152d268a3208f66aef8c9205113f602f9e4928e751');
   assert.equal(firstFour.length,4077);
   assert.equal(new Set(pilotCards.map(c=>c.id)).size,pilotCards.length);
   assert.equal(new Set(pilotCards.map(c=>c.characterId+'/'+c.formId)).size,pilotCards.length);
@@ -160,7 +161,7 @@ test('PNG 成卡尺寸、哈希和原稿与登记一致', async t => {
 test('each scored dossier plots six axes in print order and exposes the same numbers to the player', () => {
   const axes = ['战力','智略','共情','人气','幸运','魅力'];
   assert.deepEqual(Object.keys(pilotScores).sort(),pilotCards.map(card => card.id).sort());
-  assert.equal(pilotScores['bgm-8258'].智略,70);
+  assert.equal(pilotScores['bgm-8258'].智略,66); // 2026-12-17 五维复评原分
   assert.equal(pilotScores['bgm-23425'].智略,90);
   for (const card of pilotCards) {
     const scores = pilotScores[card.id];
@@ -195,10 +196,10 @@ test('第四批 246 张高档卡更新工艺后，卡号、人物形态、评分
   const byId = new Map(assets.跨作品成卡.map(row => [row.卡号, row]));
   const high = waveFourCards.filter(c => c.rarity === 'SSR' || c.rarity === 'UR');
   assert.deepEqual(countsByTier(high), [0,0,0,187,59]);
-  // 64a81483 的发行快照，仅正面和成卡版本随工艺调整。
+  // 64a81483 的发行快照，正面和成卡版本随工艺调整；2026-12-17 复评卡重印卡背。
   const snapshot = high.map(c => [c.id, c.characterId, c.formId, c.works, c.rarity, byId.get(c.id).back.sha256]);
   assert.equal(createHash('sha256').update(JSON.stringify(snapshot)).digest('hex'),
-    '0b2cdb66710b3a47f0bdd05a3353bc22b5ff135b24a95c03e55a3ba0f7867e92');
+    '03fe91aaa34770acc66aa7a64593d9c2c21f77f15442e3ea98987a3453b8aa4e');
   for (const card of high) {
     const {id, printRevision} = card;
     assert.ok(printRevision >= 2, id);
@@ -275,7 +276,7 @@ test('Beijing Monday rotates the shop while an issued theme retains its actual c
   assert.equal(packWeek(start+week-1),0);
   assert.equal(packWeek(start+week),1);
   const old=currentPackKey(rules.packKind('acgnTheme'),undefined,start);
-  for(const [n,count] of [[0,586],[1,626],[2,144]]){
+  for(const [n,count] of [[0,580],[1,570],[2,164]]){
     const now=start+n*week, theme=currentTheme(now);
     const key=currentPackKey(rules.packKind('acgnTheme'),undefined,now);
     const expected=pilotCards.slice(0,2500).filter(c=>pilotScores[c.id][theme.axis]>=theme.minimum).map(c=>c.id).sort();

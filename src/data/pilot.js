@@ -370,7 +370,7 @@ export const pilotCards = [
       "dateNote": "沿用 v1.4 已登记的同档取景。日期取原发布方公告。",
       "kind": "动画电影剧照"
     },
-    "printRevision": 4,
+    "printRevision": 5,
     "printOrigin": "双面成卡",
     "printedSample": {
       "observation": "2001 年剧场版 · 通常形象",
@@ -580,7 +580,7 @@ export const pilotCards = [
       "dateSource": "https://www.ghibli.jp/info/013344/",
       "kind": "动画电影剧照"
     },
-    "printRevision": 4,
+    "printRevision": 5,
     "printOrigin": "首测新制"
   },
   {

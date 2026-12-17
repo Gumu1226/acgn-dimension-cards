@@ -50,8 +50,10 @@ def score_module():
             raise ValueError(f"{card_id} 的人物、评分版本、形态或人气与成卡不符")
         if row.get("永久卡号") and row["永久卡号"] != card_id:
             raise ValueError(f"{card_id} 与评分总表登记的永久卡号不符")
-        if row["评分体系"] != "五档初评" or any(row[a] not in {"10", "30", "50", "70", "90"} for a in AXES):
-            raise ValueError(f"{card_id} 缺少五档初评的有效分数")
+        # 五档初评只用 10～90 五个档；五维复评（2026-12-17 起）是 0～100 的整数原分，不换算。
+        valid = {"五档初评": {"10", "30", "50", "70", "90"}, "五维复评": {str(n) for n in range(101)}}
+        if row["评分体系"] not in valid or any(row[a] not in valid[row["评分体系"]] for a in AXES):
+            raise ValueError(f"{card_id} 缺少五档初评或五维复评的有效分数")
         scores = {a: int(row[a]) for a in AXES}
         scores["人气"] = float(popularity)
         lines.append(f"  {json.dumps(card_id)}: {json.dumps(scores, ensure_ascii=False)},")
