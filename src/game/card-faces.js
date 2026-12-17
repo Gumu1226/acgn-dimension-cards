@@ -54,6 +54,13 @@ export function cardFaces(card, prepared = false) {
   return `<span class="pc-turner">${faces}</span>`;
 }
 
+// 天赋只印名称，放在六维图下方；没有天赋时整行不出现。
+function talentRow(talents) {
+  if (!talents?.length) return '';
+  return '<span class="talents"><strong>天赋</strong><span class="talent-list">'
+    + talents.map(t => '<span class="talent">' + escape(t) + '</span>').join('') + '</span></span>';
+}
+
 // Production of a new print uses the same v1.4 windows and archived dossier.
 // Existing finished pairs are looked up before this renderer is called.
 export function composeCard(card, work, cropUrl) {
@@ -61,7 +68,7 @@ export function composeCard(card, work, cropUrl) {
   const grade = card.rarity, scene = grade === 'SSR' || grade === 'UR';
   const collab = art.page.includes('project-voltage.jp');
   const badge = `<i aria-hidden="true"></i>${grade}`;
-  const name = escape(card.name), long = card.name.length > 12;
+  const name = escape(card.name), long = card.name.length > 12, mid = !long && card.name.length > 7 ? (card.name.length > 9 ? ' mid-name wide-name' : ' mid-name') : '';
   const workLabel = card.printWorkLabel ?? work.short;
   const displayWork = sample?.workLabel ?? (collab ? '宝可梦 × 初音未来 Project VOLTAGE' : workLabel);
   const edition = sample?.nameplate ?? art.edition;
@@ -74,8 +81,8 @@ export function composeCard(card, work, cropUrl) {
     <span class="${frame}${url?'':' pending-art'}">${picture}</span>${scene?'':'<span class="front-top"><span class="grade">'+badge+'</span></span>'}${caption}</span></span>
     <span class="face back pc-back" hidden aria-label="背面"><span class="face-frame dossier">
     <span class="back-header"><span class="person-id">次元图鉴　/　人物 ${escape(card.bgmId)}</span><span class="back-grade">${badge}</span></span>
-    <span class="back-name${long?' long-name':''}">${name}</span><span class="observation">${escape(observation)}</span>
-    <span class="chart-heading"><strong>角色六维</strong><small>0 — 100</small></span><span class="chart">${radar(card)}</span>
+    <span class="back-name${long?' long-name':mid}">${name}</span><span class="observation">${escape(observation)}</span>
+    <span class="chart-heading"><strong>角色六维</strong><small>0 — 100</small></span><span class="chart">${radar(card)}</span>${talentRow(card.talents)}
     <span class="back-caption"><strong>${escape(sample?.title ?? card.title)}</strong><span>${escape(sample?.caption ?? card.description)}</span></span>
     <span class="imprint">${escape(sample?.imprint ?? art.credit)}</span></span></span>`;
 }

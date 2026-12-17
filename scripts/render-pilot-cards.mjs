@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pilotCards, pilotWorks } from '../src/data/pilot.js';
+import { pilotTalents } from '../src/data/pilot-talents.js';
 import { projectRoot } from './project.mjs';
 import { createStaticServer } from './serve.mjs';
 
@@ -51,17 +52,19 @@ try {
     const work = pilotWorks.find(w=>w.id === card.works[0]);
     const temp = await mkdtemp(join(root,'.print-'));
     try {
-      await page.evaluate(async ({card,work,url}) => {
+      // 天赋随卡背一起印，只有列在 pilot-talents.js 的卡才有天赋行。
+      const talents = pilotTalents[card.id] ?? [];
+      await page.evaluate(async ({card,work,url,talents}) => {
         const { installPilotScores } = await import('/src/data/pilot-score-store.js');
         const { pilotScores } = await import('/src/data/pilot-scores.js');
         installPilotScores(pilotScores);
         const { composeCard } = await import('/src/game/card-faces.js');
         const node = document.querySelector('#print');
         node.dataset.tier = card.rarity;
-        node.innerHTML = composeCard(card,work,url);
+        node.innerHTML = composeCard({...card,talents},work,url);
         await Promise.all(Array.from(node.querySelectorAll('img'), img => img.decode()));
         await document.fonts.ready;
-      }, { card, work, url });
+      }, { card, work, url, talents });
       for (const side of sides) {
         await page.evaluate(side => {
           for (const face of document.querySelectorAll('#print .face')) face.hidden = !face.classList.contains('pc-'+side);

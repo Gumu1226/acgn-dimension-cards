@@ -177,3 +177,16 @@
 .pilot-card .pc-back .dossier { display:flex; }
 .pilot-card .front-caption.caption-medium .front-name { font-size:6.9cqw; line-height:1.28; }
 .pilot-card .front-caption.caption-long .front-name { font-size:5.2cqw; line-height:1.2; text-wrap:balance; }
+
+/* 卡背版式 4（2026-12-17 定稿）：保留原配色和边框，名字加色条，六维图下加天赋行，故事框改浅底。 */
+.pilot-card .back-name { line-height:1.15; border-left:1.1cqw solid var(--back-tone); padding-left:2.6cqw; margin-top:2cqw; }
+.pilot-card .back-name:not(.long-name,.mid-name) { font-size:10.2cqw; }
+.pilot-card .back-name.mid-name { font-size:8cqw; }
+.pilot-card .back-name.wide-name { font-size:6.4cqw; }
+.pilot-card .observation { padding-left:3.7cqw; }
+.pilot-card .chart-heading strong { font-size:3.3cqw; color:var(--back-tone); letter-spacing:.12em; }
+.pilot-card .talents { display:flex; flex-direction:column; align-items:flex-start; gap:1.1cqw; border-top:1px solid var(--rule); padding:1.6cqw 0 1.8cqw; }
+.pilot-card .talents > strong { flex:none; font:700 3.3cqw/1.2 var(--sans); color:var(--back-tone); letter-spacing:.12em; }
+.pilot-card .talent-list { display:flex; flex-wrap:wrap; gap:1.1cqw 1.6cqw; min-width:0; }
+.pilot-card .talent { display:inline-block; padding:.7cqw 2.6cqw; border:1px solid color-mix(in srgb,var(--back-tone) 55%,transparent); border-radius:99px; background:color-mix(in srgb,var(--back-tone) 10%,#fffdf5); color:#233b33; font:650 3.4cqw/1.25 var(--sans); white-space:nowrap; }
+.pilot-card .back-caption { border-top:none; background:color-mix(in srgb,var(--back-tone) 8%,transparent); border-radius:1.6cqw; padding:1.6cqw 2.6cqw; }
