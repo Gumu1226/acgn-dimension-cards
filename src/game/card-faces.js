@@ -83,6 +83,5 @@ export function composeCard(card, work, cropUrl) {
     <span class="back-header"><span class="person-id">次元图鉴　/　人物 ${escape(card.bgmId)}</span><span class="back-grade">${badge}</span></span>
     <span class="back-name${long?' long-name':mid}">${name}</span><span class="observation">${escape(observation)}</span>
     <span class="chart-heading"><strong>角色六维</strong><small>0 — 100</small></span><span class="chart">${radar(card)}</span>${talentRow(card.talents)}
-    <span class="back-caption"><strong>${escape(sample?.title ?? card.title)}</strong><span>${escape(sample?.caption ?? card.description)}</span></span>
     <span class="imprint">${escape(sample?.imprint ?? art.credit)}</span></span></span>`;
 }

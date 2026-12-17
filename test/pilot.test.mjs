@@ -101,9 +101,9 @@ test('前四批发行快照固定，后续卡号、人物形态和成卡清单�
     const row = byId.get(card.id);
     return [card.id, card.characterId, card.formId, card.works, row.front.sha256, row.back.sha256];
   });
-  // 2026-12-17 五维复评的 1,666 张重印卡背（含天赋行），卡号和正面不变。
+  // 2026-12-17 五维复评的 1,666 张重印卡背（含天赋行，作品片段移到资料页），卡号和正面不变。
   assert.equal(createHash('sha256').update(JSON.stringify(firstWave)).digest('hex'),
-    '0e2097fa82272f41a7691e152d268a3208f66aef8c9205113f602f9e4928e751');
+    '6162b90f664df573eeb0e125e04a7e2c7d6df861d9d733fc0804f16ba0b36bf0');
   assert.equal(firstFour.length,4077);
   assert.equal(new Set(pilotCards.map(c=>c.id)).size,pilotCards.length);
   assert.equal(new Set(pilotCards.map(c=>c.characterId+'/'+c.formId)).size,pilotCards.length);
@@ -199,7 +199,7 @@ test('第四批 246 张高档卡更新工艺后，卡号、人物形态、评分
   // 64a81483 的发行快照，正面和成卡版本随工艺调整；2026-12-17 复评卡重印卡背。
   const snapshot = high.map(c => [c.id, c.characterId, c.formId, c.works, c.rarity, byId.get(c.id).back.sha256]);
   assert.equal(createHash('sha256').update(JSON.stringify(snapshot)).digest('hex'),
-    '03fe91aaa34770acc66aa7a64593d9c2c21f77f15442e3ea98987a3453b8aa4e');
+    '82ab3140db6af7a01f353890e83a057f3202fc7ef4d1c8aee9d0a137fb767fd3');
   for (const card of high) {
     const {id, printRevision} = card;
     assert.ok(printRevision >= 2, id);
