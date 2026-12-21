@@ -1,7 +1,7 @@
 {
   "模板版本": "1.4",
   "本批": "跨作品首测第四批 977 张，累计 4,077 张双面成卡",
-  "六维评分体系": "五档初评，其中 3,683 张为五维复评（0～100 原分，按原作依据展示天赋，卡背不印作品片段）",
+  "六维评分体系": "4,077 张均为五维复评（0～100 原分，按原作依据展示天赋，卡背不印作品片段）",
   "跨作品成卡": [
     {
       "卡号": "bgm-72574",
@@ -365,10 +365,10 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-23425/back.png",
-        "sha256": "1e959873c4205e2fbcfc961f78f8b711a6aa7668897bb199d56cdbf2052e4ec1"
+        "sha256": "1a2566e189a8d3134466c4de45e4d27dcc029660a5fef7e3c7d08da928029d25"
       },
       "素材类型": "原作周年插画",
-      "成卡版本": 4
+      "成卡版本": 5
     },
     {
       "卡号": "bgm-104093",
@@ -2004,8 +2004,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-3333/back.png",
-        "sha256": "ffa4cf46c16afb27bced74dc41953191cee4c2225f277ec3ca6cf008c3274b8d"
-      }
+        "sha256": "50f9105d6c8db5bdbc7fff53518dfa9bd663b13af77260467eb2e09bfb7dd321"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-26005",
@@ -2105,8 +2106,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-7609/back.png",
-        "sha256": "803169b988acc5839841d6a9a1044dbba50ce93013cbc56fc1bf940c4ecda720"
-      }
+        "sha256": "e9078915863868e5b0f7131e3c6c5b072363016ef4dbf043d592745d81818164"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-112716",
@@ -2614,8 +2616,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-980/back.png",
-        "sha256": "319d94725e7292cdf36882d4fd921b942f48668258cf8c7d4b6a113882652e43"
-      }
+        "sha256": "6ee903a54d327f3c16551b89f85cc0325584427b5ceddbfc8d0c52dc6ea587a3"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-108693",
@@ -2647,8 +2650,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-108693/back.png",
-        "sha256": "f462fce43378a03cc6573ab7fab1a688bc41e9fb2244cbc9539ce34c1dd933f2"
-      }
+        "sha256": "78c5d1dd7e49e3540ae537b5a127d4d2ae5d936f642517f0163c0f4fcea9532e"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-14025",
@@ -2680,8 +2684,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-14025/back.png",
-        "sha256": "17e44dcedfaefc3b9bcb75aa1e984b7942113fb9318aefa11875d2d87a123b6a"
-      }
+        "sha256": "ffc59c2989f1b014c9e0d12c0a39f7b7794bab8ac969dce2e1feb925ca0fbe53"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-17991",
@@ -2713,8 +2718,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-17991/back.png",
-        "sha256": "240b963f9e5ce5abd4c003cc1a37beaaac41c61cb41ae05176d6d080f6ca93c1"
-      }
+        "sha256": "a03aa155b392be0244f7d1edef3f7efcd3c0c9b0f562759363d3ff3c86f5a174"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-984",
@@ -2746,8 +2752,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-984/back.png",
-        "sha256": "504fc1fb6813b69d89c47a7d69a83417a014116cda381e36be981c3c7b9944b6"
-      }
+        "sha256": "bd808cd455e99df15ef738398476d724d266b5e8611ee42644ee1db08f73224d"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-14023",
@@ -2779,8 +2786,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-14023/back.png",
-        "sha256": "d4ec857de5e1fcacec61ffcdab42e2ae556625f0012709fd45e63d561c0e5d79"
-      }
+        "sha256": "f563640a823eba5ce35f6b02f3733619a555a2f17bddd52b9a440ba8d9662660"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-55845",
@@ -2812,8 +2820,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-55845/back.png",
-        "sha256": "cb2def2fb3a9874e5af9658d5502f3b90209111444d86939cd2834bdd1b7a5e7"
-      }
+        "sha256": "0b4bf37039c76d17c037280c0ad843608b87ce600917ef6ce716ca003077b6ad"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-42338",
@@ -2845,8 +2854,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-42338/back.png",
-        "sha256": "d1b64b59fe65c62060baeab169a34387459f3eebf765a40f7dc4506568fb7299"
-      }
+        "sha256": "beb12b794ad561e431ed3e8966c3e6d314d1c1a3f8ba149a8d6a21de58c77907"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-27068",
@@ -2878,8 +2888,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-27068/back.png",
-        "sha256": "b87ad022c04ac06d7ca5c8990517b69a2ac5e0d2e4a528c07502e3c9dc6deb6c"
-      }
+        "sha256": "2979aa5f2c8f5e3defbcbd3acf93b47842f19202c0e31d386acedf90db001732"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-11766",
@@ -2912,8 +2923,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-11766/back.png",
-        "sha256": "14dd5a570da40a727780f99cfe800407aeb3fad205da793f84a1817d512f44a5"
-      }
+        "sha256": "6628892f57189a70b96832ae68aab24b2b14091e09df02057e185e49c1459f24"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38322",
@@ -2945,8 +2957,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38322/back.png",
-        "sha256": "7873aa6b3c56da4dbf045aac4e6d5ea553c3c03f186230275ec31c73390e4449"
-      }
+        "sha256": "0165c7874e6ac70777bc98e1d6546ab620646fde3400f2a612dac7705cdbc54e"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-978",
@@ -3012,8 +3025,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-55844/back.png",
-        "sha256": "22c8f7677b81b83fbd405ebbf25fa490d8ef8d01e5cc97a9d5063b43b5078056"
-      }
+        "sha256": "b8100a8aad52a2432c0eb04887ee144e7e0ae9e3727bcd2394df66ef1a13c69b"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-2204",
@@ -3045,8 +3059,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-2204/back.png",
-        "sha256": "cdc8c10a4b3ed103a8adaef01e9c2a98359a800deb0d7861653be80bd15759bb"
-      }
+        "sha256": "a1be77f0a6140535100155a74bfda1afa8984fb089904ecbb83298cd010f7695"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-51007",
@@ -3078,8 +3093,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-51007/back.png",
-        "sha256": "66162c98710c4e32271e5fb0acbff9a42aa00b838219443747b9e4111524a3e7"
-      }
+        "sha256": "365e70b3c234d520cd8dfecf0208792ac824651cb01c6d11904ba9b11136e16e"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-23629",
@@ -3111,8 +3127,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-23629/back.png",
-        "sha256": "3ac4fc3c08719d0cd46d698c0a792096aa1cd1ff7cd386ac3475f2f570c32745"
-      }
+        "sha256": "7b94a9569770998ff7f978f926fcc39cdd6e78f6b5dd8e1be276287d4609b75f"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-29212",
@@ -3144,8 +3161,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-29212/back.png",
-        "sha256": "5702c32a8e7f9d972ae93a25e22e4ed0aed818a38606362fc8d3ceb71e771605"
-      }
+        "sha256": "296f23d1272c25c188ac9d5ddd54bc690e45ba8b3a5b4bf71ffacc7116fba991"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-111330",
@@ -3177,8 +3195,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-111330/back.png",
-        "sha256": "ec0c5a097ff16ba14b7f066d3b52a61f4031c0ce4e550649a7aad2537ca44e22"
-      }
+        "sha256": "9bcca8848aac5089a732253a84ed7bcb7f9323036007d8d3af0a0eadee8325b3"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-3220",
@@ -3210,8 +3229,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-3220/back.png",
-        "sha256": "fac8b5359d243b673eb4052fb77d7a62ff891bb0e37770492a71dac5330a912f"
-      }
+        "sha256": "e728d3f8b7a48a398cd78c7ff79ffa7211fa613532c024b1306ab571f5fb26f9"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-11925",
@@ -3244,8 +3264,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-11925/back.png",
-        "sha256": "06f53228774c85070b8556082bca63c30bfbeb519b1cb0c0943c565ab4ba6dc7"
-      }
+        "sha256": "f4a8d824c3662456c5ef45ae7d9da993007c9fa059f3916e440736e7908ba8c6"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-979",
@@ -3277,9 +3298,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-979/back.png",
-        "sha256": "336e0edef7051e3d762c9005c408162a7aa0d1637a1770643196e9f325ca460c"
+        "sha256": "ce1cd9ac0edd06df52e0727dcf510458c42aec03ec7f9df5204fcd736af5cf71"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-16490",
@@ -3311,9 +3332,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-16490/back.png",
-        "sha256": "51af7cef9b0553ee4f40717473b5125734f819440a20803abe29037fd7721b5b"
+        "sha256": "510debd17b4507ae0d9126225b0b1602e6e3119f9ddc688a2aee26c75a91b5b7"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-27331",
@@ -3345,9 +3366,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-27331/back.png",
-        "sha256": "357270b121844addb90d31c84bc4c00607644f66aca17fb526a20614b0707c05"
+        "sha256": "c83b2f42d9f943683544ba92f8a981bf471d87a790a0b8ebb5fbe5dd384b3371"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-19039",
@@ -3379,9 +3400,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-19039/back.png",
-        "sha256": "cf7b9a65fd03647e4ebc2756c22d3aff7629aa2ebea743120c26663b1111de88"
+        "sha256": "0147b64316aab66f7390f67959c91209d6a5fc383008b473c263c7d697373b0f"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-66610",
@@ -10939,8 +10960,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-39931/back.png",
-        "sha256": "983ffb2914be41ba352dfa1ded43f96833b2198cea9fe88dd3a9a84057bd106a"
-      }
+        "sha256": "9263c3bf671a48bfc2fcd3fb4e260fbd5015091e974c43e7e374e43a34ded8f1"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-57879",
@@ -11040,9 +11062,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-69198/back.png",
-        "sha256": "a16298717dc3ade9826a08b3ba9a82775330804185a594dd7485c58405d4d22a"
+        "sha256": "1195d30f8ac122e29b7febc9c1dfc80a4de1617193994ea820bac04a2ea0b12e"
       },
-      "成卡版本": 4
+      "成卡版本": 5
     },
     {
       "卡号": "bgm-67409",
@@ -11210,8 +11232,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-152/back.png",
-        "sha256": "1f7ff1ba3fd9baea3fc06d8fd6dfd718fe72eb1caa084b6ee20fe1fd400524fb"
-      }
+        "sha256": "d1acb069ddc77008b4c9131e269a30d0dbac813150a4ec9fe59e5acfcf0dba9a"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-247",
@@ -11243,8 +11266,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-247/back.png",
-        "sha256": "db73f3b038ae1e06abbf3713e0de82b962f7b7adb7ce185d15bbc9120d4ca3bb"
-      }
+        "sha256": "72322550ab57a369bcea7ce5a090d758acdaec204803ce6e3635491df8091169"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-149",
@@ -11276,8 +11300,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-149/back.png",
-        "sha256": "51cfcf2012f6f968212ee4ea00689eb9e93277f3b9b915fb3e2394d71625dc7a"
-      }
+        "sha256": "cccd10947c355478c569bfba55cdfdc12431fc8189051baacddee3c858ca5f3e"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-37149",
@@ -13621,8 +13646,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-507/back.png",
-        "sha256": "4d99a854f9b8121ac0058668780e22c5eaf75f8b632316657f58f3f14ef3414e"
-      }
+        "sha256": "4543d2e884237e127b245328acbbc3fbc79100c02d7bc944c94ec53cab6563a7"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-118539",
@@ -13654,8 +13680,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-118539/back.png",
-        "sha256": "4bddb0dde32d0eaa02dd27486ebdf7d5c3858c82c203f24aa10544048759084d"
-      }
+        "sha256": "705bbe826a7803130f422092fb4ba1750ad51950c7ba73a33b389e45d2b320d1"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-108694",
@@ -13687,8 +13714,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-108694/back.png",
-        "sha256": "3105c169e31e1713587ab357443d1c9830fccf8e233481195c89367a619da9b0"
-      }
+        "sha256": "5f9debbfefcbc0bd875fd5986f5dad5147f54e9462b2a6df90b70ba18d3f17d4"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-51008",
@@ -13720,8 +13748,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-51008/back.png",
-        "sha256": "ec56048aa775f7f33f822621239e562acc8df1b2a71b2f4b91d8a7054b513344"
-      }
+        "sha256": "b1999fa2c94e73c733a34f51d0935f984f2ac3932094da95ac228ed718f9eef0"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-51006",
@@ -13753,9 +13782,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-51006/back.png",
-        "sha256": "216e3f2cae1620ab0e63e730364b3f7a1484e3a8ddb1baafd45c247c61f8f1a2"
+        "sha256": "81cbd62f304dd5c5a5f630fe250cd83198f5c7c83d703b9e3e6b51a08f1572ff"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-10570",
@@ -13822,9 +13851,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-1762/back.png",
-        "sha256": "e9177010443fd04dc214b4622bed3d00cae690e98141d70dcbe79c4ad54a2998"
+        "sha256": "13e14a2060af3de3a49316969eb66f3318cb4873bb2fdfd1ee3f4e3ea3d49367"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-184795",
@@ -13856,8 +13885,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-184795/back.png",
-        "sha256": "d63b0b56cb183ad3d438d247e1b8d9be3022e3add47eca7ada8284b18b334009"
-      }
+        "sha256": "fb51b9919f7d383843788ebbf58f10ad0dbf10de8c056f0776fc88ee987d6f8e"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-184794",
@@ -13889,8 +13919,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-184794/back.png",
-        "sha256": "7d2d47a26ce668185ab2cf00d18ea0d3b532b30fd742f2601722fc70333ffa29"
-      }
+        "sha256": "b5f9559eed28de450f22197d4a21338de4a66c1c2af7b2b12a6f2e5d1256dd4b"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-176429",
@@ -13922,8 +13953,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-176429/back.png",
-        "sha256": "4ccf520c019174cbc4cc76492b37b916d0eba93742cd1e9d451fdfb15e8552ec"
-      }
+        "sha256": "8ac179efc39e335db328483e85e09c17a2a0a81f28d73c0453a485b58bf8ad73"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-710",
@@ -13955,9 +13987,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-710/back.png",
-        "sha256": "35fb9d2f411fa95f9bf73fba614d503ef13bae092e397993057ff5766825f71a"
+        "sha256": "7b377a4c21e5a83e9d26efad78385fedb1900ada97f0420e67f71a87e6e5870c"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-1211",
@@ -13989,9 +14021,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-1211/back.png",
-        "sha256": "32e4cb901e3f1057d0654b0238d52b5d70810f4026c13c255c597c70fdc52af6"
+        "sha256": "b903fc8ac2e9513ec0a99a52f20a9a71a82a8a7095469f7fb0e53073e8911dd7"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-48",
@@ -14057,8 +14089,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-69473/back.png",
-        "sha256": "dc89b6656ea7122b2966fddf9aa580e1fe8734f6eb208c885874e25a0842752c"
-      }
+        "sha256": "233c18e955d1b120eb0e33214976a93fd47ebfa1d39a784b9db46de0b2bfef3a"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-69471",
@@ -14090,8 +14123,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-69471/back.png",
-        "sha256": "092b9791b735bd449df78574e03284472151b51c221ba3d7ef7502273c7307e8"
-      }
+        "sha256": "08017aa493c97e99fc536fb6c0b4bdf6e23ba7427256b93febbd1c0ec09b9c4f"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-69472",
@@ -14123,8 +14157,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-69472/back.png",
-        "sha256": "3fe861ce44ddb79dfcf5ebc1e0f4ba2762e22197925ebd2daf20a9fd8899048f"
-      }
+        "sha256": "d7e8168604c43ed7fcfc7b1a411442e9056410a9d2410dc854e8013e80ca874a"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-131329",
@@ -14156,8 +14191,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-131329/back.png",
-        "sha256": "23b03c120a37573a8028657e1afdcc7f66b042170d60d8cb11c7ce49210f9ff9"
-      }
+        "sha256": "bc8e850a43f286bcfb9973e316fe099c3e39b274c776da3bb511259ec3c3e748"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-101609",
@@ -14189,8 +14225,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-101609/back.png",
-        "sha256": "0a498d29cd6e6c0a152fdf3bf896a4af484445ba3c7243cce5fbb871914512cc"
-      }
+        "sha256": "ff38566dcc6dfe170fb8be2b18b207a796c2aeede86f7d079aac40215f77b3e3"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-131330",
@@ -14222,8 +14259,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-131330/back.png",
-        "sha256": "62c5385d32a30e5e8f030bfa53f41c6a04d99e4669e786b59748bd9bac7113ed"
-      }
+        "sha256": "9427d3d955e56cad96588ed670fb3b3ac9f675e73cc56cfbb93d66a72420d99f"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-11922",
@@ -14255,9 +14293,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-11922/back.png",
-        "sha256": "428fe42dbd744b4174ab460ccc77856bdaa34e7c05225e995aac913259c1ff8e"
+        "sha256": "d68084e9c8be63d009d26fd2dba0a761e451dd29e842c38b9eff59c0ec0864cb"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-36182",
@@ -14289,8 +14327,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36182/back.png",
-        "sha256": "1904fd8a9ac1f4a7ff0ef7e90653aeabe490fa569d44040606d1b6af41dc3427"
-      }
+        "sha256": "eb567843acfc1815218d85103f9d0d02b0bb14b37e425b3b10f2dbbd1143b9c8"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36181",
@@ -14322,8 +14361,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36181/back.png",
-        "sha256": "862b9c473e6414361713349b4a0c8f7e480b268c8e97359e51775a0bdd0ae42d"
-      }
+        "sha256": "fdb13a8e2800727c586b4b7f9b15d3842b0168244e83126530c843673e38f844"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36179",
@@ -14355,8 +14395,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36179/back.png",
-        "sha256": "4d091613b9b4a7a896942c8c6cb9067764a66dbe3d12c873ec0cbcd3bb4848fb"
-      }
+        "sha256": "8a81e99adb4662d8db5ee74323d5ce36fdf80165dd033a9f217ae78218441f79"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36180",
@@ -14388,8 +14429,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36180/back.png",
-        "sha256": "85b652bb1fe0385599dff498ef8083a52ccb5562de5d529480616e081fed4c52"
-      }
+        "sha256": "58abfbbde9ba1499829eb6360bba2a663293b879c45e6f7294c5db7bba17afad"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-1805",
@@ -14421,9 +14463,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-1805/back.png",
-        "sha256": "5b13789e7fd45267f3a92fa04c86b6750c49c7d0b6ea8571cd934a041c606dde"
+        "sha256": "82a492eaf2d2e6c54a95d7eb2d63193538e870b38945e3de389998bac4eafced"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-55676",
@@ -14455,8 +14497,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-55676/back.png",
-        "sha256": "838c7fb716a2903281d271cbacc1c0750a86b2c69d6d13e491a7f990b04d03d1"
-      }
+        "sha256": "5cb9d465d937ae7819a2bc1b08023a72aac80003e008eeb09022e17dcf7d9467"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-1806",
@@ -14488,9 +14531,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-1806/back.png",
-        "sha256": "44c2393cbdf660e2d2f437b18c73c675ba9d6afe76575e33f30828a3779ba9b1"
+        "sha256": "cea527f8f5ade13e68a2c13cbc9c7be18a17b5d4fa9b32e5b518d934c3d9224e"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-35683",
@@ -14522,9 +14565,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-35683/back.png",
-        "sha256": "ece603a934ec403f4e17997fb85701210b776f2d4fd2f70abc9edd859b7cd27b"
+        "sha256": "7f1c36dc1c74345624b3b909fc4f6c4c82a7969a9be65355bf6eed5b6c625bd5"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-10473",
@@ -14556,9 +14599,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-10473/back.png",
-        "sha256": "7a848f67711d31c89abff3b18edf5777a4f5ac9dd0fe724d8b22530bfc68eea5"
+        "sha256": "6cc8f2edef0287e2b9d0fbc121dae3f36a2cd59c17d6e4632990674e1c71a58d"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-47612",
@@ -14590,8 +14633,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-47612/back.png",
-        "sha256": "05e1c1cfe493265500949b249b72c81b05988a31ee76469106a632bef500f63e"
-      }
+        "sha256": "dc913e90ceeee8651b4b71dc68f49d543883ffb42e13a37766917087136c073e"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-55941",
@@ -14623,8 +14667,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-55941/back.png",
-        "sha256": "34c9db52d7bc4f1ea977132e174f9cbaf01941cc75754f330fd536facbe4386a"
-      }
+        "sha256": "d974ec93ce64d60d099d4dfbd05da3dd9fa9105e9bc66f3f6f09748021f691b7"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-47610",
@@ -14656,8 +14701,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-47610/back.png",
-        "sha256": "ed02224e6e7c782971845848c1fc2e71300f909bba4474f3f83380e71ecf0cb0"
-      }
+        "sha256": "17d44efebd087b9b56000c3aa0b1ffa319682e15a2e2665d6d14c69f54956159"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-46463",
@@ -14689,9 +14735,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-46463/back.png",
-        "sha256": "5ad9b885e60abed6f70b17e8118f2ffe3bb6c1848e60066edce860d96547ae6e"
+        "sha256": "737e88f20c1f8fe21e2ca39ae507a56bc906d0ee77e7cb82845ffcbc558b25ec"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-35195",
@@ -14723,8 +14769,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-35195/back.png",
-        "sha256": "4c69f07667bd32a07792ff8bf4df9b0b61c266808dd9db262861841e4eafde54"
-      }
+        "sha256": "a6469a906758867455d1780e67ec66d4b1102917fc4f5029b1a0eb6f19aa4ab9"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-35197",
@@ -14756,8 +14803,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-35197/back.png",
-        "sha256": "48f482f22fe8f967893027774e94ad0e1d86e687009066f54fe2fcf80aee720a"
-      }
+        "sha256": "0311a3c7c74e49ac13774c750fbbb35c5e2c0982627f8e13f07147d40e3eacb9"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-35196",
@@ -14789,8 +14837,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-35196/back.png",
-        "sha256": "6b4969c8d6660bc7e1938009619b5cff6f502f7d5e81f3af00abfcf0c0a7680a"
-      }
+        "sha256": "ea2644904962227ab28486444a986cf04d741b2f06e439bcce9a8651a0de9df2"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-5061",
@@ -14822,8 +14871,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-5061/back.png",
-        "sha256": "47b743df16ab1b8a49da7ec7bc8961ee39028d023be8d3db93a5cbd158dfb530"
-      }
+        "sha256": "ccc94a428b1fa3399d278855ffab79b5c79d9aba0518d3b77fb3e11d18c9db98"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-11595",
@@ -14855,8 +14905,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-11595/back.png",
-        "sha256": "629568b33a83ba44c517919a5c5c4410e25c8421448ad143cb70872f5d0c8ce0"
-      }
+        "sha256": "9cf9c241d0ac129eb8fb4cba0b568eb3c598e6ed78826a082c6a741777a4ea35"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-29539",
@@ -14889,9 +14940,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-29539/back.png",
-        "sha256": "cc1a8d8f13cae6353dfc1ed0bfac8b2346944e969d9969e7cf86ae69cfc2bc28"
+        "sha256": "28971fbf084cc986aa502f4d7412cc78f01289e009b6769273f05398b975a11b"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-12108",
@@ -14923,8 +14974,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-12108/back.png",
-        "sha256": "f23c6ce105f761f709fabae3fd18e7bfdbe139362e4dc0c1bfc5daf88d377878"
-      }
+        "sha256": "ffef6837f0b7743882027965bef0062cd51b8ef2e87c69c40701efa76f6aaa55"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-20252",
@@ -14956,8 +15008,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-20252/back.png",
-        "sha256": "80db0ff3ed4e25bf3742ebac30dab245685aaa5bba5e0bced3991a4e71cc87ad"
-      }
+        "sha256": "e336e30840e8d198dc7225261787d2f913c40107f7d96585417dc14b1b02e8e1"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-69695",
@@ -14989,9 +15042,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-69695/back.png",
-        "sha256": "8a2cb0e1c83a2738905ad07c3621b6ae3faada9edf709be7dd160b2ec14828c6"
+        "sha256": "2fb473b41494439f3a885fea1b7daa6db263eba3a6b417ac0de8ed5839739d5e"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-69696",
@@ -15023,8 +15076,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-69696/back.png",
-        "sha256": "2a620bac870bcd62fc77bc469422a0313857ea57cd86b31368db8860a6688690"
-      }
+        "sha256": "12981e124af3e41d25964eb6fcb9a67e693378b857e723a206ea62e91ea67c14"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-37440",
@@ -15056,8 +15110,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-37440/back.png",
-        "sha256": "668b199b8218320c86d82e2b07f253baed317ea5ae324ee06052acefce1bf2b1"
-      }
+        "sha256": "8776b214235042227bb7dc0f29fc875a4036927c97e2dcd408158136f35ffba2"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-37434",
@@ -15089,9 +15144,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-37434/back.png",
-        "sha256": "7376af5cd243e56f9c0d852fb840f285fec0b0fd34e0c2c614f46abf2a5a8336"
+        "sha256": "4a63092b09e1358690c2008cc7a6525489aa64a7117dc61562a102d09ec4736c"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-37433",
@@ -15123,8 +15178,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-37433/back.png",
-        "sha256": "5a1ad02cb226e5a2c4c039e3dcf77ceb0467876ccba699dc992cc4c1416cd4e3"
-      }
+        "sha256": "02f59610e031a9ec5905d07be3787084accb834201f4f2c56a80ad25bd0d0948"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-167420",
@@ -15156,8 +15212,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-167420/back.png",
-        "sha256": "215369eebe09c9daf1fb2d01f69fb6fdf5ae9f745e8007a906c7ecd37e8ca84a"
-      }
+        "sha256": "ce6396d5972fdcc6ac962d34f887a4b406f112e9c3792993649b318524fe0599"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-167418",
@@ -15189,8 +15246,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-167418/back.png",
-        "sha256": "fb8c599e6e46604b984487e7ec72f966bf1ea05fc2308c5436090f7bb28e1111"
-      }
+        "sha256": "7949275e45efe4e12ad731cf5574eaf0b735bcf15827ec0709a1485beb9fd195"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-16421",
@@ -15222,8 +15280,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-16421/back.png",
-        "sha256": "4eac78e6ddef24d9518a40adf519f27a59976b7e6041e60e1f220597e80cfdd9"
-      }
+        "sha256": "79fd77c3a707bd15850ed475b667420a8b1c010c876e2bcc1b9a7a432a323594"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-16422",
@@ -15255,8 +15314,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-16422/back.png",
-        "sha256": "bdb25d18d798006440c43e842ac0ccc08ba267e919777822b7d7cf7ef882ee51"
-      }
+        "sha256": "bb1ae453a9bd8b267e294a73b6d7d3ae3a537f5bb4cce601e3d11c128ce6ec41"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-16420",
@@ -15288,8 +15348,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-16420/back.png",
-        "sha256": "6520c443f6d989d1d668e54b99be25b427ac317dc3affb098336a17e278de78b"
-      }
+        "sha256": "2bca92296fefafe67448c6bca9c7fbca94212d13ff59d51d8be691f43786d701"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-24092",
@@ -15321,9 +15382,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-24092/back.png",
-        "sha256": "1ca023982b341fc7350a8cb0d47fe09ff268df603f241e6d2cc8933b59b20c25"
+        "sha256": "0d4207a920359492a7633c980fb165ce9b05841dd650e2983c1ac547b77e2460"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-225679",
@@ -15355,8 +15416,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-225679/back.png",
-        "sha256": "0ba2d5700cc651645bb8ee878b7385e5540890e0290f6e0f0d216a86a7d6e439"
-      }
+        "sha256": "d1ccf71a62ffac17c444c913aee0391cb1c1bc7d913f5451ac02f97013f47a92"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38468",
@@ -15388,8 +15450,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38468/back.png",
-        "sha256": "1f47244ccc69f1b538f1b8869cd694fe87c04fe9937708cc2f88289e08535cd4"
-      }
+        "sha256": "bca6f87e0a1fe7c676d26d55c67c12b9b65694e43514db8126c91b52a050331a"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-225680",
@@ -15421,8 +15484,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-225680/back.png",
-        "sha256": "e91b1da096f02b68c55dfa8cc95dc2c923420c8284e0e9d519f19d87ad252e33"
-      }
+        "sha256": "ca3726611dd7e4f9239d44e969269bcf0ae1513d94979aaccb9a79cecac92405"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-35980",
@@ -15454,9 +15518,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-35980/back.png",
-        "sha256": "d6c6fdb33840216b3bb9bdb8cec35ccd379f428f4d2cca9dc81b820ce6cb89c2"
+        "sha256": "f4da5cb5f3915ab95019c1036d9640f8a4865309265014e74dcde4f73e06edc3"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-508",
@@ -15488,8 +15552,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-508/back.png",
-        "sha256": "c979bf8d0b1681da171560b6e19a5c8b5a6b10bb767a337ee612bf781f75b4d3"
-      }
+        "sha256": "3cff871b3c0cffefd30f14d649a73516f50ae6432ffd7c203590af506d56ed90"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-15861",
@@ -15521,8 +15586,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-15861/back.png",
-        "sha256": "10a518898e21a569fa0107ff4571ec2f04d1a5bda686682da17610f166cc82e8"
-      }
+        "sha256": "4d05976c0dcbc5a52cc8789e8767c7b8757cbb9bd4de0e083cc9804eacddcbc5"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-20253",
@@ -15554,8 +15620,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-20253/back.png",
-        "sha256": "483a9bb61a7b126dfc135a6e8568c09823f11d97cdb21794c2f5ee01f0532e50"
-      }
+        "sha256": "91a00efe50046e6a1749b9718aca57b81c0658c04834c7a73df9bb83dbf80f0d"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36319",
@@ -15587,8 +15654,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36319/back.png",
-        "sha256": "d2e7356b2b5dc57344552538149ad81146c5c78d09902657f5ce818c364ac882"
-      }
+        "sha256": "08fd6a81181ecd6aa841a65f4ec3e691837faedb3c73815d1377f6305a2d2907"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36301",
@@ -15620,8 +15688,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36301/back.png",
-        "sha256": "08b5af1f5fe36319ff1a4945fe1045b609a8fc01209053c9f9e6f67e4eb2b0f7"
-      }
+        "sha256": "1df6549dc0c98474d40b5a67d98dfc4c77b0c039245af9dda0fe1e876f7a265a"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36312",
@@ -15653,8 +15722,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36312/back.png",
-        "sha256": "cf521252b125cd3cde6963c8d3c3873da6b18977e51bd21b14ee2464b0ae0558"
-      }
+        "sha256": "1d6f6b6622d688924a8771ed49a256117e38bd0a03d075b58aebf5bd4a19d38d"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-3139",
@@ -15686,8 +15756,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-3139/back.png",
-        "sha256": "ae9cf4beed2047cbb4c85093ea2041fb12f5e3adcc7169c9a57ee8940e3afca9"
-      }
+        "sha256": "e385977f6b9d6dc9e6e4ea44f7029f6231c72cdb0071c59571fcdb95b577d19a"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-54436",
@@ -15719,8 +15790,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-54436/back.png",
-        "sha256": "fdd0b60ce5a15cc0d5fa22ee0db492a35d809b2ed38f22412ff9d856735042f4"
-      }
+        "sha256": "a8cfde9655e281d70b97a6da93145fd23262ea6347e5878875b5a6c02018c644"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-15949",
@@ -15752,8 +15824,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-15949/back.png",
-        "sha256": "b6f53b5a1942811fc8f733ce7c9c3ef2c38fa182eec138757b68533db3a021d9"
-      }
+        "sha256": "81769a13ab66399297c77fe097f4d8c58d2155dd1ff7963b3f65a74490147a17"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-15498",
@@ -15785,9 +15858,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-15498/back.png",
-        "sha256": "3afa5303a2793412deb570ba50ef06c9000241d3712a508719c7bd1b281fc792"
+        "sha256": "3978c060e7c4300b4c909459809d01d340b48048226068724d4a971b4c0bdacf"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-14288",
@@ -15819,8 +15892,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-14288/back.png",
-        "sha256": "a17a5789d7d6650d17514b3e2263a485d8dbf061f3814a240601a15b0a85364c"
-      }
+        "sha256": "d93ead6fa2c2d1009f72c668d23a4367ceab806bb7e5f409c68392ba384c9ec9"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-14287",
@@ -15852,8 +15926,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-14287/back.png",
-        "sha256": "4a2151070c8733300bafb5d54eb9dcd4fc8a2d8d47128ddc81b14e5a3e09e64f"
-      }
+        "sha256": "08a6b34a96a3884f2feaffefeabafe1d1c9f106c77098feebdac78e36da8719d"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-27192",
@@ -15885,8 +15960,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-27192/back.png",
-        "sha256": "2ba13922ee2979eb776db8e4bb46c67d0e6ce5ed203643f0bde986e526fe9dff"
-      }
+        "sha256": "e6ef2eb59e398462f0daefb22d044ad171d659a1d6da75890e6cde7bbbec2e2b"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-15456",
@@ -15918,8 +15994,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-15456/back.png",
-        "sha256": "946e7849d864e6e49ba7b4026bb5487c32544664f7a771e212e01627cda3b00c"
-      }
+        "sha256": "7d78877217b831ec4a1660bbcba53c02bd091da2ba2f3f1688ed3d7aa148f694"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-72998",
@@ -15951,9 +16028,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-72998/back.png",
-        "sha256": "da29913860b6d6586792988209f034e9ed7afec8c5b279ecdfcf045597247950"
+        "sha256": "03ceec974e27f9cafcf85e8a3500814b34ad456b5bebd87bb93e682250599397"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-88085",
@@ -15985,8 +16062,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-88085/back.png",
-        "sha256": "eb66ed4467aeda26182211f07e31710e7698ddd49f2ae2bc66b6f1b1cf4e7407"
-      }
+        "sha256": "b304fbaeb9c26e9627cea6d8b38bf2f1159015aa3fa812aa35eebe7d977d32e3"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-12049",
@@ -16018,8 +16096,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-12049/back.png",
-        "sha256": "37ed39c1e913a0f7b3738720e9e9282964a325909d9aa3b3313fa4261b31e31b"
-      }
+        "sha256": "a9b6d1cbf22f576dace338ecdf7fd8fdccbfa7a2954c907231687e10e3fa25a2"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-12050",
@@ -16051,9 +16130,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-12050/back.png",
-        "sha256": "2abb640868bb9599333adccecc25843cc8fc33461901da25e13a2549a13ca176"
+        "sha256": "4cc9d40eeeac22b02b02fc0f61047ffd58a829129fcd04c51007ab07719f0b50"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-132766",
@@ -16086,8 +16165,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-132766/back.png",
-        "sha256": "bff34b86fcc7696e0e61fd298d66ea09cc43c0881caa1559473f09da4457bd42"
-      }
+        "sha256": "041510ab772c587d0550a9467b8b8dd8e9b88f99340727282572de50e4e82700"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-50146",
@@ -16120,8 +16200,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-50146/back.png",
-        "sha256": "f1b72e437e0d6cced758809f51975f5a1a62c810512513c57f59ec50bee23f3f"
-      }
+        "sha256": "b738849b40e65cf2512648f8bc3def47555cb20cf03d1343a0c02e0ad6a7523f"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38178",
@@ -16154,9 +16235,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38178/back.png",
-        "sha256": "24701ecbf11e1014d355878242712b8af7f0fa78f26b80e558663212725ed591"
+        "sha256": "cb91be76f2b349928dedcddb11a363c91eead352243050714d8d616fc583b629"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-167436",
@@ -16188,8 +16269,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-167436/back.png",
-        "sha256": "3e2c47ed43c5b2e13ada54788ba0ff4f985656946fa9ac4359f369cd884256ce"
-      }
+        "sha256": "3ed9fa95702325f6b1d7ce18c678e5952fee45c2151db0057e4d978066eacadd"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-167439",
@@ -16221,8 +16303,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-167439/back.png",
-        "sha256": "91891fed0635d7bc1c9fefe86bd5c0a2a411902bc3d4808f6281ae32b24cb505"
-      }
+        "sha256": "254c2d0ce6798c8dc7af456b7299b67aa33b31ab8c27d8e99275a1bbbf197ef0"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-21663",
@@ -16254,8 +16337,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-21663/back.png",
-        "sha256": "3bf5bd29b6d5d6c1ae06edcdba05b802b01efd59252129031bbdf5c55dba3846"
-      }
+        "sha256": "e958766184c5a998cdc5da5af20e790ba56f67fde0453f91bbca3f5edb370c86"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-12586",
@@ -16287,9 +16371,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-12586/back.png",
-        "sha256": "5d7f6d821417c7bae171400fd111a8b87fc9ca357653f02c876b9f97a36b6c7f"
+        "sha256": "56db6a4e88d13bf90dbe118d074ba295dba0a54eda7c9ea02b3bc8f39a81a8b4"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-6325",
@@ -16321,8 +16405,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-6325/back.png",
-        "sha256": "d8ddb7817519fed35c9a040aef55deb801f468cf8b1db2383a0493ad7a9faac4"
-      }
+        "sha256": "6f7944c9838de3144bef610e0fd246d8c1e178c7ce9abbe1f46c3fc371ecc0be"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38298",
@@ -16354,8 +16439,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38298/back.png",
-        "sha256": "36621f76f34830b5200074f4c0995e516aa66b94f591b2d6b52ae3b765b4db54"
-      }
+        "sha256": "b47ada460834d179555b61e845ea88dfeaf0940cd1751521b6da0cfd12cf10e1"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38296",
@@ -16387,8 +16473,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38296/back.png",
-        "sha256": "f426417e316bf55c2081e76dbb9fbbb970f246932bd5752ed3cc3af8a175355a"
-      }
+        "sha256": "23bc1ed0fe9f96b0e53db3e79e33f0c13437b5a7f20950da0c2ce096b233c43e"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-125879",
@@ -16420,9 +16507,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-125879/back.png",
-        "sha256": "3315906db89e0042e1855cf592c53938d23320e3a40a2d6df79de14adc0118c5"
+        "sha256": "7cbdd5eaa30c4719090abe87e2791eeda9e83f6af82edd83c5473f600cae1991"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-125878",
@@ -16454,9 +16541,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-125878/back.png",
-        "sha256": "864aa4c0bbe5ee6ef4497cea3208dbcec01210892ff17a6bb4d4a4f61b97caa9"
+        "sha256": "635f75ed2e5bcd98a3f0429b74c609cb2ece985380da7fc572bb696a47eaeffa"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-38025",
@@ -16488,8 +16575,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38025/back.png",
-        "sha256": "b535627919b299bad062255df160be2de9bb935a822d83b8feac1424ed5388d9"
-      }
+        "sha256": "6313be65c37cdadefb277e8d58d6e0f9687f9692551997243f7306923954d7d2"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38027",
@@ -16555,8 +16643,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38026/back.png",
-        "sha256": "dcd8d27e6d55b4ecd8359b0a1eb89fb7717ce7eabfb8888d8388a65ad5b45d78"
-      }
+        "sha256": "abb4da75ef6b65a1008b6e3e113c90d4bdddad9a56302f9aef981897baa22984"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-19996",
@@ -16588,8 +16677,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-19996/back.png",
-        "sha256": "c380f731b0fbc34239e375e034d847e0f014a559f8aea56e563cfb6f4824b924"
-      }
+        "sha256": "01361983a26797f16775c7f2990db471c7254e8059cdc68f2098b4fc04a62c90"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-17725",
@@ -16621,8 +16711,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-17725/back.png",
-        "sha256": "ddf18a09fbf6f87af248434c3c3a6dad602eba053b35552ef95219525848962b"
-      }
+        "sha256": "96f1731ab9a0b09fc656fdd06135acd994025a992d45cc60b8761ab573eda58a"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-59805",
@@ -16654,8 +16745,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-59805/back.png",
-        "sha256": "14efe81d133afa45735c00f1b670f4d5c63b95352c9adab9ed828c5209f918aa"
-      }
+        "sha256": "030cdaeb12b8800892447fbc1d216037202bf517284cec2d47274a67cc3ed613"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38433",
@@ -16687,8 +16779,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38433/back.png",
-        "sha256": "80da86f217a79a8041df818f1114ec5506581dd1c523ba8db3877818ba280535"
-      }
+        "sha256": "e0d14d4e37743492adbd2780c80f36a390efd21a0fa7590db5dae6ca53f8fb94"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38434",
@@ -16720,8 +16813,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38434/back.png",
-        "sha256": "4335aa2d1f3c169f842b605f19f272c5abf7fb18f962ebf6cedf59fdc16cde8f"
-      }
+        "sha256": "df775c2a12e17a3c389a7a483e3d4748597e16dccc84eae96c792f9536fb7c0e"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-102939",
@@ -16753,8 +16847,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-102939/back.png",
-        "sha256": "20f57a4a96d803b72d7755e181d25fe955106c6f189dd61cb01958bc066bc8b3"
-      }
+        "sha256": "06e3d0ad998069ef3e58e10d2a26e5086b6c8e45df3547c4d4531b112a9a69be"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-14024",
@@ -16786,8 +16881,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-14024/back.png",
-        "sha256": "979b4eb59515f126cb6a93eba049f448a71cd5b051abafe70cba12cbbbc70edf"
-      }
+        "sha256": "916a937e18eceb8e08af30cc6d75b2285211e0e20ac6a2f1b09557b973050457"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-107084",
@@ -16819,8 +16915,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-107084/back.png",
-        "sha256": "d616d5dae63a75ea7995be218dc4971b77a728e7e4202e8dfb29687d66d450c0"
-      }
+        "sha256": "a4d8527aeb43006585971157b91a54ca31d0dae8157d52783f1b5d1620d44d8e"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-41948",
@@ -16852,8 +16949,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-41948/back.png",
-        "sha256": "0aae5390830a87b6b76a7fb5a783adc6447d5bb71d51814f028ce555797115a4"
-      }
+        "sha256": "a4e0e1962dbc249134388e1f1d0bcce7071ff45d0660fe5b065a623a79e51df0"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-34696",
@@ -16885,8 +16983,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-34696/back.png",
-        "sha256": "a5f089a497b09454964aac91743d3bd1e175d325b24f8b3ae90327029f76fc34"
-      }
+        "sha256": "966bbd9d1ce72a62d2f40c935ba4064a88c9ea961f981407d4ac004965f2c791"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-73259",
@@ -16918,8 +17017,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-73259/back.png",
-        "sha256": "bc6c55594165bafd9cb7b0547959702f3e28d763d08b9d8c42e60c8f6d3cea35"
-      }
+        "sha256": "1e8562a680c3734b149f970c6933ded0eee0fd5b412eb2e70b7f841708e7b5f0"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-29282",
@@ -19102,9 +19202,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-13830/back.png",
-        "sha256": "df1ce97b3d8036dd653eaaa2136068d7e499016de5fb5029366e8b20d311004b"
+        "sha256": "806f301c2753d22cce3cd0b0af082d2c5e9facf072615c405bfa0bfcece4f114"
       },
-      "成卡版本": 5
+      "成卡版本": 6
     },
     {
       "卡号": "bgm-13833",
@@ -20467,9 +20567,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-19040/back.png",
-        "sha256": "4dcf62a6a7177422b215e9acd3d93c5fc1788e70148f4db1a74d1fb140527e0b"
+        "sha256": "5e384b92576c6916e954b16c237850c717b7e70cfb0370efc24dec6acd30c041"
       },
-      "成卡版本": 5
+      "成卡版本": 6
     },
     {
       "卡号": "bgm-65986",
@@ -28261,9 +28361,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-2759/back.png",
-        "sha256": "eb7a43ab62ef84005d94e5ea9bb547580ede331f8309214440e557f9904542b6"
+        "sha256": "d6d2b8a9a0cfc167796f77bba69792d71d4e8a0618d9cde4d801e78ad12179cb"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-153746",
@@ -37888,9 +37988,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-12365/back.png",
-        "sha256": "a602b783e623920359ba4a383bd9deced647ba448afad168d5a0fd695afd5799"
+        "sha256": "f6e75153c2202f00bdac701f19e78022f2eecd5ff79e32aa072d3d9c5b5102a8"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-28036",
@@ -43753,9 +43853,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-11809/back.png",
-        "sha256": "413c4b348a4f4172e01072c58ac80c0493609e022a574c2f03a516a942defa1e"
+        "sha256": "d7b9ed9ec1620823069c30fce18a4de9a6b935a35bcea47ee67bd3efdb7e27b1"
       },
-      "成卡版本": 4
+      "成卡版本": 5
     },
     {
       "卡号": "bgm-10712",
@@ -66888,8 +66988,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-12856/back.png",
-        "sha256": "2894d2cbd1b3478df57e73e17f579d9c9d40b7c6181c97d71f8b87841df86457"
-      }
+        "sha256": "36eca17792e907b3d581b1abd17eb5aae073f7417e0e9e457875f6d899d6661a"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-1227",
@@ -67551,9 +67652,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-1229/back.png",
-        "sha256": "311812e4a62e561195627105c66d97f9169e5ed2fd171662e9f76e2121da7fef"
+        "sha256": "b92d6f68e378062e9513f131acf02123f1fe78fba008943e5efc75ac5f257e8d"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-13419",
@@ -68135,9 +68236,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-56512/back.png",
-        "sha256": "568ce9733f4e44807e585aaf3089d56fb0f072fc23d9be6312d1b73deb001750"
+        "sha256": "e770e6735348cbbccd16db2a6c292b9bea9f9aab1d3a6102e862b1c0dda0b22b"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-56511",
@@ -68169,9 +68270,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-56511/back.png",
-        "sha256": "9d1a2dcca007935a78a67352afa5755c8c0a89c0efdb623a3961f8d0dfd379b6"
+        "sha256": "b16295be50882a6ffacf30e16b57da09735096f010e7e9af998d7b06d631d011"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-10546",
@@ -68240,8 +68341,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-81034/back.png",
-        "sha256": "01e52f0fa325313f907515dec8c5a6aeb16e54424a31d73c7843171d0db86256"
-      }
+        "sha256": "6837bf7c36023ab2d762f109e3fdd8655875a0919d70c06a8a0c46542f62af71"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-81033",
@@ -68273,8 +68375,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-81033/back.png",
-        "sha256": "0523f65e631c120447d9a9b0540c2082522fa13a965702d766f01680a557e1f6"
-      }
+        "sha256": "cccec18c73391f8b11801b87ffc06a8ae76c4007080177e832659674eac634f9"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-166839",
@@ -68581,8 +68684,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-15129/back.png",
-        "sha256": "0507adce3e4e49721a1e7e7ec11868437b7bc0fe4dffd2880376b209c4bbfe20"
-      }
+        "sha256": "bcee4dd2cf96929142b0df0226d95a5f5c467031f578a4e963b671052584dbdd"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-39932",
@@ -68652,9 +68756,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-15142/back.png",
-        "sha256": "d4ba21fc2236a3112ca35231cc90b38e467a45e9cda0b20c8868116f1a974604"
+        "sha256": "b44b774c2a02b8d5cde59e039ebace546be161af087baf0a3fec54998aec2efb"
       },
-      "成卡版本": 4,
+      "成卡版本": 5,
       "图源版本说明": "龙珠（原作漫画全彩插画，鸟山明绘）。已核回包附件与原图直链，相符。使用本批已确认的高档卡同版本人图兜底条件。",
       "署名及适用范围备查": "鸟山明（©バードスタジオ／集英社，周刊少年Jump《龙珠》原作全彩插画）"
     },
@@ -69599,9 +69703,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-30880/back.png",
-        "sha256": "3e309a78f17ff2529e5ae099954983684664a3a83672e43c6d8ba26a8276df9b"
+        "sha256": "900b74d3cf33d94c6c207943641c923c1fdd8ae751ea840ea06d530388d570fa"
       },
-      "成卡版本": 2
+      "成卡版本": 3
     },
     {
       "卡号": "bgm-30876",
@@ -69633,9 +69737,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-30876/back.png",
-        "sha256": "af1163dffb5db51c9efa3e9af9ce1576433384e87868dc92ce2adee8d4d24a17"
+        "sha256": "adb9ffabcb200f639ffb9b9d2575f508edebe1e30c939454a917df58edd6caf9"
       },
-      "成卡版本": 2
+      "成卡版本": 3
     },
     {
       "卡号": "bgm-9347",
@@ -71129,8 +71233,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-86957/back.png",
-        "sha256": "a42b6760ad4731f243a5ad3374e14ed82e5d43599c523086b79843f41288ea70"
-      }
+        "sha256": "b1e223950ed893f356c48138500afb0d4e1b9b4bd9f24de8c60ba81d7173a3a7"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-15533",
@@ -71897,9 +72002,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36406/back.png",
-        "sha256": "6f354641a5483f8d532b2148459e035573c75df0cb60f56a43b66f27a1cdac60"
+        "sha256": "80c41d7b94487827b0ae14339a796d8ae81e824d2eb54af7aede3ba1a5e550cf"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-20446",
@@ -72693,8 +72798,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-376/back.png",
-        "sha256": "f653c4e9fbea8df55ec5cb605c2d87a594b4fba5ba2306b7fe929ca65c3e823f"
-      }
+        "sha256": "94ddf718ffcba6fcd94fa4bfe25034dc5254bf87fafea892559d80e67b94f3f5"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-12601",
@@ -74156,8 +74262,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-243/back.png",
-        "sha256": "ab11df8d422b6cee61d8cd793abf6173a601f87d3165fe9f8b2f16510b46aeb9"
-      }
+        "sha256": "6b798a61c8902b7859aa2bda1468d6cc154ea2e846f6ede42f61e408d5e8204f"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-245",
@@ -74189,8 +74296,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-245/back.png",
-        "sha256": "8459218410730bdb1d37e9047fa95985d35d177b67332b981e5b1f45f9069e16"
-      }
+        "sha256": "a3af2fc068f46c7f6f354e0cb58f5775b4418ab5c7f0a9d81760b076d4f39985"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-242",
@@ -74222,8 +74330,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-242/back.png",
-        "sha256": "149dc40d1b67bd96babd1ac001ce1bf9aba820e98fdabb6ec43950d9d61dd1e2"
-      }
+        "sha256": "6e59e98f9f0e0772c0f031aeb4ac5ad7a8957f5814a48dd8b7c8d45f128ed690"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-145",
@@ -74256,9 +74365,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-145/back.png",
-        "sha256": "2c90287ed7b9a097bb192c2c36985b2d1a1ff882f32e230e5591f842b4da1b5c"
+        "sha256": "f7ae3715a6bfee5ad494388c1c3ef470cad87f03704e1635f45d43ac84099352"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "魔法老师（官方人设沿用赤松健原作漫画造型）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "赤松健 / 讲谈社（Bangumi人物页收录）"
     },
@@ -74293,9 +74402,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-146/back.png",
-        "sha256": "0160f05258a04ab3edeb45e1c69c4eb61422d89b3001200c440d048af2885d58"
+        "sha256": "88ba43687900a942528f8a75f760f169166777d952764d7870332b9040f1a160"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "魔法老师（官方人设沿用赤松健原作漫画造型）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "赤松健 / 讲谈社（Bangumi人物页收录）"
     },
@@ -74330,9 +74439,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-241/back.png",
-        "sha256": "426c0c79e2803cf933129082bda57bdb6a9f7bff9840ff21715d5307324d0c19"
+        "sha256": "ca8f15527453340ede8413b521f21ea6d896b11fc6a79ea202628acaa14461b7"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "魔法老师（原作及官方人设同一造型）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "赤松健 / 讲谈社（Bangumi人物页收录）"
     },
@@ -74647,8 +74756,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-29808/back.png",
-        "sha256": "d68b4266ad95f0e8018740496905dbcec20195ee07e37beb943e32edc3c0164a"
-      }
+        "sha256": "ad03752b03452e40bbc415c7c2967e6191b0e905810b6c338672f1e42701d726"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-32145",
@@ -74680,8 +74790,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-32145/back.png",
-        "sha256": "05efccb53985d45a6a184517ef745dc56f7118e09180efc75d1d134ad836326e"
-      }
+        "sha256": "e1368e4fe1d74ef68ea5c86b99b8fddad9f16c36f13ea236dd217c31c8da2948"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-49639",
@@ -74815,8 +74926,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-56747/back.png",
-        "sha256": "84c79b42d040311767981fca91ee067ee8a945202071bfbe8c68cc6fcd48a48d"
-      }
+        "sha256": "f792f862b15bc2f7bddc1c504a4514ddc560339ff0ff8cd9c30d751787630440"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-7639",
@@ -75173,9 +75285,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-117229/back.png",
-        "sha256": "6af5d6bc1cc7300976903e51bab4c76726ed262e563deafb9d73972dae689c84"
+        "sha256": "59b480081aff1775a785e293d909ecc5c469f4be17c7bde4626d7b1588337f40"
       },
-      "成卡版本": 2
+      "成卡版本": 3
     },
     {
       "卡号": "bgm-117231",
@@ -79726,8 +79838,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-20204/back.png",
-        "sha256": "d3b1851cf0065efd3c687b4ab9a6afbd5749acef8eab9cfe744ca82084710208"
-      }
+        "sha256": "ff99c20de977fee2216bfea2f43c622fe5462c1170a30d0c9a18a3b5e2979fe1"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-74936",
@@ -80668,9 +80781,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-35681/back.png",
-        "sha256": "48f59627590efe6d18b541c28e638f3439730065ef59a00348e529e64f70c0cf"
+        "sha256": "bb11657bd25066d0d8bc70fc96b9afc0170cf3974330b637c29ea7544fb0d5d0"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-20134",
@@ -80703,9 +80816,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-20134/back.png",
-        "sha256": "6e2e2559984ac7837ba2b45466c94a7799ce254bcc8b987ed54fb97157fe3c02"
+        "sha256": "06644db40f38f19655507b631ebd576b0e0800b4da381892e221f0c0342e631e"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-20319",
@@ -80738,8 +80851,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-20319/back.png",
-        "sha256": "83d14206098f1eb34c38de9e036870ad1cf3d58647ca17dd4e2a40cf6ae2bbce"
-      }
+        "sha256": "c4f27514c9c003e305dc71dddf2ba2b1d39d1970dab3216d21e480ae51b1ae90"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-225155",
@@ -80772,9 +80886,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-225155/back.png",
-        "sha256": "ab869ef943647615aed97f599cf4a8b79ca366682ff10ad59959b399c1682070"
+        "sha256": "bf370948ae7b4a708de3bd8ed1b7d150db976f6e392831fb6208b1765548761c"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "轻小说《暗部共生少女》（2023）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "轻小说《暗部共生少女》官方插画（Bangumi词条收录）"
     },
@@ -80808,9 +80922,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-72355/back.png",
-        "sha256": "e674f863231efe6b0bf4c603b2f546f82c0cf3f48266916c1ceae184423d5ea7"
+        "sha256": "617a9b448ac883d900b2ad6c767db25b261a51e33de216b70e884afdae1e71b2"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-16369",
@@ -80842,9 +80956,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-16369/back.png",
-        "sha256": "4eae5754590a98706139187fc3ed2f9f68bc3b518bb697e06cdc60ebf0791dbc"
+        "sha256": "28f4fa848b156c95b9889dfd9b576fb8102656ff2d49b42452c8a477dc7d0ad2"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-10564",
@@ -80876,9 +80990,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-10564/back.png",
-        "sha256": "e568317bde3205298744513a757c773072606c514d3691572d7bd9ab22462abc"
+        "sha256": "b4bbe833ae4864c289737e4942153c2b6a570a35c1d584e3d518c195933513a5"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-10565",
@@ -80910,9 +81024,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-10565/back.png",
-        "sha256": "a49111145251ea45fe1b616902fd53b3d9b3e85ec1ab40239cdbdc7f0d73430f"
+        "sha256": "c67eb73ee082a3bbef2b0dcb0f1b56f0bb389e6c6401cc75d1de4fd31c8b1639"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-3221",
@@ -80944,9 +81058,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-3221/back.png",
-        "sha256": "ea41da9da3bb8ce29691033c17e9af8471b24f67a50fc84a6ebd9f7823342d4a"
+        "sha256": "0d725f3cf0e624b1b48ef0bdf750ddf2b1633fee3eb9d8f79ea193e80a0bc8f4"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-105809",
@@ -80979,9 +81093,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-105809/back.png",
-        "sha256": "ef02e87c0c9e19bdadfe8636d21b37d8f4fe39f6b825cc9fb1e0c3eb46a76b38"
+        "sha256": "a6f178f94260a090a21148e6e6f786be87454874d2ff631eeb8856ec5ff45538"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-16489",
@@ -81013,9 +81127,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-16489/back.png",
-        "sha256": "0a3aaa899cbff3ddd29a5e3ce4eda55c70064ef4bdce22447fe13de916b85922"
+        "sha256": "f8cb70f55fc8bc263060f97278d85945b697f0fe6058d7b52236cbb8bb34fc25"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-114156",
@@ -81047,9 +81161,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-114156/back.png",
-        "sha256": "882e4c312db5e58f7888ec5e8b5f56d2f17a20efbfbc522d79b72fa61e797dbb"
+        "sha256": "6e8af08f8b9494c591256883aa52c72aa8576db0b31b5430a98ecccdf0e89261"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-223",
@@ -81081,9 +81195,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-223/back.png",
-        "sha256": "f2859d90497552115c86335fef33ce8da8b4a8318cf2f65f801ed908bdafab7c"
+        "sha256": "a64181ea0bfb968e2c70ddc019c31fe56f9dc75c12d833c61222326f221bd362"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-21021",
@@ -81115,9 +81229,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-21021/back.png",
-        "sha256": "740fdab079b813e5a06b3c6dd30381499dc9028d4af0b02772c7b24715035324"
+        "sha256": "d15747ed452262d869f40563bb70943eb0a30acd8762f304307b1847e73f5186"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-35686",
@@ -81150,8 +81264,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-35686/back.png",
-        "sha256": "b27dada7cd4aa31986b3ef27b8d3728eb0486f49799af482a49366d677770ec4"
-      }
+        "sha256": "9cc3f57f4348c6487999a864efb730ceccc42491daf2c29484f6803478e7a8eb"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-29540",
@@ -81183,9 +81298,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-29540/back.png",
-        "sha256": "55c924a5725011b5d28718f46eb71d85c7e506d95aec48231c618f93a20d083f"
+        "sha256": "96998c91390cfc7a44974ec16dcbbac80554c8ef7e3664740d06f0d24a5dafa2"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-47609",
@@ -81217,9 +81332,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-47609/back.png",
-        "sha256": "02983afbbaba10017c5e613c7b1dba5a08c787c8c70d0089904772641f37aecc"
+        "sha256": "6ef7b7433591da92c138d6411c46ad6da861a636dc3dcc493005d105279404a1"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-47611",
@@ -81251,8 +81366,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-47611/back.png",
-        "sha256": "f52f41b687a1a6248d009f5eba411b5a7f893467218aaad268c254ff9aff2c51"
-      }
+        "sha256": "98eab27192ee779052f4eafdca829ed138ca3fad7778e845130f577db442e3c6"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-47608",
@@ -81284,9 +81400,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-47608/back.png",
-        "sha256": "8f3aab4f55fe49bf743a360d9bb490559e7af8cdf5f088522e6614fcc99a8796"
+        "sha256": "5cfada3ba12ed1b83a5ccaeea11f357183efb05be9375ca3cfe9be4ae2d46bb1"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-107742",
@@ -81318,8 +81434,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-107742/back.png",
-        "sha256": "265efa72915276e48440238295d538f63a4bde28d905905cbacc9424e2e9babb"
-      }
+        "sha256": "16e876470c626b78eabe971eece0cdccf2cae54c8357271ebee8aa5eb8d3738c"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-46580",
@@ -81352,9 +81469,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-46580/back.png",
-        "sha256": "5386681c5f8efc1cac0b815ba189303212ee72fafffb7c2e98b1f23b8d8a921e"
+        "sha256": "d802b61cfe6751580c558eeab8dc36b1d22ccc00e1f0f8404db7c9f46edc7858"
       },
-      "成卡版本": 4,
+      "成卡版本": 5,
       "图源版本说明": "重启咲良田（2017年TV动画版官方角色立绘）。依本轮项目方要求采用已能辨识的本人图。画面出处与评分作品分别登记。",
       "署名及适用范围备查": "david production / 河野裕・椎名优原作（©河野裕・椎名優／KADOKAWA／アニメ「サクラダリセット」製作委員会）"
     },
@@ -81388,8 +81505,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-58159/back.png",
-        "sha256": "3e3d2129d506bae37163594a3ef4adb95c2c3a8f33e61cc7db13f05af3acc7ae"
-      }
+        "sha256": "317eba855ab35b68fba285deff8e4699168b26eb73fab1135761cbef6e522f8d"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-190587",
@@ -81421,8 +81539,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-190587/back.png",
-        "sha256": "81bf96f5713b834606686588bab0b87888c48c0fce39693c24077132902c30fe"
-      }
+        "sha256": "912ed953d68992596a1527293c522569535ba70de2ad54e9153399aeaa5b1a41"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-190588",
@@ -81454,8 +81573,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-190588/back.png",
-        "sha256": "a007f6459f1241f5a21abda1ebd2908ad72db7cdc738c31fa42e6e732a73886e"
-      }
+        "sha256": "35e91c8ab9776c8c7fb7be570942ab3d88dc46a3dcd40a0f5e5a3a223d8cd434"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-40182",
@@ -81488,9 +81608,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-40182/back.png",
-        "sha256": "a1632962c1795dd99dc9de6bca81773d60205077f55a73e6da310c7a18be5119"
+        "sha256": "b662077d417a6d4c571fd360a6e96745adf62630055f8a3745ab6f0536509091"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "《月界金融末世录》（WORLD END ECONOMiCA，轻小说与原作均由上月一式绘制同一角色原设）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "Spicy Tails / 上月一式（VNDB角色页收录）"
     },
@@ -81524,9 +81644,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-10500/back.png",
-        "sha256": "cd0c43b5735022e4b19a846e7a4dbffd946d5a3834c0d3d443f262aedca7f166"
+        "sha256": "c7c9aef1e90b943515026194e3c49d974425938d6c4fa4ca9910fa124167c710"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-12585",
@@ -81559,9 +81679,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-12585/back.png",
-        "sha256": "5c793bdc2f0031573b55a9e0dbc2817f358715322e36ad153765ccfc9a3b6fb9"
+        "sha256": "bff2e350b55dced179246b3af0a9cc49468c8870fae6fbaeb2ce149343d175ab"
       },
-      "成卡版本": 4,
+      "成卡版本": 5,
       "图源版本说明": "戏言系列（原作轻小说《斩首循环》第1卷插画，竹绘）。已核回包附件与原图直链，相符。使用本批已确认的高档卡同版本人图兜底条件。",
       "署名及适用范围备查": "竹（take）（©西尾維新・竹／講談社，讲谈社Novels《クビキリサイクル》卷内插画）"
     },
@@ -81595,8 +81715,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-4067/back.png",
-        "sha256": "ae0b693f8d7cc467377015cf612c2900bf0e1023ded82c03ac31aae6e4bc6e45"
-      }
+        "sha256": "6726cf8d589e621ac1cd05ee71f74899c7d5216c3e26d9d4e723b3a596a75cb2"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-73875",
@@ -81629,9 +81750,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-73875/back.png",
-        "sha256": "a6c4912dffb3c6211ff2911bec9360e2671003c59926638151b728b511ade872"
+        "sha256": "17a239134ff639364ea600473e1f7bbd4946a62e31cbf4ed1787762e422b923f"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "《罗德斯岛战记》（官方黑骑士亚修拉姆角色立绘，沿用经典原设）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "水野良 / KADOKAWA（Famitsu公开，Bangumi词条收录）"
     },
@@ -81665,9 +81786,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-104/back.png",
-        "sha256": "01e73e145da2f76756a4957a6ba0cd47cb9f5c0a1ef828e0d557c34ee1c0695e"
+        "sha256": "213157ef25645406986e188bc70e295508769e60cb4667a8a87a9af62cc43e7a"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-11765",
@@ -81699,8 +81820,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-11765/back.png",
-        "sha256": "c47c824cc8cf0c7ec354ca2f3afb6cec54f9e4128c1b4bfc3e59ecac98c6c28f"
-      }
+        "sha256": "3eb7a86d6c5cab2d1525b36f7afb99680d9e9f3b7a571f4002ec12a1d8a96fec"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38466",
@@ -81733,9 +81855,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38466/back.png",
-        "sha256": "ad245b4a357fed724824b53cfe39a478cccadc5aaa1ed2606532af8fd495d2fc"
+        "sha256": "a122bbf74ba8ae413485a7f6feab112f1837c2592537b46e396022f46c08317d"
       },
-      "成卡版本": 4,
+      "成卡版本": 5,
       "图源版本说明": "末日时在做什么？有没有空？可以来拯救吗？（原作轻小说卷首彩页，ue绘）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "ue（©枯野瑛・ue／KADOKAWA 角川Sneaker文库，萌娘百科收录）"
     },
@@ -81769,9 +81891,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-59332/back.png",
-        "sha256": "9caf51f10a11978b11e4459676cabbf4ce3f3ed317d8f0d1fa76d5d74f85415c"
+        "sha256": "d6d8f64da51eb80152f1b5075e9f287e083211980025a8e17b3677cb121ab47c"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-92127",
@@ -81803,8 +81925,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-92127/back.png",
-        "sha256": "9225ea8616f17c2dbbdce6807823664ef681cbfc2904bd0eb4b394522f674c0e"
-      }
+        "sha256": "5b40e03ddc62caeb2d273eaad15a41622d227f33a1048152dffe71ed199c7bfe"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-21662",
@@ -81836,9 +81959,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-21662/back.png",
-        "sha256": "323404cd517581cd30c98f066e0ccd206f686655469d5b7db2d5f6e09ea44d77"
+        "sha256": "d43a6b33cba37685de5781a1bda28a3dc19715871e2af00d739c804c05cb184f"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-6309",
@@ -81871,9 +81994,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-6309/back.png",
-        "sha256": "78d02fe0a22b24c3563e217b2eb55e47c2239017bb308761291b8619dc7c5938"
+        "sha256": "9a75a7ca7c943b868ef1ab144b8eb51f0555a76eccc56de3bc3a2b22932475ef"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "《火影忍者》空白期（《THE LAST》/《鹿丸秘传》同时期造型）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "岸本齐史 / Studio Pierrot（Narutopedia收录）"
     },
@@ -81908,9 +82031,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-102814/back.png",
-        "sha256": "5c43c8c81723bf355d02dbd55ea80260a2570be7601dd7059c83b95fcd5bfc96"
+        "sha256": "cf130d4dc3ac87d5031952e8ad5506b786bad996289d8f4ef42a0c89d49a7be6"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "《火影忍者 鹿丸秘传》（动画改编篇沿用小说同一角色设定）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "矢野隆 / 岸本齐史 / Studio Pierrot（萌娘百科收录）"
     },
@@ -81945,9 +82068,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-24095/back.png",
-        "sha256": "e266a401c986e8b1bbe70ef043f8d58f94b1702af4e32d6c9c7cebbc054f9b66"
+        "sha256": "1a8e0a79aa88d4622fd6af75fef5a48c63d828748877ba4b86702b459bc264af"
       },
-      "成卡版本": 4,
+      "成卡版本": 5,
       "图源版本说明": "路人女主的养成方法（原作轻小说画师深崎暮人绘制全员彩图）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "深崎暮人（©丸戸史明・深崎暮人／KADOKAWA 富士见Fantasia文库）"
     },
@@ -81982,9 +82105,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-10537/back.png",
-        "sha256": "a9d6132504c4ca996372f821fe622ba55f259ee1f6c0064e94e33ef1b7cc2470"
+        "sha256": "074c069b1c7ff02d4d786afef93900eb5ec14e10c378e8626fa3d4084e66814e"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "《虫之歌》（动画版沿用轻小说るろお原设）。依本轮项目方要求采用已能辨识的本人图。画面出处与评分作品分别登记。",
       "署名及适用范围备查": "岩井恭平 / るろお / Telecom Animation Film（Mushi-Uta Wiki收录）"
     },
@@ -82019,9 +82142,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36308/back.png",
-        "sha256": "1a6823a12ef7c2b915a1797d74ab8677d75454735a91c9691c440f40fcebc4fc"
+        "sha256": "25f386ad6dda72c8dbf2530a56a19cdf7c60cd7d5de0298f7ef137c59ee33942"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "轻小说《虫之歌》（2003，るろお原作插画）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "るろお / 角川Sneaker文库（Bangumi词条收录）"
     },
@@ -82055,8 +82178,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-12561/back.png",
-        "sha256": "d4d2bbe45abcf22d7807835552b872102cb3ea5c6bc18432c778832d89f34ec9"
-      }
+        "sha256": "26aeadac0d8fcfb626b216f3d49bbf45fa3c7179c1002b651d2be8f9dd1fa7a0"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36268",
@@ -82088,8 +82212,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36268/back.png",
-        "sha256": "0146436cd0a0ac25e7ef50d39a82200d6a6e56abbb29ec629175801113609418"
-      }
+        "sha256": "02bb536b4910631f73f305ce9b105a6fbd645a48ef6029952ff8c391f1dcebb6"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36343",
@@ -82121,8 +82246,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36343/back.png",
-        "sha256": "07c13edfa876464d96b53b0a99e968862ac902e87e99abbec349550b779012c5"
-      }
+        "sha256": "6cffd2a761e4bc0538d2a51b86df482826772f5701e1ea2050d1bd9d8170be83"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36339",
@@ -82154,8 +82280,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36339/back.png",
-        "sha256": "146ee42cf0b599df5ad947e9dd7b1daa9cb288efde39c911c04e356ca849bbb0"
-      }
+        "sha256": "f6e041d093a9cdfc0d79a4923cdc000e389aba3f56b1a2aa9fc23d214f4e308e"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-13018",
@@ -82187,9 +82314,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-13018/back.png",
-        "sha256": "2bed5c49f8af9535d08ec6c436d543c4eb34d729adc076876c9aaee27f355958"
+        "sha256": "c10ef014f1c8827a4de9ee2e634ada32490bc88853621d7ec9968542d02ce360"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-833",
@@ -82221,9 +82348,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-833/back.png",
-        "sha256": "df62703248cd3efd6ca6e545b9401b77b000553d10c7f00c68a075a4a162dbf5"
+        "sha256": "9844b5e7b1e11e031ae877b24979f0f5bed8f558c3cf9e75409dc8442cbd7adc"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-176428",
@@ -82255,9 +82382,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-176428/back.png",
-        "sha256": "dd7fe2b7a19d91406610423991a2e9f5c999b4c6e2f6c1f73d433a7896379971"
+        "sha256": "6c7824f1b7b2cbc14c19cb118ef30c1f6ed61390aa6f2bfee14afed77d8ddbe0"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-176430",
@@ -82289,8 +82416,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-176430/back.png",
-        "sha256": "5aaab14ca820a0b6b43aee44d650b21c9e14f67919296d68642d9bf1b9fa51df"
-      }
+        "sha256": "f82efb6c5c23ca40b8adb0578019e7a1b47ce7c3938995756d4b61867c543440"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-101608",
@@ -82322,8 +82450,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-101608/back.png",
-        "sha256": "09ca4dd45f85c7b1d61627ecb51558ac6d18e4c14c3d6fce74f21670771459a3"
-      }
+        "sha256": "ba0452ec006668babedc03e6b9a464bf46e494a1da901ff605038e7c7dd29c89"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-8890",
@@ -82356,9 +82485,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-8890/back.png",
-        "sha256": "92e6f17ab9ce72b2dcc3ff54576cf0f98df927b059418d60f84784ecf3a6ebf1"
+        "sha256": "47ba0ceed3f0525f4fb1483a6fe7b1bfeaab1718c127dbe8930026dbdf233b21"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "《Fate/Grand Order》联动《空之境界》角色礼装「夏の未来視」的濑尾静音局部。依本轮项目方要求采用已能辨识的本人图。画面出处与评分作品分别登记。",
       "署名及适用范围备查": "TYPE-MOON／FGO PROJECT（联动礼装插画；以页面资料定位背景中的濑尾静音）"
     },
@@ -82393,9 +82522,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-15746/back.png",
-        "sha256": "8aa058abd266f5f52abeebc85e42d6fd58901b87503ea8b382ff80cffd43d7e0"
+        "sha256": "d55a7a05afd8c55729a63fdbe1305edb510136b9746f30369d12087bf0f33cf7"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "轻小说《空之境界 未来福音》（2011，武内崇原作插画）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "武内崇 / TYPE-MOON（萌娘百科收录）"
     },
@@ -82429,8 +82558,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-14289/back.png",
-        "sha256": "c53a1ab482089885075f5bf73493e27f184c8257e222da0e3f6038ef8410f7f0"
-      }
+        "sha256": "308f56599569eb9bf201ed2a0ec0771e310af41d70dae13a0a6bf9bcaf902e6d"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-18465",
@@ -82462,8 +82592,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-18465/back.png",
-        "sha256": "d28c7b73686793367096c9e91c2d040d8fee843a8dfb659a7b1cb4df33b25fd2"
-      }
+        "sha256": "c28f81249892604bad88fb314a05bfc00c978072c31e7ccd984f9e0b2049df23"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-14285",
@@ -82495,8 +82626,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-14285/back.png",
-        "sha256": "eaf0fbf525e16c1fd3260c3cfa5051f0022cdb47cfc75be6df8825e5f4da703f"
-      }
+        "sha256": "ff4d963a050880606e97bc83e560dd682c4ade6a7775cfa727f4d424fade2400"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-18001",
@@ -82528,9 +82660,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-18001/back.png",
-        "sha256": "03e4a08f4e9758e71a848d864a45048fe46b2a9505a4a4a5c3a40e3a3c427b57"
+        "sha256": "113ff8ece6aed982052b883e0a38ec0188c6555b7719cd1cbe5027c0cc073c80"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-15455",
@@ -82562,9 +82694,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-15455/back.png",
-        "sha256": "200f559f37a1d2e957dacef4cbd5d679f3f7f72da4979987acce5ea5e6d6b6f8"
+        "sha256": "a8f644d9d5d9a3144632f05262bb3a5f2631f5070b1cc982ae4d4edc0e214c1b"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-36178",
@@ -82596,9 +82728,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36178/back.png",
-        "sha256": "57fe386dd1b248545255a2285056d088fc69bc6a77145600530dab14b1d18c2b"
+        "sha256": "8eb4a8764295961536d072bdfc1eb96ed9e4f0a620a457f5d9276086d8bbb6b5"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-36184",
@@ -82631,9 +82763,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36184/back.png",
-        "sha256": "ef6e381935efcc8319ec446d1b8a26e34441dffc91b7a5a82814daf77cdf48fc"
+        "sha256": "bae6808e1eda347f9715c9b47b751a7f5c6784162990bf97ae24268233c0a8ef"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "《灰与幻想的格林姆迦尔》（动画版沿用轻小说白井锐利同一神官角色原设）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "十文字青 / 白井锐利 / A-1 Pictures（公式官网grimgar.com公开）"
     },
@@ -82667,8 +82799,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36183/back.png",
-        "sha256": "1d7c8770144872ab20b15b7a974c395a41fcd4a69b9f655b728ba6ef249cfcad"
-      }
+        "sha256": "1b9c0e236840a48340efc6cf2b02860962d86e249ea648e01b262dcdaea66912"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-952",
@@ -82700,9 +82833,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-952/back.png",
-        "sha256": "82831ba6774dce528affd18176b6ca589f6aef70ab5a0bf7e051bc5a17b13688"
+        "sha256": "fef53a8f0b9249cc4e44f8721bc3170de754ca45a331ee46e1718ff0e4496ae3"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-42067",
@@ -82734,8 +82867,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-42067/back.png",
-        "sha256": "b6f1d8e63934f1909139bd6ee97bd194624e5b587f92af5f04e32518387644ab"
-      }
+        "sha256": "332e22c9ebe036c5572ffd6cb2075bcd1b2e6900e498f0c63d1fa30582d0a0c6"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-12521",
@@ -82768,9 +82902,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-12521/back.png",
-        "sha256": "60079737547cbbd40f3825a1b6ab25b8b584a54328ec1f0cb9feae6e63cd0333"
+        "sha256": "292851815137f6569a1fd310f5411c7ab51e15bc6ff1666af1c67ac3b7babda7"
       },
-      "成卡版本": 4,
+      "成卡版本": 5,
       "图源版本说明": "我的朋友很少（原作轻小说卷首彩页「保健室にて」，ブリキ绘）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "ブリキ（Buriki）（©平坂読・ブリキ／KADOKAWA MF文库J，原作小说卷首彩页）"
     },
@@ -82804,9 +82938,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-32169/back.png",
-        "sha256": "023c537af1e3156319c74490bf30e4ef8df958237b6ac35f66a21b20a03b6533"
+        "sha256": "dc2e505f9b1cc47a2c81a333307c8e02b86eedd467ecb4d80b97da97b7691710"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-32172",
@@ -82838,8 +82972,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-32172/back.png",
-        "sha256": "b2d38b4c1952e6bef880cd060317acbfd6f370a08584fa342ff9c39119fff469"
-      }
+        "sha256": "2d515d74e8c84816fc08e5fa7cf692fde16da05ad01010f5a991a4a88ad8de08"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-10530",
@@ -82871,8 +83006,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-10530/back.png",
-        "sha256": "8b4506ba3df532807dc606b54bbfd7158eadc46b80450aab2ef819e797c0c918"
-      }
+        "sha256": "9056fc241c807fb3797cf11c7697641ba885b2c140415d2b13b7a0a2d1aa7497"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-72443",
@@ -82904,8 +83040,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-72443/back.png",
-        "sha256": "d271a5cc6b8f37500c2acb9a21f86ec219dd2a7cee58c7e54dd6d4d76fcc971a"
-      }
+        "sha256": "b64a0317bbfd8a72ec3ee594a1b0c003d73673a326241d9af565e6b8004b2708"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38467",
@@ -82937,8 +83074,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38467/back.png",
-        "sha256": "25d1c6360b60a48e130b685671d1cecf3ac6e770ed32d71932f425f0d7e72d03"
-      }
+        "sha256": "077efa1641bf17cb8f4d9064d19ae89632fa08a076a8f1269d16fdeea08fd6c9"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38469",
@@ -82970,8 +83108,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38469/back.png",
-        "sha256": "cb8bbdb282eff1374432018ed818e55259ad08815a469137865069b72c37a27b"
-      }
+        "sha256": "683cf3a8fc091ac49cb3dc05d548cf05a8fff9f0a9b203aaf15b9fe0a8a1cd1e"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38470",
@@ -83003,8 +83142,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38470/back.png",
-        "sha256": "ce2385e3a3cd14e05ab02a2ab33cc35d1ef2fd90c3761d276d55b5dbbf692596"
-      }
+        "sha256": "b5ddb0dce8df11d8aa934d483dfc8c37c5fcdfa7feb20c1d3e57eee43eaab795"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-37551",
@@ -83070,8 +83210,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-37555/back.png",
-        "sha256": "a37ab39b73fb1f87c0f1aa4ba35db87560dcef5ba580f334d86b9cda7daf88d4"
-      }
+        "sha256": "8d28ad19386514e78ea3bc7b46f359b660cc19b0a652f548b3a62dca3f75e3a3"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-37550",
@@ -83137,9 +83278,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-122/back.png",
-        "sha256": "12f05785d345d0794390343f9490d03ff33831074f6eb13380c1ca0bceb54f05"
+        "sha256": "9d803b9a0fc74e6fefa30930ded159471752b228a73dcb0fdd79f54a52f2a73b"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-127",
@@ -83171,8 +83312,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-127/back.png",
-        "sha256": "5499fbeae20e324b2df9484ed72c9195bf9d47bc3cc85f92f820666d152d716b"
-      }
+        "sha256": "f390079cb153c64b66740b0477b83e19ccdd1f83d968dac58777ffdba13802d7"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-120",
@@ -83204,8 +83346,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-120/back.png",
-        "sha256": "27403525ee857f98a0e3843bca2b47d2754378578c18fbf6f4510349e81611ce"
-      }
+        "sha256": "ee2b989e4a55f3ffd9dda992a4d7cb513c607a7b1ed43416d01dfd1f6022dbfe"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-137",
@@ -83238,8 +83381,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-137/back.png",
-        "sha256": "25998e988dc296fb567fd61595732a3300c5da844072b2c7ff4bebf356bb74a6"
-      }
+        "sha256": "c6c6edd43792bcd3115108560ce7a31f71b6b5d2b6917038ad2184e3c161223c"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-138",
@@ -83272,8 +83416,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-138/back.png",
-        "sha256": "2f56fdadff25fdf99f8a126fac5c7b33f1624e013509f432d5ffa301c458272e"
-      }
+        "sha256": "6049f78d639c68460c8452ede9525c543a68ebc0e6210114624dd7b27f09632b"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-140",
@@ -83305,8 +83450,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-140/back.png",
-        "sha256": "7c377d3ed70ea1b4c13eccf9110fadea0b42e9f028f08f3859f6f8f987dfb17c"
-      }
+        "sha256": "26fa49f176abde46919d15b226b1ee12a7c6b704d477c0cadb681229a2ec3579"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-44352",
@@ -83338,8 +83484,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-44352/back.png",
-        "sha256": "b6d2ca4f266d1bb2df24ee2e7bd263d67330aab352ceb3b1fd3a93f038167be5"
-      }
+        "sha256": "9fdd8f7607e60d32f0d5108de90f589d0114fa3da651b67682f371b591a54329"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-51429",
@@ -83371,8 +83518,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-51429/back.png",
-        "sha256": "942632d4a382cb954a3730ba3784f1550fe1913d1cff07d06048fd6f72f55708"
-      }
+        "sha256": "3fce012f09b665854db682460f65e9c64015087281eb1a37449d46045a1d9aab"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-69468",
@@ -83404,8 +83552,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-69468/back.png",
-        "sha256": "45421b355e8834024a747e7615c2f753faae48d3b1feaa64d200c1bbadcda49e"
-      }
+        "sha256": "c5077a3e3c887d2e858b49d3d1780551b39712e4547b9bc74ce86beab727db01"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-70832",
@@ -83437,8 +83586,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-70832/back.png",
-        "sha256": "d1fe98f2bd868d14f04b8c629e229dc096219d1ea3fe6fc820ab5f968475d528"
-      }
+        "sha256": "8d965e8be76c12e5d205925f35d636f61f44b4854c178341a28aa0ba17a0f8c9"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-69469",
@@ -83470,8 +83620,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-69469/back.png",
-        "sha256": "6aadd790a037b055c305683e39d1bdfdff4c5cc38cbcb051cf38e121ec742177"
-      }
+        "sha256": "478a4a6bb1f6146faa078191f60c0caa735b9cbcd397c6a1bc819593e03b509e"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38297",
@@ -83503,9 +83654,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38297/back.png",
-        "sha256": "5a03c3d2a54226c25a5900d89a25683ccb09e72ab2c9118f2c7d421f70fbb6d2"
+        "sha256": "eb30700f7c0ae33eb8ad48c6f53ce4a71a2004cdf854d3d4fabb2dabd75b11c9"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-11927",
@@ -83537,8 +83688,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-11927/back.png",
-        "sha256": "400e9ffb19abef5eb2fea2f16f2835f319fa49970df1a5791ff5d134c4802678"
-      }
+        "sha256": "1591a8a8778c9571b936dcd82a231108edd85a1ef97f493ab743bde728577e33"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-6537",
@@ -83570,8 +83722,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-6537/back.png",
-        "sha256": "9fbd495082e10a7191993b062f47f8e4b288fc8cbfe7a5a16003a95750fb953b"
-      }
+        "sha256": "23bff2c533fb5311168600cf2acf6c32719627509b4e37a34f404dd500fbcf7d"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-20344",
@@ -83603,8 +83756,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-20344/back.png",
-        "sha256": "9d906d03fe6d403f6acce92867c3e2c3a42d96fc394cedb1a062567553e6e6fc"
-      }
+        "sha256": "607117ab84553dc2366af6d75b8651a36aacf7bfb23bd2afcf6eec57991529b6"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38024",
@@ -83636,9 +83790,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38024/back.png",
-        "sha256": "4e2fdd3ff1c708109b7349236da3713e93e182096ea19e0321a52ded3f1864e9"
+        "sha256": "592b071dad2811c264c844807b0b150ff819903e5d4e844ce31a79ae0b1158f6"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-38029",
@@ -83671,9 +83825,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38029/back.png",
-        "sha256": "a3cd01d2e9cbf1683ad6d0b84a6e57b5c5d9dd456792efefca9a4253010ad8c7"
+        "sha256": "929ea15456a5add105c7928b1a4f17c5358d8df274a5a095e396eca19ef0fc83"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "《如果有妹妹就好了》（动画官方立绘，沿用轻小说监督/カントク同一角色原设）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "平坂读 / カントク / SILVER LINK.（Bangumi词条收录）"
     },
@@ -83707,8 +83861,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-108692/back.png",
-        "sha256": "fcf82dce1712bc8ccb0ad7dba8f8be331ff531b562a11f2b13be4c232f406f6f"
-      }
+        "sha256": "c78568b46911d1fa3063e68c82b4cc16a263be57f9607b509c65d422e65c2720"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-108695",
@@ -83740,8 +83895,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-108695/back.png",
-        "sha256": "1ddcdc803292ec0a839ccd36411e05c3bd8623679903fa3e80f93cf391c5d96f"
-      }
+        "sha256": "b233ae611ae4059eb89aacf2526634ff25c9b193fe8bd8c8837fe470a1a66f5c"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-108691",
@@ -83807,8 +83963,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-73590/back.png",
-        "sha256": "95cedc4d0b1bcc98f36ccbc74c79fd76a79fe0d613e22bd06f01b880388a39f0"
-      }
+        "sha256": "907c9e272370c6ea612d2ccce61b84ee6f524b1411e9da1dc68901edb8833877"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-66606",
@@ -83841,9 +83998,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-66606/back.png",
-        "sha256": "a32d742ece58d08f0d30d290a748b0242d021d9a07fd6ac101e0354def780db4"
+        "sha256": "adbebc7830f72feb92a108197c949f09e1fcec829713752f38892f100e934c68"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "《魔法禁书目录》系列（《外典书库》沿用灰村清孝同一修女原设）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "镰池和马 / 灰村清孝 / J.C.STAFF（Bangumi词条收录）"
     },
@@ -83878,9 +84035,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-15948/back.png",
-        "sha256": "15ba08a879589132ee3ab5ee23292a991473daa92cfe76e57677b80870eecd04"
+        "sha256": "5714fd34de7317d8f123d79664ee804b1b142a438724b9157d68c9609a1a06c7"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "《加速世界》（沿用轻小说HIMA同一角色原设）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "川原砾 / HIMA / SUNRISE（萌娘百科收录）"
     },
@@ -83914,9 +84071,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-16842/back.png",
-        "sha256": "705e21ba05a400d66abc92fca0751698a9cdc8559fd910f9b57a5d21a58b09e7"
+        "sha256": "49ef1d07d80bb958d89dceea6766c88198c1b2b5b66a615068be6a70e4c9a9a2"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-67683",
@@ -83949,9 +84106,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-67683/back.png",
-        "sha256": "beb3bc9d8d1e0bc51c75611488130c8b9948bc3169099da66fef5d7a5c708206"
+        "sha256": "dce42926ef31f062070540de99a3ec32ff218419274f619abf6597ca600e959f"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "《废弃公主》（沿用轻小说安田典生同一角色原设）。依本轮项目方要求采用已能辨识的本人图。画面出处与评分作品分别登记。",
       "署名及适用范围备查": "榊一郎 / 安田典生 / BONES（Bangumi词条收录）"
     },
@@ -83985,8 +84142,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-4550/back.png",
-        "sha256": "000ef4ad41bf5bfea82360f678065ec05bcd47fd43743c33d9859ff5d124cdea"
-      }
+        "sha256": "2591e441a45c447114f9f7ab81cc379944d2fcfcef5407e6d6e4bf271691dced"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-6266",
@@ -84018,8 +84176,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-6266/back.png",
-        "sha256": "7d2514c3ad30a09b90701bade227752f0c02f6e7c5530e57ec4d8b649c246bf7"
-      }
+        "sha256": "f363014dd80a4be5616887cf9b0aee1558f8b1462726e6a80aca589195d37246"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-981",
@@ -84052,9 +84211,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-981/back.png",
-        "sha256": "568e42a1aea5b25446125d152886cfb1d20a227e08851922b5e1c8eda6a9ea69"
+        "sha256": "bde93b42dbd33cb8222a88b9e5c899b03a7b2aefbfc391e4baef441d965e2028"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "《伊里野的天空，UFO之夏》（原作轻小说/OVA沿用驹都英二同一原设）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "秋山瑞人 / 驹都英二（Bangumi词条收录）"
     },
@@ -84089,9 +84248,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-983/back.png",
-        "sha256": "d93f7686cd16a8dd8d4ec1fffdf486a44c625b9a5926b30db65130f39b59a683"
+        "sha256": "562e1e0f3fc63d297aaa2902dce247c6bf86a462a93e482d36f62a9b1ebe2e56"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "《伊里野的天空，UFO之夏》（原作轻小说/OVA沿用驹都英二同一原设）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "秋山瑞人 / 驹都英二（Bangumi词条收录）"
     },
@@ -84126,9 +84285,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-982/back.png",
-        "sha256": "9601490d68076ff0cff7fc598c61174efc077433bad853fef23f460884ef0144"
+        "sha256": "8c2b81b58dae37b50f2647b9144b3e450fa3ea80ce0e37dee163de9a235114d7"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "《伊里野的天空，UFO之夏》（沿用轻小说驹都英二同一原设）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "秋山瑞人 / 驹都英二 / 东映动画（Bangumi词条收录）"
     },
@@ -84162,9 +84321,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-15891/back.png",
-        "sha256": "70fec3706de1d4d61280ac01a13ea36fcc7b7d1247a7cc51ef01e15c726c2153"
+        "sha256": "2891674fa6d8bdcc52a35a4c7c8f1fad78d96316c0774c663b43e42028c73f71"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-15890",
@@ -84197,9 +84356,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-15890/back.png",
-        "sha256": "17395a868b90c5989fae5023ba7ef49cac1a7a133146db724aedc594caf34a42"
+        "sha256": "e679b0fa55a90faa9b3e55cf3e3919f5f2ec22d3abff6ae1fdd514e760d0047f"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "《对某飞行员的追忆》动画电影版狩乃夏鲁鲁角色剧照。依本轮项目方要求采用已能辨识的本人图。画面出处与评分作品分别登记。",
       "署名及适用范围备查": "犬村小六 / 森泽晴行 / MADHOUSE（Bangumi词条收录）"
     },
@@ -84233,8 +84392,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36380/back.png",
-        "sha256": "5967bbf3d327ba3a872f0a1cb8fa99e1a1b09fee5dad3f4fb9c643d2a4c7aa7f"
-      }
+        "sha256": "c165630d1988fe1cbe0b500f58f21e3eda8f707a583205baeddce89839da2ac1"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-186319",
@@ -84266,8 +84426,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-186319/back.png",
-        "sha256": "b9fe1f5bba57d3a8246bb15183082761dac541235f891e8ce62371338c3e530a"
-      }
+        "sha256": "2faabd27dc71d0e555d581333a069d1cbfc263c21f7b93b117bb4999dac64d76"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-186318",
@@ -84299,8 +84460,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-186318/back.png",
-        "sha256": "c6f7b3510eb3f4ae8a36cb0a2e5c55aece73b275da7e0a6022f9bb2b745b0052"
-      }
+        "sha256": "db14a454f5ab410954cee63282a888a7b14744fb42c6f50f82b5081f8fb5d0ec"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-17531",
@@ -84332,8 +84494,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-17531/back.png",
-        "sha256": "5df87173b1a7b18492b84b297933db6efbe7e0a346531db2539bb92536cdf99f"
-      }
+        "sha256": "927d33b046c10cc01b2ac03c799635de1c6d5ff1a0e59f9337d6ed88df590b1b"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38431",
@@ -84365,8 +84528,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38431/back.png",
-        "sha256": "fe3ff221635cb73fa9fcbdc9790b059225a584d8a8ada9ecefd8a09ad155ac4a"
-      }
+        "sha256": "01b7c22c4c0fe7964575e43009e9f23455219cbc4b0f51b64805fd8cc0058726"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-103229",
@@ -84398,8 +84562,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-103229/back.png",
-        "sha256": "5323d0c6919214dc51490c2c7bd2c0df604b95cc9cae319bcc5d96fdcb2a4097"
-      }
+        "sha256": "d238384757cf68fa1fb1c7bbcc2da3964ab39b229c7706236cf03ba67aa1329a"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38432",
@@ -84432,9 +84597,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38432/back.png",
-        "sha256": "a52a14b3737b44c891fe46476375835100d55e2a4a9889a822641e2109c8f120"
+        "sha256": "9dcbfd927d4c4390b8999d1549e559f2efd2ca22f7d364b70a5d5a67370d8fba"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "轻小说《异世界迷宫最深部为目标》（2014，鹈饲沙树原作插画）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "割内タリサ / 鹈饲沙树 / OVERLAP文库（Bangumi词条收录）"
     },
@@ -84468,8 +84633,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-102825/back.png",
-        "sha256": "47b7cee271a40088327f1214008df791a404f1c4e95ffba9c3dd8f1570fe3407"
-      }
+        "sha256": "731783f0bceb30031328f206c3807fe8a8ac92158e997745767769f50e4efcfa"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-102845",
@@ -84502,9 +84668,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-102845/back.png",
-        "sha256": "d0113b835dc335dd99c47b3f1c3f362b45faf8cd443e8f90ace3295322d6b07c"
+        "sha256": "d3977417ed8ad6e6a759e3419ebf61b977ca3fa292f6409b3a82394376f0c95a"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "轻小说《异世界迷宫最深部为目标》（2014，鹈饲沙树原作插画）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "割内タリサ / 鹈饲沙树 / OVERLAP文库（Bangumi词条收录）"
     },
@@ -84538,8 +84704,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-102888/back.png",
-        "sha256": "4abadbf2cf397ae1c87c1bf667a3d3b722a8b9490789d2fa803bf3340b88841b"
-      }
+        "sha256": "361bfc5f36ba08201fc672a58a6240369a4ee395267ef76119d06f76d1e71cc4"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-111176",
@@ -84571,8 +84738,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-111176/back.png",
-        "sha256": "decbeffbf5f933e8fffb415f094a411dc6b66c7d603c3c9f97b67cbb816ae90e"
-      }
+        "sha256": "3bd785d350f056a2dd9144ca02985b17c36b7abdbb0e3b3da91d2cfa28a299e7"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-111178",
@@ -84604,8 +84772,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-111178/back.png",
-        "sha256": "f4787e049bb9c0b974fda3eaad0620aa30910eb54b34721faccd1264e2f91529"
-      }
+        "sha256": "30c1e91a20ebd0983086e7a276e1acde8e189248f331a985ead75c3d3d5890d8"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-55097",
@@ -84638,8 +84807,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-55097/back.png",
-        "sha256": "e54868cc4c4131239ea4206928f74d153709becbe95ea0e9cbfd9addeb6636c1"
-      }
+        "sha256": "f655c4979fcdaf01d8e06d85403ffb87890e3e2d64bb5d6db336f7ab22265228"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-59803",
@@ -84671,8 +84841,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-59803/back.png",
-        "sha256": "b2669a60bee01d0c1930429b92c2e46e0dc798dea5d7e51fa9f2dce3f9be5178"
-      }
+        "sha256": "6da37291609f4f936532c7fd337852fda6a25f42d077f95a57d8f6f631301f83"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-35194",
@@ -84738,8 +84909,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-10543/back.png",
-        "sha256": "aab9589a59b7774badce8667a1f24aa4b7728c2e72cbc1c4df42371859914049"
-      }
+        "sha256": "dd23da174269ce79c712349bf316e5d5a857e62287c34943db4a11d5f44d68c4"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36305",
@@ -84771,8 +84943,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36305/back.png",
-        "sha256": "6b83b8c647afbb3bbfda926b2aae1e46b021092cb018e52e3fe8698ec330e1de"
-      }
+        "sha256": "db9c5236d98a0142e5f366800464e965aa0b22a699400a90981d07044b439c8e"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36340",
@@ -84804,8 +84977,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36340/back.png",
-        "sha256": "343e02c6f099319039d718fac78d95c96b35821d159a33a4426040b10085a6ff"
-      }
+        "sha256": "8c6ece51c4a606a00d965ba1d3c90c530c57305fe81ce794ccad660c92eb11df"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36351",
@@ -84837,8 +85011,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36351/back.png",
-        "sha256": "b2141e914268420f7e99e26d0d64f94d770dd28b93db960b04c146d746fdf14f"
-      }
+        "sha256": "b4c6a56b8c98407799bdf50f9a84a9ed0dd4d877636e1f2b7e5d3926a823be48"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-14482",
@@ -84870,8 +85045,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-14482/back.png",
-        "sha256": "d4995103f35e57b9cf9613e96c9d09b9d316be075269c26ad45971b2eada0b19"
-      }
+        "sha256": "c647d769d7ff00fe4b3732ac3d33ebb5ee2403617e18b9a626e78c04e5e8aa0c"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-14484",
@@ -84903,8 +85079,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-14484/back.png",
-        "sha256": "9655afecd3e7723d5f2acf7c4fb32a7219288c9b677b27b25ae07efb31a8311b"
-      }
+        "sha256": "91f3bd23ba55c33299eda8fa51c95a364f02455b32929f0cbcb43244354f70d6"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-14485",
@@ -84936,8 +85113,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-14485/back.png",
-        "sha256": "8bbd0a58bd0d1b3ea2f443057eeb640fd0e070eb91e123b1238628d782c44a10"
-      }
+        "sha256": "e4599a36639293e497fe00cf8ee9ef0d760a9021f90814b6659fe688b5a07fae"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-14483",
@@ -84969,8 +85147,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-14483/back.png",
-        "sha256": "33b335852773dcc0867421734d166e937e70f312c4a2e134542ccca2d704b866"
-      }
+        "sha256": "8f2726d42dc9f662e147c15f899fe5a14302b2e270240a8a9e25a43028d320fd"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-70411",
@@ -85002,8 +85181,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-70411/back.png",
-        "sha256": "10f73419a7f6bf501abf73865299e3e5758f24d3a234b355ec224481a3bf8ecc"
-      }
+        "sha256": "e96b7460f4b566d280554481f5f2cbb70813ba7a5d8a7adc067e97419444e3df"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-167437",
@@ -85035,8 +85215,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-167437/back.png",
-        "sha256": "c3fb4c6963dea08fb7b4d848f26cc3769eb041a8a7dbdccade52f2ce366b9d55"
-      }
+        "sha256": "87051383c42a037abe44d0b905059a456d3f014ab1e465b84211fa5e540de5f8"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-87866",
@@ -85068,8 +85249,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-87866/back.png",
-        "sha256": "5f75cb865fcbf4839853a00123b6027526f41f318591bb20184a38ede8e88225"
-      }
+        "sha256": "21a04664e19b88a9f843aedf00bfc61bf4ac1951fa5a6882f77ee1534fa59143"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-88093",
@@ -85101,8 +85283,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-88093/back.png",
-        "sha256": "7523d7f7124a73b73504f23aff780faa58988e9f9bf7bc8ee1500c7fb47d830f"
-      }
+        "sha256": "cc7cd5ff27a6a27a8523cea41d7ee7b8a63ffdefe7a95fe91bb360a8809843cb"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-87855",
@@ -85134,8 +85317,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-87855/back.png",
-        "sha256": "24b9b356acb9455aa7ec3e710f70226ccc803556f77af36cb3312511fabe92e3"
-      }
+        "sha256": "7541e0098bdc292fa2b697f9fb2bcaecd0764d26d3ba53b2a55a5748a4c8b56d"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-73245",
@@ -85167,8 +85351,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-73245/back.png",
-        "sha256": "f571b15ffde704a974655f1c8a78386019545e0152631491ceda1d96245d2594"
-      }
+        "sha256": "db3714f01464795eb496a516458a419f96ac03ab080d1c217ac648c994e75db9"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-11943",
@@ -85200,8 +85385,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-11943/back.png",
-        "sha256": "365a1f8e3c8399b6187322052f1b08f99a5e06f31964d303756eb56996faa6b7"
-      }
+        "sha256": "36499aca55b14236aa1c2910f7f5f3b17c6e217a983b633e7e08affbf7e520c2"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-7833",
@@ -85234,9 +85420,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-7833/back.png",
-        "sha256": "35edab5ffa68f0c978253db88dc5f56c7b7312ba5c4e4dc033b41e4fc2ae3a38"
+        "sha256": "65941b6d2be7b48990b71d20eb2d8334d8b8b8e4f607d35cf9d6e7323bbffb79"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "《BLEACH》（轻小说《BLEACH Can't Fear Your Own World》沿用久保带人同一原设）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "久保带人 / Studio Pierrot（Bangumi词条收录）"
     },
@@ -85270,8 +85456,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-73260/back.png",
-        "sha256": "1510f86da1c56eff2d4a980b902e5e73696893275dd3cbb892f1a04ee0abfb21"
-      }
+        "sha256": "f9338631b55d431c0fcf13d481f3799619cdf11f830bcf5a5949e1a30e07aec4"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-73069",
@@ -85303,8 +85490,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-73069/back.png",
-        "sha256": "43cf88e8b5258b10201f1d64e76311154ab25adbc65934413b04c2bca22be3da"
-      }
+        "sha256": "e764a71221c2d47bf7d4bd3bc779dfb272d52fce307dbb7feeb777efd327a224"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38458",
@@ -85336,8 +85524,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38458/back.png",
-        "sha256": "79a7af5d9cf0f4e5c6ec6b2fb72c1d4259c34ed0955535d9797d9f5a7bfee0e6"
-      }
+        "sha256": "76a8fee028e5b953f5e0ce6788a53c08a6a4d2f879efd6a1af7c6b355d643b85"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38455",
@@ -85369,8 +85558,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38455/back.png",
-        "sha256": "d333ca70643bffaf82934e4773a5da8ed0d35a01ba0b817e044def5632bf65f1"
-      }
+        "sha256": "a1d54e59d487f02825c40d4cc0eed040bfd752b3d1940e0373c509c45b760fd2"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-42334",
@@ -85403,9 +85593,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-42334/back.png",
-        "sha256": "638c9b2745040865adbfb5cfa20a023c8967d51208b9fe6fb761cf4051c305bf"
+        "sha256": "8faec8eda8206460ef49f029859156636ba88a6ae9678a8d2465267133b354af"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "《你的名字。》（轻小说外传《Another Side:Earthbound》沿用田中将贺同一角色原设）。依本轮项目方要求采用已能辨识的本人图。画面出处与评分作品分别登记。",
       "署名及适用范围备查": "新海诚 / 田中将贺 / CoMix Wave Films（Makoto Shinkai Wiki收录）"
     },
@@ -85439,8 +85629,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-185260/back.png",
-        "sha256": "d573fc9c84b4411fba748ebd416e51a5cd7206e1b759c2f99225f1e859e32db8"
-      }
+        "sha256": "ec3e94365c747876591ab8a47c07952785892e79885265a50582ecfcbf078843"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-13253",
@@ -85472,8 +85663,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-13253/back.png",
-        "sha256": "574bed5e57f6c8786d3d70ad539e7912f7b29d3e24a977053a8d4859e9926bcd"
-      }
+        "sha256": "f9db833494eb4650121414ce2f15124fc8442fd25ad5f9d26bebaf3cbdbd8ced"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-13252",
@@ -85505,8 +85697,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-13252/back.png",
-        "sha256": "e12efed3b4c5aecab19106435faafb3b95b47e2ae343f10ee2cb50629e50575c"
-      }
+        "sha256": "438be83f245b3e98b5a6bb5ef64ed49932c12e47135514328fbd29b5a504cc33"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-19995",
@@ -85539,9 +85732,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-19995/back.png",
-        "sha256": "0a5bbb75f344dd268ffa979ef63f01ff7d5dab0316043cb39dce30bdbcb9509f"
+        "sha256": "4fec684b6d9f782d8ba643960976cf1313be16cb85b49c914ec482252dee475d"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "轻小说《奋斗吧！系统工程师》（なれる!SE，2010，Ixy原作插画）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "夏海公司 / Ixy / 电击文库（Bangumi词条收录）"
     },
@@ -85576,9 +85769,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-16663/back.png",
-        "sha256": "c22c15c2607f4c3984e319e4b7686eeb5dbef8084f90109c2eec809d4abbc62d"
+        "sha256": "f78ae3748ebaf2e82301116272e28d5888e174bf19d61df01baba7ef67b33236"
       },
-      "成卡版本": 2,
+      "成卡版本": 3,
       "图源版本说明": "《虎与龙》（沿用轻小说ヤス同一角色原设）。已核回包附件与原图直链，相符。",
       "署名及适用范围备查": "竹宫悠由子 / ヤス / J.C.STAFF（Bangumi词条收录）"
     },
@@ -85612,8 +85805,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-75259/back.png",
-        "sha256": "33f808461996cae1c5e6738073a1a544581d4387268adbcdcd33af09a081f125"
-      }
+        "sha256": "c66a5737e8c259869f48f564f2694217d51653802f3c0c15a83112578eb22d3f"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-73003",
@@ -85645,8 +85839,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-73003/back.png",
-        "sha256": "e65e0bded68ed26b25c373eee6b484e924ed3efa99ad6d4ccae7cf1fd1d1a3a5"
-      }
+        "sha256": "018c2489edce532ffef07711465c48004c9a3ffce01d7e3a357768f978a0152d"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-14502",
@@ -85678,8 +85873,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-14502/back.png",
-        "sha256": "decd8258df0b7b94ee67ecd53984c14de83b560efdfd72f204691bc99a0246a2"
-      }
+        "sha256": "b16fa9549d100097f8b2d8fafc0f68f2de916e6055ec3122e165ca8f0eccdb4c"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-87997",
@@ -85711,8 +85907,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-87997/back.png",
-        "sha256": "107ee95d61a2d61369562b01f0d90245a2c3847ef422f97177a99dfd38ac3e20"
-      }
+        "sha256": "ce6ebe70db464f342170cb7dcfb1afa32137437f6e2d166a2b36eabce477e4ec"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-17990",
@@ -85744,8 +85941,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-17990/back.png",
-        "sha256": "bf2bebcea3e53427cf8ada19ef7b437fcc301927b5b9acff3903b3603d28d33e"
-      }
+        "sha256": "d99bb2b66bcb77397137b80869328b68a8e0258a2ec1a269121f1ca83876f4ac"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-30631",
@@ -90537,8 +90735,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-147/back.png",
-        "sha256": "ddfc3824e8d226a08ffe3138945d06ec902835e74651cf5b55c7590b1012e22e"
-      }
+        "sha256": "fc24279e8c92206132816cab455feaceda617ab3940d61ce7bcb1600bea3dc71"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-28953",
@@ -90672,8 +90871,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-26866/back.png",
-        "sha256": "405c3f6124a7725a23fc21072cda65f67d93b8528b4bc278777e1ee66d6f9ca0"
-      }
+        "sha256": "0ef2e6d6f50379ec803f43bc17268137de7b66c7b5ce93087fa48f8957851033"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-17410",
@@ -90875,8 +91075,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-155/back.png",
-        "sha256": "1516947915a2dcfabf884becda2c377e5663710109be7bdefd0cec32059774f9"
-      }
+        "sha256": "2f023ef34a1f347b376845ebe5e92afe709d855b43709afc4e315a5bdca4ea92"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-31221",
@@ -91316,9 +91517,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-31836/back.png",
-        "sha256": "f70a47ed4423f1f2466e09e0085a4ac71a991f1f036dfa4f2341d59152087cb4"
+        "sha256": "44e0baecd79d57734b43f121bbb5128c99af421a7bc4344843efba53eaa7d45f"
       },
-      "成卡版本": 2
+      "成卡版本": 3
     },
     {
       "卡号": "bgm-101757",
@@ -91962,9 +92163,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36407/back.png",
-        "sha256": "efa987430d43a54c414fac588418ce0b06e0811a0a134b15804bb358973848fe"
+        "sha256": "409ee3cfd936e9adb4726c30fb42feb28efae66471529ab7b3fba7a21bbbf6b6"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-156",
@@ -92064,8 +92265,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-102826/back.png",
-        "sha256": "06eb067064feacc51b12ce67a91f88eced0614acbcc2d3897421c3810657e0bc"
-      }
+        "sha256": "fd75e0f10e5bcd21abbce6e63acc543927e89ca5f968cb3b421f521db5f3ed4a"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-73070",
@@ -92097,8 +92299,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-73070/back.png",
-        "sha256": "689ba425e45a833bc7dd6b97009d877802fed4d3cd5ad1906ffa372aeb83602e"
-      }
+        "sha256": "dd3e84f23efddfeb69de4e56ec8a8f0e26032c71bbf7c23f5a81d9815edc91b6"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-14286",
@@ -92130,8 +92333,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-14286/back.png",
-        "sha256": "9c823636d79c7ef8595aa18443b18df7fc0af93530e1e0036f89f530d8d8976e"
-      }
+        "sha256": "d55422ee4ecb95f5c77d35755083898f5ea67921284fe76875ef103a24746246"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-37439",
@@ -92163,8 +92367,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-37439/back.png",
-        "sha256": "a4419e86a8d40da3ac211872b0e238b1cdbde3f500345ce2e0fc74ca15c49a97"
-      }
+        "sha256": "f5bfc39de95f356d6fc3c3eeb4a77e9dd5988c82be0817ab1028d09fd407efa4"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-87856",
@@ -92196,8 +92401,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-87856/back.png",
-        "sha256": "b250aeee2599fbb9e0fe50766b65569afb82f40b86a59063efc61b270f444806"
-      }
+        "sha256": "8660636ad28821bc45eef8673634b1b3a3e95104c1348307a7d4f8383e82d3b2"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-76308",
@@ -92229,8 +92435,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-76308/back.png",
-        "sha256": "d57cd6a29d0728e2f97093e5400bd0a4e411143c0b269da6cc6e23d8ca8f213e"
-      }
+        "sha256": "b308b0a79923ad6e49a1c214c60356e1d65ab6952ed79ce7b583ae963825c566"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-32170",
@@ -92262,8 +92469,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-32170/back.png",
-        "sha256": "bdf27376c6682d11d0c77326bf954f5ca4e7b1ab219a3b003444586b0671ffa0"
-      }
+        "sha256": "79d61d63599b0f00dae9e31b5db4abdf190ea498ec9efe88dcc99602d7bbed28"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-13251",
@@ -92295,8 +92503,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-13251/back.png",
-        "sha256": "b7eeb35e3b42c132b3fad079c03d75df08a343fb200af9bdc4aef1716a98abe7"
-      }
+        "sha256": "53874d58fc1a313467f4a8a6bc24c365a30bcd426f9e548270e046696f8c8a9f"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-35193",
@@ -92328,8 +92537,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-35193/back.png",
-        "sha256": "60e8734c079a3b963a83efe0cad2723e3a91b37b687c284a78c4444eedb62d0a"
-      }
+        "sha256": "1c7bb718fa203e0fce6d21e522f1055abf7bcaf62bca719b9f5992917fc37eab"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-186317",
@@ -92361,8 +92571,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-186317/back.png",
-        "sha256": "47bf173bcfbb7dc06a6041a0d7f80f4fbaca83f43f0a6d5a3d8b66d143288ea8"
-      }
+        "sha256": "a32533e548efb74b6b0c360e96ccbf07bfa744675fb74ed7094b3f164ab0acdf"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-12511",
@@ -92394,8 +92605,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-12511/back.png",
-        "sha256": "c6242cd2b0af54c70bae4b473f30cab3b125230e48750b89abcc1aad3047b1fc"
-      }
+        "sha256": "63b2705813b6b4c06defa689457fdbefd8e124de74a1fb136e256be2d04e7c01"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-73073",
@@ -92427,8 +92639,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-73073/back.png",
-        "sha256": "d67fac064777f42b07fdc8d027e1aa308425168839ce386be33631e093dfdaeb"
-      }
+        "sha256": "7ab02d712d1e51b02a56ac2eec16e4a41beccfa70410293c196f9c4e50463c49"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-14501",
@@ -92460,9 +92673,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-14501/back.png",
-        "sha256": "cfb614ff8c1d4fa4a6860d2f4882abeb181d73671f27b3ef52dd9a1ea2ceb02f"
+        "sha256": "ffe1fa46d7323d259c208d1984857df215f8fb373d0a136722a7644e801e2803"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-10721",
@@ -92494,9 +92707,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-10721/back.png",
-        "sha256": "493c38464a1709da1ae2cc3d1190e10a5a5b1e95f44d814027dc69d5f094f90a"
+        "sha256": "01b2b89a42f318fa725105d850e855b793a2690ee1f578e1faa285bbb9a24fd9"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-35607",
@@ -101572,9 +101785,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-23403/back.png",
-        "sha256": "b74977c1340bd43ba9610b635efc30e406acb6510bc1e969b9f6b95b2a45b9d0"
+        "sha256": "45bbbab0fd010b3a6248a4c3738f9fede4d36e64f74552ddb5af524f487e1ee8"
       },
-      "成卡版本": 4
+      "成卡版本": 5
     },
     {
       "卡号": "bgm-24325",
@@ -102082,8 +102295,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-244/back.png",
-        "sha256": "8cbce594d1271061896ebe35cc5340ba804a017ae9b2e918d2155a4de344c1bf"
-      }
+        "sha256": "9cbbd3d141c31d2d0812cd429d28e842d6bc3cfcd73206f37b7858268556b2dc"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-154",
@@ -102115,8 +102329,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-154/back.png",
-        "sha256": "aad35420d782d2d89fd9534cc938b869ccf14373926a4631549de296e3839086"
-      }
+        "sha256": "ce0d74ca6f6c221cf0ac462ad64f21576cfafaa219f2e43f1b540b97a4b6ed10"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-28954",
@@ -102250,8 +102465,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-99876/back.png",
-        "sha256": "667d8d9f91da675515d358a6e4cc46d3aaef873704ee13b8bfed0862c38ee493"
-      }
+        "sha256": "ab7b80b5a7f35aa501f92cc5f910988b9af7ecd447fa1da113a816ec662cfa09"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-177853",
@@ -102385,8 +102601,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-26867/back.png",
-        "sha256": "86f3a0999c29b7857734cba86c4fb81f56c699bbf7c8e40a8c834a57ca280a0b"
-      }
+        "sha256": "351aecbe1e0ae134c9df81100900f2ee70f56f61ecd1de7f7486ae495053df4c"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-17409",
@@ -102690,8 +102907,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-248/back.png",
-        "sha256": "1c2d69e63fd2f928d0c12dd6a81f2756cb496e1dc049657f5982d8ea5591dbf7"
-      }
+        "sha256": "0861413eabd8061f56f83b1a824265872d6bcf82520970798a75487a458a8ebb"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-28956",
@@ -102757,8 +102975,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-249/back.png",
-        "sha256": "39e500d0fca1599f0f08fb9671e338eb6c78722e70f91e5d582fd2f4b1d0a3f6"
-      }
+        "sha256": "bf7bbf1e8633c9f56a8470fad6f4c0db30224d14d49a954600d6649f83da811d"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-169376",
@@ -103266,8 +103485,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-14671/back.png",
-        "sha256": "34aa15103572b7c2060ff58995fbb5a2bc4d1b9869b5c69aef75957c450f456e"
-      }
+        "sha256": "fe3da420975129d6d02e816cb8d08aa3c75398824ee41a91179901eb55a5f72f"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-166333",
@@ -105135,8 +105355,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-173579/back.png",
-        "sha256": "9e27279c92db3ec12556e7a27f3ca2f6566ebff96830a0deb4188be9a53a59ee"
-      }
+        "sha256": "71494b14b9ae83a9bff88614845b94da95627b1d8563b52961001f3afd4f6f33"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36341",
@@ -105168,8 +105389,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36341/back.png",
-        "sha256": "b94faaea84071d13849af2f2de77914bccbd840aa3aca2f3941cbe38a1bf4df5"
-      }
+        "sha256": "8f36772c71cd1fa8d4b45e8bc8d08c197c1857f7cd31488e02c7ac2dc62a11da"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36365",
@@ -105201,8 +105423,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36365/back.png",
-        "sha256": "6167f1b6a5dd6768d86c9864f5aa26178467ff1bf7a2ac11934ddbb994b8a9a8"
-      }
+        "sha256": "4b9f4feaf39b6642ae2c03f82e1c45dc70bbd7fae03327808b412a2e3c66a896"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36348",
@@ -105234,8 +105457,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36348/back.png",
-        "sha256": "1bfdf73772ca76af77e68d6fe14381883d7f927817cca624d317fe5b928416e8"
-      }
+        "sha256": "286244f2d26cc6dd4b46c490c7b608cabcdd68a092efc1bece7a5a20138bbeba"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-141",
@@ -105267,8 +105491,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-141/back.png",
-        "sha256": "232dcf221967733a516eb3867ea3fc1774b4f48e7ad65bb88cd92a2cc46dc147"
-      }
+        "sha256": "ec8cd9b9c215f783dcf2aeec898a47572b93a07b0f052c49c1eff865586aa87c"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-73592",
@@ -105300,8 +105525,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-73592/back.png",
-        "sha256": "e359a03461a35f299d74bfca67f3a5b96f0821accf7dcd31710da1c9ee8162f4"
-      }
+        "sha256": "6ea94f44d6ed70f477243e2db59721e9737d6c0f1d35fcfa11c6d68d47ca04a5"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36342",
@@ -105333,8 +105559,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36342/back.png",
-        "sha256": "fd15145a3e7ab36be5de9193fa0d3a77d5c2c460f9b6dd839ab73bbd9f192338"
-      }
+        "sha256": "8969c5945e45d6b87f8f3d7c8733215ca501c09c33671e76d544b2e106d50469"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36344",
@@ -105366,8 +105593,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36344/back.png",
-        "sha256": "86149755bbfdc54cb73dd0e995b426dc34e6d28941dcfea4e64076116db8372b"
-      }
+        "sha256": "ecc059950e45e246f77d079462194cba6f10164512e0696f02c7e1378ae48fd3"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36346",
@@ -105399,8 +105627,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36346/back.png",
-        "sha256": "e9b53587542433537e59bd2c185947fc444fc895844986189501f1548673425d"
-      }
+        "sha256": "1dfaaaef0056b649604a2f199435f0f104e03967be1d99c112b3a87c052778bf"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-35198",
@@ -105432,8 +105661,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-35198/back.png",
-        "sha256": "ceac6ec13522ce3cb08e8d87fae2b30391e9e872e7366e62b51c53ddd538a51a"
-      }
+        "sha256": "9c812e66c6bcb7752a2a9bf1ee16acab1d4de3d8e9e55e95a828ec241fd5f74d"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-38457",
@@ -105465,8 +105695,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38457/back.png",
-        "sha256": "af00ad3d5636a07307af44d7bffe9ae951a04a20c7bdccf4287a402c791ef9f8"
-      }
+        "sha256": "74f5c1cfe221060dfda26ec53f2bc4989339608476926dbaafbea46b3e4f036d"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-12361",
@@ -105498,8 +105729,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-12361/back.png",
-        "sha256": "fbfa1f5902316935feb8b0757336d5fe05de813c34325a0d0ef1362bf1767211"
-      }
+        "sha256": "395ac9400e7c698aeaefd8ac95f56f3a2a95a08b4c33d981ceff39b31cfd1a84"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-111177",
@@ -105531,8 +105763,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-111177/back.png",
-        "sha256": "eed1df65efebbf92112845abcddfb6658fdb294da0d33152712335947e2c01d4"
-      }
+        "sha256": "890639bc45188cb9493cee539032ca5117f005384a53acc1fd7cae6b64edb559"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-75260",
@@ -105564,8 +105797,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-75260/back.png",
-        "sha256": "8b4d429c9051e52f1219e18ddda4a9a5bd16a15d35868512c7069869c039ca7b"
-      }
+        "sha256": "a287d893f2ee1ef71dd1323472bf6c280db9c15f756977938591f256975f5964"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-69470",
@@ -105597,8 +105831,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-69470/back.png",
-        "sha256": "f0a3033c5a71ec5e17c77a87131ee1f830f8c942e693851fd0d5f7838665482a"
-      }
+        "sha256": "8999c451b06e95db16858481f5ccce87f5a7bb8379507b11bea6c1886e3951c3"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-73246",
@@ -105630,8 +105865,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-73246/back.png",
-        "sha256": "b6adb9ef79a88710d22b6d7c44d262363b7a70e4677dc4632abb7132cadb5ceb"
-      }
+        "sha256": "b26d8baccb40342268154dfb8fc86b710e608e44b78dcae3780484a2ff01f925"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-73002",
@@ -105663,8 +105899,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-73002/back.png",
-        "sha256": "899a143ea3c9acf40ef8f56c205572e161524553c2f558180fedf93ea784a488"
-      }
+        "sha256": "5767fdb7ffcc82bdb3699d7e6ae9390a75565f7ea9d07bd3aa4e5808ff48b092"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-12360",
@@ -105696,8 +105933,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-12360/back.png",
-        "sha256": "4a15200f8b163f48e3ce9c3afd10d6ca5bfac83e79b70201c889fc43fced950a"
-      }
+        "sha256": "d5a7b94b48da5cd14d52edc7a5ef9797fcbbc735ecadec7e671db7534c52fe90"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-131328",
@@ -105729,8 +105967,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-131328/back.png",
-        "sha256": "5f196020d2b0f6aef7abb9c84a89206929e19c34bf438275e6c1e882a50cbc0a"
-      }
+        "sha256": "a90362ed7f4802db7187d8ae9f404f54b67b8c9a997b6c6e3a71f757c00fbecf"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-12512",
@@ -105762,8 +106001,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-12512/back.png",
-        "sha256": "4923bcbc3098253a4e9ed4a76599545496e79c436eb745c75295e375ff95cb34"
-      }
+        "sha256": "c7fd5f2b870f0418f3935c41f3172638624c30e82c1a37ad06587ddf19231608"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-12514",
@@ -105795,8 +106035,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-12514/back.png",
-        "sha256": "9cd409abc40e7881e88edc3073cb9f66f5f8e22cfe9301af8bfdab11ab19a1de"
-      }
+        "sha256": "81c60b812f91ca2ccc1889e5e43666fedb57809d8f2b4aad2a14e4afa01a3f38"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-60129",
@@ -105828,8 +106069,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-60129/back.png",
-        "sha256": "866ac8274c97a1451a2cd28aaef51debf784a5108bc642cb3395dfa2705421f2"
-      }
+        "sha256": "858ae3be83b562ceb6391949281f90bb51e4d7a2594334ae079dfe153cbcd494"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-35199",
@@ -105861,8 +106103,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-35199/back.png",
-        "sha256": "84f973f7a4549f425639ade1aa4c4e945a53209f8a784f903665e458515e2879"
-      }
+        "sha256": "11780e21af28757ca8ecb0c0a380a067f1b5c845f51b5f308201a4b8ca1a4b8d"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-69467",
@@ -105894,8 +106137,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-69467/back.png",
-        "sha256": "65ce9bd027fd518c7daf93a9624677dd53507a0c71d299b089903400ce683f6d"
-      }
+        "sha256": "e9a2cfcfda1411d81f4c74006a699e5394bf216e17b7b44bb2db611550bf2abf"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-75258",
@@ -105927,8 +106171,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-75258/back.png",
-        "sha256": "965ff2f1677130be69bb71a265ae58f65630e231e454d97f29b090e38713fa62"
-      }
+        "sha256": "fc139105d67b72efe6ad40825f1a0428005ff06e5e2e5d6c950e5504fff820f2"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-73001",
@@ -105960,8 +106205,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-73001/back.png",
-        "sha256": "2e58c4fd12f6c2a7f100d1d798d9f879d9e6083527f9c941f6d28d264d37c734"
-      }
+        "sha256": "a68299fbbc7d2e319793cf097821c8a2bfc5835f7b52409fa13b80d4ab5ebae6"
+      },
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-4066",
@@ -105993,9 +106239,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-4066/back.png",
-        "sha256": "e516018e9398670002220c1f7151fe0b42b4aa3ecdbe23c8bc767176477d5a16"
+        "sha256": "b0a23b2ae2cf340776e8f53dc54436569dbbd752779b250a5d3fd6d11f0ae89f"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-50662",
@@ -106027,9 +106273,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-50662/back.png",
-        "sha256": "02a70c0e8a7e1b7adb77ceaf036e297d7a5eacb7ecd088fc2d867519f1b3538f"
+        "sha256": "40ab50f1e3fab69279ee7d6698dfc42af27a0e3448a54f14ad1da874c7a9dc9b"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-21022",
@@ -106061,9 +106307,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-21022/back.png",
-        "sha256": "ddd8a3693b6973dcb4ee184b7e6ac1de1c97167fb89ff5c48c48cd3bf85e227b"
+        "sha256": "a8d01b57d68e660b0955fda13033560dace41b59bd58443b6281de890d903638"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-107674",
@@ -106095,9 +106341,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-107674/back.png",
-        "sha256": "336f107e36d29b5a7fb951a048b4c8dfb991c50d505c14f5992720be9db4a576"
+        "sha256": "68574355b50a838dc844618a25776ab788523ae4a4448261981d086bc309e545"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-23652",
@@ -110209,9 +110455,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-37435/back.png",
-        "sha256": "e9815aea07db97a399686c500baf52871d3a425d5e780c560cd6a91f5d523ac9"
+        "sha256": "06e90cc8d3067a962b3e7cc9d3ce12538bcc3039c31aed3de6e99ce6dc6602c0"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-36362",
@@ -110243,9 +110489,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36362/back.png",
-        "sha256": "375604dc5d5a59d409921ca6a9912b277a2e20fac611e76be60041a40592ef2f"
+        "sha256": "24d25b0b47af7e80228b866d69dbc878d5378c144ea52faa6a7974fae45a5dc4"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-176852",
@@ -110277,9 +110523,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-176852/back.png",
-        "sha256": "f35ecfd5ae4d847ff624973d6902cf289c695deb8cd5b776ce75cd7bb9dfd304"
+        "sha256": "e205059ddd2660398f6fd3b9e2c3c90e5bd5fef69910de4de96fc025359a334c"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-11224",
@@ -110311,9 +110557,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-11224/back.png",
-        "sha256": "d0db89cca0c721505e76fbd23de39c49b68a501769098457c51d43c5785dede7"
+        "sha256": "f809ddf4975993b77a7e361ca7b7952eaa3da568e14906fc335c206f5f3c2eb7"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-73139",
@@ -110345,9 +110591,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-73139/back.png",
-        "sha256": "b2db2a92629eb27b4f9aaa3d93e8c06d0fa7339e81159a7739296b389401876d"
+        "sha256": "60a69f3c9387d5f80ae24130a4552b63dd448ee79bd73d95709a53ba79a6e33f"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-102847",
@@ -110379,9 +110625,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-102847/back.png",
-        "sha256": "c271fa03cefa77fdfc40d4688f84c209e608d471c06f3fd033e81d94b9ab92e9"
+        "sha256": "1d41ce5cb8a86faed7e27a12722e9c710aaadeaf754e25519b28fe7b59266b7b"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-8809",
@@ -112487,9 +112733,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-99613/back.png",
-        "sha256": "ed85f56f4dce3238e5388a64cb2d0dc83d11f6453fc0e2c4e520c3367ae231d1"
+        "sha256": "33c592cf0102ab22fe71017fa1d3ef1723f576e9bed3168078480f5a12952232"
       },
-      "成卡版本": 2
+      "成卡版本": 3
     },
     {
       "卡号": "bgm-35332",
@@ -114391,9 +114637,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-102827/back.png",
-        "sha256": "6a5a736392de914b8438ed190ddc6d4e5abdb49a8921ea5492682c1a5ae39e50"
+        "sha256": "84194a641010973939379dbba47757eff38a9b75d9845250e62143a4062ab114"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-99972",
@@ -114425,9 +114671,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-99972/back.png",
-        "sha256": "e0c085f98f18a67b4846b616e8076a9f57b377eb6e71503f0cc00281689bab95"
+        "sha256": "27b03463322be725ecc211fe4f3000814c69c17d470b83a7abe94c37c9cdfcdf"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-131",
@@ -114459,9 +114705,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-131/back.png",
-        "sha256": "a04a91a1a7418509102ad1319c6eb9aacbe7bd735b80fceaab1daa60b4ab7128"
+        "sha256": "f35e71e7919468bf30f3a5ef736c68683fa0e23efd6e7b8aeb421e75e743192c"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-164119",
@@ -118029,9 +118275,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-246/back.png",
-        "sha256": "539f189043938f554a72d59b6546aa8a20b20d028ca403efc29a70235102fd9c"
+        "sha256": "ad3e615374b82117c5459b9a21846d8f2c38cedc3ee6ab6be529ab88a982f577"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-40446",
@@ -118709,9 +118955,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-72646/back.png",
-        "sha256": "c837a8f0d3d2c3adc6689999f678ca8130d51c26248edcacc89271d090a96258"
+        "sha256": "de3cb7a7b00dcfc5dac0514cb3928235cfd5de95691ad88680501219b7dc73ed"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-135",
@@ -118743,9 +118989,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-135/back.png",
-        "sha256": "f121ee896f93016f1990365f5700c0329dec6f8c62ba640d1f567a477f034436"
+        "sha256": "d184e36a40f9792b453f8845b8af70875eb67a65750b4fa9c3bdda6c1ddd6e2f"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-87998",
@@ -118777,9 +119023,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-87998/back.png",
-        "sha256": "2c853204fee42a00139364ec576736cc2948ebca699ddeff8686be63453692bc"
+        "sha256": "af73aef55c50b2e688de09c0216a989f14850382d3a20ea00969266edf8dbe39"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-167435",
@@ -118811,9 +119057,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-167435/back.png",
-        "sha256": "9a8843567ea0602d1e8f5fb484d4fed7c7b4de8302a29249e0519e0ebe72b685"
+        "sha256": "959b8be7ed35d39938d7ba3e46a7a5ec5af7ead2ef85fd5e42748cbc2a891005"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-125842",
@@ -123095,9 +123341,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-151185/back.png",
-        "sha256": "fcb6b7c5c92d1d7eb609d6953ae4ab9f11683ef4ca5b971b94a2a7539e5c5d3a"
+        "sha256": "952e4082a2c9a0fb3f4955acd6462893f235c3d0986bcf95a2e2c60b1bf96360"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-72647",
@@ -123129,9 +123375,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-72647/back.png",
-        "sha256": "b0261e110b83075bd7ca11d92b86405c160cde0186f7bba350750c906a2efd21"
+        "sha256": "48025944cc1936d41f0efd94a3e7f6770483750b8c9f064f33077624cab79c17"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-122268",
@@ -123163,9 +123409,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-122268/back.png",
-        "sha256": "3085966d7ae456e98e991eeca66f1ff765083bb7e287ad8ef48546c790e965c0"
+        "sha256": "7dfdcae9673e7af9f4e503539c058d09096dbceb608f3646d6eca3a0e0f00bdc"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-139",
@@ -123197,9 +123443,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-139/back.png",
-        "sha256": "99bb422f7688498ca98b67146b10ac4b23f2bece7b3cfb8c2a7770da9d8fb197"
+        "sha256": "69a4338175b043c86f1bf0539196420ad5ab7b3c06de0f8f3af017a9665ed27a"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-88000",
@@ -123231,9 +123477,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-88000/back.png",
-        "sha256": "4d6849461ed8f7c028ba07806920342e396a3a98adb45ac68494c3ce54758a03"
+        "sha256": "f02a855d3fc92431199c3eb37b513cbdb55d6a99094a4d1a88c1470b2eb2d9c9"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-64542",
@@ -126937,9 +127183,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-20205/back.png",
-        "sha256": "35e3fe7ca7ed316dde84e33db2a16e7b21060b7996f0dce1ab914933e8e94c51"
+        "sha256": "384ea8b855524303e69a0e9de0225f533a3919c0f24df98f57f07a3b1c91ac9f"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-7787",
@@ -127311,9 +127557,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-208839/back.png",
-        "sha256": "4e938cab1172e0e08e0da38be10faf51576e8f2f5c5c8fea5f6477a546cbad41"
+        "sha256": "adf82ecd419c239814d76fb335672692f1baeccf887bc7bfcb15c5df369d1d37"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-167438",
@@ -127345,9 +127591,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-167438/back.png",
-        "sha256": "7c57625f31cf4c3d30e3aa43cf4b5ddc4fb95c4877b12cbd4e99831ba6831f40"
+        "sha256": "b82d2ae9862f35b45f4876ef90bbafbb271dc190af2b4b2f13fbb2e07eadb0d1"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-138879",
@@ -127379,9 +127625,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-138879/back.png",
-        "sha256": "1ca75952b7d7e17b4c7e33dc189089e37a1b233c1913d3a32bd38dbb5bc23988"
+        "sha256": "a98ffcc1595ed5bfb38d405292183f7774a1d789fbfd6057fc84f815da4c1d39"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-73072",
@@ -127413,9 +127659,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-73072/back.png",
-        "sha256": "09a56d8b2117dde685dd6310c5e35061c065b76da1584776ec5987f53ad49f5a"
+        "sha256": "bf6b2d9026fa75156fbe6b458a8ff44fe981b7ba885605112124c0ca6065aa43"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-115063",
@@ -127447,9 +127693,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-115063/back.png",
-        "sha256": "eddecb8d636e7e7e66d51114af0ce5e5a0be64168f466db31715b262d78bb1ab"
+        "sha256": "dc085af9846dd8b90af74fcbf6511a27663c2110deaaee109dba8709c0d63fa8"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-314",
@@ -128467,9 +128713,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-13012/back.png",
-        "sha256": "8f3c3e561ec7c1805a35fff0e6f182f3af7de7913d7ee410ae2bd0e6c4391080"
+        "sha256": "b015beaa8df5d8466e610baa384ebf05a69637f86ccf5345259179390ba4b039"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-61550",
@@ -128501,9 +128747,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-61550/back.png",
-        "sha256": "ccacd9e52540985cc65a945dfecaabc573e6b89a1c7012fdc91b7f858c3dd103"
+        "sha256": "eb9c75d3fdcd1134067829ebed35feeed6ad4339116372bd542f1d6e480e4516"
       },
-      "成卡版本": 2
+      "成卡版本": 3
     },
     {
       "卡号": "bgm-47496",
@@ -129215,9 +129461,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-49953/back.png",
-        "sha256": "14d11492666de34e42b2ba4a9b70542c314facf1589874e52263fb99c6b38e4a"
+        "sha256": "0dc6316701956c730e4730770078e45102b0ac94c57b6df7cc1ec9a3f46185bd"
       },
-      "成卡版本": 2
+      "成卡版本": 3
     },
     {
       "卡号": "bgm-72110",
@@ -130303,9 +130549,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-111327/back.png",
-        "sha256": "8d4658c849535be6b8665edaa5b6496cd148e6c39a4216063633579ff3d4a9e5"
+        "sha256": "c37e3b1b7a4ef12e38d2fc0e9865dd3b5e44c798f23f531b6fd4edd5bf78bbe2"
       },
-      "成卡版本": 2
+      "成卡版本": 3
     },
     {
       "卡号": "bgm-38492",
@@ -130337,9 +130583,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38492/back.png",
-        "sha256": "15d9203eb2b140dba0502483137edbb35a7dcdd631bdc8c4a8f35c96899fb995"
+        "sha256": "3b08f2434b6f5711b684fdc56c1a55d5bdb2f6b37e5f0a8e2475a48116a84e01"
       },
-      "成卡版本": 2
+      "成卡版本": 3
     },
     {
       "卡号": "bgm-123758",
@@ -130371,9 +130617,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-123758/back.png",
-        "sha256": "199b23aebeef418940e0e8cf8c9421cdee262a2531cb98e7511d19817b2642b3"
+        "sha256": "f9ef389bb37fd69c84b428b7b9a5ca6a3961940f2d30f52ae0d31ce315f0aad9"
       },
-      "成卡版本": 2
+      "成卡版本": 3
     },
     {
       "卡号": "bgm-33562",
@@ -131051,9 +131297,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-26551/back.png",
-        "sha256": "261bb9a63db2c99cc723c59439a9a6980f75a62e61573275fa9d885107d6f1e2"
+        "sha256": "869e9e499c4aba71581e61cb6741eb0a9866ec1aa011d867c77baf979fcfdf36"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-51247",
@@ -132751,9 +132997,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-36013/back.png",
-        "sha256": "3e8cc12e6a1c478d4514ba7a4c15bac65950960e42fdf18a26e751f900ebf02b"
+        "sha256": "ed207305065d3d28258cf851f6b85eb5617d7498324c512450a9596e327c57c8"
       },
-      "成卡版本": 2
+      "成卡版本": 3
     },
     {
       "卡号": "bgm-10694",
@@ -132921,9 +133167,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-501/back.png",
-        "sha256": "dc4f47eecd14a6545ba0e6955ca8bfdc787130aeda73a4321013d9dc0a5dff77"
+        "sha256": "28cf6ce596ac70ddf1531f0eec8d7abd5f3b0043e9c910d95706417773ad6f3e"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-34205",
@@ -133159,9 +133405,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-12522/back.png",
-        "sha256": "e51073771227a7eda4e5151bee5063842530df9c38ac8a0e818d82a36463158d"
+        "sha256": "6487e7857043c844a40554992f1c4eecaa7dcbf814a40cbcd88bf42bf69f0123"
       },
-      "成卡版本": 2
+      "成卡版本": 3
     },
     {
       "卡号": "bgm-367",
@@ -134791,9 +135037,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-73138/back.png",
-        "sha256": "29cf24a1ed58a76009d775f2746f997ac0672cbd1ee3109e6495c8d2f56f3fe6"
+        "sha256": "3367e59230509cfaa57301236378ad723321bcea30c5b3f0168121eecc3d72c4"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-2903",
@@ -134825,9 +135071,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-2903/back.png",
-        "sha256": "f384ca50a1541d7e926b14f5bc3fa2e3ff5288e3daf7f1a2aac6ecf9ae571844"
+        "sha256": "399c4075f068cbfc968d4f18654727f977b21fc222f9e3629b0c1ffd90f40af6"
       },
-      "成卡版本": 2
+      "成卡版本": 3
     },
     {
       "卡号": "bgm-100232",
@@ -135981,9 +136227,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-176851/back.png",
-        "sha256": "b1c5f43018cf2d9fa47a139ea50199c1a485d3b33e2c647bfeeda803d52fcda5"
+        "sha256": "7be6995bfc3e9e3ac82a1058f6ba10af1a5996dbe12421ada267f6034a9a7853"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-68362",
@@ -136389,9 +136635,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-111438/back.png",
-        "sha256": "0fbbc869c0c3cc32659b69cdf95e96dbccba164558e09d5066e18581289f2f2a"
+        "sha256": "2ec358206b6be2c989373d255a76138152d0fa33816b9e1c771d01200f0b242f"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-28879",
@@ -136933,9 +137179,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-107087/back.png",
-        "sha256": "f965f7daa5bb2c95b1fcf6a1a232b776a7b8ffa9d9b7fc08853939bbc79869d5"
+        "sha256": "fa87a5423f855ba37f1b3b7112a03e61b2461627309c3d56ede24aec8d57e784"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-67133",
@@ -137069,9 +137315,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-13019/back.png",
-        "sha256": "a7c8c232f89c2769e8f142736ac92b44fb2a4c72160fb4560ebc19851bb5dae0"
+        "sha256": "5eff9c70b2fd74f92ab3c78b32a6c3d1688812fe41d346a6083a4ad0d71991f2"
       },
-      "成卡版本": 2
+      "成卡版本": 3
     },
     {
       "卡号": "bgm-65746",
@@ -137103,9 +137349,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-65746/back.png",
-        "sha256": "c60e94f29588bf30d95a502ddd903bf1c44e0809c65c3d249335aaaed8dc02b5"
+        "sha256": "74aed256340f7ef565941ffc46204e1c4cb9b32e540e307777cabbe26f4b8ace"
       },
-      "成卡版本": 2
+      "成卡版本": 3
     },
     {
       "卡号": "bgm-17363",
@@ -137137,9 +137383,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-17363/back.png",
-        "sha256": "2df33987a487574da413adbe7fcf8048c0a258b1ff74005b32e857046c63aed9"
+        "sha256": "95fd063c0e0fcbb306e2349ef2d319b2c97131c21d21f44d6097126e6da6fab2"
       },
-      "成卡版本": 2
+      "成卡版本": 3
     },
     {
       "卡号": "bgm-70503",
@@ -137511,9 +137757,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-25789/back.png",
-        "sha256": "c1c983d910773e28050f941588596ef3325cadd1d31c7d71b692288d5302b17b"
+        "sha256": "ee63761547b7138a775ccb4c27594e94b5ea11b0079bd0098b51d8cebc6c2300"
       },
-      "成卡版本": 3
+      "成卡版本": 4
     },
     {
       "卡号": "bgm-25384",
@@ -137681,9 +137927,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-20481/back.png",
-        "sha256": "098df3e46ef03a5271cd11eb08e9e91c12a5b1996914f68db6f264f7b8c65186"
+        "sha256": "db2b35e02f5f73fc5897944f3f328297b88a0906abb8c8b914983a29d820a439"
       },
-      "成卡版本": 2
+      "成卡版本": 3
     },
     {
       "卡号": "bgm-38064",
@@ -137715,9 +137961,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-38064/back.png",
-        "sha256": "6b2ec0433dfa54319a563f27596507341a6fbdf3540d65b1df9bcfaeb69735db"
+        "sha256": "14b3c634f2e7391a4b2a458b4fd92e4b1afa8b3f75de25e0cc25a4922c71ff0c"
       },
-      "成卡版本": 2
+      "成卡版本": 3
     },
     {
       "卡号": "bgm-57716",
@@ -137749,9 +137995,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-57716/back.png",
-        "sha256": "cf23f990c4839357417da4692b8febcd25436e53a82d459e70952002304f09eb"
+        "sha256": "eaa5caf7211b817211d58ce60715dce25a0eb4c39e03a8f83e95f98cd36fbecb"
       },
-      "成卡版本": 2
+      "成卡版本": 3
     },
     {
       "卡号": "bgm-24358",
@@ -137953,9 +138199,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-150/back.png",
-        "sha256": "38c2fb81b22bd6b5be2a8b67b8b2a0dafb4624a5d6f253a98ef3df56398e7e86"
+        "sha256": "61ec6a88da80fdf9e5feeb187c3647b12c3f77a8266cd3fe7ac91f6a7f22cb08"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-4470",
@@ -138871,9 +139117,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-197401/back.png",
-        "sha256": "f97c780049105f5fb18e3c16984d17efc877f468d9a76aa1ffc2dd5f5250b323"
+        "sha256": "dc8e527127d665909ad692c0ae50fd2b50b5deb53b079d1e82099eeb5e8c99fe"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-92946",
@@ -139109,9 +139355,9 @@
       },
       "back": {
         "文件": "assets/card-prints/bgm-182922/back.png",
-        "sha256": "a5798ff867d69f0e7bdbc328f48e07f37ba0c70d0be2b5f8196a42f7669e5ed9"
+        "sha256": "461456740b346cb6c50c2a9bf323884bf11edc7691f8320b34c9dc407d9ebb17"
       },
-      "成卡版本": 1
+      "成卡版本": 2
     },
     {
       "卡号": "bgm-10958",

@@ -628,7 +628,7 @@ export const pilotCards = [
       "dateSource": "https://www.kadokawa.co.jp/topics/7627/",
       "kind": "原作周年插画"
     },
-    "printRevision": 4,
+    "printRevision": 5,
     "printOrigin": "首测新制"
   },
   {
