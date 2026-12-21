@@ -101,9 +101,9 @@ test('前四批发行快照固定，后续卡号、人物形态和成卡清单�
     const row = byId.get(card.id);
     return [card.id, card.characterId, card.formId, card.works, row.front.sha256, row.back.sha256];
   });
-  // 2026-12-17 五维复评的 1,666 张重印卡背（含天赋行，作品片段移到资料页），卡号和正面不变。
+  // 五维复评前七批与验证批累计 3,683 张重印卡背（含天赋行，作品片段移到资料页），卡号和正面不变。
   assert.equal(createHash('sha256').update(JSON.stringify(firstWave)).digest('hex'),
-    '6162b90f664df573eeb0e125e04a7e2c7d6df861d9d733fc0804f16ba0b36bf0');
+    'a8d574709d0ae26c0f4579ec527baed2671f5fc43798e0da067d16479d33e65d');
   assert.equal(firstFour.length,4077);
   assert.equal(new Set(pilotCards.map(c=>c.id)).size,pilotCards.length);
   assert.equal(new Set(pilotCards.map(c=>c.characterId+'/'+c.formId)).size,pilotCards.length);
@@ -196,10 +196,10 @@ test('第四批 246 张高档卡更新工艺后，卡号、人物形态、评分
   const byId = new Map(assets.跨作品成卡.map(row => [row.卡号, row]));
   const high = waveFourCards.filter(c => c.rarity === 'SSR' || c.rarity === 'UR');
   assert.deepEqual(countsByTier(high), [0,0,0,187,59]);
-  // 64a81483 的发行快照，正面和成卡版本随工艺调整；2026-12-17 复评卡重印卡背。
+  // 64a81483 的发行快照，正面和成卡版本随工艺调整；复评卡背更新到评分第七批。
   const snapshot = high.map(c => [c.id, c.characterId, c.formId, c.works, c.rarity, byId.get(c.id).back.sha256]);
   assert.equal(createHash('sha256').update(JSON.stringify(snapshot)).digest('hex'),
-    '82ab3140db6af7a01f353890e83a057f3202fc7ef4d1c8aee9d0a137fb767fd3');
+    'fc88c776697c6f8beeba3f01e9c6c4fa290353b3efebec53309f2441159aad7a');
   for (const card of high) {
     const {id, printRevision} = card;
     assert.ok(printRevision >= 2, id);
@@ -276,7 +276,7 @@ test('Beijing Monday rotates the shop while an issued theme retains its actual c
   assert.equal(packWeek(start+week-1),0);
   assert.equal(packWeek(start+week),1);
   const old=currentPackKey(rules.packKind('acgnTheme'),undefined,start);
-  for(const [n,count] of [[0,580],[1,570],[2,164]]){
+  for(const [n,count] of [[0,558],[1,562],[2,163]]){
     const now=start+n*week, theme=currentTheme(now);
     const key=currentPackKey(rules.packKind('acgnTheme'),undefined,now);
     const expected=pilotCards.slice(0,2500).filter(c=>pilotScores[c.id][theme.axis]>=theme.minimum).map(c=>c.id).sort();

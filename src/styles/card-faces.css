@@ -192,5 +192,5 @@
 .pilot-card .talents { display:flex; align-items:flex-start; gap:2cqw; margin-top:1cqw; border-top:1px solid var(--rule); padding:1.8cqw 0 .6cqw; }
 .pilot-card .talents > strong { flex:none; font:700 3.3cqw/1.2 var(--sans); color:var(--back-tone); letter-spacing:.12em; padding-top:.9cqw; }
 .pilot-card .talent-list { display:flex; flex-wrap:wrap; gap:1cqw 1.4cqw; min-width:0; }
-.pilot-card .talent { display:inline-block; padding:.6cqw 2.4cqw; border:1px solid color-mix(in srgb,var(--back-tone) 55%,transparent); border-radius:99px; background:color-mix(in srgb,var(--back-tone) 10%,#fffdf5); color:#233b33; font:650 3.3cqw/1.25 var(--sans); white-space:nowrap; }
+.pilot-card .talent { display:inline-block; padding:.6cqw 2.4cqw; border:1px solid color-mix(in srgb,var(--back-tone) 55%,transparent); border-radius:99px; background:color-mix(in srgb,var(--back-tone) 10%,#fffdf5); color:#233b33; font:650 3.3cqw/1.25 var(--sans); max-width:100%; flex-shrink:0; overflow-wrap:anywhere; text-wrap:balance; }
 .pilot-card .pc-back .imprint { padding-top:1cqw; }

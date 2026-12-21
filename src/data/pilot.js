@@ -128,7 +128,7 @@ export const pilotCards = [
       "dateSource": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
       "kind": "官方单人角色展示图"
     },
-    "printRevision": 2,
+    "printRevision": 3,
     "printOrigin": "首测新制"
   },
   {
@@ -176,7 +176,7 @@ export const pilotCards = [
       "dateSource": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
       "kind": "官方单人角色展示图"
     },
-    "printRevision": 2,
+    "printRevision": 3,
     "printOrigin": "首测新制"
   },
   {
@@ -224,7 +224,7 @@ export const pilotCards = [
       "dateSource": "https://www.nintendo.com/jp/topics/article/1a9b383c-51ad-422a-bf17-94b9039b6e48",
       "kind": "官方单人角色展示图"
     },
-    "printRevision": 2,
+    "printRevision": 3,
     "printOrigin": "首测新制"
   },
   {
@@ -272,7 +272,7 @@ export const pilotCards = [
       "dateSource": "https://www.ufotable.co.jp/tales/30th-anniversary/#news",
       "kind": "官方角色立绘"
     },
-    "printRevision": 5,
+    "printRevision": 6,
     "printOrigin": "首测新制"
   },
   {
@@ -322,7 +322,7 @@ export const pilotCards = [
       "kind": "官方角色立绘"
     },
     "otherSource": "https://www.primevideo.com/detail/0OL7RJWIN1Z8DRO793L0SVBVFQ?tr=as",
-    "printRevision": 5,
+    "printRevision": 6,
     "printOrigin": "首测新制"
   },
   {
@@ -426,7 +426,7 @@ export const pilotCards = [
       "dateNote": "沿用 v1.4 已登记的同档取景。日期取原发布方公告。",
       "kind": "官方联动插画"
     },
-    "printRevision": 4,
+    "printRevision": 5,
     "printOrigin": "双面成卡",
     "printedSample": {
       "observation": "《歌姬计划 F 2nd》· 通常形象",
@@ -482,7 +482,7 @@ export const pilotCards = [
       "dateNote": "沿用 v1.4 已登记的同档取景。日期取原发布方公告。",
       "kind": "官方联动插画"
     },
-    "printRevision": 4,
+    "printRevision": 5,
     "printOrigin": "已存工艺样张"
   },
   {
@@ -532,7 +532,7 @@ export const pilotCards = [
       "kind": "官方联动插画"
     },
     "otherSource": "https://raw.githubusercontent.com/Sekai-World/sekai-master-db-diff/1f5fa944ee88c61aa927996e957d2da7c69c8305/worldBlooms.json",
-    "printRevision": 4,
+    "printRevision": 5,
     "printOrigin": "已存工艺样张"
   },
   {
@@ -676,7 +676,7 @@ export const pilotCards = [
       "dateSource": "https://www.kadokawa.co.jp/product/322101000120/",
       "kind": "原作漫画封面"
     },
-    "printRevision": 2,
+    "printRevision": 3,
     "printOrigin": "首测新制"
   },
   ...rosterCards,
